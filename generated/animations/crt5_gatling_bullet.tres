@@ -1,0 +1,102 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_ejqux"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_gatling_bullet.png" id="2_i3wi2"]
+
+[resource]
+script = ExtResource("1_ejqux")
+identifier = "crt5_gatling_bullet"
+texture = ExtResource("2_i3wi2")
+frames = Array[Dictionary]([{
+"alpha_bounds": [99.75, 4.85, 37.0, 4.0],
+"pivot": [-99.75, -4.85],
+"region": [2.0, 2.0, 37.0, 4.0],
+"source_crop": [1.0, 14.0, 38.0, 18.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [129.75, 4.85, 37.0, 4.0],
+"pivot": [-129.75, -4.85],
+"region": [43.0, 2.0, 37.0, 4.0],
+"source_crop": [31.0, 14.0, 68.0, 18.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [159.75, 4.85, 37.0, 4.0],
+"pivot": [-159.75, -4.85],
+"region": [84.0, 2.0, 37.0, 4.0],
+"source_crop": [61.0, 14.0, 98.0, 18.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [189.75, 4.85, 37.0, 4.0],
+"pivot": [-189.75, -4.85],
+"region": [125.0, 2.0, 37.0, 4.0],
+"source_crop": [91.0, 14.0, 128.0, 18.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [219.75, 4.85, 37.0, 4.0],
+"pivot": [-219.75, -4.85],
+"region": [166.0, 2.0, 37.0, 4.0],
+"source_crop": [121.0, 14.0, 158.0, 18.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [249.75, 4.85, 37.0, 4.0],
+"pivot": [-249.75, -4.85],
+"region": [207.0, 2.0, 37.0, 4.0],
+"source_crop": [151.0, 14.0, 188.0, 18.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [279.75, 4.85, 37.0, 4.0],
+"pivot": [-279.75, -4.85],
+"region": [248.0, 2.0, 37.0, 4.0],
+"source_crop": [181.0, 14.0, 218.0, 18.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [309.75, 4.85, 37.0, 4.0],
+"pivot": [-309.75, -4.85],
+"region": [289.0, 2.0, 37.0, 4.0],
+"source_crop": [211.0, 14.0, 248.0, 18.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [339.75, 4.85, 37.0, 4.0],
+"pivot": [-339.75, -4.85],
+"region": [330.0, 2.0, 37.0, 4.0],
+"source_crop": [241.0, 14.0, 278.0, 18.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [368.75, 4.85, 38.0, 4.0],
+"pivot": [-368.75, -4.85],
+"region": [371.0, 2.0, 38.0, 4.0],
+"source_crop": [270.0, 14.0, 308.0, 18.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [398.75, 4.85, 38.0, 4.0],
+"pivot": [-398.75, -4.85],
+"region": [413.0, 2.0, 38.0, 4.0],
+"source_crop": [300.0, 14.0, 338.0, 18.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [428.75, 4.85, 38.0, 4.0],
+"pivot": [-428.75, -4.85],
+"region": [455.0, 2.0, 38.0, 4.0],
+"source_crop": [330.0, 14.0, 368.0, 18.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [458.75, 4.85, 38.0, 4.0],
+"pivot": [-458.75, -4.85],
+"region": [497.0, 2.0, 38.0, 4.0],
+"source_crop": [360.0, 14.0, 398.0, 18.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [488.75, 4.85, 38.0, 4.0],
+"pivot": [-488.75, -4.85],
+"region": [539.0, 2.0, 38.0, 4.0],
+"source_crop": [390.0, 14.0, 428.0, 18.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [518.75, 4.85, 38.0, 4.0],
+"pivot": [-518.75, -4.85],
+"region": [581.0, 2.0, 38.0, 4.0],
+"source_crop": [420.0, 14.0, 458.0, 18.0],
+"source_frame": 15.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_gatling_bullet；派生图集；来源与pivot见catalog。"

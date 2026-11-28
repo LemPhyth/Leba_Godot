@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_67hi0"]
+
+[node name="FpsOverlay" type="Control" unique_id=1391420486]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_67hi0")
+
+[node name="FpsLabel" type="Label" parent="." unique_id=1606543452]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 116.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.96, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "FPS: 25"
+vertical_alignment = 1

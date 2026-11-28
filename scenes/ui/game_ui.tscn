@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1_64n7i"]
 [ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/source_menu.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title.tscn" id="4"]
@@ -17,12 +17,27 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause.tscn" id="15"]
 [ext_resource type="PackedScene" path="res://scenes/ui/error.tscn" id="16"]
 [ext_resource type="PackedScene" path="res://scenes/ui/battle_controls.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cheat_pad.tscn" id="17_64n7i"]
+[ext_resource type="PackedScene" path="res://scenes/ui/full_warehouse.tscn" id="18_r1cyd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wardrobe.tscn" id="19_8nfjr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quests.tscn" id="20_sqpsx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/save_dialog.tscn" id="21_1ofdu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/lobby_menu.tscn" id="22_8um6u"]
+[ext_resource type="Script" path="res://scripts/ui/source_menu.gd" id="24_cm35l"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_volume_0.png" id="25_3fi4l"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_volume_25.png" id="26_xp56k"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_volume_50.png" id="27_qiy4r"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_volume_75.png" id="28_swkyc"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_volume_100.png" id="29_y8n1x"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_checkbox_off.png" id="30_0771q"]
+[ext_resource type="Texture2D" path="res://assets/ui/source_checkbox_on.png" id="31_w43qg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fps_overlay.tscn" id="32_4d148"]
 
-[node name="GameUI" type="CanvasLayer"]
+[node name="GameUI" type="CanvasLayer" unique_id=1528667964]
 layer = 10
-script = ExtResource("1")
+script = ExtResource("1_64n7i")
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=1717239301]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +47,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2")
 
-[node name="RuntimeTransitionOffset" type="Control" parent="UI"]
+[node name="RuntimeTransitionOffset" type="Control" parent="UI" unique_id=1976507775]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,7 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Pages" type="Control" parent="UI/RuntimeTransitionOffset"]
+[node name="Pages" type="Control" parent="UI/RuntimeTransitionOffset" unique_id=1417725921]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,47 +65,254 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="title" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("4")]
-visible = true
+[node name="title" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=626486812 instance=ExtResource("4")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="characters" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("5")]
+[node name="characters" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1264845076 instance=ExtResource("5")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="training_characters" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("6")]
+[node name="training_characters" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1743809107 instance=ExtResource("6")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="difficulty" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("7")]
+[node name="difficulty" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1558638964 instance=ExtResource("7")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="modes" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("8")]
+[node name="modes" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=693222106 instance=ExtResource("8")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="shop" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("9")]
+[node name="shop" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1524985630 instance=ExtResource("9")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="intro" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("10")]
+[node name="intro" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=2077153329 instance=ExtResource("10")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="dialogue" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("11")]
+[node name="dialogue" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1715025962 instance=ExtResource("11")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="intermission" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("12")]
+[node name="intermission" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=190186077 instance=ExtResource("12")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="transition" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("13")]
+[node name="transition" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=536733687 instance=ExtResource("13")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="result" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("14")]
+[node name="result" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1253953039 instance=ExtResource("14")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="pause" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("15")]
+[node name="pause" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1314099915 instance=ExtResource("15")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="error" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("16")]
+[node name="error" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=661515599 instance=ExtResource("16")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="battle_controls" parent="UI/RuntimeTransitionOffset/Pages" instance=ExtResource("17")]
+[node name="battle_controls" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1973320982 instance=ExtResource("17")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
 
-[node name="SourceMenu" parent="UI/RuntimeTransitionOffset" instance=ExtResource("3")]
+[node name="cheat_pad" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=411493930 instance=ExtResource("17_64n7i")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="full_warehouse" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=269532897 instance=ExtResource("18_r1cyd")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="wardrobe" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=479946190 instance=ExtResource("19_8nfjr")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="quests" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=144012201 instance=ExtResource("20_sqpsx")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="save_dialog" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=426862330 instance=ExtResource("21_1ofdu")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="lobby_menu" type="Control" parent="UI/RuntimeTransitionOffset/Pages" unique_id=1060112127 instance=ExtResource("22_8um6u")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="SourceMenu" type="Control" parent="UI/RuntimeTransitionOffset" unique_id=1105727843 instance=ExtResource("3")]
+visible = false
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("24_cm35l")
+volume_textures = Array[Texture2D]([ExtResource("25_3fi4l"), ExtResource("26_xp56k"), ExtResource("27_qiy4r"), ExtResource("28_swkyc"), ExtResource("29_y8n1x")])
+auto_save_textures = Array[Texture2D]([ExtResource("30_0771q"), ExtResource("31_w43qg")])
+auto_quality_textures = Array[Texture2D]([ExtResource("30_0771q"), ExtResource("31_w43qg")])
+checkbox_frame_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, -20)])
+
+[node name="FpsOverlay" type="Control" parent="UI/RuntimeTransitionOffset" unique_id=1391420486 instance=ExtResource("32_4d148")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")

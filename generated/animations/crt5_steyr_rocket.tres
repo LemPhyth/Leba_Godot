@@ -1,0 +1,114 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_a3fha"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_steyr_rocket.png" id="2_slkjc"]
+
+[resource]
+script = ExtResource("1_a3fha")
+identifier = "crt5_steyr_rocket"
+texture = ExtResource("2_slkjc")
+frames = Array[Dictionary]([{
+"alpha_bounds": [56.5, -4.2, 47.0, 15.0],
+"pivot": [-56.5, 4.2],
+"region": [2.0, 2.0, 47.0, 15.0],
+"source_crop": [1.0, 17.0, 48.0, 32.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [83.5, -4.2, 47.0, 15.0],
+"pivot": [-83.5, 4.2],
+"region": [53.0, 2.0, 47.0, 15.0],
+"source_crop": [28.0, 17.0, 75.0, 32.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [110.5, -4.2, 48.0, 15.0],
+"pivot": [-110.5, 4.2],
+"region": [104.0, 2.0, 48.0, 15.0],
+"source_crop": [55.0, 17.0, 103.0, 32.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [138.5, -4.2, 47.0, 15.0],
+"pivot": [-138.5, 4.2],
+"region": [156.0, 2.0, 47.0, 15.0],
+"source_crop": [83.0, 17.0, 130.0, 32.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [165.5, -4.2, 47.0, 15.0],
+"pivot": [-165.5, 4.2],
+"region": [207.0, 2.0, 47.0, 15.0],
+"source_crop": [110.0, 17.0, 157.0, 32.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [193.5, -4.2, 47.0, 15.0],
+"pivot": [-193.5, 4.2],
+"region": [258.0, 2.0, 47.0, 15.0],
+"source_crop": [138.0, 17.0, 185.0, 32.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [220.5, -4.2, 47.0, 15.0],
+"pivot": [-220.5, 4.2],
+"region": [309.0, 2.0, 47.0, 15.0],
+"source_crop": [165.0, 17.0, 212.0, 32.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [247.5, -4.2, 48.0, 15.0],
+"pivot": [-247.5, 4.2],
+"region": [360.0, 2.0, 48.0, 15.0],
+"source_crop": [192.0, 17.0, 240.0, 32.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [275.5, -4.2, 47.0, 15.0],
+"pivot": [-275.5, 4.2],
+"region": [412.0, 2.0, 47.0, 15.0],
+"source_crop": [220.0, 17.0, 267.0, 32.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [302.5, -4.2, 47.0, 15.0],
+"pivot": [-302.5, 4.2],
+"region": [463.0, 2.0, 47.0, 15.0],
+"source_crop": [247.0, 17.0, 294.0, 32.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [329.5, -4.2, 48.0, 15.0],
+"pivot": [-329.5, 4.2],
+"region": [514.0, 2.0, 48.0, 15.0],
+"source_crop": [274.0, 17.0, 322.0, 32.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [357.5, -4.2, 47.0, 15.0],
+"pivot": [-357.5, 4.2],
+"region": [566.0, 2.0, 47.0, 15.0],
+"source_crop": [302.0, 17.0, 349.0, 32.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [384.5, -4.2, 47.0, 15.0],
+"pivot": [-384.5, 4.2],
+"region": [617.0, 2.0, 47.0, 15.0],
+"source_crop": [329.0, 17.0, 376.0, 32.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [412.5, -4.2, 47.0, 15.0],
+"pivot": [-412.5, 4.2],
+"region": [668.0, 2.0, 47.0, 15.0],
+"source_crop": [357.0, 17.0, 404.0, 32.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [439.5, -4.2, 47.0, 15.0],
+"pivot": [-439.5, 4.2],
+"region": [719.0, 2.0, 47.0, 15.0],
+"source_crop": [384.0, 17.0, 431.0, 32.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [466.5, -4.2, 48.0, 15.0],
+"pivot": [-466.5, 4.2],
+"region": [770.0, 2.0, 48.0, 15.0],
+"source_crop": [411.0, 17.0, 459.0, 32.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [494.5, -4.2, 47.0, 15.0],
+"pivot": [-494.5, 4.2],
+"region": [822.0, 2.0, 47.0, 15.0],
+"source_crop": [439.0, 17.0, 486.0, 32.0],
+"source_frame": 17.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_steyr_rocket；派生图集；来源与pivot见catalog。"

@@ -1,0 +1,96 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_bjj6v"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_h_dust.png" id="2_j1hx5"]
+
+[resource]
+script = ExtResource("1_bjj6v")
+identifier = "crt5_h_dust"
+texture = ExtResource("2_j1hx5")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-24.15, 11.7, 65.0, 41.0],
+"pivot": [24.15, -11.7],
+"region": [2.0, 2.0, 65.0, 41.0],
+"source_crop": [27.0, 15.0, 92.0, 56.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-27.15, 10.7, 66.0, 42.0],
+"pivot": [27.15, -10.7],
+"region": [71.0, 2.0, 66.0, 42.0],
+"source_crop": [24.0, 14.0, 90.0, 56.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-29.15, 10.7, 68.0, 42.0],
+"pivot": [29.15, -10.7],
+"region": [141.0, 2.0, 68.0, 42.0],
+"source_crop": [22.0, 14.0, 90.0, 56.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-32.15, 9.7, 113.0, 44.0],
+"pivot": [32.15, -9.7],
+"region": [213.0, 2.0, 113.0, 44.0],
+"source_crop": [19.0, 13.0, 132.0, 57.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-34.15, 9.7, 116.0, 44.0],
+"pivot": [34.15, -9.7],
+"region": [330.0, 2.0, 116.0, 44.0],
+"source_crop": [17.0, 13.0, 133.0, 57.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-36.15, 9.7, 119.0, 44.0],
+"pivot": [36.15, -9.7],
+"region": [450.0, 2.0, 119.0, 44.0],
+"source_crop": [15.0, 13.0, 134.0, 57.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-39.15, 8.7, 123.0, 45.0],
+"pivot": [39.15, -8.7],
+"region": [573.0, 2.0, 123.0, 45.0],
+"source_crop": [12.0, 12.0, 135.0, 57.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-40.15, 8.7, 126.0, 45.0],
+"pivot": [40.15, -8.7],
+"region": [700.0, 2.0, 126.0, 45.0],
+"source_crop": [11.0, 12.0, 137.0, 57.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-43.15, 7.7, 130.0, 46.0],
+"pivot": [43.15, -7.7],
+"region": [830.0, 2.0, 130.0, 46.0],
+"source_crop": [8.0, 11.0, 138.0, 57.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [12.85, 8.7, 75.0, 45.0],
+"pivot": [-12.85, -8.7],
+"region": [964.0, 2.0, 75.0, 45.0],
+"source_crop": [64.0, 12.0, 139.0, 57.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [13.85, 7.7, 75.0, 46.0],
+"pivot": [-13.85, -7.7],
+"region": [1043.0, 2.0, 75.0, 46.0],
+"source_crop": [65.0, 11.0, 140.0, 57.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [13.85, 6.7, 76.0, 46.0],
+"pivot": [-13.85, -6.7],
+"region": [1122.0, 2.0, 76.0, 46.0],
+"source_crop": [65.0, 10.0, 141.0, 56.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [51.15, 3.3],
+"region": [1202.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [51.15, 3.3],
+"region": [1207.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 14.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_h_dust；派生图集；来源与pivot见catalog。"

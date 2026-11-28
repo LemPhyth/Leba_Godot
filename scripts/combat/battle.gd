@@ -7,12 +7,14 @@ const Actor = preload("res://scripts/combat/combatant.gd")
 const Visual = preload("res://scripts/combat/source_sprite.gd")
 const Clock = preload("res://scripts/core/source_clock.gd")
 const Progression = preload("res://scripts/core/progression.gd")
-const EXTRA_INPUTS = ["skill_a","skill_w","load_f","load_g","load_h","skill_q","skill_t","skill_e","skill_r","skill_y","skill_v","aim_up"]
+const ControllerBase = preload("res://scripts/combat/character_controller.gd")
+const EXTRA_INPUTS = ["skill_a","skill_w","load_f","load_g","load_h","skill_q","skill_t","skill_e","skill_r","skill_y","skill_v","skill_space","aim_up"]
 var database: RefCounted
 var session: RefCounted
 var audio: Node
 var stage: Dictionary
 var player: Node2D
+var controller: ControllerBase
 var enemies: Array[Node2D] = []
 var projectiles: Array[Dictionary] = []
 var clock := Clock.new()
@@ -35,7 +37,6 @@ var _z_interval_id := 0
 var _z_interval_next := 0.0
 var _z_timeouts: Array[Dictionary] = []
 var _z_direction := 1
-var _last_air_parent := 0
 var trace_enabled := false
 var trace_frames: Array[Dictionary] = []
 var trace_events: Array[Dictionary] = []
@@ -92,6 +93,10 @@ var _crt4_serial := 0
 var _crt4_audio_frames: Dictionary = {}
 var _crt4_bleeds: Dictionary = {}
 var _crt4_fly := {"active":false,"id":0,"next":0.0,"faces":[],"timeouts":[]}
+var _progression := Progression.new()
+var combat_bonuses: Dictionary = {}
+var _cheat_cube_drain_tick := 0
+var _wing_overlay: Sprite2D
 
 func _source_dynamic_parent() -> Node:
 	# Flash positive attachMovie depths sort above root static display-list tags
@@ -104,10 +109,92 @@ func _source_dynamic_parent() -> Node:
 		add_child(_source_dynamic_layer)
 	return _source_dynamic_layer
 
+func dynamic_layer_parent(depth := 0) -> Node:
+	return _source_dynamic_parent() if depth >= 0 else self
+
+func _tick() -> int:
+	return int(session.run.source_ticks)
+
+func next_root_depth() -> int:
+	var depth := _next_root_depth
+	_next_root_depth += 1
+	return depth
+
+func is_held(key: String) -> bool:
+	return bool(_held.get(key,false))
+
+func is_marker_two(target: Node2D) -> bool:
+	return target.airborne and target._air_hit_started >= 0 and (target.air_marker_stopped or _tick() - target._air_hit_started + 1 == 2)
+
+func first_number(dict: Dictionary, keys: Array, fallback := 0.0) -> float:
+	for key: Variant in keys:
+		var value: Variant = dict.get(key)
+		if value != null:
+			return float(value)
+	return fallback
+
+func push_air_enemies(amount: float) -> void:
+	for target: Node2D in enemies:
+		if target.hp <= 0 or not target.airborne:continue
+		if target.position.x <= player.position.x:_source_shift_x(target,-amount)
+		if target.position.x >= player.position.x:_source_shift_x(target,amount)
+
+func add_active_box(box: Rect2) -> void:
+	_active_boxes.append(box)
+
+func overlaps(first: Rect2, second: Rect2) -> bool:
+	return _overlaps(first,second)
+
+func to_matrix(values: Array) -> Transform2D:
+	return _matrix(values)
+
+func move_player(dx: float) -> void:
+	_move_player(dx)
+
+func shift_actor_x(actor: Node2D, dx: float) -> void:
+	_source_shift_x(actor,dx)
+
+func start_authored_action(id: String) -> bool:
+	return _start_actor_action(id)
+
+func try_skill(key: String) -> bool:
+	return _try_skill(key)
+
+func resolve_author_input(input_id: String, fallback: String) -> String:
+	return _resolve_author_input(input_id,fallback)
+
+func dispatch_custom_inputs(input: Dictionary) -> void:
+	_dispatch_custom_inputs(input)
+
+func lift_target(attacker: Node2D, target: Node2D, gravity: float, source: String, restart_marker: bool) -> void:
+	_lift_target(attacker,target,gravity,source,restart_marker)
+
+func start_marker(attacker: Node2D, target: Node2D, gravity: float, source: String) -> void:
+	_start_marker(attacker,target,gravity,source)
+
+func freeze_target(target: Node2D) -> void:
+	_freeze_target(target)
+
+func frozen_hit(target: Node2D, frame := 2) -> void:
+	_frozen_hit(target,frame)
+
+func set_enemy_status(target: Node2D, kind: String) -> void:
+	_set_enemy_status(target,kind)
+
+func record_event(kind: String, values: Dictionary) -> void:
+	_record(kind,values)
+
+func play_source_audio(key: String, frame: int) -> void:
+	_play_source_audio(key,frame)
+
+func restart_z_interval() -> void:
+	_restart_z_interval()
+
 func setup(db: RefCounted, state: RefCounted, sound: Node, stage_id: String) -> void:
 	database = db
 	session = state
-	Progression.new().normalize(session.profile)
+	_progression.normalize(session.profile)
+	_cheat_cube_drain_tick = 0
 	audio = sound
 	stage = db.stages[stage_id].duplicate(true)
 	if db.stage_scenes.has(stage_id):
@@ -127,7 +214,9 @@ func setup(db: RefCounted, state: RefCounted, sound: Node, stage_id: String) -> 
 	if is_training():
 		character.max_hp = float(stage.player_max_hp)
 		character.max_mp = float(stage.player_max_mp)
-	character.max_hp += Progression.new().max_hp_bonus(session.profile,str(session.run.character_id))
+	combat_bonuses = _progression.combat_bonuses(session.profile, str(session.run.character_id))
+	character.max_hp = maxf(10.0, float(character.max_hp) + float(combat_bonuses.get("hp_bonus", 0.0)))
+	character.max_mp = maxf(10.0, float(character.max_mp) + float(combat_bonuses.get("mp_bonus", 0.0)))
 	player = _make_actor("player", "player", character, _vec(stage.player_position), _vec(stage.player_scale))
 	player.z_index = int(stage.get("player_depth",1000))
 	if stage.has("ground_texture") and authored_stage == null:
@@ -143,7 +232,12 @@ func setup(db: RefCounted, state: RefCounted, sound: Node, stage_id: String) -> 
 		var enemy_data: Dictionary = db.enemy_definition(str(stage.get("enemy_type","goblin_4030")))
 		# Source6968 frame1 applies this once on stage entry, to hp AND hpm.
 		if is_training():enemy_data.max_hp = float(stage.enemy_hp)
-		else:enemy_data.max_hp = float(stage.get("enemy_hp",enemy_data.max_hp))*float(db.difficulties[session.run.difficulty_id].get("enemy_hp_multiplier",1.0))
+		else:
+			var diff_mult := float(db.difficulties[session.run.difficulty_id].get("enemy_hp_multiplier",1.0))
+			var moretb := int(combat_bonuses.get("moretb", 0))
+			if moretb > 4 and session.run.difficulty_id in ["king", "slayer", "beast"]:
+				diff_mult = maxf(diff_mult, float(moretb) * 0.5)
+			enemy_data.max_hp = float(stage.get("enemy_hp",enemy_data.max_hp)) * diff_mult
 		var size: Array = stage.enemy_scales[index] if stage.has("enemy_scales") else stage.enemy_scale
 		var enemy: Node2D = _make_actor("enemy_%d" % index,"enemy",enemy_data,_vec(stage.enemy_positions[index]),_vec(size))
 		enemy.ground_y = float(stage.floor_y)
@@ -152,10 +246,78 @@ func setup(db: RefCounted, state: RefCounted, sound: Node, stage_id: String) -> 
 		enemy.set_facing(-1 if enemy.position.x > player.position.x else 1)
 		enemies.append(enemy)
 	bar_initialization_pending = true
+	controller = player.controller as ControllerBase
+	if controller != null:
+		controller.bind(self,player)
+	refresh_combat_bonuses(false)
 	if int(player.definition.source_crt) == 0:_y_initialize()
 	_bar_new_tick = 0
 	audio.play_music(str(stage.music))
 	_record("enter", {"stage":stage_id,"enemies":enemies.size()})
+
+func refresh_combat_bonuses(update_max := true) -> void:
+	if session == null or not is_instance_valid(player):
+		return
+	_progression.normalize(session.profile)
+	var cid := str(session.run.get("character_id", session.profile.selection.character_id))
+	combat_bonuses = _progression.combat_bonuses(session.profile, cid)
+	if update_max:
+		var base_char: Dictionary = database.characters.get(cid, {})
+		var base_hp := float(stage.player_max_hp) if is_training() else float(base_char.get("max_hp", 100.0))
+		var base_mp := float(stage.player_max_mp) if is_training() else float(base_char.get("max_mp", 100.0))
+		player.definition.max_hp = maxf(10.0, base_hp + float(combat_bonuses.get("hp_bonus", 0.0)))
+		player.definition.max_mp = maxf(10.0, base_mp + float(combat_bonuses.get("mp_bonus", 0.0)))
+		player.hp = minf(player.hp, float(player.definition.max_hp))
+		player.mp = minf(player.mp, float(player.definition.max_mp))
+	if controller != null and controller.has_method("refresh_equipment_visuals"):
+		controller.refresh_equipment_visuals(combat_bonuses)
+	_refresh_wing_overlay()
+
+func _refresh_wing_overlay() -> void:
+	if not is_instance_valid(player):
+		return
+	var crt := int(player.definition.source_crt)
+	var show_wing := bool(combat_bonuses.get("wing", false))
+	# CRT5 Avatar6 animations already bake the authentic Flash wing inside 3588/3620,
+	# and CRT5's scene has its own WingOverlay child under AuthorOffset/Overlays.
+	if crt == 5:
+		if is_instance_valid(_wing_overlay):
+			_wing_overlay.visible = false
+		return
+	if not show_wing:
+		if is_instance_valid(_wing_overlay):
+			_wing_overlay.visible = false
+		return
+	if not database.assets.textures.has("act08_wing_f1"):
+		return
+	var tex_info: Dictionary = database.assets.textures["act08_wing_f1"]
+	var tex_path := str(tex_info.get("path", ""))
+	if tex_path.is_empty() or not ResourceLoader.exists(tex_path):
+		return
+	if not is_instance_valid(_wing_overlay):
+		_wing_overlay = Sprite2D.new()
+		_wing_overlay.name = "CheatWingOverlay"
+		_wing_overlay.centered = true
+		_wing_overlay.z_index = -1
+		player.visual_parent().add_child(_wing_overlay)
+	_wing_overlay.texture = load(tex_path)
+	_wing_overlay.position = Vector2(-12.0 * player.facing, -54.0) * player.visual_scale
+	_wing_overlay.scale = Vector2(player.visual_scale.x * player.facing * 0.75, player.visual_scale.y * 0.75)
+	_wing_overlay.visible = player.visual.visible
+
+func try_god_revive() -> bool:
+	if not is_instance_valid(player) or not bool(combat_bonuses.get("god_mode", false)):
+		return false
+	if player.hp > 0.0 and player.state != "dead" and not ended:
+		return false
+	ended = false
+	paused = false
+	player.hp = float(player.definition.max_hp)
+	player.mp = float(player.definition.max_mp)
+	player.state = "idle"
+	player.set_action("idle")
+	_record("cheat_god_revive", {"hp": player.hp, "mp": player.mp})
+	return true
 
 func is_training() -> bool:
 	return bool(stage.get("training",false))
@@ -172,63 +334,45 @@ func restore_training() -> bool:
 	return true
 
 func _advance_skill_bar() -> void:
-	if int(player.definition.source_crt) == 4:
-		if skill_bar_frame == 7:
-			skill_bar_frame=1;player.cooldowns.clear();crt4.y_slot_frame=1;crt4.y_slot_playing=true
-			_bar_new_tick=int(session.run.source_ticks)
-		else:
-			if crt4.y_slot_playing:crt4.y_slot_frame=mini(291,int(crt4.y_slot_frame)+1)
-			if bar_initialization_pending and int(session.run.source_ticks)>_bar_new_tick and player.parent_frame==146:
-				player.cooldowns.clear();crt4.y_slot_frame=2;crt4.y_slot_playing=true;bar_initialization_pending=false
-		player.cooldowns["skill_y"]=291-int(crt4.y_slot_frame)
-		return
-	if int(player.definition.source_crt) == 3:
-		if skill_bar_frame == 7:
-			skill_bar_frame=1;player.cooldowns.clear();crt3.e_slot_frame=1;crt3.e_slot_playing=true
-			_bar_new_tick=int(session.run.source_ticks)
-		else:
-			if crt3.e_slot_playing:crt3.e_slot_frame=mini(442,int(crt3.e_slot_frame)+1)
-			if bar_initialization_pending and int(session.run.source_ticks)>_bar_new_tick and player.parent_frame in [101,102,103]:
-				player.cooldowns.clear();crt3.e_slot_frame=2;crt3.e_slot_playing=true;bar_initialization_pending=false
-		player.cooldowns["skill_e"]=442-int(crt3.e_slot_frame)
-		return
-	if int(player.definition.source_crt) == 2:
-		if skill_bar_frame == 7:
-			skill_bar_frame = 1;player.cooldowns.clear()
-			crt2.r_slot_frame = 1;crt2.r_slot_playing = true
-			_bar_new_tick = int(session.run.source_ticks)
-		else:
-			if crt2.r_slot_playing:crt2.r_slot_frame = mini(430,int(crt2.r_slot_frame)+1)
-			if bar_initialization_pending and int(session.run.source_ticks) > _bar_new_tick and player.parent_frame in [64,65,66,67]:
-				player.cooldowns.clear();crt2.r_slot_frame = 2;crt2.r_slot_playing = true;bar_initialization_pending = false
-		player.cooldowns["skill_r"] = 430-int(crt2.r_slot_frame)
-		return
-	if int(player.definition.source_crt) == 1:
-		if skill_bar_frame == 7:
-			skill_bar_frame = 1
-			player.cooldowns.clear()
-			crt1.t_slot_frame = 1
-			crt1.t_slot_playing = true
-			_bar_new_tick = int(session.run.source_ticks)
-		else:
-			if crt1.t_slot_playing:crt1.t_slot_frame = mini(405,int(crt1.t_slot_frame)+1)
-			if bar_initialization_pending and int(session.run.source_ticks) > _bar_new_tick and player.parent_frame in [30,31,32,33]:
-				player.cooldowns.clear()
-				crt1.t_slot_frame = 2
-				crt1.t_slot_playing = true
-				bar_initialization_pending = false
-		player.cooldowns["skill_t"] = 405-int(crt1.t_slot_frame)
-		return
-	if skill_bar_frame == 7:
+	var tick := _tick()
+	var rebuilt := skill_bar_frame == 7
+	var can_init := bar_initialization_pending and tick > _bar_new_tick
+	if rebuilt:
 		skill_bar_frame = 1
 		player.cooldowns.clear()
+		_bar_new_tick = tick
+	if controller != null:
+		if controller.advance_skill_bar(rebuilt,bar_initialization_pending,can_init):
+			bar_initialization_pending = false
+		return
+	var crt := int(player.definition.source_crt)
+	if crt in [1,2,3,4]:
+		var cfg: Dictionary = {
+			1:{"state":crt1,"frame":"t_slot_frame","playing":"t_slot_playing","action":"skill_t","total":405,"parents":[30,31,32,33]},
+			2:{"state":crt2,"frame":"r_slot_frame","playing":"r_slot_playing","action":"skill_r","total":430,"parents":[64,65,66,67]},
+			3:{"state":crt3,"frame":"e_slot_frame","playing":"e_slot_playing","action":"skill_e","total":442,"parents":[101,102,103]},
+			4:{"state":crt4,"frame":"y_slot_frame","playing":"y_slot_playing","action":"skill_y","total":291,"parents":[146]},
+		}[crt]
+		var state: Dictionary = cfg.state
+		if rebuilt:
+			state[cfg.frame] = 1
+			state[cfg.playing] = true
+		else:
+			if bool(state[cfg.playing]):state[cfg.frame] = mini(int(cfg.total),int(state[cfg.frame])+1)
+			if can_init and player.parent_frame in cfg.parents:
+				player.cooldowns.clear()
+				state[cfg.frame] = 2
+				state[cfg.playing] = true
+				bar_initialization_pending = false
+		player.cooldowns[cfg.action] = int(cfg.total)-int(state[cfg.frame])
+		return
+	if rebuilt:
 		_y_slot_frame = 1
 		_y_slot_playing = true
-		_bar_new_tick = int(session.run.source_ticks)
 		_record("skill_bar_rebuilt",{})
 	else:
 		if _y_slot_playing:_y_slot_frame = mini(533,_y_slot_frame+1)
-		if bar_initialization_pending and int(session.run.source_ticks) > _bar_new_tick and player.parent_frame in [1,2,3,30,31,32,64,65,66,101,102,103,146,178]:
+		if can_init and player.parent_frame in [1,2,3,30,31,32,64,65,66,101,102,103,146,178]:
 			# Rebuilt Y advances independently even while4112 waits for a base state.
 			player.cooldowns.clear()
 			_y_slot_frame = 2
@@ -315,6 +459,10 @@ func take_commands() -> Dictionary:
 	commands["held_s"] = Input.is_action_pressed("skill_s")
 	commands["held_a"] = Input.is_action_pressed("skill_a")
 	commands["held_z"] = Input.is_action_pressed("skill_z")
+	commands["held_h"] = Input.is_action_pressed("load_h")
+	commands["held_r"] = Input.is_action_pressed("skill_r")
+	commands["held_t"] = Input.is_action_pressed("skill_t")
+	commands["held_space"] = Input.is_action_pressed("skill_space")
 	commands["up"] = Input.is_action_pressed("aim_up")
 	commands["held_down"] = Input.is_action_pressed("down")
 	for key: String in _authored_input_ids():commands[key] = _presses.has(key)
@@ -332,11 +480,20 @@ func step(commands: Dictionary = {}) -> void:
 			if enemy.state == "dead":enemy.advance_tick()
 		return
 	session.run.source_ticks += 1
+	var crt := int(player.definition.source_crt)
+	if bool(combat_bonuses.get("god_mode", false)):
+		player.hp = float(player.definition.max_hp)
+		player.mp = float(player.definition.max_mp)
 	for action: String in player.cooldowns:
-		if action != "skill_y" and not (int(player.definition.source_crt) == 1 and action == "skill_t") and not (int(player.definition.source_crt) == 2 and action == "skill_r") and not (int(player.definition.source_crt) == 3 and action == "skill_e"):player.cooldowns[action] = maxi(0,int(player.cooldowns[action])-1)
-	_y_phase_controls()
+		var managed := action == "skill_y" or (crt == 1 and action == "skill_t") or (crt == 2 and action == "skill_r") or (crt == 3 and action == "skill_e") or (controller != null and controller.is_slot_cooldown_managed(action))
+		if not managed:player.cooldowns[action] = maxi(0,int(player.cooldowns[action])-1)
+	if bool(combat_bonuses.get("zero_cooldown", false)):
+		_apply_zero_cooldown_cheat(crt)
+	if crt == 0:_y_phase_controls()
 	_advance_skill_bar()
-	_advance_grenades_and_ammo()
+	if bool(combat_bonuses.get("zero_cooldown", false)):
+		_apply_zero_cooldown_cheat(crt)
+	if crt == 0:_advance_grenades_and_ammo()
 	if combo_frame > 1:
 		combo_frame += 1
 		if combo_frame >= 83:combo_frame = 1;combo = 0
@@ -348,40 +505,43 @@ func step(commands: Dictionary = {}) -> void:
 	_advance_enemy_status()
 	_advance_markers()
 	_player_input(commands)
-	_y_follow_enter_frame()
-	var d_push: bool = int(player.definition.source_crt) == 0 and player.state == "skill" and player.source_frame >= 8 and player.source_frame <= 18
+	if crt == 0:_y_follow_enter_frame()
+	var d_push: bool = crt == 0 and player.state == "skill" and player.source_frame >= 8 and player.source_frame <= 18
 	var already_airborne: Dictionary = {}
 	for enemy: Node2D in enemies:
 		already_airborne[enemy.identifier] = enemy.airborne
 		_enemy_input(enemy)
 	var previous_action: String = player.state
-	if int(player.definition.source_crt) == 2:
+	if crt == 2:
 		_crt2_feedback_bodies.clear()
 		for target: Node2D in enemies:_crt2_feedback_bodies[target.identifier] = target.hurt_rect() if not target.airborne else Rect2()
-	if int(player.definition.source_crt) == 2 and player.state in ["skill_s_start","hurt_z"] and player.source_frame <= 5 and not bool(_held.get("held_s",false)):
-		player.set_action("skill_s_release")
+		if player.state in ["skill_s_start","hurt_z"] and player.source_frame <= 5 and not bool(_held.get("held_s",false)):
+			player.set_action("skill_s_release")
 	player.advance_tick()
-	_advance_player_components()
-	if int(player.definition.source_crt) == 2:_crt2_sword_feedback()
+	if crt == 0:_advance_player_components()
+	if crt == 2:_crt2_sword_feedback()
 	_advance_nested_audio()
-	if int(player.definition.source_crt) == 1:_advance_crt1_components(previous_action)
-	if int(player.definition.source_crt) == 2:_advance_crt2_components(previous_action)
-	if int(player.definition.source_crt) == 3:_advance_crt3_components(previous_action)
-	if int(player.definition.source_crt) == 4:_advance_crt4_components(previous_action)
+	if controller != null:controller.advance_after_actor(previous_action)
+	elif crt == 1:_advance_crt1_components(previous_action)
+	elif crt == 2:_advance_crt2_components(previous_action)
+	elif crt == 3:_advance_crt3_components(previous_action)
+	elif crt == 4:_advance_crt4_components(previous_action)
 	_advance_v()
-	_advance_sniper()
-	_advance_source_feedback()
-	_advance_summons()
-	_y_advance_after_actor()
-	for request: Dictionary in _y_take_projectile_requests():_spawn_projectile(player,{"host":request.host,"host_depth_key":request.replace_key,"projectile":"projectile"})
-	_advance_c4()
+	if crt == 0:
+		_advance_sniper()
+		_advance_source_feedback()
+		_advance_summons()
+		_y_advance_after_actor()
+		for request: Dictionary in _y_take_projectile_requests():_spawn_projectile(player,{"host":request.host,"host_depth_key":request.replace_key,"projectile":"projectile"})
+		_advance_c4()
 	if previous_action not in ["idle","move"] and player.state == "idle":
 		_ground_input(commands)
 		player.consume_entry_frame()
 	_advance_air_action()
 	if player.state == "hit":
 		# Only the hurt-state body carries the separate width/2 clamp.
-		var half_width: float = player.hurt_rect().size.x/2.0 if int(player.definition.source_crt) in [3,4] else float(database.assets.source_geometry.crt0_body.rect[2])/2.0
+		var use_actor_width := crt in [3,4] or (controller != null and controller.use_actor_hurt_half_width)
+		var half_width: float = player.hurt_rect().size.x/2.0 if use_actor_width else float(database.assets.source_geometry.crt0_body.rect[2])/2.0
 		player.position.x = clampf(player.position.x,half_width,550.0-half_width)
 		player.position.y = clampf(player.position.y,half_width,400.0-half_width)
 	# The difficulty-display child polls before late enemy contacts. Only its
@@ -418,13 +578,20 @@ func step(commands: Dictionary = {}) -> void:
 			var retreat := float(enemy.definition.actions.evade.get("retreat_per_tick",6.0))
 			if player.position.x >= enemy.position.x:enemy.position.x -= retreat
 			if player.position.x <= enemy.position.x:enemy.position.x += retreat
-		enemy.update_air_visual(int(session.run.source_ticks))
+		enemy.update_air_visual(_tick())
 	_finish_stopped_markers()
 	_observe_player_hurt()
-	_sniper_contacts()
+	if crt == 0:_sniper_contacts()
 	_observe_frozen()
 	player.hp = minf(float(player.definition.max_hp),player.hp)
 	player.mp = minf(float(player.definition.max_mp),player.mp + 0.05)
+	var hp_drain := float(combat_bonuses.get("hp_drain_per_tick", 0.0))
+	if hp_drain > 0.0 and not bool(combat_bonuses.get("god_mode", false)) and player.state not in ["dead", "hit"]:
+		player.hp = maxf(0.0, player.hp - hp_drain)
+	if bool(combat_bonuses.get("god_mode", false)):
+		player.hp = float(player.definition.max_hp)
+		player.mp = float(player.definition.max_mp)
+	_refresh_wing_overlay()
 	if player.hp <= 0:
 		_end("defeat")
 	if is_instance_valid(_source_dynamic_layer):_source_dynamic_layer.transform=global_transform
@@ -450,6 +617,9 @@ func _player_input(input: Dictionary) -> void:
 	_ground_input(input)
 
 func _ground_input(input: Dictionary) -> void:
+	if controller != null and controller.handles_ground_input():
+		controller.handle_ground_input(input)
+		return
 	if int(player.definition.source_crt)==4:
 		_crt4_ground(input)
 		return
@@ -458,19 +628,28 @@ func _ground_input(input: Dictionary) -> void:
 	var axis := signf(float(input.get("axis",0.0)))
 	var right := bool(input.get("right",axis > 0))
 	var left := bool(input.get("left",axis < 0))
+	var crt := int(player.definition.source_crt)
+	var default_start: int = 2 if crt == 0 else (31 if crt == 1 else int(player.definition.actions.move.get("source_parent",1)))
+	var default_end: int = 4 if crt == 0 else (33 if crt == 1 else default_start)
 	if right or left:
 		if player.state != "move":
 			player.set_action("move")
-		player.parent_frame = int(player.definition.get("movement_parent_start",2 if int(player.definition.source_crt) == 0 else 31))
+		player.parent_frame = int(player.definition.get("movement_parent_start",default_start))
+		var move_amount := float(player.definition.move_per_tick) + float(combat_bonuses.get("move_speed", 0.0))
+		if crt == 3 and (int(combat_bonuses.get("weapon_id", 0)) == 5 or bool(combat_bonuses.get("weaponmaster", false))):
+			move_amount += 3.0
+		move_amount = maxf(1.0, move_amount)
 		# Two ordered source if-statements: both held => net0, facing left.
-		if right:_move_player(float(player.definition.move_per_tick));player.set_facing(1)
-		if left:_move_player(-float(player.definition.move_per_tick));player.set_facing(-1)
+		if right:_move_player(move_amount);player.set_facing(1)
+		if left:_move_player(-move_amount);player.set_facing(-1)
 	elif player.state == "move":
 		player.parent_frame += 1
-		if player.parent_frame >= int(player.definition.get("movement_parent_end",4 if int(player.definition.source_crt) == 0 else 33)):
+		if player.parent_frame >= int(player.definition.get("movement_parent_end",default_end)):
 			player.set_action("idle")
 
 func _action_input(input: Dictionary) -> void:
+	if controller != null and controller.handle_action_input(input):
+		return
 	if int(player.definition.source_crt) == 4:
 		_crt4_input(input)
 		return
@@ -527,12 +706,13 @@ func _actor_key_input(input: Dictionary, serial: int) -> void:
 
 func _try_skill(key: String) -> bool:
 	if key.is_empty():return false
+	if controller != null and not controller.can_try_skill(key):return false
 	if int(player.definition.source_crt)==4:
 		if key=="skill_t" and int(crt4.kalla)!=0:return false
 		if key=="t_finish" and int(crt4.kalla_frame)!=12:return false
 		if key=="skill_y" and (int(crt4.y_slot_frame)!=291 or not bool(crt4.y_slot_playing)):return false
 	var is_crt0 := int(player.definition.source_crt) == 0
-	if key == "skill_t" and int(sniper.root) != 1:return false
+	if is_crt0 and key == "skill_t" and int(sniper.root) != 1:return false
 	if skill_bar_frame == 7:return false
 	if is_crt0 and key.begins_with("load_") and int(grenades[key.trim_prefix("load_")].stock) > 0:return false
 	if is_crt0 and key == "skill_e":
@@ -561,20 +741,21 @@ func _try_skill(key: String) -> bool:
 		feedback.emit("HP 不足 · 需要 %s HP" % str(action.get("hp_cost",0)))
 		_record("skill_rejected",{"reason":"hp","action":key})
 	elif player.mp < maxf(float(action.cost),float(action.get("required_mp",0))):
-		feedback.emit("MP 不足 · 需要 %d MP" % int(action.cost))
+		feedback.emit("MP 不足 · 需要 %d MP" % int(maxf(float(action.cost),float(action.get("required_mp",0)))))
 		_record("skill_rejected",{"reason":"mp","action":key})
-	elif int(session.profile.progress.get("clear_cubes",200)) < int(action.get("cubes",0)):
-		feedback.emit("无色不足 · 需要 %d" % int(action.cubes))
+	elif not bool(combat_bonuses.get("infinite_currency", false)) and int(session.profile.progress.clear_cubes) < maxi(int(action.get("cubes",0)),int(action.get("required_cubes",0))):
+		feedback.emit("无色不足 · 需要 %d" % maxi(int(action.get("cubes",0)),int(action.get("required_cubes",0))))
 		_record("skill_rejected",{"reason":"cubes","action":key})
-	elif key == "skill_y" and bar_initialization_pending:
+	elif key == "skill_y" and bar_initialization_pending and not bool(combat_bonuses.get("zero_cooldown", false)):
 		_record("skill_rejected",{"reason":"initial_wait","action":key})
 	else:
 		player.mp -= float(action.cost)
 		player.hp -= float(action.get("hp_cost",0))
-		if int(action.get("cubes",0)) > 0:session.profile.progress.clear_cubes -= int(action.cubes)
-		player.cooldowns[cooldown_key] = int(action.get("cooldown_ticks",125))
+		if int(action.get("cubes",0)) > 0 and not bool(combat_bonuses.get("infinite_currency", false)):session.profile.progress.clear_cubes -= int(action.cubes)
+		player.cooldowns[cooldown_key] = 0 if bool(combat_bonuses.get("zero_cooldown", false)) else int(action.get("cooldown_ticks",125))
 		player.set_action(key)
-		if int(player.definition.source_crt) == 1:_crt1_action_started(key,action)
+		if controller != null:controller.on_action_started(key,action)
+		elif int(player.definition.source_crt) == 1:_crt1_action_started(key,action)
 		elif int(player.definition.source_crt) == 2:_crt2_action_started(key)
 		elif int(player.definition.source_crt) == 3:_crt3_action_started(key)
 		elif int(player.definition.source_crt) == 4:_crt4_action_started(key)
@@ -639,12 +820,14 @@ func _touches_ground(actor: Node2D) -> bool:
 	return actor.position.y >= actor.ground_y
 
 func _advance_air_action() -> void:
+	if controller != null:
+		if controller.handles_air_action():controller.advance_air_action()
+		return
 	if int(player.definition.source_crt) in [2,3,4]:return # Character-owned independent children.
 	if int(player.definition.source_crt) == 1:
 		_advance_crt1_air()
 		return
 	if player.state != "jump":
-		_last_air_parent = 0
 		return
 	var frame: int = player.source_frame
 	var right: bool = bool(_held.get("right",float(_held.get("axis",0)) > 0))
@@ -668,8 +851,9 @@ func _advance_air_action() -> void:
 		if bool(_held.get("held_attack",false)) and sub in [1,6]:
 			player.air_action_frame = 2
 			audio.play_sfx("crt0_air_shot")
+		if bool(combat_bonuses.get("levitation", false)) and bool(_held.get("held_attack", false)) and frame >= 16 and frame <= 28:
+			player._skip_child_advance = true
 	player.update_jump_visual()
-	_last_air_parent = frame
 
 func _enemy_input(enemy: Node2D) -> void:
 	if enemy.hp <= 0 or enemy.frozen:
@@ -747,6 +931,7 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 		audio.stop_all()
 		return
 	if str(event.kind) == "sound":
+		if controller != null and controller.should_suppress_sound(actor,event):return
 		# CRT4 ghost movement replaces the ordinary6393 child with6397/6404;
 		# its independently rendered6393 instance owns the footstep clock.
 		if actor==player and int(player.definition.source_crt)==4 and player.state=="move" and int(crt4.ghost_step)==1 and int(event.get("source_id",-1))==6393:return
@@ -760,8 +945,11 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 	if ended:
 		return
 	if str(event.kind) == "source_parent_enter" and actor == player:
-		if int(player.definition.source_crt) == 3:_crt3_action_started(player.state)
+		if controller != null:controller.on_source_parent_enter(int(event.previous_parent),int(event.parent))
+		elif int(player.definition.source_crt) == 3:_crt3_action_started(player.state)
 		_record("source_parent_enter",event)
+		return
+	if controller != null and controller.on_action_event(actor,event):
 		return
 	if str(event.kind).begins_with("crt1_"):
 		_crt1_event(actor,event)
@@ -800,7 +988,6 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 				_active_boxes.append(box)
 				for target: Node2D in enemies:
 					if target.hp > 0 and _overlaps(box,target.hurt_rect()):_start_marker(actor,target,float(event.gravity),"source helper"+str(event.source_id))
-		"source_stop_sounds":audio.stop_all()
 		"return_idle":actor.set_action("idle")
 		"ammo_start":
 			ammo_frames[event.ammo] = 2
@@ -826,13 +1013,15 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 						entry.charges.append({"age":1,"blink":1,"explosion":0,"born":int(session.run.source_ticks)})
 						c4_targets[target.identifier] = entry
 						actor.claim_target("c4_contact")
+						var attach_frame := clampi(int(entry.count) + 1, 2, 4)
+						_play_source_audio("c4_attach_%d" % attach_frame, attach_frame)
 						_record("c4_attached",{"target":target.identifier,"count":entry.count})
 						return
 		"c4_hold_detonate":
-			if bool(_held.get("held_e",false)) and not c4_targets.is_empty() and player.mp >= 7.0 and int(session.profile.progress.clear_cubes) >= 1:
+			if bool(_held.get("held_e",false)) and not c4_targets.is_empty() and player.mp >= 7.0 and (bool(combat_bonuses.get("infinite_currency", false)) or int(session.profile.progress.clear_cubes) >= 1):
 				player.mp -= 7.0
-				session.profile.progress.clear_cubes -= 1
-				player.cooldowns["skill_e"] = 359
+				if not bool(combat_bonuses.get("infinite_currency", false)):session.profile.progress.clear_cubes -= 1
+				player.cooldowns["skill_e"] = 0 if bool(combat_bonuses.get("zero_cooldown", false)) else 359
 				c4_count = 0
 				player.set_action("detonate")
 		"c4_flash":
@@ -894,13 +1083,16 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 			var box: Rect2 = actor.transform_rect(local)
 			_active_boxes.append(box)
 			if player.hp > 0 and _overlaps(box,player.hurt_rect()):
-				# Source push applies on each overlapping tick; shared hurt marker gates damage.
-				player.position.x = clampf(player.position.x + signf(player.position.x-actor.position.x)*float(event.get("knockback",0)),float(stage.bounds[0]),float(stage.bounds[1]))
-				if str(event.kind) == "enemy_knockdown" and player.definition.actions.has("knockdown"):
-					if player.state != "knockdown":player.set_action("knockdown")
-					player.seek_action_frame(2)
-				else:player.request_hurt(int(actor.definition.get("hurt_child_seek",0)))
-				_record("player_hurt_contact",{"attacker":actor.identifier,"frame":actor.source_frame,"hurt_frame":player.source_frame})
+				if bool(combat_bonuses.get("no_knockback", false)):
+					_record("player_hurt_no_knockback", {"attacker": actor.identifier, "frame": actor.source_frame})
+				else:
+					# Source push applies on each overlapping tick; shared hurt marker gates damage.
+					player.position.x = clampf(player.position.x + signf(player.position.x-actor.position.x)*float(event.get("knockback",0)),float(stage.bounds[0]),float(stage.bounds[1]))
+					if str(event.kind) == "enemy_knockdown" and player.definition.actions.has("knockdown"):
+						if player.state != "knockdown":player.set_action("knockdown")
+						player.seek_action_frame(2)
+					else:player.request_hurt(int(actor.definition.get("hurt_child_seek",0)))
+					_record("player_hurt_contact",{"attacker":actor.identifier,"frame":actor.source_frame,"hurt_frame":player.source_frame})
 		"death_settled":
 			if actor.team == "enemy" and not actor._dead_emitted:
 				actor._dead_emitted = true
@@ -949,7 +1141,8 @@ func _spawn_projectile(actor: Node2D, event: Dictionary = {}) -> void:
 			elif _ammo_active("fire"):key += "_fire"
 	var sprite: Node2D = Visual.new()
 	var host: Node2D = event.get("host",null)
-	if is_instance_valid(host):
+	var has_host := is_instance_valid(host)
+	if has_host:
 		for old: Dictionary in projectiles.duplicate():
 			if str(old.get("host_depth_key","")) == str(event.host_depth_key):
 				old.visual.queue_free()
@@ -959,8 +1152,8 @@ func _spawn_projectile(actor: Node2D, event: Dictionary = {}) -> void:
 	sprite.configure(database.assets.animations[key])
 	sprite.position = actor.position
 	sprite.scale = actor.visual_scale * Vector2(actor.facing,1)
-	projectiles.append({"visual":sprite,"origin":actor.position,"age":0,"born":int(session.run.source_ticks),"callback_order":_new_callback_order(),"direction":actor.facing,"scale":actor.visual_scale,"spent":false,"targets":{},"owner":actor,"key":base_key,"visual_key":key,"firec":0,"fire_depth":1000,"gravity":float(event.get("gravity",-5)),"parent_y":float(event.get("parent_y",0))})
-	if is_instance_valid(host):
+	projectiles.append({"visual":sprite,"origin":actor.position,"age":0,"born":_tick(),"callback_order":_new_callback_order(),"direction":actor.facing,"scale":actor.visual_scale,"spent":false,"targets":{},"owner":actor,"key":base_key,"visual_key":key,"firec":0,"fire_depth":1000,"gravity":float(event.get("gravity",-5)),"parent_y":float(event.get("parent_y",0))})
+	if has_host:
 		projectiles[-1]["host"] = host
 		projectiles[-1]["host_depth_key"] = str(event.host_depth_key)
 		projectiles[-1].direction = 1
@@ -976,7 +1169,7 @@ func _spawn_projectile(actor: Node2D, event: Dictionary = {}) -> void:
 		projectiles[-1].origin = actor.position+projectiles[-1].spawn_offset
 		sprite.scale = projectiles[-1].scale*Vector2(actor.facing,1)
 	else:projectiles[-1].origin += projectiles[-1].spawn_offset*actor.visual_scale*Vector2(actor.facing,1)
-	if not is_instance_valid(host):sprite.position = projectiles[-1].origin
+	if not has_host:sprite.position = projectiles[-1].origin
 	sprite.z_index = actor.z_index
 	_record("projectile_spawn",{"source_frame":actor.source_frame,"key":key,"sub_frame":actor.air_action_frame,"parent_y":event.get("parent_y",0)})
 
@@ -1049,10 +1242,49 @@ func _projectile_contacts(bullet: Dictionary, box: Rect2) -> void:
 
 func _projectile_penetration_draw(bullet: Dictionary) -> void:
 	#1474/1473: two independent tests for a normal hit, one for frozen.
-	#3833 sets default passper55; equipment85/1/25 branches remain separate.
+	#3833_4 sets passper: default 55, crt0 w4=85, w6/wm=1, crt1 w9/wm=25.
+	var passper := 55
+	var crt := int(player.definition.source_crt)
+	var wid := int(combat_bonuses.get("weapon_id", 0))
+	var wm := bool(combat_bonuses.get("weaponmaster", false))
+	if crt == 0:
+		if wid == 4: passper = 85
+		elif wid == 6 or wm: passper = 1
+	elif crt == 1:
+		if wid == 9 or wm: passper = 25
 	var value := randi_range(1,100)
 	bullet.penetration_draws.append(value)
-	if value < 55:bullet.head_empty = true
+	if value < passper:bullet.head_empty = true
+
+func _apply_zero_cooldown_cheat(crt: int) -> void:
+	for k: String in player.cooldowns.keys():
+		player.cooldowns[k] = 0
+	if controller != null and controller.has_method("apply_zero_cooldown"):
+		controller.apply_zero_cooldown()
+	elif crt == 0:
+		_y_slot_frame = 533
+		_y_slot_playing = true
+		bar_initialization_pending = false
+	elif crt == 1:
+		crt1.t_slot_frame = 405
+		crt1.t_slot_playing = true
+		bar_initialization_pending = false
+	elif crt == 2:
+		crt2.r_slot_frame = 430
+		crt2.r_slot_playing = true
+		bar_initialization_pending = false
+	elif crt == 3:
+		crt3.e_slot_frame = 442
+		crt3.e_slot_playing = true
+		bar_initialization_pending = false
+	elif crt == 4:
+		crt4.y_slot_frame = 291
+		crt4.y_slot_playing = true
+		bar_initialization_pending = false
+	if int(session.run.source_ticks) != _cheat_cube_drain_tick:
+		_cheat_cube_drain_tick = int(session.run.source_ticks)
+		if _cheat_cube_drain_tick % 24 == 0 and not bool(combat_bonuses.get("infinite_currency", false)):
+			session.profile.progress.clear_cubes = maxi(0, int(session.profile.progress.clear_cubes) - 1)
 
 func _resolve_transient_contacts() -> void:
 	var physical := {}
@@ -1212,6 +1444,9 @@ func _advance_enemy_status() -> void:
 	for target: Node2D in enemies:
 		var was_frozen: bool = target.frozen
 		target.advance_freeze()
+		if target.frozen and target.freeze_frame == 2:
+			var freeze_sfx := "enemy7437_freeze" if int(target.definition.source_id) == 7437 else ("boss7176_freeze" if int(target.definition.source_id) == 7176 else "enemy_freeze")
+			_play_source_audio(freeze_sfx, 2)
 		if was_frozen and not target.frozen:_thaw_ticks[target.identifier] = int(session.run.source_ticks)
 		var states: Dictionary = enemy_status.get(target.identifier,{})
 		for kind: String in states.keys():
@@ -1277,7 +1512,7 @@ func _advance_c4() -> void:
 			view.glow.set_source_frame((int(charge.age)-1)%20+1)
 			if view.blink.visible:view.blink.set_source_frame(int(charge.blink))
 			if view.blast.visible:view.blast.set_source_frame(mini(9,int(charge.explosion)))
-			if int(charge.get("exploded_tick",-1)) == int(session.run.source_ticks):_play_source_audio("c4_blast",1)
+			if int(charge.explosion) == 2:_play_source_audio("c4_blast",2)
 			if int(charge.explosion) == 2:
 				var row: Dictionary = database.assets.source_geometry.act02_hit_windows.timelines["3916"].active_by_source_frame["2"][0]
 				var box := _world_rect(row.rect,view.group.position,target.visual_scale)
@@ -1302,7 +1537,7 @@ func _push_c4_enemies(count: int) -> void:
 			if player.position.x >= victim.position.x:_source_shift_x(victim,-2.0)
 
 func _advance_v() -> void:
-	if int(player.definition.source_crt) in [2,3,4]:return
+	if (controller != null and controller.handles_grab()) or int(player.definition.source_crt) in [2,3,4]:return
 	_v_trace = {"zab":zab,"pren":pren,"anchor_active":false,"child":[-3.65,3.8]}
 	if player.state != "skill_v":return
 	if int(player.definition.source_crt) == 1:
@@ -1310,9 +1545,7 @@ func _advance_v() -> void:
 		return
 	var frame: int = player.source_frame
 	var source_id := int(player.definition.actions.skill_v.get("grab_source_id",5678))
-	var table: Dictionary = database.assets.source_geometry.act03_crt1_hit_windows if int(player.definition.source_crt) == 1 else database.assets.source_geometry.act02_hit_windows
-	var rows: Array = table.timelines[str(source_id)].active_by_source_frame.get(str(frame),[])
-	if int(player.definition.source_crt) == 1:rows = _crt1_component("grab").timeline.get(str(frame),[])
+	var rows: Array = database.assets.source_geometry.act02_hit_windows.timelines[str(source_id)].active_by_source_frame.get(str(frame),[])
 	if frame == 7:
 		for box: Rect2 in _action_rects(source_id,frame):
 			for target: Node2D in enemies:
@@ -1424,7 +1657,8 @@ func _sniper_key_down(input: Dictionary) -> void:
 	var data: Dictionary = database.assets.source_geometry.sniper.ammo
 	for placement: Dictionary in data.casings_created_by_count_source_frame.get(str(sniper.ammo),[]):
 		sniper.casings.append({"frame":1,"born":int(session.run.source_ticks),"matrix":placement.matrix})
-	_play_source_audio("sniper_random",randi_range(2,4))
+	var sniper_roll := randi_range(2,4)
+	_play_source_audio("sniper_random_%d" % sniper_roll, sniper_roll)
 	_play_source_audio("sniper_reticle",2)
 	_record("sniper_shot",{"ammo":sniper.ammo})
 
@@ -1568,17 +1802,19 @@ func _action_rects(source_id: int, frame: int) -> Array[Rect2]:
 			if frame >= int(window.from) and frame <= int(window.until):
 				for rect: Rect2 in window.get("local_rects",[]):authored.append(player.transform_rect(rect))
 		return authored
-	var source_data: Dictionary = database.assets.source_geometry.act03_crt1_hit_windows if crt_one else database.assets.source_geometry.act02_hit_windows
-	var timeline: Dictionary = source_data.timelines.get(str(source_id),{})
-	var rows: Array = timeline.get("active_by_source_frame",{}).get(str(frame),[])
 	var result: Array[Rect2] = []
-	var animation: String = str(player.definition.actions[player.state].animation)
-	var placements: Dictionary = database.assets.source_geometry.act03_crt1_actions if crt_one else database.assets.source_geometry.default_skill_actions
-	var placement: Array = placements[animation].parent_matrix
+	var rows: Array
+	var placement: Array
 	if crt_one and player.state == "skill_v":
 		var component := _crt1_component("grab")
 		rows = component.timeline.get(str(frame),[])
 		placement = component.parent_matrix
+	else:
+		var source_data: Dictionary = database.assets.source_geometry.act03_crt1_hit_windows if crt_one else database.assets.source_geometry.act02_hit_windows
+		rows = source_data.timelines.get(str(source_id),{}).get("active_by_source_frame",{}).get(str(frame),[])
+		var animation: String = str(player.definition.actions[player.state].animation)
+		var placements: Dictionary = database.assets.source_geometry.act03_crt1_actions if crt_one else database.assets.source_geometry.default_skill_actions
+		placement = placements[animation].parent_matrix
 	for row: Dictionary in rows:
 		var r: Array = row.rect
 		result.append(player.transform_rect(Rect2(r[0]+placement[4],r[1]+placement[5],r[2],r[3])))
@@ -1759,6 +1995,7 @@ func _restart_z_interval() -> void:
 
 func advance_real_time(delta: float) -> void:
 	if paused or ended or not is_finite(delta) or delta <= 0:return
+	if controller != null and controller.advance_real_time(delta):return
 	if is_instance_valid(player) and int(player.definition.source_crt)==4:
 		_crt4_advance_ms(delta)
 		return
@@ -2009,6 +2246,9 @@ func _crt4_advance_ms(delta: float) -> void:
 
 func _exit_tree() -> void:
 	_clear_ms_jobs()
+	if is_instance_valid(authored_hud) and authored_hud.get_parent() == null:
+		authored_hud.queue_free()
+		authored_hud = null
 
 func _observe_marker_two(marker: Dictionary, preview := true) -> void:
 	var target: Node2D = marker.target
@@ -2016,6 +2256,7 @@ func _observe_marker_two(marker: Dictionary, preview := true) -> void:
 	marker["processed_tick"] = int(session.run.source_ticks)
 	combo += 1
 	combo_frame = 2
+	_play_source_audio(str(target.definition.get("air_hit_animation","air_hit_marker")),2)
 	_record("hit_combo",{"count":combo,"target":target.identifier})
 	var damage := 5.0
 	for statuses: Dictionary in enemy_status.values():
@@ -2034,11 +2275,12 @@ func _observe_marker_two(marker: Dictionary, preview := true) -> void:
 	var action: Dictionary = player.definition.actions[player.state]
 	if action.has("marker_bonus") and player.source_frame >= int(action.get("marker_bonus_from",1)) and player.source_frame <= int(action.get("marker_bonus_until",2000)):
 		damage += float(action.marker_bonus)
-	if int(player.definition.source_crt) == 1:
+	if controller != null:damage += controller.marker_bonus(target,player.source_frame+phase_step)
+	elif int(player.definition.source_crt) == 1:
 		if int(crt1.buff_frame) >= 9:damage += float(_crt1_component("buff").marker2_extra_damage)
 		if player.state == "skill_w":damage += float(_crt1_component("moving_fire").marker2_bonus)
-	if int(player.definition.source_crt) == 2:damage += _crt2_marker_bonus(target,player.source_frame+phase_step)
-	if int(player.definition.source_crt) == 3:damage += _crt3_marker_bonus(target,player.source_frame+phase_step)
+	elif int(player.definition.source_crt) == 2:damage += _crt2_marker_bonus(target,player.source_frame+phase_step)
+	elif int(player.definition.source_crt) == 3:damage += _crt3_marker_bonus(target,player.source_frame+phase_step)
 	for item: Dictionary in summons:
 		var next_frame := int(item.frame)+phase_step
 		if item.kind == "runner" and next_frame in [11,12]:damage += 70.0
@@ -2048,7 +2290,69 @@ func _observe_marker_two(marker: Dictionary, preview := true) -> void:
 	if not (player.state == "detonate" and player.source_frame+phase_step >= 20):
 		for entry: Dictionary in c4_targets.values():
 			if bool(entry.exploding):damage += 60.0*int(entry.count)
+	damage += _equipment_marker2_bonus(target)
 	deal_damage(marker.owner,target,damage,"air marker2 base5 + active helper",false)
+
+func _equipment_marker2_bonus(target: Node2D) -> float:
+	if combat_bonuses.is_empty():
+		return 0.0
+	var bonus := float(combat_bonuses.get("flat_hit_damage", 0.0))
+	var crt := int(player.definition.source_crt)
+	var wid := int(combat_bonuses.get("weapon_id", 0))
+	var nid := int(combat_bonuses.get("necklace_id", 0))
+	var rid := int(combat_bonuses.get("ring_id", 0))
+	var wm := bool(combat_bonuses.get("weaponmaster", false))
+	# Line 2169 already applies Flash's crt==0 || 스핏목걸이==8 (+10 on marker age 1) for crt_0.
+	if crt == 0 and nid == 8:
+		bonus -= 10.0
+	var shocked: bool = (enemy_status.get(target.identifier, {}) as Dictionary).has("shock")
+	var bleeding := _crt2_bleeds.has(target.identifier) or _crt4_bleeds.has(target.identifier)
+	# Class weapon passives (3833)
+	match crt:
+		0:
+			if wid == 5 or wm: bonus += 8.0
+			if wid == 6:
+				bonus += 4.0
+				if _ammo_active("silver"): bonus += 10.0
+		1:
+			if wid == 4:
+				bonus += 6.0
+				if randf() < 0.03: bonus += 220.0
+			if wid == 5 or wm:
+				bonus += 8.0
+				if randf() < 0.001: bonus += 999999.0
+		2:
+			if wid == 4: bonus += 20.0
+			if wid == 5: bonus += 14.0
+			if wid == 7 and bleeding: bonus += 5.0
+			if (wid == 8 or wm) and bleeding and randf() < 0.08:
+				player.hp = minf(float(player.definition.max_hp), player.hp + 2.0)
+				player.mp = minf(float(player.definition.max_mp), player.mp + 2.0)
+		3:
+			if wid == 2 or wm:
+				bonus += 5.0
+				if randf() < 0.08: _set_enemy_status(target, "shock")
+			if wid == 4 or wm: bonus += 8.0
+			if wid == 6: bonus += 3.0 + float(combo)
+			if (wid == 7 or wm) and randf() < 0.04:
+				_set_enemy_status(target, "shock")
+				_set_enemy_status(target, "stun")
+			if wid == 8 or wm: bonus += 14.0
+	# Ornament procs (3835)
+	if nid == 6:
+		if randf() < 0.03: _set_enemy_status(target, "shock")
+		if shocked: bonus += 3.0
+	if rid == 2 and bleeding:
+		bonus += 5.0
+	if rid == 4 and bleeding and randf() < 0.02:
+		if bool(combat_bonuses.get("infinite_currency", false)) or int(session.profile.progress.clear_cubes) >= 1:
+			if not bool(combat_bonuses.get("infinite_currency", false)): session.profile.progress.clear_cubes -= 1
+			bonus += 100.0
+	if rid == 5 and shocked and randf() < 0.02:
+		if bool(combat_bonuses.get("infinite_currency", false)) or int(session.profile.progress.clear_cubes) >= 1:
+			if not bool(combat_bonuses.get("infinite_currency", false)): session.profile.progress.clear_cubes -= 1
+			bonus += 100.0
+	return bonus
 
 func _advance_markers() -> void:
 	for identifier: String in _markers.keys():
@@ -2107,7 +2411,7 @@ func _end(outcome: String) -> void:
 		_y_summon.phase = 1
 		_y_summon.bk = false
 	sniper.root = 1
-	_render_sniper()
+	if not sniper.views.is_empty():_render_sniper()
 	_clear_c4()
 	_grenade_loads.clear()
 	ammo_frames = {"fire":1,"silver":1}
@@ -2125,6 +2429,7 @@ func _end(outcome: String) -> void:
 	_crt2_clear()
 	_crt3_clear()
 	_crt4_clear()
+	if controller != null:controller.clear()
 	_presses.clear()
 	_key_events.clear()
 	if session.finish(outcome) and not is_training():
@@ -2146,28 +2451,32 @@ func toggle_debug() -> void:
 	queue_redraw()
 
 func snapshot() -> Dictionary:
-	return {"stage":session.run.get("stage_id",""),"hp":player.hp,"max_hp":player.definition.max_hp,"mp":player.mp,
+	var result := {"stage":session.run.stage_id,"hp":player.hp,"max_hp":player.definition.max_hp,"mp":player.mp,
 		"crt4":crt4.duplicate(true),"crt3":crt3.duplicate(true),"crt1":crt1.duplicate(true),"gunhawks":_gunhawks.size(),
 		"v":_v_trace.merged({"zab":zab,"pren":pren},true),
 		"training":is_training(),"skill_bar_frame":skill_bar_frame,"bar_initialization_pending":bar_initialization_pending,
-		"clear_cubes":session.profile.progress.get("clear_cubes",200),
+		"clear_cubes":session.profile.progress.clear_cubes,
 		"skill_slots":skill_slots(),
 		"grenades":grenades.duplicate(true),"ammo_frames":ammo_frames.duplicate(),"c4_count":c4_count,"c4_targets":c4_targets.duplicate(true),
 		"combo":combo,"combo_frame":combo_frame,"summons":summons.size(),
 		"max_mp":player.definition.max_mp,"state":player.state,"source_frame":player.source_frame,
-		"position":[player.position.x,player.position.y],"facing":player.facing,"remaining":session.run.get("enemies_remaining",0),
-		"ticks":session.run.get("source_ticks",0),"projectiles":projectiles.size(),"paused":paused,"ended":ended,
+		"position":[player.position.x,player.position.y],"facing":player.facing,"remaining":session.run.enemies_remaining,
+		"ticks":session.run.source_ticks,"projectiles":projectiles.size(),"paused":paused,"ended":ended,
 		"gold":session.profile.progress.gold,"skill_cooldown":player.skill_cooldown,"cooldowns":player.cooldowns.duplicate(),"character_id":session.run.character_id,
 		"available_skills":player.definition.actions.keys(),"enemy_hp":enemies.map(func(e:Node2D)->float:return e.hp),
 		"parent_frame":player.parent_frame,"body_frame":player.body_frame,"air_action_frame":player.air_action_frame,
-		"child_x":player.action_child_x,"real_time_ms":real_time_ms,"z_interval_active":_z_interval_active,"z_timeouts":_z_timeouts.size()}
+		"child_x":player.action_child_x,"real_time_ms":real_time_ms,"z_interval_active":_z_interval_active,"z_timeouts":_z_timeouts.size(),
+		"combat_bonuses":combat_bonuses.duplicate(true),"cheats":session.profile.get("cheats",{}).duplicate(true)}
+	if controller != null:
+		result.merge(controller.snapshot_extra(),true)
+	return result
 
 func skill_slots() -> Dictionary:
 	var result := {}
 	if skill_bar_frame == 7:return result
-	var mapping := {"a":"skill_z","s":"skill_s","d":"skill","f":"load_f","g":"load_g","h":"load_h","q":"skill_q","t":"skill_t","e":"skill_e","r":"skill_r","y":"skill_y","v":"skill_v","w":"skill_w"}
-	if int(player.definition.source_crt) in [1,2,3,4]:mapping = player.definition.get("skill_slot_actions",mapping)
-	var geometry: Dictionary = database.assets.source_geometry.get("battle_hud_crt%d"%int(player.definition.source_crt),database.assets.source_geometry.battle_hud)
+	var crt := int(player.definition.source_crt)
+	var mapping: Dictionary = player.definition.get("skill_slot_actions",{"a":"skill_z","s":"skill_s","d":"skill","f":"load_f","g":"load_g","h":"load_h","q":"skill_q","t":"skill_t","e":"skill_e","r":"skill_r","y":"skill_y","v":"skill_v","w":"skill_w"})
+	var geometry: Dictionary = database.assets.source_geometry.get("battle_hud_crt%d"%crt,database.assets.source_geometry.battle_hud)
 	for key: String in geometry.skills:
 		var slot: Dictionary = geometry.skills[key]
 		var action_id:=str(mapping.get(key,""))
@@ -2175,12 +2484,18 @@ func skill_slots() -> Dictionary:
 		var remaining := int(player.cooldowns.get(str(action.get("cooldown_key",action_id)),0))
 		var total := int(slot.source_frame_count)
 		var frame := total-remaining+1 if remaining > 0 else 1
-		if key == "y":frame = _y_slot_frame
-		if key == "t" and int(player.definition.source_crt) == 1:frame = int(crt1.t_slot_frame)
-		if key == "r" and int(player.definition.source_crt) == 2:frame = int(crt2.r_slot_frame)
-		if key == "e" and int(player.definition.source_crt) == 3:frame = int(crt3.e_slot_frame)
-		if key == "y" and int(player.definition.source_crt) == 4:frame = int(crt4.y_slot_frame)
-		result[key] = {"frame":frame,"ready":remaining == 0 and (key != "y" or not bar_initialization_pending) and (int(player.definition.source_crt)!=3 or player.definition.actions.has(mapping.get(key,""))),"remaining":remaining}
+		if controller != null:
+			var custom_frame := controller.get_special_slot_frame(key)
+			if custom_frame >= 0:frame = custom_frame
+		elif key == "y" and crt == 0:frame = _y_slot_frame
+		elif key == "t" and crt == 1:frame = int(crt1.t_slot_frame)
+		elif key == "r" and crt == 2:frame = int(crt2.r_slot_frame)
+		elif key == "e" and crt == 3:frame = int(crt3.e_slot_frame)
+		elif key == "y" and crt == 4:frame = int(crt4.y_slot_frame)
+		var ready: bool = remaining == 0 and (key != "y" or not bar_initialization_pending) and (crt != 3 or player.definition.actions.has(action_id))
+		if controller != null:
+			ready = controller.is_skill_slot_ready(key,action_id,ready)
+		result[key] = {"frame":frame,"ready":ready,"remaining":remaining}
 	return result
 
 func _record(kind: String, values: Dictionary) -> void:
@@ -2260,7 +2575,7 @@ func _y_initialize() -> void:
 	# Root41 source4491 depth358. Other stage depth must come from its placement;
 	# do not universally assert358 is an original depth on every stage.
 	root.z_index = int(stage.source_depths.y)
-	root.visible = int(player.definition.source_crt) == 0
+	root.visible = true
 	_y_summon = {"kind":"y","visual":root,"depth":int(stage.source_depths.y),
 		"phase":1,"frame":1,"child":1,"born":_y_tick(),"phase_born":_y_tick(),
 		"bk":false,"facing":1,"phase_age":1,"normal_frame":1,
@@ -2503,18 +2818,13 @@ func _y_collision_requests() -> Array[Dictionary]:
 	# proposal remain explicit; do not claim normal semantics cover all targets.
 	return result
 
-func _y_marker_observers(preview := false) -> Array[Dictionary]:
+func _y_marker_observers() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var y := _y_find()
 	if y.is_empty():return result
 	for part: Dictionary in y.parts:
 		for helper: Dictionary in part.helpers.values():
 			if int(helper.born) == _y_tick():continue
-			if preview:
-				if (int(y.phase) == 2 and int(y.phase_age)+1 >= 292) or (int(y.phase) == 3 and int(y.phase_age)+1 >= 81):continue
-				var next_frame := int(part.frame)%int(part.count)+1
-				var rows: Array = database.assets.source_geometry.act02_hit_windows.timelines[str(part.source_id)].active_by_source_frame.get(str(next_frame),[])
-				if not rows.any(func(row: Dictionary)->bool:return int(row.depth) == int(helper.depth)):continue
 			result.append({"host":helper.host,"helper":helper,"depth":helper.depth,"amount":Y_BONUS[int(part.source_id)],
 				"source":"Y1140 global observer parent"+str(part.source_id),"born_tick":helper.born})
 	# For each live callback owner, apply its amount through EXISTING deal_damage
@@ -2583,13 +2893,15 @@ func _start_actor_action(id: String) -> bool:
 	var action: Dictionary = player.definition.actions[id]
 	var cost := float(action.get("cost",0))
 	var cubes := int(action.get("cubes",0))
-	if player.mp < maxf(cost,float(action.get("required_mp",0))) or player.hp < maxf(float(action.get("hp_cost",0)),float(action.get("required_hp",0))) or int(session.profile.progress.clear_cubes) < cubes or int(player.cooldowns.get(id,0)) > 0:
+	var inf_cur := bool(combat_bonuses.get("infinite_currency", false))
+	var zero_cd := bool(combat_bonuses.get("zero_cooldown", false))
+	if player.mp < maxf(cost,float(action.get("required_mp",0))) or player.hp < maxf(float(action.get("hp_cost",0)),float(action.get("required_hp",0))) or (not inf_cur and int(session.profile.progress.clear_cubes) < cubes) or (not zero_cd and int(player.cooldowns.get(id,0)) > 0):
 		feedback.emit("动作资源不足或冷却中")
 		return false
 	player.mp -= cost
 	player.hp -= float(action.get("hp_cost",0))
-	session.profile.progress.clear_cubes -= cubes
-	if int(action.get("cooldown_ticks",0)) > 0:player.cooldowns[id] = int(action.cooldown_ticks)
+	if not inf_cur:session.profile.progress.clear_cubes -= cubes
+	if not zero_cd and int(action.get("cooldown_ticks",0)) > 0:player.cooldowns[id] = int(action.cooldown_ticks)
 	return player.set_action(id)
 
 func _crt1_action_started(key: String, action: Dictionary) -> void:
@@ -2752,6 +3064,8 @@ func _advance_crt1_air() -> void:
 		var y := (160.0 if player.state == "d_follow" else 230.0)+float(child[5])
 		_spawn_projectile(player,{"projectile":data.projectile,"gravity":-3.0,"parent_y":y,"spawn_offset":[x,0]})
 	if bool(_held.get("held_attack",false)) and _source_has(data.held_x_restart_frames,sub):player.air_action_frame = 2
+	if bool(combat_bonuses.get("levitation", false)) and bool(_held.get("held_attack", false)) and player.state == "jump" and player.source_frame >= 15 and player.source_frame <= 28:
+		player._skip_child_advance = true
 	player.update_jump_visual()
 
 func _crt1_shot_hit(target: Node2D, gravity: float, extra: float, source: String) -> void:
@@ -2788,6 +3102,12 @@ func _advance_crt1_shots() -> void:
 			if player.state == "skill_g":damage += float(player.definition.actions.skill_g.shot_marker_bonus)
 			if int(crt1.buff_frame) >= 9:damage += float(_crt1_component("buff").shot_marker2_extra_damage)
 			if player.state == "skill_e":damage += float(player.definition.actions.skill_e.marker_bonus)
+			var wid := int(combat_bonuses.get("weapon_id", 0))
+			if wid == 4:
+				damage += 8.0
+				if randf() < 0.05: damage += 220.0
+			if wid == 5 or bool(combat_bonuses.get("weaponmaster", false)):
+				damage += 11.0
 			deal_damage(player,target,damage,"CRT1 shot2 observer: "+str(shot.source),false)
 		if player.state == "skill_w" and target.hp > 0:deal_damage(player,target,float(_crt1_component("moving_fire").marker9_bonus),"CRT1 W source marker9 observer",false)
 
@@ -3157,9 +3477,7 @@ func _advance_crt2_components(previous: String) -> void:
 	if previous in ["skill_d","skill_v"] and player.state != previous:zab = "";_crt2_remove_view("d_blood")
 	for row: Dictionary in action.get("motion",[]):
 		if frame >= int(row.frames[0]) and frame <= int(row.frames[1]):_move_player(float(row.root_delta_x)*player.facing)
-	if player.state in ["skill_s_start","hurt_z"] and frame <= 5 and not bool(_held.get("held_s",false)):
-		player.set_action("skill_s_release");player.consume_entry_frame()
-	elif player.state in ["pren_basic2","pren_basic3"] and frame == 10 and bool(_held.get("held_attack",false)):
+	if player.state in ["pren_basic2","pren_basic3"] and frame == 10 and bool(_held.get("held_attack",false)):
 		player.set_action(str(action.combo_next_if_pok) if player.state == "pren_basic2" and int(crt2.rage_frame) >= 9 else str(action.combo_next))
 		player.consume_entry_frame()
 	elif player.state == "skill_a" and frame == 29:player.set_action("idle")
@@ -3404,10 +3722,6 @@ func _advance_crt2_objects() -> void:
 			for target: Node2D in enemies:
 				if target.hp > 0 and _overlaps(box,target.hurt_rect()):_start_marker(player,target,-12 if id == 803 else (-6 if id in [574,971] else -5),"CRT2 object"+str(id))
 
-func _crt2_sound_alias(alias: String) -> void:
-	var spec: Dictionary = database.assets.audio_events[alias]
-	audio.play_sfx(alias,float(spec.get("in_point_samples_44100",0))/44100.0)
-
 func _crt2_component_sounds(component: Dictionary, frame: int) -> void:
 	for event: Dictionary in component.get("sounds",[]):
 		if int(event.frame) != frame:continue
@@ -3609,13 +3923,14 @@ func _crt3_hit(event: Dictionary) -> void:
 				if target.position.x>=player.position.x:_crt3_slash(target,"right"if str(rule.category)=="left"else"left")
 			continue
 		var token: String=str(player.action_serial)+":"+str(event.source_depth)+":"+str(event.get("source_helper",0))+":"+str(event.get("source_birth_frame",1))+":"+str(crt3.q_count)+":"+target.identifier
-		var limit: int=int(rule.get("normal_contact_limit_per_target",rule.get("max_mr_per_enemy",rule.get("mr_gate",0)))if rule.get("normal_contact_limit_per_target",rule.get("max_mr_per_enemy",rule.get("mr_gate",0)))!=null else 0)
+		var limit: int=int(first_number(rule,["normal_contact_limit_per_target","max_mr_per_enemy","mr_gate"],0))
 		if limit>0 and int(_crt3_contacts.get(token,0))>=limit:continue
 		_crt3_contacts[token]=int(_crt3_contacts.get(token,0))+1
 		if kind=="grab_acquire":
 			if zab.is_empty() and not target.frozen:zab=target.identifier;player.seek_action_frame(17,true);_record("crt3_grab_acquired",{"target":zab})
 			return
-		if rule.get("direct_damage")!=null and float(rule.get("direct_damage",0))>0:deal_damage(player,target,float(rule.direct_damage),"CRT3 direct source contact",false)
+		var direct := first_number(rule,["direct_damage"],0.0)
+		if direct>0.0:deal_damage(player,target,direct,"CRT3 direct source contact",false)
 		if rule.has("status"):
 			var status: Variant=rule.status
 			if str(status).contains("shock") or str(status).contains("감전"):_set_enemy_status(enemies[0]if player.state=="skill_q_finish"else target,"shock")
@@ -3641,7 +3956,7 @@ func _crt3_marker_bonus(_target: Node2D,frame: int) -> float:
 		if seen.has(key):continue
 		seen[key]=true
 		var rule: Dictionary=window.source_rule
-		amount+=float(rule.get("marker_bonus",rule.get("observer_damage",rule.get("damage",0)))if rule.get("marker_bonus",rule.get("observer_damage",rule.get("damage",0)))!=null else 0)
+		amount+=first_number(rule,["marker_bonus","observer_damage","damage"],0.0)
 	if int(crt3.h_frame)>=9:amount+=9 if int(crt3.h_frame)<=400 else 5
 	for spec: Dictionary in _crt3_component("visuals").get("independent_windows",[]):
 		if int(spec.source_id)==4614:continue # H's five explicit observers are represented once per target above.
@@ -3661,8 +3976,10 @@ func _advance_crt3_components(previous: String) -> void:
 	if previous=="skill_v" and player.state!="skill_v":zab=""
 	if player.state in ["hit","knockdown","fallen","dead"] and bool(crt3.e_active):_crt3_end_e(false)
 	if player.state=="dead":crt3.h_frame=1;crt3.over=0;zab=""
-	for motion: Dictionary in action.get("source_motion",[])if action.get("source_motion")is Array else []:
-		if frame>=int(motion.from)and frame<=int(motion.until):_move_player((float(motion.dx)+float(player.definition.get("speed_bonus",0))if bool(motion.get("add_spd",false))else float(motion.dx))*player.facing)
+	var source_motion: Variant = action.get("source_motion")
+	if source_motion is Array:
+		for motion: Dictionary in source_motion:
+			if frame>=int(motion.from)and frame<=int(motion.until):_move_player((float(motion.dx)+float(player.definition.get("speed_bonus",0))if bool(motion.get("add_spd",false))else float(motion.dx))*player.facing)
 	var polls: Dictionary=_crt3_component("d_chain").get("direction_poll_frames",{})
 	var d_direction: bool=player.state.begins_with("skill_d") and polls.has(str(int(action.source_id))) and frame>=int(polls[str(int(action.source_id))][0])and frame<=int(polls[str(int(action.source_id))][-1])
 	if d_direction or player.state=="skill_f"and frame==15 or player.state=="skill_q"and frame<=6 or player.state=="skill_q_finish"and frame<=4:
@@ -3915,7 +4232,7 @@ func _crt3_independent_hit(source_id: int,frame: int,mat: Transform2D,instance: 
 			for target: Node2D in enemies:
 				if target.hp<=0 or not _overlaps(box,target.hurt_rect()):continue
 				var token: String=instance+":"+str(spec.depth)+":"+str(spec.active_frames[0])+":"+target.identifier
-				var max_hits:=int(rule.get("max_mr_per_enemy",rule.get("normal_contact_limit_per_target",0))if rule.get("max_mr_per_enemy",rule.get("normal_contact_limit_per_target",0))!=null else 0)
+				var max_hits:=int(first_number(rule,["max_mr_per_enemy","normal_contact_limit_per_target"],0))
 				if max_hits>0 and int(_crt3_contacts.get(token,0))>=max_hits:continue
 				_crt3_contacts[token]=int(_crt3_contacts.get(token,0))+1
 				if bool(rule.get("pull_call",false)):_crt3_e_pull()
@@ -4083,7 +4400,7 @@ func _crt4_ground(input: Dictionary) -> void:
 		if player.state!="move":
 			player.set_action("move");crt4["move_selector"]=1;crt4["move_born"]=int(session.run.source_ticks)
 		var movement: Dictionary=_crt4_component("visuals").movement
-		var amount:=float(movement.static_ghostwalk_total if int(crt4.ghost_step)==1 else movement.static_normal_total)
+		var amount:=maxf(1.0, float(movement.static_ghostwalk_total if int(crt4.ghost_step)==1 else movement.static_normal_total) + float(combat_bonuses.get("move_speed", 0.0)))
 		if right:_move_player(amount);player.set_facing(1)
 		if left:_move_player(-amount);player.set_facing(-1)
 	elif player.state=="move":player.set_action("idle")
@@ -4122,22 +4439,22 @@ func _crt4_emit_audio(instance: String,sid: int,f: int) -> void:
 	_crt4_audio_frames[key]=f
 	_crt4_sounds(sid,f)
 func _crt4_placement(sid: int,f: int,child: int) -> Dictionary:
-	var tracks: Array=_crt4_geometry().source_geometry.action_tracks.get(str(sid),[])
-	if tracks.is_empty():tracks=_crt4_component(str(sid)).get("placement_tracks",[])
-	var rows: Array=[]
-	for change: Dictionary in tracks:
-		if int(change.source_frame)>f:break
-		rows=change.placements
-	for row: Dictionary in rows:
-		if int(row.source_id)==child:return row
+	var action_tracks: Array=_crt4_geometry().source_geometry.action_tracks.get(str(sid),[])
+	if not action_tracks.is_empty():
+		var rows: Array=[]
+		for change: Dictionary in action_tracks:
+			if int(change.source_frame)>f:break
+			rows=change.placements
+		for row: Dictionary in rows:
+			if int(row.source_id)==child:return row
 	# Imported animation tracks intentionally contain only selected drawable IDs.
 	# A required transparent helper/controller can still live in the full author
 	# component timeline. Never treat a filtered draw list as its whole display list.
-	rows=[]
+	var fallback_rows: Array=[]
 	for change: Dictionary in _crt4_component(str(sid)).get("placement_tracks",[]):
 		if int(change.source_frame)>f:break
-		rows=change.placements
-	for row: Dictionary in rows:
+		fallback_rows=change.placements
+	for row: Dictionary in fallback_rows:
 		if int(row.source_id)==child:return row
 	return {}
 func _crt4_view(id: String,key: String,f: int,mat:=Transform2D.IDENTITY,attached:=true,depth:=1,alpha:=256.0) -> Node2D:
@@ -4515,12 +4832,9 @@ func _crt4_spawn(sid: int,at: Vector2,size:=Vector2.ONE,depth:=-1,root_attachmen
 	return item
 func _crt4_object_view(item: Dictionary,key: String,f: int,local:=Transform2D.IDENTITY,part:="main",alpha:=256.0) -> void:
 	var id:="world_%d_%s"%[int(item.id),part]
-	var mat: Transform2D=item.visual.transform*local
-	var view:=_crt4_view(id,key,f,mat,false,int(item.depth),alpha)
+	var view:=_crt4_view(id,key,f,local,false,int(item.depth),alpha)
 	# Keep each object's root authoritative, including negative source depths.
 	if view.get_parent()!=item.visual:view.reparent(item.visual,false)
-	view.transform=item.visual.transform.affine_inverse()*mat
-	if view.definition.has("baked_placement_matrix"):view.transform=view.transform*_matrix(view.definition.baked_placement_matrix).affine_inverse()
 	view.z_index=0
 func _crt4_retire(item: Dictionary,reason: String) -> void:
 	if item not in _crt4_objects:return
@@ -4549,6 +4863,7 @@ func _crt4_kalla_hit(target: Node2D) -> void:
 	item["target"]=target;item["parent_id"]=status.id;item["source_parent"]=3971;item["source_depth"]=count*2
 func _crt4_bleed(target: Node2D) -> void:
 	var tick:=int(session.run.source_ticks)
+	_play_source_audio("enemy_bleed",2)
 	if _crt4_bleeds.has(target.identifier):
 		_crt4_bleeds[target.identifier].helper_born=tick;_crt4_bleeds[target.identifier].slow_born=tick
 		_crt4_bleeds[target.identifier].helper=2;_crt4_bleeds[target.identifier].slow=2

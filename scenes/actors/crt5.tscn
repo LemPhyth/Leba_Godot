@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant.gd" id="1_a6env"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_i8y2v"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_idle.tres" id="3_grffw"]
+[ext_resource type="Script" path="res://scripts/content/action_preview.gd" id="4_fbbw7"]
+[ext_resource type="Resource" path="res://content/actions/crt5/idle.tres" id="5_wxvu0"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_buff_timer.tres" id="6_vocxq"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_d_fire_h.tres" id="7_rbm6g"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_jump_rise.tres" id="8_rhtbo"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_jump_air.tres" id="9_3k484"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_h_dust.tres" id="10_ging1"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_laser_charge.tres" id="11_l1nfj"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_extruder_charge.tres" id="12_ud8eg"]
+[ext_resource type="Script" path="res://scripts/combat/adapters/crt5_controller.gd" id="13_tp2sy"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/cannonball.tscn" id="14_rhk71"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/steyr_rocket.tscn" id="15_jk7ft"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/steyr_sticky.tscn" id="16_ou5a4"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/gatling_bullet.tscn" id="17_0bjok"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/gatling_bullet_diag.tscn" id="18_li2g1"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/flame_end.tscn" id="19_8be0a"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/ice_end.tscn" id="20_s3k7k"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/fire_hit_fx.tscn" id="21_rvo8q"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/laser_normal.tscn" id="22_hafc3"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/laser_charged.tscn" id="23_8ua23"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/laser_dust.tscn" id="24_d2nhb"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/stinger_far.tscn" id="25_0nsp7"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/stinger_near.tscn" id="26_it7yw"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/quantum_bomb.tscn" id="27_ccijy"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/extruder_orb.tscn" id="28_hl81q"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/satellite_caller.tscn" id="29_8vcop"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/satellite_beam.tscn" id="30_e1qiq"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/gaebolg_punch.tscn" id="31_3t0ga"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/slide_dust_right.tscn" id="32_1uwlb"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/slide_dust_left.tscn" id="33_x8lbc"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/awakening_cutin.tscn" id="34_l1jrq"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_crt5_mibi_eye.png" id="35_mibi_eye"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_wing_f1.png" id="36_wing"]
+
+[node name="Actor" type="Node2D" unique_id=2051307656]
+script = ExtResource("1_a6env")
+
+[node name="AuthorOffset" type="Node2D" parent="." unique_id=182438362]
+
+[node name="Visual" type="Node2D" parent="AuthorOffset" unique_id=116892374]
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("3_grffw")
+
+[node name="ActionPreview" type="Node2D" parent="AuthorOffset" unique_id=1599159132]
+script = ExtResource("4_fbbw7")
+action = ExtResource("5_wxvu0")
+
+[node name="Overlays" type="Node2D" parent="AuthorOffset" unique_id=23282577]
+
+[node name="BuffTimer" type="Node2D" parent="AuthorOffset/Overlays" unique_id=68888184]
+visible = false
+position = Vector2(-1.2, -122.25)
+scale = Vector2(1.4224701, 1.4224701)
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("6_vocxq")
+
+[node name="GatlingMuzzle" type="Node2D" parent="AuthorOffset/Overlays" unique_id=1548141439]
+visible = false
+position = Vector2(98.55, 0.65)
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("7_rbm6g")
+
+[node name="JumpRise" type="Node2D" parent="AuthorOffset/Overlays" unique_id=1693634778]
+visible = false
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("8_rhtbo")
+
+[node name="JumpAir" type="Node2D" parent="AuthorOffset/Overlays" unique_id=1234184476]
+visible = false
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("9_3k484")
+
+[node name="FlameDust" type="Node2D" parent="AuthorOffset/Overlays" unique_id=297610843]
+visible = false
+position = Vector2(24.3, 9.5)
+rotation = 3.1415927
+scale = Vector2(1.3318176, -1.3318176)
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("10_ging1")
+
+[node name="LaserChargeFx" type="Node2D" parent="AuthorOffset/Overlays" unique_id=727841132]
+visible = false
+position = Vector2(66.7, 2.2000003)
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("11_l1nfj")
+
+[node name="ExtruderChargeFx" type="Node2D" parent="AuthorOffset/Overlays" unique_id=954571297]
+visible = false
+position = Vector2(268.90952, -53.456333)
+scale = Vector2(2.1103466, 2.1103466)
+script = ExtResource("2_i8y2v")
+source_animation = ExtResource("12_ud8eg")
+
+[node name="MiracleVisionEye" type="Sprite2D" parent="AuthorOffset/Overlays" unique_id=1982736451]
+visible = false
+z_index = 2
+position = Vector2(-21, -56)
+texture = ExtResource("35_mibi_eye")
+centered = false
+offset = Vector2(-13.2, -16.4)
+
+[node name="WingOverlay" type="Sprite2D" parent="AuthorOffset/Overlays" unique_id=1982736452]
+visible = false
+z_index = -1
+position = Vector2(-12.5, 5.3)
+texture = ExtResource("36_wing")
+centered = false
+offset = Vector2(-93.8, -76.9)
+
+[node name="SpawnPoints" type="Node2D" parent="AuthorOffset" unique_id=295309522]
+
+[node name="Muzzle" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1826270714]
+
+[node name="CannonballOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1932452506]
+
+[node name="SteyrOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1245161998]
+
+[node name="LaserChargedOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=71318473]
+position = Vector2(-100, 0)
+
+[node name="QuantumPrimary" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1953803259]
+position = Vector2(100, 0)
+
+[node name="QuantumTwin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1892113089]
+position = Vector2(250, 0)
+
+[node name="ExtruderOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1305079542]
+position = Vector2(170, 30)
+
+[node name="SatelliteOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=738012654]
+position = Vector2(150, 0)
+
+[node name="FlameEndOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=1891519319]
+
+[node name="SlideDustOrigin" type="Marker2D" parent="AuthorOffset/SpawnPoints" unique_id=993399106]
+
+[node name="Controller" type="Node" parent="." unique_id=2056087381]
+script = ExtResource("13_tp2sy")
+cannonball_scene = ExtResource("14_rhk71")
+steyr_rocket_scene = ExtResource("15_jk7ft")
+steyr_sticky_scene = ExtResource("16_ou5a4")
+gatling_bullet_scene = ExtResource("17_0bjok")
+gatling_bullet_diag_scene = ExtResource("18_li2g1")
+flame_end_scene = ExtResource("19_8be0a")
+ice_end_scene = ExtResource("20_s3k7k")
+fire_hit_fx_scene = ExtResource("21_rvo8q")
+laser_normal_scene = ExtResource("22_hafc3")
+laser_charged_scene = ExtResource("23_8ua23")
+laser_dust_scene = ExtResource("24_d2nhb")
+stinger_far_scene = ExtResource("25_0nsp7")
+stinger_near_scene = ExtResource("26_it7yw")
+quantum_bomb_scene = ExtResource("27_ccijy")
+extruder_orb_scene = ExtResource("28_hl81q")
+satellite_caller_scene = ExtResource("29_8vcop")
+satellite_beam_scene = ExtResource("30_e1qiq")
+gaebolg_punch_scene = ExtResource("31_3t0ga")
+slide_dust_right_scene = ExtResource("32_1uwlb")
+slide_dust_left_scene = ExtResource("33_x8lbc")
+awakening_cutin_scene = ExtResource("34_l1jrq")
+special_slot_init_parents = PackedInt32Array()
+body_geometry_key = "act07_crt5_body"
+hurt_fx_states = PackedStringArray("hit", "knockdown")

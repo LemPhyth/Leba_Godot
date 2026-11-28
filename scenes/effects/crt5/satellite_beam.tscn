@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/satellite_beam_effect.gd" id="1_crs7g"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/satellite_scorch.tscn" id="2_i5fdv"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_n6m4x"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_aim.tres" id="4_klcty"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_beam.tres" id="5_k0i70"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_flash.tres" id="6_fjun6"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_spark.tres" id="7_voycu"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_end.tres" id="8_2pwp4"]
+
+[node name="SatelliteBeam" type="Node2D" unique_id=424548157]
+script = ExtResource("1_crs7g")
+beam_hit_rects_a = Array[Rect2]([Rect2(-91.63906, -328.99454, 189.95177, 377.0616)])
+beam_hit_rects_b = Array[Rect2]([Rect2(-91.63906, -328.99454, 189.95177, 377.0616)])
+scorch_scene = ExtResource("2_i5fdv")
+effect_kind = "satellite_beam"
+source_id = 1070
+flip_with_facing = false
+push_frames = PackedInt32Array()
+
+[node name="AimVisual" type="Node2D" parent="." unique_id=334590970]
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("4_klcty")
+
+[node name="BeamLoop" type="Node2D" parent="." unique_id=120119558]
+visible = false
+position = Vector2(1.45, -141.65)
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("5_k0i70")
+
+[node name="ImpactFlash" type="Node2D" parent="." unique_id=818924890]
+visible = false
+position = Vector2(11.15, -15.15)
+scale = Vector2(1.3667603, 1.7404785)
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("6_fjun6")
+
+[node name="SparkLeft" type="Node2D" parent="." unique_id=1363482492]
+visible = false
+position = Vector2(75.85, -5.6)
+rotation = 0.25685564
+scale = Vector2(0.9840344, 1.1905986)
+skew = 0.10875213
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("7_voycu")
+
+[node name="SparkRight" type="Node2D" parent="." unique_id=1181813157]
+visible = false
+position = Vector2(-81.35, -5.1)
+rotation = 2.884737
+scale = Vector2(0.9840344, -1.1905986)
+skew = -0.10875225
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("7_voycu")
+
+[node name="SparkCenter" type="Node2D" parent="." unique_id=1101024552]
+visible = false
+position = Vector2(8.75, -4.55)
+rotation = 0.03751793
+scale = Vector2(0.6431528, 0.9455477)
+skew = 0.01710236
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("7_voycu")
+
+[node name="FadeOut" type="Node2D" parent="." unique_id=1208118645]
+visible = false
+position = Vector2(2.15, -157.65)
+script = ExtResource("3_n6m4x")
+source_animation = ExtResource("8_2pwp4")

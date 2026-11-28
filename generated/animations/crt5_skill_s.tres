@@ -1,0 +1,132 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_clphp"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_skill_s.png" id="2_n8hml"]
+
+[resource]
+script = ExtResource("1_clphp")
+identifier = "crt5_skill_s"
+texture = ExtResource("2_n8hml")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-83.1, -91.0, 195.0, 198.0],
+"pivot": [83.1, 91.0],
+"region": [2.0, 2.0, 195.0, 198.0],
+"source_crop": [66.0, 32.0, 261.0, 230.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-83.1, -91.0, 195.0, 198.0],
+"pivot": [83.1, 91.0],
+"region": [201.0, 2.0, 195.0, 198.0],
+"source_crop": [66.0, 32.0, 261.0, 230.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-79.1, -91.0, 173.0, 200.0],
+"pivot": [79.1, 91.0],
+"region": [400.0, 2.0, 173.0, 200.0],
+"source_crop": [70.0, 32.0, 243.0, 232.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-105.1, -91.0, 228.0, 195.0],
+"pivot": [105.1, 91.0],
+"region": [577.0, 2.0, 228.0, 195.0],
+"source_crop": [44.0, 32.0, 272.0, 227.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-105.1, -91.0, 228.0, 195.0],
+"pivot": [105.1, 91.0],
+"region": [809.0, 2.0, 228.0, 195.0],
+"source_crop": [44.0, 32.0, 272.0, 227.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 206.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1041.0, 2.0, 206.0, 182.0],
+"source_crop": [87.0, 33.0, 293.0, 215.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 206.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1251.0, 2.0, 206.0, 182.0],
+"source_crop": [87.0, 33.0, 293.0, 215.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 206.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1461.0, 2.0, 206.0, 182.0],
+"source_crop": [87.0, 33.0, 293.0, 215.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 270.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1671.0, 2.0, 270.0, 182.0],
+"source_crop": [87.0, 33.0, 357.0, 215.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 270.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1945.0, 2.0, 270.0, 182.0],
+"source_crop": [87.0, 33.0, 357.0, 215.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 310.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [2219.0, 2.0, 310.0, 182.0],
+"source_crop": [87.0, 33.0, 397.0, 215.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 310.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [2533.0, 2.0, 310.0, 182.0],
+"source_crop": [87.0, 33.0, 397.0, 215.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 329.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [2847.0, 2.0, 329.0, 182.0],
+"source_crop": [87.0, 33.0, 416.0, 215.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 329.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [3180.0, 2.0, 329.0, 182.0],
+"source_crop": [87.0, 33.0, 416.0, 215.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [3513.0, 2.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [2.0, 206.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [337.0, 206.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [672.0, 206.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1007.0, 206.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-62.1, -90.0, 331.0, 182.0],
+"pivot": [62.1, 90.0],
+"region": [1342.0, 206.0, 331.0, 182.0],
+"source_crop": [87.0, 33.0, 418.0, 215.0],
+"source_frame": 20.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_skill_s；派生图集；来源与pivot见catalog。"

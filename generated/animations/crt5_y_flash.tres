@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_u68c7"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_y_flash.png" id="2_qvruj"]
+
+[resource]
+script = ExtResource("1_u68c7")
+identifier = "crt5_y_flash"
+texture = ExtResource("2_qvruj")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-138.45, -87.2, 254.0, 136.0],
+"pivot": [138.45, 87.2],
+"region": [2.0, 2.0, 254.0, 136.0],
+"source_crop": [62.0, 70.0, 316.0, 206.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-167.45, -119.2, 312.0, 150.0],
+"pivot": [167.45, 119.2],
+"region": [260.0, 2.0, 312.0, 150.0],
+"source_crop": [33.0, 38.0, 345.0, 188.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-190.45, -149.2, 358.0, 142.0],
+"pivot": [190.45, 149.2],
+"region": [576.0, 2.0, 358.0, 142.0],
+"source_crop": [10.0, 8.0, 368.0, 150.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-200.45, -157.2, 379.0, 129.0],
+"pivot": [200.45, 157.2],
+"region": [938.0, 2.0, 379.0, 129.0],
+"source_crop": [0.0, 0.0, 379.0, 129.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [200.45, 157.2],
+"region": [1321.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 5.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_y_flash；派生图集；来源与pivot见catalog。"

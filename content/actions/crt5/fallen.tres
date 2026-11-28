@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_fallen.tres" id="1_njiat"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_or683"]
+
+[resource]
+script = ExtResource("2_or683")
+identifier = "fallen"
+title = "fallen"
+animation = ExtResource("1_njiat")
+animation_key = "crt5_fallen"
+source_parent = 200
+sequence = PackedInt32Array(1)
+allowed_states = PackedStringArray()
+hold = true
+hold_at = PackedInt32Array(1)
+source = "Original 6732 parent 200 / sprite 6679; res://data/act07_crt5_rules.json.actions.fallen"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, -5.6, 49.55],
+"required_cubes": 0.0,
+"slot_source_id": 0.0,
+"source_displacement": [],
+"source_id": 6679.0
+}

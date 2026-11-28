@@ -18,6 +18,7 @@ metadata/act03_layout_migrated = true
 metadata/act04_crt2_hud = true
 metadata/act05_crt3_hud = true
 metadata/act06_crt4_hud = true
+metadata/act07_crt5_hud = true
 
 [node name="Map" type="Sprite2D" parent="." unique_id=2112211326]
 position = Vector2(-35, 1.45)

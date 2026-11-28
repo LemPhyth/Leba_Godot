@@ -7,6 +7,7 @@ const Battle = preload("res://scripts/combat/battle.gd")
 const Interface = preload("res://scripts/ui/game_ui.gd")
 const Progression = preload("res://scripts/core/progression.gd")
 const Clock = preload("res://scripts/core/source_clock.gd")
+
 @export var content_registry: Resource
 var database := Database.new()
 var session := Session.new()
@@ -41,13 +42,36 @@ var intermission_id := ""
 var flow_events: Array[Dictionary] = []
 var _focus_paused_overlay := false
 
+# ACT08 Extra Systems UI states
+var difficulty_special := false
+var shop_tab := 1
+var shop_popup_frame := 0
+var shop_craft_id := ""
+var shop_pot_result := ""
+var shop_message := ""
+var cheat_frame := 2
+var cheat_prompt := ""
+var cheat_default_input := ""
+var cheat_feedback := ""
+var cheat_return_screen := "shop"
+var full_warehouse_page := 2
+var full_warehouse_return := "characters"
+var full_warehouse_status := ""
+var pending_ornament: Dictionary = {}
+var wardrobe_status := ""
+var wardrobe_jar_modal := false
+var quest_page := 2
+var quest_feedback := ""
+var save_dialog_frame := 2
+
+
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	test_mode = "--test-mode" in OS.get_cmdline_user_args() or OS.get_environment("LEBA_TEST_MODE") == "1"
 	action_lab = "--action-lab" in OS.get_cmdline_user_args()
 	if action_lab or "--mute-audio" in OS.get_cmdline_user_args() or OS.get_environment("LEBA_SILENT_TEST") == "1":
 		# Diagnostic flag never alters the user's saved volume preference.
-		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"),true)
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
 	saves = Save.new("user://ticket01_ui_test/profile.json" if test_mode else "user://profile.json")
 	if test_mode and OS.get_environment("LEBA_TEST_PROFILE").begins_with("user://"):
 		saves = Save.new(OS.get_environment("LEBA_TEST_PROFILE"))
@@ -98,17 +122,21 @@ func _ready() -> void:
 	audio.set_volume(float(session.profile.settings.volume))
 	startup_ok = true
 	if not start_stage_override.is_empty():
-		if database.characters.has(start_character_override):session.select_character(start_character_override)
-		if database.stages.has(start_stage_override):enter_battle(start_stage_override)
-		else:show_title()
+		if database.characters.has(start_character_override):
+			session.select_character(start_character_override)
+		if database.stages.has(start_stage_override):
+			enter_battle(start_stage_override)
+		else:
+			show_title()
 		return
 	if action_lab:
 		for argument: String in OS.get_cmdline_user_args():
-			if argument.begins_with("--lab-stage=") and database.stages.has(argument.get_slice("=",1)):
-				lab_stage = argument.get_slice("=",1)
-			if argument.begins_with("--lab-difficulty=") and database.difficulties.has(argument.get_slice("=",1)):
-				var id := argument.get_slice("=",1)
-				if database.difficulties[id].enabled:session.select_difficulty(id)
+			if argument.begins_with("--lab-stage=") and database.stages.has(argument.get_slice("=", 1)):
+				lab_stage = argument.get_slice("=", 1)
+			if argument.begins_with("--lab-difficulty=") and database.difficulties.has(argument.get_slice("=", 1)):
+				var id := argument.get_slice("=", 1)
+				if database.difficulties[id].enabled:
+					session.select_difficulty(id)
 		open_action_lab("crt_0")
 		return
 	if "--training" in OS.get_cmdline_user_args():
@@ -119,66 +147,111 @@ func _ready() -> void:
 		enter_battle("root_2")
 		battle.toggle_debug()
 
+
 func _bind_inputs() -> void:
-	var keys := {"move_left":KEY_LEFT,"move_right":KEY_RIGHT,"attack":KEY_X,"skill":KEY_D,"skill_s":KEY_S,"jump":KEY_C,"down":KEY_DOWN,"skill_z":KEY_Z,"pause":KEY_ESCAPE,"debug_overlay":KEY_F3,"continue_flow":KEY_SPACE}
-	keys.merge({"skill_a":KEY_A,"skill_w":KEY_W,"load_f":KEY_F,"load_g":KEY_G,"load_h":KEY_H,"skill_q":KEY_Q,"skill_t":KEY_T,"skill_e":KEY_E,"skill_r":KEY_R,"skill_y":KEY_Y,"skill_v":KEY_V,"aim_up":KEY_UP})
+	var keys := {
+		"move_left": KEY_LEFT, "move_right": KEY_RIGHT, "attack": KEY_X, "skill": KEY_D,
+		"skill_s": KEY_S, "jump": KEY_C, "down": KEY_DOWN, "skill_z": KEY_Z,
+		"pause": KEY_ESCAPE, "debug_overlay": KEY_F3, "continue_flow": KEY_SPACE,
+	}
+	keys.merge({
+		"skill_a": KEY_A, "skill_w": KEY_W, "load_f": KEY_F, "load_g": KEY_G, "load_h": KEY_H,
+		"skill_q": KEY_Q, "skill_t": KEY_T, "skill_e": KEY_E, "skill_r": KEY_R,
+		"skill_y": KEY_Y, "skill_v": KEY_V, "skill_space": KEY_SPACE, "aim_up": KEY_UP,
+	})
 	for id: String in keys:
 		if not InputMap.has_action(id):
 			InputMap.add_action(id)
 			var event := InputEventKey.new()
 			event.physical_keycode = keys[id]
-			InputMap.action_add_event(id,event)
+			InputMap.action_add_event(id, event)
 			# Virtual/accessibility keyboards can provide a logical key with a different scan code.
 			var logical := InputEventKey.new()
 			logical.keycode = keys[id]
-			InputMap.action_add_event(id,logical)
+			InputMap.action_add_event(id, logical)
+
 
 func show_title() -> void:
 	_dispose_battle()
 	session.abandon()
 	screen = "title"
 	audio.play_music("title")
-	ui.show_title(session.profile,save_message)
+	ui.show_title(session.profile, save_message, audio.is_music_muted())
+
 
 func show_modes() -> void:
 	show_difficulty()
 
+
 func show_difficulty() -> void:
 	screen = "difficulty"
-	ui.show_difficulty(database.difficulties,session.profile)
+	ui.show_difficulty(database.difficulties, session.profile, difficulty_special)
 
-func _show_difficulty() -> void:
-	show_difficulty()
-
-func _show_modes() -> void:
-	show_difficulty()
 
 func show_characters() -> void:
 	_dispose_battle()
+	difficulty_special = false
 	screen = "characters"
 	audio.play_music("title")
-	ui.show_characters(database.characters,str(session.profile.selection.character_id))
+	ui.show_characters(database.characters, str(session.profile.selection.character_id), session.profile)
+
 
 func _show_shop(message := "") -> void:
 	screen = "shop"
-	ui.show_shop(session.profile,str(session.profile.selection.character_id),message)
+	shop_message = message
+	ui.show_shop(session.profile, str(session.profile.selection.character_id), shop_message, shop_tab, shop_popup_frame, shop_craft_id, shop_pot_result)
+
+
+func _show_cheat_pad() -> void:
+	screen = "cheat_pad"
+	ui.show_cheat_pad(cheat_frame, cheat_prompt, cheat_default_input, cheat_feedback)
+
+
+func _show_full_warehouse() -> void:
+	screen = "full_warehouse"
+	ui.show_full_warehouse(session.profile, full_warehouse_page, full_warehouse_status, pending_ornament)
+
+
+func _show_wardrobe() -> void:
+	screen = "wardrobe"
+	ui.show_wardrobe(session.profile, wardrobe_status, wardrobe_jar_modal)
+
+
+func _show_quests() -> void:
+	progression.refresh_quests(session.profile)
+	screen = "quests"
+	ui.show_quests(session.profile, quest_page, quest_feedback)
+
+
+func _show_save_dialog() -> void:
+	screen = "save_dialog"
+	ui.show_save_dialog(save_dialog_frame)
+
+
+func _show_lobby_menu() -> void:
+	screen = "lobby_menu"
+	ui.show_lobby_menu(session.profile)
+
 
 func _shop_action(operation: String) -> void:
-	var result: Dictionary = progression.transact(session.profile,operation,str(session.profile.selection.character_id))
+	var result: Dictionary = progression.transact(session.profile, operation, str(session.profile.selection.character_id))
 	if result.ok:
 		save_progress()
 	if screen == "training_storage":
-		ui.show_training_storage(session.profile,str(session.profile.selection.character_id))
-	else:_show_shop(str(result.message))
+		ui.show_training_storage(session.profile, str(session.profile.selection.character_id))
+	else:
+		_show_shop(str(result.message))
+
 
 func show_intro(stage_id: String) -> void:
 	if not database.stages.has(stage_id):
-		ui.toast("场景尚未接入："+stage_id)
+		ui.toast("场景尚未接入：" + stage_id)
 		return
 	_dispose_battle()
 	selected_stage = stage_id
 	screen = "intro"
 	ui.show_intro(database.stages[stage_id])
+
 
 func enter_battle(stage_id: String) -> void:
 	if not database.stages.has(stage_id):
@@ -188,18 +261,20 @@ func enter_battle(stage_id: String) -> void:
 	battle = Battle.new()
 	battle.name = "Encounter"
 	world.add_child(battle)
-	battle.setup(database,session,audio,stage_id)
+	battle.setup(database, session, audio, stage_id)
 	battle.trace_enabled = action_lab or "--trace-actions" in OS.get_cmdline_user_args()
 	battle.finished.connect(_on_finished)
 	battle.feedback.connect(ui.toast)
 	battle.persistence_requested.connect(save_progress)
 	screen = "battle"
-	ui.show_hud(database.stages[stage_id],battle)
+	ui.show_hud(database.stages[stage_id], battle)
+
 
 func _start_training(character_id := "crt_0") -> void:
 	session.select_mode("training")
 	session.select_character(character_id)
 	enter_battle("root_41")
+
 
 func _dispose_battle() -> void:
 	_focus_paused_overlay = false
@@ -212,77 +287,144 @@ func _dispose_battle() -> void:
 	if is_instance_valid(audio):
 		audio.stop_all()
 
+
 func _export_native_trace() -> void:
-	if _native_trace_directory.is_empty() or not is_instance_valid(battle):return
+	if _native_trace_directory.is_empty() or not is_instance_valid(battle):
+		return
 	var path := _native_trace_directory.path_join("battle_%02d.json" % _native_trace_index)
 	var code: Error = battle.export_trace(path)
-	if code != OK:push_error("窗口验收轨迹导出失败："+path)
+	if code != OK:
+		push_error("窗口验收轨迹导出失败：" + path)
 	_native_trace_index += 1
+
 
 func save_progress() -> void:
 	if action_lab:
 		return
 	var code: Error = saves.save_profile(session.profile)
-	if code == OK:_last_saved_profile = JSON.stringify(session.profile)
+	if code == OK:
+		_last_saved_profile = JSON.stringify(session.profile)
 	save_message = "进度已保存" if code == OK else "保存失败：" + saves.last_message
 	if code != OK and is_instance_valid(ui):
 		ui.toast(save_message)
 
+
 func open_action_lab(character_id: String, stage_id := "") -> void:
 	# Reuse the real actors/input/combat clock, isolate only persistent progress.
 	session.select_character(character_id)
-	if not stage_id.is_empty() and database.stages.has(stage_id):lab_stage = stage_id
+	if not stage_id.is_empty() and database.stages.has(stage_id):
+		lab_stage = stage_id
 	enter_battle(lab_stage)
 	battle.toggle_debug()
 	ui.show_lab_hint()
 
+
+func _parse_shop_tag(tag: String) -> Dictionary:
+	# Format: weapon_crt_0_1 / necklaces_all_4 / cubes_10_all_1 / pama_stone_all_1 / avatar_av_crt0_2 / skill_flying_c4
+	if tag.begins_with("avatar_"):
+		return {"category": "avatar", "item_key": tag.trim_prefix("avatar_"), "family": ""}
+	if tag.begins_with("skill_"):
+		return {"category": "skill", "item_key": tag.trim_prefix("skill_"), "family": ""}
+	if tag.begins_with("cubes_100_"):
+		return {"category": "cubes_100", "item_key": 1, "family": ""}
+	if tag.begins_with("cubes_10_"):
+		return {"category": "cubes_10", "item_key": 1, "family": ""}
+	if tag.begins_with("pama_stone_"):
+		return {"category": "pama_stone", "item_key": 1, "family": ""}
+	if tag.begins_with("weapon_"):
+		var rest := tag.trim_prefix("weapon_")
+		var parts := rest.split("_")
+		if parts.size() >= 3:
+			return {"category": "weapon", "family": parts[0] + "_" + parts[1], "item_key": int(parts[2])}
+	for cat_name: String in ["necklaces", "bracelets", "rings"]:
+		if tag.begins_with(cat_name + "_"):
+			var parts := tag.split("_")
+			if parts.size() >= 3:
+				return {"category": cat_name, "family": "", "item_key": int(parts[2])}
+	return {}
+
+
+func _quest_id_for(page_num: int, slot: String) -> String:
+	match [page_num, slot]:
+		[2, "top"]: return "awaken_crt0"
+		[2, "bot"]: return "awaken_crt1"
+		[3, "top"]: return "awaken_crt2"
+		[3, "bot"]: return "awaken_crt3"
+		[4, "top"]: return "daily_1"
+		[4, "bot"]: return "daily_2"
+		[5, "top"]: return "daily_3"
+		[5, "bot"]: return "daily_4"
+	return ""
+
+
 func _on_intent(action: String, value: Variant) -> void:
-	if screen == "closing":return
+	if screen == "closing":
+		return
 	match action:
+		"xiaozhiche":
+			var res: Dictionary = progression.apply_xiaozhiche(session.profile)
+			save_message = str(res.message)
+			session.select_mode("story")
+			show_characters()
+		"toggle_music":
+			if is_instance_valid(audio):
+				audio.set_music_muted(not audio.is_music_muted())
+				if screen == "title":
+					ui.show_title(session.profile, save_message, audio.is_music_muted())
+		"author_link":
+			save_message = "原作作者页面：%s" % str(value)
+			if screen == "title":
+				ui.show_title(session.profile, save_message, audio.is_music_muted())
 		"adventure":
 			session.select_mode("story")
 			show_characters()
 		"training":
 			screen = "training_characters"
-			ui.show_training_characters(database.characters,str(session.profile.selection.character_id))
+			ui.show_training_characters(database.characters, str(session.profile.selection.character_id))
 		"select_training_character":
-			if database.characters.has(str(value)) and database.characters[value].enabled:_start_training(str(value))
-		"begin_training":_start_training(str(session.profile.selection.character_id))
+			if database.characters.has(str(value)) and database.characters[value].enabled:
+				_start_training(str(value))
+		"begin_training":
+			_start_training(str(session.profile.selection.character_id))
 		"training_restore":
-			if is_instance_valid(battle):battle.restore_training()
+			if is_instance_valid(battle):
+				battle.restore_training()
 		"training_storage":
 			if screen == "battle" and battle.is_training():
 				screen = "training_storage"
-				storage_page = 2+int(database.characters[str(session.run.character_id)].source_crt)
+				storage_page = 2 + int(database.characters[str(session.run.character_id)].source_crt)
 				ring_popup = false
 				_refresh_storage()
 		"training_storage_close":
 			_close_original_overlay()
-		"storage_close":_close_original_overlay()
+		"storage_close":
+			_close_original_overlay()
 		"storage_page":
-			if screen in ["training_storage","intermission_storage"]:
+			if screen in ["training_storage", "intermission_storage"]:
 				storage_page = int(value)
 				ring_popup = false
 				_refresh_storage()
 		"storage_ring_choose":
-			if screen in ["training_storage","intermission_storage"]:
+			if screen in ["training_storage", "intermission_storage"]:
 				ring_popup = bool(value)
 				_refresh_storage()
 		"storage_action":
-			if screen in ["training_storage","intermission_storage"] and value is Dictionary:
-				var result: Dictionary = progression.transact(session.profile,str(value.operation),str(value.character_id))
-				if result.ok:save_progress()
-				else:ui.toast(str(result.message))
+			if screen in ["training_storage", "intermission_storage"] and value is Dictionary:
+				var result: Dictionary = progression.transact(session.profile, str(value.operation), str(value.character_id))
+				if result.ok:
+					save_progress()
+				else:
+					ui.toast(str(result.message))
 				ring_popup = false
 				_refresh_storage()
 		"game_menu":
 			if screen == "battle":
 				screen = "game_menu"
-				ui.show_source_overlay("dropdown",_menu_snapshot(),selected_stage)
+				ui.show_source_overlay("dropdown", _menu_snapshot(), selected_stage)
 		"menu_page":
 			if screen == "game_menu":
 				menu_page = int(value)
-				ui.show_source_overlay("menu",_menu_snapshot(),selected_stage,menu_page)
+				ui.show_source_overlay("menu", _menu_snapshot(), selected_stage, menu_page)
 		"source_leave":
 			save_progress()
 			show_title()
@@ -302,91 +444,385 @@ func _on_intent(action: String, value: Variant) -> void:
 		"characters":
 			show_characters()
 		"select_character":
-			if database.characters.has(str(value)) and database.characters[value].enabled:
-				session.select_character(str(value))
+			var cid := str(value)
+			if database.characters.has(cid) and database.characters[cid].enabled and progression.is_character_unlocked_for_story(session.profile, cid):
+				session.select_character(cid)
 				save_progress()
+				difficulty_special = false
 				show_difficulty()
 		"begin":
+			difficulty_special = false
 			show_difficulty()
+		"difficulty_page":
+			difficulty_special = bool(value)
+			show_difficulty()
+		"difficulty_training":
+			_start_training(str(session.profile.selection.character_id))
 		"select_difficulty":
-			if database.difficulties.has(str(value)) and database.difficulties[value].enabled:
-				session.select_difficulty(str(value))
-				save_progress()
-				show_intro("root_2")
+			var did := str(value)
+			if database.difficulties.has(did) and database.difficulties[did].enabled:
+				var req := int(database.difficulties[did].get("required_level", 0))
+				if req <= progression.max_unlocked_difficulty_level(session.profile):
+					session.select_difficulty(did)
+					save_progress()
+					show_intro("root_2")
 		"enter":
 			enter_battle(selected_stage)
 			_start_opening_dialogue()
 		"shop":
+			shop_popup_frame = 0
+			shop_craft_id = ""
+			shop_pot_result = ""
+			_show_shop()
+		"shop_tab":
+			shop_tab = clampi(int(value), 1, 10)
+			shop_popup_frame = 0
+			shop_craft_id = ""
+			shop_pot_result = ""
+			_show_shop()
+		"shop_buy":
+			var spec := _parse_shop_tag(str(value))
+			if not spec.is_empty():
+				var res: Dictionary = progression.buy_item(session.profile, str(spec.category), spec.item_key, str(spec.family))
+				shop_popup_frame = int(res.get("popup_frame", 5 if res.ok else 4))
+				if res.ok:
+					save_progress()
+				_show_shop(str(res.message))
+		"shop_sell":
+			var spec := _parse_shop_tag(str(value))
+			if not spec.is_empty():
+				var res: Dictionary = progression.sell_item(session.profile, str(spec.category), spec.item_key, str(spec.family))
+				shop_popup_frame = int(res.get("popup_frame", 6 if res.ok else 4))
+				if res.ok:
+					save_progress()
+				_show_shop(str(res.message))
+		"shop_craft_open":
+			shop_craft_id = str(value)
+			shop_popup_frame = 0
+			shop_pot_result = ""
+			_show_shop()
+		"shop_craft_confirm":
+			if not shop_craft_id.is_empty():
+				var res: Dictionary = progression.craft_weapon(session.profile, shop_craft_id)
+				shop_craft_id = ""
+				if res.ok:
+					save_progress()
+					shop_pot_result = str(res.message)
+					shop_popup_frame = 0
+				else:
+					shop_popup_frame = 2
+				_show_shop(str(res.message))
+		"shop_craft_cancel":
+			shop_craft_id = ""
+			_show_shop()
+		"shop_pot":
+			var kind := str(value)
+			var res: Dictionary = progression.open_gold_pot(session.profile) if kind == "gold" else progression.open_mystery_pot(session.profile)
+			if res.ok:
+				save_progress()
+				shop_pot_result = str(res.message)
+				shop_popup_frame = 0
+			else:
+				shop_pot_result = ""
+				shop_popup_frame = int(res.get("popup_frame", 2))
+			_show_shop(str(res.message))
+		"shop_pot_ok":
+			shop_pot_result = ""
+			_show_shop()
+		"shop_popup_ok":
+			shop_popup_frame = 0
 			_show_shop()
 		"shop_action":
 			_shop_action(str(value))
+		"open_cheat_pad":
+			cheat_return_screen = screen
+			cheat_frame = 2
+			cheat_prompt = ""
+			cheat_default_input = ""
+			cheat_feedback = ""
+			_show_cheat_pad()
+		"cheat_next":
+			if cheat_frame == 2:
+				cheat_frame = 3
+				cheat_default_input = ""
+				cheat_feedback = ""
+				_show_cheat_pad()
+			else:
+				if cheat_return_screen == "shop":
+					_show_shop(cheat_feedback)
+				else:
+					show_characters()
+		"cheat_submit":
+			var stage_num := 1 if cheat_frame == 3 else 2
+			var res: Dictionary = progression.submit_cheat_code(session.profile, str(value), stage_num)
+			cheat_frame = int(res.get("next_frame", cheat_frame))
+			cheat_prompt = str(res.get("prompt", ""))
+			cheat_default_input = str(res.get("replace_input", res.get("default_input", "")))
+			cheat_feedback = str(res.get("message", ""))
+			if res.ok:
+				save_progress()
+			_show_cheat_pad()
+		"cheat_close":
+			if cheat_return_screen == "shop":
+				_show_shop(cheat_feedback)
+			else:
+				show_characters()
+		"open_full_warehouse":
+			full_warehouse_return = str(value) if value is String and not str(value).is_empty() else "characters"
+			var sel_crt := clampi(int(str(session.profile.selection.character_id).trim_prefix("crt_")), 0, 3)
+			full_warehouse_page = 2 + sel_crt
+			full_warehouse_status = ""
+			pending_ornament = {}
+			_show_full_warehouse()
+		"wh_tab":
+			full_warehouse_page = clampi(int(value), 2, 8)
+			full_warehouse_status = ""
+			pending_ornament = {}
+			_show_full_warehouse()
+		"wh_slot":
+			var idx := int(value)
+			var cat := Progression.catalog()
+			if full_warehouse_page <= 5:
+				var fam := "crt_%d" % (full_warehouse_page - 2)
+				var items: Array = cat.get("weapons", {}).get(fam, [])
+				if idx >= 0 and idx < items.size():
+					var res: Dictionary = progression.equip_weapon(session.profile, fam, int(items[idx].slot))
+					full_warehouse_status = str(res.message)
+					if res.ok:
+						save_progress()
+					_show_full_warehouse()
+			else:
+				var orn_kind: String = ["necklaces", "bracelets", "rings"][full_warehouse_page - 6]
+				var items: Array = cat.get(orn_kind, [])
+				if idx >= 0 and idx < items.size():
+					pending_ornament = items[idx].duplicate(true)
+					pending_ornament["kind"] = orn_kind
+					_show_full_warehouse()
+		"wh_choose_char":
+			if not pending_ornament.is_empty():
+				var res: Dictionary = progression.equip_ornament(session.profile, str(pending_ornament.kind), int(pending_ornament.slot), str(value))
+				full_warehouse_status = str(res.message)
+				pending_ornament = {}
+				if res.ok:
+					save_progress()
+				_show_full_warehouse()
+		"wh_choose_cancel":
+			pending_ornament = {}
+			_show_full_warehouse()
+		"wh_unequip":
+			var fam := str(value)
+			var res: Dictionary
+			if full_warehouse_page <= 5:
+				res = progression.unequip_weapon(session.profile, fam)
+			else:
+				var orn_kind: String = ["necklaces", "bracelets", "rings"][full_warehouse_page - 6]
+				res = progression.unequip_ornament(session.profile, orn_kind, fam)
+			full_warehouse_status = str(res.message)
+			if res.ok:
+				save_progress()
+			_show_full_warehouse()
+		"wh_close":
+			pending_ornament = {}
+			if full_warehouse_return == "shop":
+				_show_shop()
+			else:
+				show_characters()
+		"open_wardrobe":
+			wardrobe_status = ""
+			wardrobe_jar_modal = false
+			_show_wardrobe()
+		"wardrobe_slot":
+			var idx := int(value)
+			var av_list: Array = Progression.catalog().get("avatars", [])
+			if idx >= 0 and idx < av_list.size():
+				var av: Dictionary = av_list[idx]
+				if str(av.family) == "all":
+					wardrobe_jar_modal = true
+					_show_wardrobe()
+				else:
+					var res: Dictionary = progression.equip_avatar(session.profile, str(av.id))
+					wardrobe_status = str(res.message)
+					if res.ok:
+						save_progress()
+					_show_wardrobe()
+		"wardrobe_jar_choose":
+			wardrobe_jar_modal = false
+			var res: Dictionary = progression.equip_avatar(session.profile, "av_jarhead", str(value))
+			wardrobe_status = str(res.message)
+			if res.ok:
+				save_progress()
+			_show_wardrobe()
+		"wardrobe_jar_cancel":
+			wardrobe_jar_modal = false
+			_show_wardrobe()
+		"wardrobe_unequip":
+			var res: Dictionary = progression.unequip_avatar(session.profile, str(value))
+			wardrobe_status = str(res.message)
+			if res.ok:
+				save_progress()
+			_show_wardrobe()
+		"wardrobe_close":
+			wardrobe_jar_modal = false
+			show_characters()
+		"open_quests":
+			quest_page = 2
+			quest_feedback = ""
+			_show_quests()
+		"quest_page":
+			quest_page = clampi(int(value), 2, 5)
+			quest_feedback = ""
+			_show_quests()
+		"quest_page_flip":
+			if quest_page in [2, 3]:
+				quest_page = 3 if quest_page == 2 else 2
+			else:
+				quest_page = 5 if quest_page == 4 else 4
+			quest_feedback = ""
+			_show_quests()
+		"quest_claim":
+			var qid := _quest_id_for(quest_page, str(value))
+			if not qid.is_empty():
+				var res: Dictionary = progression.claim_quest(session.profile, qid)
+				quest_feedback = str(res.message)
+				if res.ok:
+					save_progress()
+				_show_quests()
+		"quest_return":
+			var slot_pos := str(value)
+			var kind := ""
+			var item_slot := 0
+			if quest_page == 4 and slot_pos == "top":
+				kind = "necklaces"
+				item_slot = 7
+			elif quest_page == 4 and slot_pos == "bot":
+				kind = "necklaces"
+				item_slot = 8
+			elif quest_page == 5 and slot_pos == "top":
+				kind = "rings"
+				item_slot = 7
+			if not kind.is_empty():
+				var res: Dictionary = progression.return_quest_equip(session.profile, kind, item_slot)
+				quest_feedback = str(res.message)
+				if res.ok:
+					save_progress()
+				_show_quests()
+		"quest_close":
+			show_characters()
+		"open_save_dialog":
+			save_dialog_frame = 2
+			_show_save_dialog()
+		"open_load_dialog":
+			save_dialog_frame = 5
+			_show_save_dialog()
+		"save_dialog_confirm":
+			if save_dialog_frame == 2:
+				save_progress()
+				save_dialog_frame = 3
+				_show_save_dialog()
+			elif save_dialog_frame == 5:
+				var loaded: Dictionary = saves.load_profile()
+				if loaded.ok:
+					session.profile = loaded.profile
+					progression.normalize(session.profile)
+					audio.set_volume(float(session.profile.settings.volume))
+				save_dialog_frame = 4
+				_show_save_dialog()
+		"save_dialog_cancel":
+			show_characters()
+		"open_lobby_menu":
+			_show_lobby_menu()
+		"lobby_toggle_autosave":
+			session.profile.settings.auto_save = not bool(session.profile.settings.get("auto_save", false))
+			save_progress()
+			_show_lobby_menu()
+		"lobby_menu_close":
+			show_characters()
 		"dialogue_next":
 			_dialogue_next(false)
 		"dialogue_skip":
 			_dialogue_next(true)
 		"retry_first":
-			var target := str(database.intermissions.get(intermission_id,{}).get("retry_stage","root_2"))
-			_flow_cleanup(int(database.intermissions.get(intermission_id,{}).get("source_retry_cleanup_frame",0)))
+			var target := str(database.intermissions.get(intermission_id, {}).get("retry_stage", "root_2"))
+			_flow_cleanup(int(database.intermissions.get(intermission_id, {}).get("source_retry_cleanup_frame", 0)))
 			enter_battle(target)
 			_start_opening_dialogue()
 		"intermission_continue":
-			if screen != "intermission":return
-			var data: Dictionary = database.intermissions[intermission_id]
-			var target := str(data.get("next_stage",""))
-			if not database.stages.has(target):
-				ui.toast(str(data.get("description","后续原流程尚未恢复")))
+			if screen != "intermission":
 				return
-			_flow_cleanup(int(data.get("source_continue_cleanup_frame",0)))
+			var data: Dictionary = database.intermissions[intermission_id]
+			var target := str(data.get("next_stage", ""))
+			if not database.stages.has(target):
+				ui.toast(str(data.get("description", "后续原流程尚未恢复")))
+				return
+			_flow_cleanup(int(data.get("source_continue_cleanup_frame", 0)))
 			enter_battle(target)
 			_start_opening_dialogue()
 		"intermission_storage":
-			if screen != "intermission":return
+			if screen != "intermission":
+				return
 			screen = "intermission_storage"
-			storage_page = 2+int(database.characters[session.profile.selection.character_id].source_crt)
+			storage_page = 2 + int(database.characters[session.profile.selection.character_id].source_crt)
 			ring_popup = false
 			_refresh_storage()
 		"pause":
 			pause_battle()
 		"resume":
-			if screen in ["game_menu","training_storage"]:_close_original_overlay()
-			else:resume_battle()
+			if screen in ["game_menu", "training_storage"]:
+				_close_original_overlay()
+			else:
+				resume_battle()
 		"leave":
 			save_progress()
 			session.abandon()
 			show_characters()
 		"retry":
-			if action_lab:open_action_lab(str(session.profile.selection.character_id),selected_stage)
-			else:enter_battle(selected_stage)
+			if action_lab:
+				open_action_lab(str(session.profile.selection.character_id), selected_stage)
+			else:
+				enter_battle(selected_stage)
 		"continue":
 			if screen == "result" and session.run.get("outcome") == "victory":
-				_start_dialogue(selected_stage+"_clear")
+				_start_dialogue(selected_stage + "_clear")
 		"volume":
-			session.profile.settings.volume = clampf(float(value),0,1)
+			session.profile.settings.volume = clampf(float(value), 0, 1)
 			audio.set_volume(session.profile.settings.volume)
 			save_progress()
 			_refresh_settings()
 
+
 func _menu_snapshot() -> Dictionary:
-	return {"profile":session.profile,"settings":session.profile.settings,"storage_page":storage_page,"ring_popup":ring_popup}
+	return {"profile": session.profile, "settings": session.profile.settings, "storage_page": storage_page, "ring_popup": ring_popup}
+
 
 func _refresh_storage() -> void:
-	ui.show_source_overlay("storage",_menu_snapshot(),selected_stage)
+	ui.show_source_overlay("storage", _menu_snapshot(), selected_stage)
+
 
 func _refresh_settings() -> void:
-	if screen == "game_menu":ui.show_source_overlay("menu",_menu_snapshot(),selected_stage,menu_page)
+	if screen == "game_menu":
+		ui.show_source_overlay("menu", _menu_snapshot(), selected_stage, menu_page)
+	elif screen == "lobby_menu":
+		ui.show_lobby_menu(session.profile)
+
 
 func _close_original_overlay() -> void:
-	if screen not in ["game_menu","training_storage","intermission_storage"]:return
+	if screen not in ["game_menu", "training_storage", "intermission_storage"]:
+		return
 	ui.close_source_overlay()
 	screen = "intermission" if screen == "intermission_storage" else "battle"
 
+
 func _flow_cleanup(source_frame: int) -> void:
-	if source_frame > 0:flow_events.append({"source_root_frame":source_frame,"kind":"cleanup","from":intermission_id})
+	if source_frame > 0:
+		flow_events.append({"source_root_frame": source_frame, "kind": "cleanup", "from": intermission_id})
 	_dispose_battle()
 
+
 func _start_opening_dialogue() -> void:
-	var id := str(database.stages[selected_stage].get("open_dialogue",""))
-	if not id.is_empty():_start_dialogue(id)
+	var id := str(database.stages[selected_stage].get("open_dialogue", ""))
+	if not id.is_empty():
+		_start_dialogue(id)
+
 
 func pause_battle() -> void:
 	if screen != "battle":
@@ -395,22 +831,28 @@ func pause_battle() -> void:
 	screen = "pause"
 	ui.show_pause()
 
+
 func resume_battle() -> void:
 	if screen != "pause":
 		return
 	battle.set_paused(false)
 	screen = "battle"
-	ui.show_hud(database.stages[selected_stage],battle)
-	if action_lab:ui.show_lab_hint()
+	ui.show_hud(database.stages[selected_stage], battle)
+	if action_lab:
+		ui.show_lab_hint()
+
 
 func _on_finished(outcome: String) -> void:
 	screen = "result"
-	if outcome == "defeat":ui.show_source_overlay("failure",_menu_snapshot(),selected_stage)
-	else:ui.show_result(outcome,session.run,database.stages[selected_stage])
+	if outcome == "defeat":
+		ui.show_source_overlay("failure", _menu_snapshot(), selected_stage)
+	else:
+		ui.show_result(outcome, session.run, database.stages[selected_stage])
+
 
 func _start_dialogue(id: String) -> void:
 	if not database.dialogues.has(id):
-		ui.toast("对话尚未接入："+id)
+		ui.toast("对话尚未接入：" + id)
 		return
 	dialogue_id = id
 	dialogue_index = 0
@@ -418,7 +860,8 @@ func _start_dialogue(id: String) -> void:
 	if is_instance_valid(battle):
 		battle.set_paused(true)
 	screen = "dialogue"
-	ui.show_dialogue(database.dialogues[id],dialogue_index)
+	ui.show_dialogue(database.dialogues[id], dialogue_index)
+
 
 func _dialogue_next(skip := false) -> void:
 	if screen != "dialogue":
@@ -426,12 +869,12 @@ func _dialogue_next(skip := false) -> void:
 	dialogue_index += 1
 	var dialogue: Dictionary = database.dialogues[dialogue_id]
 	if not skip and dialogue_index < dialogue.frames.size():
-		ui.show_dialogue(dialogue,dialogue_index)
+		ui.show_dialogue(dialogue, dialogue_index)
 		return
 	if dialogue_id.ends_with("_open"):
 		battle.set_paused(false)
 		screen = "battle"
-		ui.show_hud(database.stages[selected_stage],battle)
+		ui.show_hud(database.stages[selected_stage], battle)
 	elif dialogue_id == "root_6_clear":
 		screen = "transition"
 		transition_ticks = int(dialogue.outro.frames)
@@ -440,68 +883,108 @@ func _dialogue_next(skip := false) -> void:
 	else:
 		_next_stage(str(database.stages[selected_stage].next_stage))
 
+
 func _next_stage(id: String) -> void:
-	var key := "intermission_"+id.trim_prefix("root_")
+	var key := "intermission_" + id.trim_prefix("root_")
 	if database.intermissions.has(key):
 		_dispose_battle()
 		intermission_id = key
 		screen = "intermission"
-		flow_events.append({"source_root_frame":int(database.intermissions[key].get("source_root_frame",7)),"kind":"intermission"})
-		ui.show_intermission(database.intermissions[key],session.run)
+		flow_events.append({"source_root_frame": int(database.intermissions[key].get("source_root_frame", 7)), "kind": "intermission"})
+		ui.show_intermission(database.intermissions[key], session.run)
 	else:
 		show_intro(id)
 
+
 func _process(delta: float) -> void:
-	if startup_ok and bool(session.profile.settings.get("auto_save",false)) and screen != "closing":
+	if startup_ok and is_instance_valid(ui):
+		var show_fps := bool(session.profile.get("cheats", {}).get("showfps", false))
+		ui.update_fps_overlay(show_fps, int(Engine.get_frames_per_second()))
+	if startup_ok and bool(session.profile.settings.get("auto_save", false)) and screen != "closing":
 		_autosave_ticks += _autosave_clock.consume(delta)
 		if _autosave_ticks >= 10:
 			_autosave_ticks %= 10
-			# Source3833 saves persistent fields, never the encounter. Avoid an
-			# identical disk replacement while keeping its10-source-tick cadence.
-			if JSON.stringify(session.profile) != _last_saved_profile:save_progress()
-	if screen in ["battle","pause","game_menu","training_storage","result"] and is_instance_valid(battle):
-		ui.update_hud(battle.snapshot(),battle.debug_draw)
+			# Source 3833 saves persistent fields, never the encounter. Avoid an
+			# identical disk replacement while keeping its 10-source-tick cadence.
+			if JSON.stringify(session.profile) != _last_saved_profile:
+				save_progress()
+	if screen in ["battle", "pause", "game_menu", "training_storage", "result"] and is_instance_valid(battle):
+		ui.update_hud(battle.snapshot(), battle.debug_draw)
 		ui.set_world_offset(battle.position)
-	elif screen in ["dialogue","transition"]:
+	elif screen in ["dialogue", "transition"]:
 		var ticks := flow_clock.consume(delta)
 		if is_instance_valid(battle):
-			battle.player.mp = minf(float(battle.player.definition.max_mp),battle.player.mp+0.05*ticks)
+			battle.player.mp = minf(float(battle.player.definition.max_mp), battle.player.mp + 0.05 * ticks)
 		if screen == "transition":
 			transition_ticks -= ticks
 			if transition_ticks <= 0:
 				_next_stage("root_7")
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if screen == "closing" or event.is_echo():
 		return
-	if screen == "result" and session.run.get("outcome") == "defeat" and event is InputEventKey and event.pressed:
+	if event is InputEventKey and event.pressed:
 		var key: int = event.keycode if event.keycode != 0 else event.physical_keycode
-		if key in [KEY_SPACE,KEY_BACKSPACE]:
-			_on_intent("retry" if key == KEY_SPACE else "source_leave",null)
+		# Original Shop SPACE opens Cheat Console (DefineSprite_1634)
+		if screen == "shop" and key == KEY_SPACE and shop_popup_frame == 0 and shop_craft_id.is_empty() and shop_pot_result.is_empty():
+			_on_intent("open_cheat_pad", null)
 			get_viewport().set_input_as_handled()
 			return
+		# Original Battle/Defeat '0' revives when whosyourdaddy cheat is active
+		if screen in ["battle", "result"] and key in [KEY_0, KEY_KP_0] and is_instance_valid(battle):
+			if battle.try_god_revive():
+				if screen == "result":
+					ui.close_source_overlay()
+					screen = "battle"
+					ui.show_hud(database.stages[selected_stage], battle)
+				get_viewport().set_input_as_handled()
+				return
+		if screen == "result" and session.run.get("outcome") == "defeat":
+			if key in [KEY_SPACE, KEY_BACKSPACE]:
+				_on_intent("retry" if key == KEY_SPACE else "source_leave", null)
+				get_viewport().set_input_as_handled()
+				return
 	if event.is_action_pressed("pause"):
-		if screen == "battle":pause_battle()
-		elif screen == "pause":resume_battle()
-		elif screen == "intro":show_characters()
-		elif screen in ["difficulty","shop"]:show_characters()
-		elif screen in ["characters","training_characters","intermission"]:show_title()
-		elif screen in ["training_storage","intermission_storage"]:_on_intent("storage_close",null)
-		elif screen == "game_menu":_close_original_overlay()
-		elif screen in ["dialogue","transition"]:show_characters()
+		if screen == "battle":
+			pause_battle()
+		elif screen == "pause":
+			resume_battle()
+		elif screen == "intro":
+			show_characters()
+		elif screen in ["difficulty", "shop", "wardrobe", "quests", "save_dialog", "lobby_menu"]:
+			show_characters()
+		elif screen == "cheat_pad":
+			_on_intent("cheat_close", null)
+		elif screen == "full_warehouse":
+			_on_intent("wh_close", null)
+		elif screen in ["characters", "training_characters", "intermission"]:
+			show_title()
+		elif screen in ["training_storage", "intermission_storage"]:
+			_on_intent("storage_close", null)
+		elif screen == "game_menu":
+			_close_original_overlay()
+		elif screen in ["dialogue", "transition"]:
+			show_characters()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("debug_overlay") and is_instance_valid(battle):
 		battle.toggle_debug()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("continue_flow"):
-		if screen == "result":_on_intent("continue",null)
-		elif screen == "dialogue":_dialogue_next(true)
-		elif screen == "intro":_on_intent("enter",null)
-		elif screen == "intermission":_on_intent("intermission_continue",null)
+	elif event.is_action_pressed("continue_flow") and screen in ["result", "dialogue", "intro", "intermission"]:
+		if screen == "result":
+			_on_intent("continue", null)
+		elif screen == "dialogue":
+			_dialogue_next(true)
+		elif screen == "intro":
+			_on_intent("enter", null)
+		elif screen == "intermission":
+			_on_intent("intermission_continue", null)
 		get_viewport().set_input_as_handled()
 
+
 func _input(event: InputEvent) -> void:
-	if screen == "closing":return
+	if screen == "closing":
+		return
 	# OS chords such as Alt+F4 must not also reset the lab while shutdown drains audio.
 	if action_lab and event is InputEventKey and event.pressed and not event.echo and not event.alt_pressed and not event.ctrl_pressed and not event.meta_pressed:
 		match event.keycode:
@@ -520,39 +1003,43 @@ func _input(event: InputEvent) -> void:
 					battle.advance_real_time(0.04)
 					battle.step(battle.take_commands())
 			KEY_F7:
-				var ids := ["root_2","root_4","root_6"]
-				open_action_lab(str(session.profile.selection.character_id),ids[(ids.find(lab_stage)+1)%ids.size()])
+				var ids := ["root_2", "root_4", "root_6"]
+				open_action_lab(str(session.profile.selection.character_id), ids[(ids.find(lab_stage) + 1) % ids.size()])
 			KEY_F8:
 				if is_instance_valid(battle):
-					var path := "user://action_lab/trace_%d_%d.json" % [Time.get_unix_time_from_system(),Time.get_ticks_usec()]
+					var path := "user://action_lab/trace_%d_%d.json" % [Time.get_unix_time_from_system(), Time.get_ticks_usec()]
 					var code: Error = battle.export_trace(path)
-					ui.toast("轨迹已导出："+path.get_file() if code == OK else "导出失败：%d" % code)
+					ui.toast("轨迹已导出：" + path.get_file() if code == OK else "导出失败：%d" % code)
 			KEY_F9:
-				var ids := ["expert","master","king"]
-				session.select_difficulty(ids[(ids.find(str(session.profile.selection.difficulty_id))+1)%ids.size()])
+				var ids := ["expert", "master", "king"]
+				session.select_difficulty(ids[(ids.find(str(session.profile.selection.difficulty_id)) + 1) % ids.size()])
 				open_action_lab(str(session.profile.selection.character_id))
 			_:
 				return
 		get_viewport().set_input_as_handled()
 		return
 	if "--trace-input" in OS.get_cmdline_user_args() and event is InputEventKey:
-		print("INPUT ",event.as_text()," key=",event.keycode," physical=",event.physical_keycode," pressed=",event.pressed," echo=",event.echo)
+		print("INPUT ", event.as_text(), " key=", event.keycode, " physical=", event.physical_keycode, " pressed=", event.pressed, " echo=", event.echo)
+
 
 func _audio_error(message: String) -> void:
 	if is_instance_valid(ui):
 		ui.toast(message)
 
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and screen == "battle" and not test_mode:
 		pause_battle()
-	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and screen in ["game_menu","training_storage"] and not test_mode and is_instance_valid(battle) and not battle.paused:
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and screen in ["game_menu", "training_storage"] and not test_mode and is_instance_valid(battle) and not battle.paused:
 		_focus_paused_overlay = true
 		battle.set_paused(true)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and _focus_paused_overlay:
 		_focus_paused_overlay = false
-		if is_instance_valid(battle) and screen in ["game_menu","training_storage","battle"]:battle.set_paused(false)
+		if is_instance_valid(battle) and screen in ["game_menu", "training_storage", "battle"]:
+			battle.set_paused(false)
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST and screen != "closing":
 		_shutdown()
+
 
 func _shutdown() -> void:
 	screen = "closing"
@@ -564,6 +1051,7 @@ func _shutdown() -> void:
 	if is_instance_valid(audio):
 		await audio.stop_and_drain()
 	get_tree().quit()
+
 
 func _exit_tree() -> void:
 	if is_instance_valid(audio):

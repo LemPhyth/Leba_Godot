@@ -58,6 +58,7 @@ var freeze_frame := 1
 var freeze_hit_frame := 1
 var frozen_visual: Node2D
 var t_hold_visual: Node2D
+var controller: Node
 var skill_cooldown: int:
 	get: return int(cooldowns.get("skill",0))
 	set(value): cooldowns["skill"] = value
@@ -71,6 +72,7 @@ func configure(id: String, faction: String, data: Dictionary, catalog: Dictionar
 	team = faction
 	definition = data.duplicate(true)
 	assets = catalog
+	controller = get_node_or_null("Controller")
 	if team == "enemy":
 		for key: String in ["enemy_hp_frame","enemy_hp_fill","enemy7437_hp_fill"]:
 			if assets.textures.has(key):_enemy_bar_textures[key] = load(str(assets.textures[key].path))
@@ -127,7 +129,7 @@ func set_action(next: String) -> bool:
 	source_body_selector = 1
 	body_local_x = 4.7
 	action_child_x = float(action.get("child_x_easing",{}).get("initial",-3.0 if next == "skill_z" else 0.0))
-	if team == "player" and int(definition.source_crt) in [2,3,4]:action_child_x = float(action.get("parent_matrix",[1,0,0,1,0,0])[4])
+	if team == "player" and (controller != null or bool(definition.get("use_parent_matrix_child_x",false)) or int(definition.source_crt) in [2,3,4]):action_child_x = float(action.get("parent_matrix",[1,0,0,1,0,0])[4])
 	air_action_frame = 1
 	visual.position = action.get("visual_offset",Vector2.ZERO)
 	if is_instance_valid(jump_visual):
@@ -176,10 +178,13 @@ func _update_facing() -> void:
 		air_hit_visual.position = Vector2(marker.offset_px[0],marker.offset_px[1])*visual.scale
 		air_hit_visual.scale = Vector2(marker.scale[0],marker.scale[1])*visual.scale
 	if is_instance_valid(hurt_visual):
-		var fx: Dictionary = assets.source_geometry.player_hit_fx["crt_%d" % int(definition.source_crt)]
-		var at: Array=fx.get("offset_by_parent",{}).get(str(parent_frame),fx.offset_px)
-		hurt_visual.position = Vector2(at[0],at[1])*visual.scale
-		hurt_visual.scale = visual.scale
+		var fx_table: Dictionary = assets.source_geometry.player_hit_fx
+		var fx_key := str(definition.get("hit_fx_geometry_key","crt_%d" % int(definition.source_crt)))
+		var fx: Dictionary = fx_table.get(fx_key,fx_table.get("crt_0",{}))
+		if not fx.is_empty():
+			var at: Array=fx.get("offset_by_parent",{}).get(str(parent_frame),fx.offset_px)
+			hurt_visual.position = Vector2(at[0],at[1])*visual.scale
+			hurt_visual.scale = visual.scale
 	if is_instance_valid(jump_visual):
 		jump_visual.scale = visual.scale
 	if is_instance_valid(q_loading_visual):q_loading_visual.scale = visual.scale
@@ -209,7 +214,10 @@ func update_jump_visual() -> void:
 
 func _update_hurt_visual() -> void:
 	if is_instance_valid(hurt_visual):
-		hurt_visual.visible = state == "hit" or int(definition.get("source_crt",-1))==4 and state=="knockdown"
+		if controller != null:
+			hurt_visual.visible = state in controller.hurt_fx_states
+		else:
+			hurt_visual.visible = state == "hit" or int(definition.get("source_crt",-1))==4 and state=="knockdown"
 		if hurt_visual.visible:
 			hurt_visual.set_source_frame(mini(source_frame,8))
 
@@ -302,7 +310,7 @@ func advance_tick() -> void:
 		if action.has("body_track"):
 			var stop: int = int(assets.source_geometry[action.body_track].body_track.stop_source_frame)
 			body_frame = mini(body_frame+1,stop)
-		elif team == "player" and int(definition.source_crt) in [1,2,3,4] and not body_stopped:body_frame += 1
+		elif team == "player" and (controller != null or bool(definition.get("use_body_clock",false)) or int(definition.source_crt) in [1,2,3,4]) and not body_stopped:body_frame += 1
 		if state == "skill_z" and int(definition.get("source_crt",-1)) == 0:
 			action_child_x = twips(action_child_x + (10.0-action_child_x)/2.0)
 			visual.position.x = float(action.get("visual_offset",Vector2.ZERO).x)+(action_child_x+3.0)*visual_scale.x*facing
@@ -399,14 +407,28 @@ func claim_target(target_id: String) -> bool:
 	_hit_targets[target_id] = true
 	return true
 
+func _resolve_controller_body(kind: String) -> Variant:
+	if controller != null:
+		var custom: Variant = controller.resolve_body_rect(kind)
+		if custom is Rect2:return transform_rect(custom)
+		if not controller.body_geometry_key.is_empty():
+			return transform_rect(BodyGeometry.by_key(assets.source_geometry,controller.body_geometry_key,parent_frame,body_frame,kind))
+	if definition.has("body_geometry_key"):
+		return transform_rect(BodyGeometry.by_key(assets.source_geometry,str(definition.body_geometry_key),parent_frame,body_frame,kind))
+	return null
+
 func hurt_rect() -> Rect2:
-	var current_action: Dictionary = definition.actions[state]
-	if current_action.has("hurt_rect_override"):return transform_rect(current_action.hurt_rect_override)
+	var action: Dictionary = definition.actions[state]
+	if action.has("hurt_rect_override"):return transform_rect(action.hurt_rect_override)
 	if not airborne and source_frame in definition.get("hurt_body_excluded_source_frames",[]):return Rect2()
-	if team == "player" and int(definition.source_crt) == 1:return _crt1_body("몸빵")
-	if team == "player" and int(definition.source_crt) == 2:return _crt2_body("몸빵")
-	if team == "player" and int(definition.source_crt) == 3:return _crt3_body("몸빵")
-	if team == "player" and int(definition.source_crt) == 4:return transform_rect(BodyGeometry.crt4_rect(assets.source_geometry,parent_frame,body_frame,"몸빵",source_body_selector))
+	if team == "player":
+		var resolved: Variant = _resolve_controller_body("몸빵")
+		if resolved is Rect2:return resolved
+		var crt := int(definition.source_crt)
+		if crt == 1:return _crt1_body("몸빵")
+		if crt == 2:return _crt2_body("몸빵")
+		if crt == 3:return _crt3_body("몸빵")
+		if crt == 4:return transform_rect(BodyGeometry.crt4_rect(assets.source_geometry,parent_frame,body_frame,"몸빵",source_body_selector))
 	if frozen:
 		var row: Dictionary = assets.source_geometry.enemy_status.frozen[str(int(definition.source_id))]
 		var inner: Array = row.inner_root_placement.matrix
@@ -415,7 +437,6 @@ func hurt_rect() -> Rect2:
 			var m: Array = child.matrix
 			var r := Rect2(-48.25,-95.95,104.85,172.45)
 			return transform_rect(Transform2D(Vector2(m[0],m[1]),Vector2(m[2],m[3]),Vector2(m[4]+inner[4],m[5]+inner[5]))*r)
-	var action: Dictionary = definition.actions[state]
 	if bool(action.get("body_absent",false)):
 		return Rect2()
 	if action.has("body_track"):
@@ -443,10 +464,13 @@ func hurt_rect() -> Rect2:
 func gravity_rect() -> Rect2:
 	# This original body persists when normal Z removes the attackable body.
 	if team == "player":
-		if int(definition.source_crt) == 1:return _crt1_body("중력몸빵")
-		if int(definition.source_crt) == 2:return _crt2_body("중력몸빵")
-		if int(definition.source_crt) == 3:return _crt3_body("중력몸빵")
-		if int(definition.source_crt) == 4:return transform_rect(BodyGeometry.crt4_rect(assets.source_geometry,parent_frame,body_frame,"중력몸빵",source_body_selector))
+		var resolved: Variant = _resolve_controller_body("중력몸빵")
+		if resolved is Rect2:return resolved
+		var crt := int(definition.source_crt)
+		if crt == 1:return _crt1_body("중력몸빵")
+		if crt == 2:return _crt2_body("중력몸빵")
+		if crt == 3:return _crt3_body("중력몸빵")
+		if crt == 4:return transform_rect(BodyGeometry.crt4_rect(assets.source_geometry,parent_frame,body_frame,"중력몸빵",source_body_selector))
 		var r: Array = assets.source_geometry.crt0_body.rect
 		return transform_rect(Rect2(r[0],r[1],r[2],r[3]))
 	if definition.has("gravity_rect"):

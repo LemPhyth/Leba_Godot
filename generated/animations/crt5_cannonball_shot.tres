@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_14je6"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_cannonball_shot.png" id="2_yrgcb"]
+
+[resource]
+script = ExtResource("1_14je6")
+identifier = "crt5_cannonball_shot"
+texture = ExtResource("2_yrgcb")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-31.85, -28.75, 64.0, 58.0],
+"pivot": [31.85, 28.75],
+"region": [2.0, 2.0, 64.0, 58.0],
+"source_crop": [0.0, 0.0, 64.0, 58.0],
+"source_frame": 1.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_cannonball_shot；派生图集；来源与pivot见catalog。"

@@ -1,0 +1,64 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_dead.tres" id="1_x7b3r"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="2_15yl3"]
+[ext_resource type="AudioStream" path="res://assets/audio/5625.mp3" id="3_jy8jx"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="4_ggdwd"]
+
+[sub_resource type="Resource" id="Resource_qk4io"]
+script = ExtResource("2_15yl3")
+kind = "crt5_clear_buffs"
+
+[sub_resource type="Resource" id="Resource_agfbx"]
+script = ExtResource("2_15yl3")
+frame = 25
+kind = "stop_all_sounds"
+
+[sub_resource type="Resource" id="Resource_lnv05"]
+script = ExtResource("2_15yl3")
+frame = 2
+sound = "crt5_source_6680_sound_1"
+audio_stream = ExtResource("3_jy8jx")
+audio_offset = 0.05895691609977324
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 2600.0,
+"out_point_samples_44100": 51840.0,
+"sound_id": 5625.0,
+"source_id": 6680,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "true",
+"hasLoops": "false",
+"hasOutPoint": "true",
+"inPoint": "2600",
+"outPoint": "51840",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6680.0
+}
+
+[resource]
+script = ExtResource("4_ggdwd")
+identifier = "dead"
+title = "dead"
+animation = ExtResource("1_x7b3r")
+animation_key = "crt5_dead"
+source_parent = 201
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)
+allowed_states = PackedStringArray()
+hold = true
+hold_at = PackedInt32Array(25)
+events = Array[Resource]([SubResource("Resource_qk4io"), SubResource("Resource_agfbx"), SubResource("Resource_lnv05")])
+source = "Original 6732 parent 201 / sprite 6680; res://data/act07_crt5_rules.json.actions.dead"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, 12.0, 20.0],
+"required_cubes": 0.0,
+"slot_source_id": 0.0,
+"source_displacement": [],
+"source_id": 6680.0
+}

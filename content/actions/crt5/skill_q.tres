@@ -1,0 +1,60 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_skill_q.tres" id="1_x6vcu"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="2_lmqem"]
+[ext_resource type="AudioStream" path="res://assets/audio/6667.mp3" id="3_8u5pk"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="4_mmmpy"]
+
+[sub_resource type="Resource" id="Resource_gai6w"]
+script = ExtResource("2_lmqem")
+frame = 11
+kind = "crt5_start_buff"
+
+[sub_resource type="Resource" id="Resource_jp3yp"]
+script = ExtResource("2_lmqem")
+frame = 4
+sound = "crt5_source_6668_sound_1"
+audio_stream = ExtResource("3_8u5pk")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6667.0,
+"source_id": 6668,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6668.0
+}
+
+[resource]
+script = ExtResource("4_mmmpy")
+identifier = "skill_q"
+title = "skill_q"
+animation = ExtResource("1_x6vcu")
+animation_key = "crt5_skill_q"
+source_parent = 192
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
+input_id = "skill_q"
+allowed_states = PackedStringArray("idle", "move", "basic", "basic2")
+cost = 5.0
+required_mp = 5.0
+cooldown_ticks = 574
+cooldown_key = "skill_q"
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_gai6w"), SubResource("Resource_jp3yp")])
+source = "Original 6732 parent 192 / sprite 6668; res://data/act07_crt5_rules.json.actions.skill_q"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, -11.6, 0.3],
+"required_cubes": 0.0,
+"slot_source_id": 4376.0,
+"source_displacement": [],
+"source_id": 6668.0
+}

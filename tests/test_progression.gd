@@ -44,8 +44,9 @@ func _run() -> void:
 	data = _fresh(3000)
 	_check("source buy3205 spends3000 and sets owned flag",progression.transact(data,"buy","crt_0").ok and data.progress.gold == 0 and data.inventory.haring == 1)
 	_unchanged_failure(data,"buy")
-	# ACT06 verifies CRT4's shared CRT3 family in the normal storage flow.
-	_unchanged_failure(data,"equip","crt_5")
+	# ACT06/ACT07 verify CRT4 & CRT5 share the CRT3 jewelry family; unknown ids fail cleanly.
+	_check("CRT5 aliases the original CRT3 equipment family",progression.equipment_family("crt_5") == "crt_3")
+	_unchanged_failure(data,"equip","custom_unknown")
 	_check("source equip2539 preserves owned flag",progression.transact(data,"equip","crt_0").ok and data.inventory.haring == 1 and data.equipment.rings.crt_0 == 1)
 	_check("source root2 load_9 adds10 only to equipped actor",progression.max_hp_bonus(data,"crt_0") == 10.0 and progression.max_hp_bonus(data,"crt_1") == 0.0)
 	_check("source second actor can share the owned flag",progression.transact(data,"equip","crt_1").ok and data.equipment.rings.crt_0 == 1 and data.equipment.rings.crt_1 == 1)

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_3qd2o"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_jnmxd"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_laser_normal.tres" id="3_4wnly"]
+
+[node name="LaserNormal" type="Node2D" unique_id=1729733968]
+script = ExtResource("1_3qd2o")
+effect_kind = "laser_normal"
+source_id = 1192
+duration_frames = 21
+scale_multiplier = Vector2(1, 2)
+animation_key = "crt5_laser_normal"
+hit_windows = Array[Dictionary]([{
+"buff_stun_chance": 0.5,
+"damage": 200.0,
+"from": 1,
+"gravity": -6.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(104.88459, -30.452734, 1120.6829, 56.32544)]),
+"shock": true,
+"until": 3
+}])
+push_frames = PackedInt32Array(1, 8)
+push_speed = 7.0
+push_away_from_owner = true
+
+[node name="Visual" type="Node2D" parent="." unique_id=1308538553]
+script = ExtResource("2_jnmxd")
+source_animation = ExtResource("3_4wnly")

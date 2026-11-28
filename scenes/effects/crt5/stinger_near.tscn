@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_adka5"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_34lia"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_stinger_near.tres" id="3_606qg"]
+
+[node name="StingerNear" type="Node2D" unique_id=501278510]
+script = ExtResource("1_adka5")
+effect_kind = "stinger_near"
+source_id = 800
+duration_frames = 66
+animation_key = "crt5_stinger_near"
+audio_cues = Array[Dictionary]([{
+"frame": 13,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_1"
+}, {
+"frame": 15,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_2"
+}, {
+"frame": 26,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_3"
+}, {
+"frame": 27,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_4"
+}, {
+"frame": 27,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_5"
+}, {
+"frame": 28,
+"offset": 0.0,
+"sound": "crt5_source_800_sound_6"
+}])
+shake_offsets = {
+"13": Vector2(6, 0),
+"14": Vector2(-6, -6),
+"15": Vector2(0, 6),
+"16": Vector2(3, 0),
+"17": Vector2(-3, 3),
+"18": Vector2(0, -3),
+"19": Vector2(0, 0)
+}
+hit_windows = Array[Dictionary]([{
+"damage": 3.0,
+"from": 17,
+"gravity": -2.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(195.43687, -149.60106, 19.826263, 20.302124)]),
+"until": 18
+}, {
+"damage": 75.0,
+"from": 26,
+"gravity": -8.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(82.8, -96.4, 259.5, 170.45)]),
+"until": 27
+}, {
+"damage": 75.0,
+"from": 29,
+"gravity": -8.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(82.8, -96.4, 259.5, 170.45)]),
+"until": 30
+}, {
+"damage": 75.0,
+"from": 32,
+"gravity": -8.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(82.8, -96.4, 259.5, 170.45)]),
+"until": 33
+}, {
+"damage": 75.0,
+"from": 35,
+"gravity": -8.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(82.8, -96.4, 259.5, 170.45)]),
+"until": 36
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1526870223]
+script = ExtResource("2_34lia")
+source_animation = ExtResource("3_606qg")

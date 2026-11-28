@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_move.tres" id="1_d8cqo"]
+[ext_resource type="AudioStream" path="res://assets/audio/4616.mp3" id="2_6e6qf"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_is5vo"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="4_5ju58"]
+
+[sub_resource type="Resource" id="Resource_ikv2h"]
+script = ExtResource("3_is5vo")
+frame = 7
+sound = "crt5_source_6576_sound_1"
+audio_stream = ExtResource("2_6e6qf")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 4616.0,
+"source_id": 6576,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6576.0
+}
+
+[resource]
+script = ExtResource("4_5ju58")
+identifier = "move"
+title = "move"
+animation = ExtResource("1_d8cqo")
+animation_key = "crt5_move"
+source_parent = 178
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+allowed_states = PackedStringArray()
+loop = true
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_ikv2h")])
+source = "Original 6732 parent 178 / sprite 6576; res://data/act07_crt5_rules.json.actions.move"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, 0.0, 10.05],
+"required_cubes": 0.0,
+"slot_source_id": 0.0,
+"source_displacement": [],
+"source_id": 6576.0
+}

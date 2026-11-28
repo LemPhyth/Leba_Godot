@@ -1,0 +1,90 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_rvqws"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_extruder_charge.png" id="2_fpwbx"]
+
+[resource]
+script = ExtResource("1_rvqws")
+identifier = "crt5_extruder_charge"
+texture = ExtResource("2_fpwbx")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-61.25, -61.9, 122.0, 123.0],
+"pivot": [61.25, 61.9],
+"region": [2.0, 2.0, 122.0, 123.0],
+"source_crop": [16.0, 15.0, 138.0, 138.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-63.25, -62.9, 126.0, 126.0],
+"pivot": [63.25, 62.9],
+"region": [128.0, 2.0, 126.0, 126.0],
+"source_crop": [14.0, 14.0, 140.0, 140.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-64.25, -64.9, 128.0, 129.0],
+"pivot": [64.25, 64.9],
+"region": [258.0, 2.0, 128.0, 129.0],
+"source_crop": [13.0, 12.0, 141.0, 141.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-66.25, -65.9, 132.0, 132.0],
+"pivot": [66.25, 65.9],
+"region": [390.0, 2.0, 132.0, 132.0],
+"source_crop": [11.0, 11.0, 143.0, 143.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-67.25, -66.9, 134.0, 134.0],
+"pivot": [67.25, 66.9],
+"region": [526.0, 2.0, 134.0, 134.0],
+"source_crop": [10.0, 10.0, 144.0, 144.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-69.25, -68.9, 138.0, 137.0],
+"pivot": [69.25, 68.9],
+"region": [664.0, 2.0, 138.0, 137.0],
+"source_crop": [8.0, 8.0, 146.0, 145.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-70.25, -69.9, 140.0, 140.0],
+"pivot": [70.25, 69.9],
+"region": [806.0, 2.0, 140.0, 140.0],
+"source_crop": [7.0, 7.0, 147.0, 147.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-71.25, -71.9, 143.0, 143.0],
+"pivot": [71.25, 71.9],
+"region": [950.0, 2.0, 143.0, 143.0],
+"source_crop": [6.0, 5.0, 149.0, 148.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-73.25, -72.9, 146.0, 146.0],
+"pivot": [73.25, 72.9],
+"region": [1097.0, 2.0, 146.0, 146.0],
+"source_crop": [4.0, 4.0, 150.0, 150.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-74.25, -73.9, 148.0, 148.0],
+"pivot": [74.25, 73.9],
+"region": [1247.0, 2.0, 148.0, 148.0],
+"source_crop": [3.0, 3.0, 151.0, 151.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-76.25, -75.9, 152.0, 152.0],
+"pivot": [76.25, 75.9],
+"region": [1399.0, 2.0, 152.0, 152.0],
+"source_crop": [1.0, 1.0, 153.0, 153.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [77.25, 76.9],
+"region": [1555.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [77.25, 76.9],
+"region": [1560.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 13.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_extruder_charge；派生图集；来源与pivot见catalog。"

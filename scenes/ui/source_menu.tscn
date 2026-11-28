@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/warehouse_5.tscn" id="29_ogm2f"]
 [ext_resource type="PackedScene" path="res://scenes/ui/warehouse_6.tscn" id="30_ogm2f"]
 [ext_resource type="PackedScene" path="res://scenes/ui/warehouse_3.tscn" id="30_weapon3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/warehouse_7.tscn" id="31_ofjhq"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_volume_0.png" id="101"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_volume_25.png" id="102"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_volume_50.png" id="103"]
@@ -131,7 +132,11 @@ layout_mode = 0
 visible = false
 layout_mode = 0
 
-[node name="warehouse_6" type="Control" parent="Pages" unique_id=1820726808 instance=ExtResource("30_ogm2f")]
+[node name="warehouse_6" parent="Pages" unique_id=1820726808 instance=ExtResource("30_ogm2f")]
+visible = false
+layout_mode = 0
+
+[node name="warehouse_7" type="Control" parent="Pages" unique_id=1676355466 instance=ExtResource("31_ofjhq")]
 visible = false
 anchors_preset = 0
 mouse_filter = 2

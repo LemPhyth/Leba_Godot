@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_7iru8"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_78jiy"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_laser_dust.tres" id="3_2knk0"]
+
+[node name="LaserDust" type="Node2D" unique_id=1296115455]
+script = ExtResource("1_7iru8")
+effect_kind = "laser_dust"
+source_id = 982
+duration_frames = 7
+animation_key = "crt5_laser_dust"
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=698921973]
+script = ExtResource("2_78jiy")
+source_animation = ExtResource("3_2knk0")

@@ -100,6 +100,10 @@ func _select_adventure() -> bool:
 	if not await _click(_button("Start")):return false
 	_check("normal title Start opens characters before difficulty",app.screen=="characters")
 	_locked_characters("CRT4 adventure selection")
+	# Unlock fixture: ACT08 restores Flash Story Lobby lock on crt_4 until unlocked.
+	app.session.profile.inventory.unlock_crt4=1
+	app.show_characters()
+	await process_frame
 	if not await _click(_button("Character_crt_4")):return false
 	_check("CRT4 selection opens difficulty",app.screen=="difficulty" and app.session.profile.selection.character_id=="crt_4",app.screen)
 	if not await _click(_button("Difficulty_expert")):return false
@@ -259,11 +263,11 @@ func _hud_matches(character: int, battle: Node2D) -> void:
 	_check("HUD HP MP read actual encounter "+str(character),is_equal_approx(float(hud.state.hp),battle.player.hp) and is_equal_approx(float(hud.state.mp),battle.player.mp) and str(hud.state.character_id)=="crt_"+str(character),hud.state.get("character_id"))
 
 func _locked_characters(context: String) -> void:
-	for index in range(5):
+	var is_training: bool = str(app.screen) == "training_characters"
+	for index in range(6):
 		var button:=_button("Character_crt_"+str(index))
-		_check(context+" implemented character enabled "+str(index),is_instance_valid(button) and not button.disabled)
-	var locked:=_button("Character_crt_5")
-	_check(context+" unimplemented character5 stays disabled",is_instance_valid(locked) and locked.disabled)
+		var expect_enabled: bool = true if (is_training or index < 4) else bool(app.progression.is_character_unlocked_for_story(app.session.profile,"crt_"+str(index)))
+		_check(context+" character "+str(index)+" gate matches",is_instance_valid(button) and button.disabled==(not expect_enabled))
 
 func _return_title() -> bool:
 	if not await _click(_button("Pause")):return false

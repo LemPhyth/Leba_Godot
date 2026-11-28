@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_bdmq2"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_quantum_puddle.png" id="2_rpu6j"]
+
+[resource]
+script = ExtResource("1_bdmq2")
+identifier = "crt5_quantum_puddle"
+texture = ExtResource("2_rpu6j")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-303.15, -43.75, 607.0, 88.0],
+"pivot": [303.15, 43.75],
+"region": [2.0, 2.0, 607.0, 88.0],
+"source_crop": [0.0, 0.0, 607.0, 88.0],
+"source_frame": 1.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_quantum_puddle；派生图集；来源与pivot见catalog。"

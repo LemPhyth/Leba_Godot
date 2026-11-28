@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_oji1n"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_c0yw7"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_ice_end.tres" id="3_vxj0b"]
+
+[node name="IceEnd" type="Node2D" unique_id=650684462]
+script = ExtResource("1_oji1n")
+effect_kind = "ice_end"
+source_id = 176
+duration_frames = 20
+animation_key = "crt5_ice_end"
+hit_windows = Array[Dictionary]([{
+"damage": 10.0,
+"freeze": true,
+"from": 1,
+"gravity": -2.5,
+"marker_seek": 2,
+"once_per_window": false,
+"rects": Array[Rect2]([Rect2(56.771244, -93.64333, 398.8575, 133.64964)]),
+"tick_interval": 4,
+"until": 20
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=919130098]
+script = ExtResource("2_c0yw7")
+source_animation = ExtResource("3_vxj0b")

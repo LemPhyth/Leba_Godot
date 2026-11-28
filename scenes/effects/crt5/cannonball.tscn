@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/tracked_projectile_effect.gd" id="1_p6huh"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_24dy2"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_cannonball_charge.tres" id="3_7ra3f"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_cannonball_shot.tres" id="4_wvpxi"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_cannonball_blast.tres" id="5_onh66"]
+
+[node name="Cannonball" type="Node2D" unique_id=770033145]
+script = ExtResource("1_p6huh")
+projectile_mode = "cannonball"
+track_matrices = {
+"11": [1.0, 0.0, 0.0, 1.0, 88.4, -0.9],
+"12": [1.0, 0.0, 0.0, 1.0, 112.4, -1.05],
+"13": [1.0, 0.0, 0.0, 1.0, 136.4, -1.2],
+"14": [1.0, 0.0, 0.0, 1.0, 160.45, -1.35],
+"15": [1.0, 0.0, 0.0, 1.0, 184.45, -1.5],
+"16": [1.0, 0.0, 0.0, 1.0, 208.45, -1.65],
+"17": [1.0, 0.0, 0.0, 1.0, 232.45, -1.8],
+"18": [1.0, 0.0, 0.0, 1.0, 256.45, -2.0],
+"19": [1.0, 0.0, 0.0, 1.0, 280.45, -2.15],
+"20": [1.0, 0.0, 0.0, 1.0, 304.45, -2.3],
+"21": [1.0, 0.0, 0.0, 1.0, 328.5, -2.45],
+"22": [1.0, 0.0, 0.0, 1.0, 352.5, -2.6],
+"23": [1.0, 0.0, 0.0, 1.0, 376.5, -2.75],
+"24": [1.0, 0.0, 0.0, 1.0, 400.5, -2.9]
+}
+secondary_track_matrices = {
+"26": [1.0, 0.0, 0.0, 1.0, 88.4, -0.9],
+"27": [1.0, 0.0, 0.0, 1.0, 111.15, -1.15],
+"28": [1.0, 0.0, 0.0, 1.0, 133.9, -1.4],
+"29": [1.0, 0.0, 0.0, 1.0, 156.7, -1.65],
+"30": [1.0, 0.0, 0.0, 1.0, 179.45, -1.9],
+"31": [1.0, 0.0, 0.0, 1.0, 202.2, -2.15],
+"32": [1.0, 0.0, 0.0, 1.0, 225.0, -2.4],
+"33": [1.0, 0.0, 0.0, 1.0, 247.75, -2.65],
+"34": [1.0, 0.0, 0.0, 1.0, 270.5, -2.9]
+}
+projectile_rects = Array[Rect2]([Rect2(-31.860064, -28.78325, 63.68508, 57.55211)])
+contact_gravity = -8.0
+blast_rects = Array[Rect2]([Rect2(-101.023094, -79.35674, 200.2046, 160.78987)])
+effect_kind = "cannonball"
+source_id = 303
+audio_cues = Array[Dictionary]([{
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_303_sound_1"
+}, {
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_303_sound_2"
+}])
+push_frames = PackedInt32Array()
+
+[node name="ChargeVisual" type="Node2D" parent="." unique_id=674874082]
+script = ExtResource("2_24dy2")
+source_animation = ExtResource("3_7ra3f")
+
+[node name="ShotVisual" type="Node2D" parent="." unique_id=680345232]
+visible = false
+script = ExtResource("2_24dy2")
+source_animation = ExtResource("4_wvpxi")
+
+[node name="BlastVisual" type="Node2D" parent="." unique_id=1537890729]
+visible = false
+script = ExtResource("2_24dy2")
+source_animation = ExtResource("5_onh66")

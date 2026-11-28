@@ -1,0 +1,1176 @@
+{
+  "schema_version": 1,
+  "weapons": {
+    "crt_0": [
+      {
+        "slot": 1,
+        "flag": "w_crt0_1",
+        "source_var": "마이",
+        "name": "梅斯特的改造手枪",
+        "buy": 15000,
+        "sell": 3000,
+        "shop_tab": 1,
+        "icon_sprite": 2092,
+        "desc": "攻击时 1% 几率触发盖波加之拳"
+      },
+      {
+        "slot": 2,
+        "flag": "w_crt0_2",
+        "source_var": "강확",
+        "name": "强力扩充火枪 : 尼尔狙击",
+        "buy": 16000,
+        "sell": 3200,
+        "shop_tab": 1,
+        "icon_sprite": 2086,
+        "desc": "尼尔狙击增加 4 次射击"
+      },
+      {
+        "slot": 3,
+        "flag": "w_crt0_3",
+        "source_var": "소닉",
+        "name": "音爆",
+        "buy": 40000,
+        "sell": 8000,
+        "shop_tab": 1,
+        "icon_sprite": 2099,
+        "desc": "M-61地雷解放，手榴弹/地狱烈焰范围+30%，火强+15"
+      },
+      {
+        "slot": 4,
+        "flag": "w_crt0_4",
+        "source_var": "데스",
+        "name": "死亡自动手枪",
+        "buy": 0,
+        "sell": 0,
+        "craft_id": "craft_death_auto",
+        "icon_sprite": 2089,
+        "desc": "攻击追加伤害，穿透-30%，击杀叠伤最高+44"
+      },
+      {
+        "slot": 5,
+        "flag": "w_crt0_5",
+        "source_var": "투모",
+        "name": "普洛斯彼罗",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2083,
+        "desc": "攻击+8，冰冻弹额外+80，10%触发冰锥"
+      },
+      {
+        "slot": 6,
+        "flag": "w_crt0_6",
+        "source_var": "스틸",
+        "name": "合金子弹 布莱希特",
+        "buy": 20000,
+        "sell": 4000,
+        "shop_tab": 1,
+        "icon_sprite": 2096,
+        "desc": "攻击+4，穿甲弹额外+10，穿透+100%"
+      },
+      {
+        "slot": 7,
+        "flag": "w_crt0_7",
+        "source_var": "플라",
+        "name": "大空手枪",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2102,
+        "desc": "爆炎弹/穿甲弹开启时触发空中射击"
+      },
+      {
+        "slot": 8,
+        "flag": "w_crt0_8",
+        "source_var": "마레",
+        "name": "梅斯特的改造手枪RE",
+        "buy": 0,
+        "sell": 0,
+        "pot_only": true,
+        "icon_sprite": 2103,
+        "desc": "攻击时 3% 几率触发盖波加之拳"
+      },
+      {
+        "slot": 9,
+        "flag": "w_crt0_9",
+        "source_var": "폭풍",
+        "name": "风暴前夕",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2108,
+        "desc": "普攻变为散弹，地雷/C4/地狱烈焰+70%，尼尔狙击1发600%"
+      }
+    ],
+    "crt_1": [
+      {
+        "slot": 1,
+        "flag": "w_crt1_1",
+        "source_var": "헤븐",
+        "name": "死亡之眼",
+        "buy": 13000,
+        "sell": 2600,
+        "shop_tab": 2,
+        "icon_sprite": 2642,
+        "desc": "乱射发射数增加 5"
+      },
+      {
+        "slot": 2,
+        "flag": "w_crt1_2",
+        "source_var": "리벤",
+        "name": "复仇左轮",
+        "buy": 17000,
+        "sell": 2200,
+        "shop_tab": 2,
+        "icon_sprite": 2644,
+        "desc": "攻击5%出血，出血+8，被击5%触发双鹰回旋"
+      },
+      {
+        "slot": 3,
+        "flag": "w_crt1_3",
+        "source_var": "알피",
+        "name": "阿尔卑斯",
+        "buy": 35000,
+        "sell": 7000,
+        "shop_tab": 2,
+        "icon_sprite": 2648,
+        "desc": "EX浮空截击解放，瞬踢/滑铲强化"
+      },
+      {
+        "slot": 4,
+        "flag": "w_crt1_4",
+        "source_var": "선셋",
+        "name": "夕阳骑士",
+        "buy": 0,
+        "sell": 0,
+        "craft_id": "craft_sunset",
+        "icon_sprite": 2650,
+        "desc": "攻击+6/射+8，3~5%几率追加220伤害"
+      },
+      {
+        "slot": 5,
+        "flag": "w_crt1_5",
+        "source_var": "디스",
+        "name": "毁灭",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2652,
+        "desc": "攻击+8/射+11，0.1%几率秒杀敌人"
+      },
+      {
+        "slot": 6,
+        "flag": "w_crt1_6",
+        "source_var": "미트",
+        "name": "米特自旋",
+        "buy": 23000,
+        "sell": 4600,
+        "shop_tab": 2,
+        "icon_sprite": 2646,
+        "desc": "回旋踢减少 99% 冷却"
+      },
+      {
+        "slot": 7,
+        "flag": "w_crt1_7",
+        "source_var": "크래",
+        "name": "爆焰",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2653,
+        "desc": "乱射触发爆炎弹"
+      },
+      {
+        "slot": 8,
+        "flag": "w_crt1_8",
+        "source_var": "리레",
+        "name": "复仇左轮 改",
+        "buy": 0,
+        "sell": 0,
+        "pot_only": true,
+        "icon_sprite": 2654,
+        "desc": "攻击5~10%出血，出血+8，被击5%双鹰回旋，30%回蓝5"
+      },
+      {
+        "slot": 9,
+        "flag": "w_crt1_9",
+        "source_var": "후아",
+        "name": "华雷斯的呼唤",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2655,
+        "desc": "穿透力+60%，复仇反击无冷却"
+      }
+    ],
+    "crt_2": [
+      {
+        "slot": 1,
+        "flag": "w_crt2_1",
+        "source_var": "파이",
+        "name": "火狐",
+        "buy": 22000,
+        "sell": 4400,
+        "shop_tab": 3,
+        "icon_sprite": 2665,
+        "desc": "攻击时 100% 触发爆炸"
+      },
+      {
+        "slot": 2,
+        "flag": "w_crt2_2",
+        "source_var": "강맹",
+        "name": "强袭大剑 : 怒气爆发",
+        "buy": 21000,
+        "sell": 4200,
+        "shop_tab": 3,
+        "icon_sprite": 2662,
+        "desc": "怒气爆发冷却减少 99%"
+      },
+      {
+        "slot": 3,
+        "flag": "w_crt2_3",
+        "source_var": "멜티",
+        "name": "熔解破坏者",
+        "buy": 40000,
+        "sell": 8000,
+        "shop_tab": 3,
+        "icon_sprite": 2664,
+        "desc": "EX灭魂之手解放，崩山击/裂地斩范围增大，出血+50%"
+      },
+      {
+        "slot": 4,
+        "flag": "w_crt2_4",
+        "source_var": "무형",
+        "name": "无影剑 艾雷诺",
+        "buy": 0,
+        "sell": 0,
+        "craft_id": "craft_muyeong",
+        "icon_sprite": 2666,
+        "desc": "攻击时追加伤害 +20"
+      },
+      {
+        "slot": 5,
+        "flag": "w_crt2_5",
+        "source_var": "히페",
+        "name": "魔剑 亥伯龙神",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2667,
+        "desc": "攻击+14，44%触发墓碑，被击44%触发暗雷"
+      },
+      {
+        "slot": 6,
+        "flag": "w_crt2_6",
+        "source_var": "노움",
+        "name": "格罗姆的遗物",
+        "buy": 27000,
+        "sell": 5400,
+        "shop_tab": 3,
+        "icon_sprite": 2663,
+        "desc": "崩山击/裂地斩触发地震冲击波"
+      },
+      {
+        "slot": 7,
+        "flag": "w_crt2_7",
+        "source_var": "엘레",
+        "name": "埃莉诺十字军",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2668,
+        "desc": "攻击出血目标追加 +5 伤害，十字斩无冷却"
+      },
+      {
+        "slot": 8,
+        "flag": "w_crt2_8",
+        "source_var": "슬레",
+        "name": "血气杀手",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2669,
+        "desc": "攻击出血敌人8%几率回HP/MP+2，怒气爆发30%二次发动"
+      },
+      {
+        "slot": 9,
+        "flag": "w_crt2_9",
+        "source_var": "파레",
+        "name": "火狐 改",
+        "buy": 0,
+        "sell": 0,
+        "pot_only": true,
+        "icon_sprite": 2670,
+        "desc": "攻击100%爆炸，8%触发熔岩喷发，火强+12"
+      }
+    ],
+    "crt_3": [
+      {
+        "slot": 1,
+        "flag": "w_crt3_1",
+        "source_var": "용안",
+        "name": "龙眼光剑",
+        "buy": 14000,
+        "sell": 2800,
+        "shop_tab": 4,
+        "icon_sprite": 2690,
+        "desc": "猛龙断空斩次数增加 3"
+      },
+      {
+        "slot": 2,
+        "flag": "w_crt3_2",
+        "source_var": "아토",
+        "name": "原子切割者",
+        "buy": 28000,
+        "sell": 5600,
+        "shop_tab": 4,
+        "icon_sprite": 2682,
+        "desc": "攻击+5，8%感电并吸引感电敌人，感电时间延长"
+      },
+      {
+        "slot": 3,
+        "flag": "w_crt3_3",
+        "source_var": "진요",
+        "name": "真-西岚的妖刀",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2687,
+        "desc": "幻影剑舞/后跳斩产生剑气，剑气拔刀斩解锁"
+      },
+      {
+        "slot": 4,
+        "flag": "w_crt3_4",
+        "source_var": "광염",
+        "name": "光炎剑 烈日裁决",
+        "buy": 0,
+        "sell": 0,
+        "craft_id": "craft_flame_sword",
+        "icon_sprite": 2692,
+        "desc": "攻击+8，10%几率触发爆炸"
+      },
+      {
+        "slot": 5,
+        "flag": "w_crt3_5",
+        "source_var": "울티",
+        "name": "终极强袭",
+        "buy": 40000,
+        "sell": 8000,
+        "shop_tab": 4,
+        "icon_sprite": 2691,
+        "desc": "移动速度 +3，破军/三段/猛龙强化"
+      },
+      {
+        "slot": 6,
+        "flag": "w_crt3_6",
+        "source_var": "마부",
+        "name": "卡露亚的教导 - 磨斧作针",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2694,
+        "desc": "攻击+3，并追加等同于连击数的伤害"
+      },
+      {
+        "slot": 7,
+        "flag": "w_crt3_7",
+        "source_var": "웨데",
+        "name": "韦德罗斯之剑",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2693,
+        "desc": "攻击4%感电+眩晕，攻击感电敌人20%落雷"
+      },
+      {
+        "slot": 8,
+        "flag": "w_crt3_8",
+        "source_var": "아수",
+        "name": "主神阿修罗",
+        "buy": 0,
+        "sell": 0,
+        "icon_sprite": 2695,
+        "desc": "攻击追加 +14 伤害"
+      },
+      {
+        "slot": 9,
+        "flag": "w_crt3_9",
+        "source_var": "제검",
+        "name": "杰拉德的火焰剑",
+        "buy": 23000,
+        "sell": 4600,
+        "shop_tab": 4,
+        "icon_sprite": 2696,
+        "desc": "攻击15%触发光焰/15%爆炸/10%火焰"
+      }
+    ]
+  },
+  "necklaces": [
+    {
+      "slot": 1,
+      "flag": "n_1",
+      "source_var": "하네",
+      "name": "心之项链",
+      "buy": 6000,
+      "sell": 1200,
+      "shop_tab": 5,
+      "icon_sprite": 2699,
+      "hp_bonus": 20,
+      "desc": "HP +20"
+    },
+    {
+      "slot": 2,
+      "flag": "n_2",
+      "source_var": "왕가",
+      "name": "皇室项链",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2700,
+      "speed_bonus": 5.0,
+      "desc": "移动速度 +5"
+    },
+    {
+      "slot": 3,
+      "flag": "n_3",
+      "source_var": "블러",
+      "name": "血腥之眼",
+      "buy": 33000,
+      "sell": 6600,
+      "shop_tab": 5,
+      "icon_sprite": 2701,
+      "desc": "攻击时 4% 几率出血，1% 几率怒气爆发"
+    },
+    {
+      "slot": 4,
+      "flag": "n_4",
+      "source_var": "제갑",
+      "name": "杰拉德的护甲碎片",
+      "buy": 12000,
+      "sell": 2400,
+      "shop_tab": 5,
+      "icon_sprite": 2702,
+      "desc": "火属性强化 +35"
+    },
+    {
+      "slot": 5,
+      "flag": "n_5",
+      "source_var": "스스",
+      "name": "狙击瞄准镜",
+      "buy": 0,
+      "sell": 0,
+      "crt0_only": true,
+      "icon_sprite": 2703,
+      "desc": "弹药专家尼尔狙击伤害 +30%"
+    },
+    {
+      "slot": 6,
+      "flag": "n_6",
+      "source_var": "쇼크",
+      "name": "冲击波",
+      "buy": 15000,
+      "sell": 3000,
+      "shop_tab": 5,
+      "icon_sprite": 2704,
+      "desc": "攻击时 3% 几率感电，感电时伤害 +3"
+    },
+    {
+      "slot": 7,
+      "flag": "n_7",
+      "source_var": "광목",
+      "name": "狂气项链",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2706,
+      "desc": "HP持续下降(-0.01/tick)，攻击时额外伤害 +20"
+    },
+    {
+      "slot": 8,
+      "flag": "n_8",
+      "source_var": "패목",
+      "name": "霸王项链",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2705,
+      "desc": "攻击时额外伤害 +10"
+    }
+  ],
+  "bracelets": [
+    {
+      "slot": 1,
+      "flag": "b_1",
+      "source_var": "하암",
+      "name": "心之臂章",
+      "buy": 4000,
+      "sell": 800,
+      "shop_tab": 6,
+      "icon_sprite": 2712,
+      "hp_bonus": 15,
+      "desc": "HP +15"
+    },
+    {
+      "slot": 2,
+      "flag": "b_2",
+      "source_var": "프레",
+      "name": "弗雷德的面具",
+      "buy": 25000,
+      "sell": 5000,
+      "shop_tab": 6,
+      "icon_sprite": 2713,
+      "desc": "出血伤害每次额外 +8"
+    },
+    {
+      "slot": 3,
+      "flag": "b_3",
+      "source_var": "제장",
+      "name": "杰拉德手套",
+      "buy": 12000,
+      "sell": 2400,
+      "shop_tab": 6,
+      "icon_sprite": 2714,
+      "desc": "火属性强化 +20"
+    },
+    {
+      "slot": 4,
+      "flag": "b_4",
+      "source_var": "스패",
+      "name": "狙击支架",
+      "buy": 0,
+      "sell": 0,
+      "crt0_only": true,
+      "icon_sprite": 2715,
+      "desc": "弹药专家尼尔狙击释放时间 -70%"
+    },
+    {
+      "slot": 5,
+      "flag": "b_5",
+      "source_var": "창공",
+      "name": "苍穹无法者",
+      "buy": 9000,
+      "sell": 1800,
+      "shop_tab": 6,
+      "icon_sprite": 2716,
+      "desc": "空中连击伤害 +15%"
+    },
+    {
+      "slot": 6,
+      "flag": "b_6",
+      "source_var": "패팔",
+      "name": "霸王手镯",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2717,
+      "desc": "攻击时额外伤害 +5"
+    },
+    {
+      "slot": 7,
+      "flag": "b_7",
+      "source_var": "알실",
+      "name": "铝制护盾",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2709,
+      "hp_bonus": 40,
+      "speed_bonus": -3.5,
+      "desc": "HP +40，移动速度 -3.5"
+    },
+    {
+      "slot": 8,
+      "flag": "b_8",
+      "source_var": "퍼실",
+      "name": "绝对领域",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2710,
+      "hp_bonus": 20,
+      "no_knockback": true,
+      "desc": "HP +20，不会被击飞"
+    }
+  ],
+  "rings": [
+    {
+      "slot": 1,
+      "flag": "haring",
+      "source_var": "하링",
+      "name": "心灵之戒",
+      "buy": 3000,
+      "sell": 600,
+      "shop_tab": 7,
+      "icon_sprite": 2721,
+      "hp_bonus": 10,
+      "speed_bonus": 1.0,
+      "desc": "HP +10，移动速度 +1"
+    },
+    {
+      "slot": 2,
+      "flag": "r_2",
+      "source_var": "피를",
+      "name": "血腥召唤",
+      "buy": 15000,
+      "sell": 3000,
+      "shop_tab": 7,
+      "icon_sprite": 2722,
+      "desc": "对出血敌人追加 +5 伤害"
+    },
+    {
+      "slot": 3,
+      "flag": "r_3",
+      "source_var": "킥앤",
+      "name": "死亡踢击",
+      "buy": 0,
+      "sell": 0,
+      "crt1_only": true,
+      "icon_sprite": 2723,
+      "desc": "漫游枪手体术伤害 +35%"
+    },
+    {
+      "slot": 4,
+      "flag": "r_4",
+      "source_var": "검혈",
+      "name": "黑形之戒 - 血",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2724,
+      "desc": "攻击出血敌人 2% 消耗1无色减少100HP"
+    },
+    {
+      "slot": 5,
+      "flag": "r_5",
+      "source_var": "검전",
+      "name": "黑形之戒 - 雷",
+      "buy": 20000,
+      "sell": 4000,
+      "shop_tab": 7,
+      "icon_sprite": 2725,
+      "desc": "攻击感电敌人 2% 消耗1无色减少100HP"
+    },
+    {
+      "slot": 6,
+      "flag": "r_6",
+      "source_var": "패반",
+      "name": "霸王之戒",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2726,
+      "desc": "攻击时额外伤害 +5"
+    },
+    {
+      "slot": 7,
+      "flag": "r_7",
+      "source_var": "사숨",
+      "name": "死神的气息",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2727,
+      "hp_bonus": -50,
+      "mp_bonus": 100,
+      "speed_bonus": 5.0,
+      "desc": "HP -50，MP +100，移动速度 +5，额外伤害 +12"
+    },
+    {
+      "slot": 8,
+      "flag": "r_8",
+      "source_var": "질반",
+      "name": "瘟疫之戒",
+      "buy": 0,
+      "sell": 0,
+      "icon_sprite": 2720,
+      "mp_bonus": 30,
+      "desc": "MP +30，接触敌人触发卡洛黑炎"
+    }
+  ],
+  "avatars": [
+    {
+      "id": "av_crt0_2",
+      "family": "crt_0",
+      "slot": 2,
+      "flag": "av_crt0_2",
+      "source_var": "레이",
+      "name": "宁静梵蒂冈",
+      "buy": 60000,
+      "icon_sprite": 2740,
+      "preview_frame": 2,
+      "speed": 2.0,
+      "desc": "弹药专家 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt0_4",
+      "family": "crt_0",
+      "slot": 4,
+      "flag": "av_crt0_4",
+      "source_var": "기린",
+      "name": "长颈鹿套装",
+      "buy": 60000,
+      "icon_sprite": 2761,
+      "preview_frame": 6,
+      "speed": 2.0,
+      "desc": "弹药专家 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt0_5",
+      "family": "crt_0",
+      "slot": 5,
+      "flag": "av_crt0_5",
+      "source_var": "mj",
+      "name": "MJ",
+      "buy": 60000,
+      "icon_sprite": 2749,
+      "preview_frame": 7,
+      "speed": 2.0,
+      "desc": "弹药专家 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt0_6",
+      "family": "crt_0",
+      "slot": 6,
+      "flag": "av_crt0_6",
+      "source_var": "스핏4차",
+      "name": "大将军 (2觉时装)",
+      "buy": 0,
+      "icon_sprite": 2773,
+      "preview_frame": 1,
+      "speed": 3.0,
+      "desc": "弹药/枪炮 移速+3 攻击+5"
+    },
+    {
+      "id": "av_crt1_2",
+      "family": "crt_1",
+      "slot": 2,
+      "flag": "av_crt1_2",
+      "source_var": "오렌",
+      "name": "橙色制服",
+      "buy": 60000,
+      "icon_sprite": 2743,
+      "preview_frame": 3,
+      "speed": 2.0,
+      "desc": "漫游枪手 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt1_3",
+      "family": "crt_1",
+      "slot": 3,
+      "flag": "av_crt1_3",
+      "source_var": "민지",
+      "name": "明治和西恩",
+      "buy": 60000,
+      "icon_sprite": 2764,
+      "preview_frame": 8,
+      "speed": 2.0,
+      "desc": "漫游枪手 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt1_4",
+      "family": "crt_1",
+      "slot": 4,
+      "flag": "av_crt1_4",
+      "source_var": "번드",
+      "name": "邦德 菲尼克斯",
+      "buy": 60000,
+      "icon_sprite": 2752,
+      "preview_frame": 9,
+      "speed": 2.0,
+      "desc": "漫游枪手 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt1_6",
+      "family": "crt_1",
+      "slot": 6,
+      "flag": "av_crt1_6",
+      "source_var": "렌저4차",
+      "name": "闇鸦 (2觉时装)",
+      "buy": 0,
+      "icon_sprite": 2777,
+      "preview_frame": 1,
+      "speed": 3.0,
+      "desc": "漫游枪手 移速+3 攻击+5"
+    },
+    {
+      "id": "av_crt2_2",
+      "family": "crt_2",
+      "slot": 2,
+      "flag": "av_crt2_2",
+      "source_var": "다크",
+      "name": "暗黑骑士",
+      "buy": 60000,
+      "icon_sprite": 2746,
+      "preview_frame": 4,
+      "speed": 2.0,
+      "desc": "狂战士 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt2_3",
+      "family": "crt_2",
+      "slot": 3,
+      "flag": "av_crt2_3",
+      "source_var": "곰",
+      "name": "熊套装",
+      "buy": 60000,
+      "icon_sprite": 2767,
+      "preview_frame": 10,
+      "speed": 2.0,
+      "desc": "狂战士 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt2_4",
+      "family": "crt_2",
+      "slot": 4,
+      "flag": "av_crt2_4",
+      "source_var": "고승",
+      "name": "高胜德",
+      "buy": 60000,
+      "icon_sprite": 2755,
+      "preview_frame": 11,
+      "speed": 2.0,
+      "desc": "狂战士 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt2_6",
+      "family": "crt_2",
+      "slot": 6,
+      "flag": "av_crt2_6",
+      "source_var": "버석4차",
+      "name": "狂暴者 (2觉时装)",
+      "buy": 0,
+      "icon_sprite": 2779,
+      "preview_frame": 1,
+      "speed": 3.0,
+      "desc": "狂战士 移速+3 攻击+5"
+    },
+    {
+      "id": "av_crt3_2",
+      "family": "crt_3",
+      "slot": 2,
+      "flag": "av_crt3_2",
+      "source_var": "임페",
+      "name": "黑暗帝皇",
+      "buy": 60000,
+      "icon_sprite": 2737,
+      "preview_frame": 5,
+      "speed": 2.0,
+      "desc": "剑魂/鬼泣/枪炮 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt3_3",
+      "family": "crt_3",
+      "slot": 3,
+      "flag": "av_crt3_3",
+      "source_var": "아간",
+      "name": "阿甘吉",
+      "buy": 60000,
+      "icon_sprite": 2758,
+      "preview_frame": 12,
+      "speed": 2.0,
+      "desc": "剑魂/鬼泣/枪炮 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt3_4",
+      "family": "crt_3",
+      "slot": 4,
+      "flag": "av_crt3_4",
+      "source_var": "비둘",
+      "name": "斑鸠",
+      "buy": 60000,
+      "icon_sprite": 2770,
+      "preview_frame": 13,
+      "speed": 2.0,
+      "desc": "剑魂/鬼泣/枪炮 移速+2 攻击+5"
+    },
+    {
+      "id": "av_crt3_6",
+      "family": "crt_3",
+      "slot": 6,
+      "flag": "av_crt3_6",
+      "source_var": "웨펀4차",
+      "name": "剑圣 (2觉时装)",
+      "buy": 0,
+      "icon_sprite": 2781,
+      "preview_frame": 1,
+      "speed": 3.0,
+      "desc": "剑魂/鬼泣/枪炮 移速+3 攻击+5"
+    },
+    {
+      "id": "av_jarhead",
+      "family": "all",
+      "slot": 3,
+      "slot_by_family": {
+        "crt_0": 3,
+        "crt_1": 5,
+        "crt_2": 5,
+        "crt_3": 5
+      },
+      "flag": "av_jarhead",
+      "source_var": "항모",
+      "name": "罐子头",
+      "buy": 0,
+      "pot_only": true,
+      "icon_sprite": 2771,
+      "preview_frame": 1,
+      "speed": 3.0,
+      "desc": "全职业通用 移速+3 攻击+5"
+    }
+  ],
+  "skills": [
+    {
+      "id": "flying_c4",
+      "flag": "sk_flying_c4",
+      "source_var": "플라잉씨포",
+      "name": "C4远程炸弹 (弹药 EX)",
+      "gold": 25000,
+      "pama": 5,
+      "requires_master": "",
+      "family": "crt_0"
+    },
+    {
+      "id": "ultimate_multi_hs",
+      "flag": "sk_ultimate_multi_hs",
+      "source_var": "얼티밋멀티헤드샷",
+      "name": "极限多重爆头 (漫游 EX)",
+      "gold": 25000,
+      "pama": 5,
+      "requires_master": "",
+      "family": "crt_1"
+    },
+    {
+      "id": "extreme_draw",
+      "flag": "sk_extreme_draw",
+      "source_var": "극초발도",
+      "name": "破空拔刀斩 (剑魂 EX)",
+      "gold": 25000,
+      "pama": 5,
+      "requires_master": "",
+      "family": "crt_3"
+    },
+    {
+      "id": "burst_fury",
+      "flag": "sk_burst_fury",
+      "source_var": "버스트퓨리",
+      "name": "血气爆发 (狂战 EX)",
+      "gold": 25000,
+      "pama": 5,
+      "requires_master": "",
+      "family": "crt_2"
+    },
+    {
+      "id": "awaken2_crt0",
+      "flag": "sk_awaken2_crt0",
+      "source_var": "스핏2각기",
+      "name": "超新星核爆 (弹药 2觉)",
+      "gold": 50000,
+      "pama": 12,
+      "requires_master": "master_crt0",
+      "family": "crt_0"
+    },
+    {
+      "id": "awaken2_crt1",
+      "flag": "sk_awaken2_crt1",
+      "source_var": "레인저2각기",
+      "name": "第七翼动 (漫游 2觉)",
+      "gold": 50000,
+      "pama": 12,
+      "requires_master": "master_crt1",
+      "family": "crt_1"
+    },
+    {
+      "id": "awaken2_crt2",
+      "flag": "sk_awaken2_crt2",
+      "source_var": "버서커2각기",
+      "name": "血魔弑天 (狂战 2觉)",
+      "gold": 50000,
+      "pama": 12,
+      "requires_master": "master_crt2",
+      "family": "crt_2"
+    },
+    {
+      "id": "awaken2_crt3",
+      "flag": "sk_awaken2_crt3",
+      "source_var": "웨펀2각기",
+      "name": "极神剑术万剑归宗 (剑魂 2觉)",
+      "gold": 50000,
+      "pama": 12,
+      "requires_master": "master_crt3",
+      "family": "crt_3"
+    }
+  ],
+  "crafts": [
+    {
+      "id": "craft_death_auto",
+      "name": "死亡自动手枪 设计图",
+      "result_flag": "w_crt0_4",
+      "materials": [
+        "w_crt0_3",
+        "w_crt1_6",
+        "w_crt2_2",
+        "w_crt3_1"
+      ],
+      "gold": 65000,
+      "pama": 10,
+      "success_rate": 0.9,
+      "fail_cubes": 50,
+      "source_frame": 2
+    },
+    {
+      "id": "craft_sunset",
+      "name": "夕阳骑士 设计图",
+      "result_flag": "w_crt1_4",
+      "materials": [
+        "w_crt1_3",
+        "w_crt3_2",
+        "w_crt0_1",
+        "w_crt2_1"
+      ],
+      "gold": 65000,
+      "pama": 10,
+      "success_rate": 0.9,
+      "fail_cubes": 50,
+      "source_frame": 5
+    },
+    {
+      "id": "craft_muyeong",
+      "name": "无影剑 艾雷诺 设计图",
+      "result_flag": "w_crt2_4",
+      "materials": [
+        "w_crt2_3",
+        "w_crt0_6",
+        "w_crt1_2",
+        "w_crt3_1"
+      ],
+      "gold": 65000,
+      "pama": 10,
+      "success_rate": 0.9,
+      "fail_cubes": 50,
+      "source_frame": 8
+    },
+    {
+      "id": "craft_flame_sword",
+      "name": "光炎剑 烈日裁决 设计图",
+      "result_flag": "w_crt3_4",
+      "materials": [
+        "w_crt3_5",
+        "w_crt2_6",
+        "w_crt0_2",
+        "w_crt1_1"
+      ],
+      "gold": 65000,
+      "pama": 10,
+      "success_rate": 0.9,
+      "fail_cubes": 50,
+      "source_frame": 11
+    }
+  ],
+  "quests": [
+    {
+      "id": "awaken_crt0",
+      "tab": "awaken",
+      "page": 1,
+      "title": "指挥官",
+      "cond_keys": [
+        "awaken_1_1",
+        "awaken_1_2"
+      ],
+      "cond_text": "弹药专家 KING难度通关 / 通过死亡之塔第10层",
+      "reward_text": "奖励 : 弹药专家 2觉",
+      "reward_flag": "master_crt0"
+    },
+    {
+      "id": "awaken_crt1",
+      "tab": "awaken",
+      "page": 1,
+      "title": "掠天之翼",
+      "cond_keys": [
+        "awaken_2_1",
+        "awaken_2_2"
+      ],
+      "cond_text": "漫游枪手 KING难度通关 / 通过死亡之塔第10层",
+      "reward_text": "奖励 : 漫游枪手 2觉",
+      "reward_flag": "master_crt1"
+    },
+    {
+      "id": "awaken_crt2",
+      "tab": "awaken",
+      "page": 2,
+      "title": "帝血弑天",
+      "cond_keys": [
+        "awaken_3_1",
+        "awaken_3_2"
+      ],
+      "cond_text": "狂战士 KING难度通关 / 通过死亡之塔第10层",
+      "reward_text": "奖励 : 狂战士 2觉",
+      "reward_flag": "master_crt2"
+    },
+    {
+      "id": "awaken_crt3",
+      "tab": "awaken",
+      "page": 2,
+      "title": "剑神",
+      "cond_keys": [
+        "awaken_4_1",
+        "awaken_4_2"
+      ],
+      "cond_text": "剑魂 KING难度通关 / 通过死亡之塔第10层",
+      "reward_text": "奖励 : 剑魂 2觉",
+      "reward_flag": "master_crt3"
+    },
+    {
+      "id": "daily_1",
+      "tab": "normal",
+      "page": 1,
+      "title": "破坏者",
+      "cond_keys": [
+        "daily_1"
+      ],
+      "cond_text": "收集 200个泰拉石",
+      "reward_text": "奖励 : 疯狂项链",
+      "reward_flag": "n_7",
+      "cost_pama": 200,
+      "return_slot": [
+        "necklaces",
+        7
+      ]
+    },
+    {
+      "id": "daily_2",
+      "tab": "normal",
+      "page": 1,
+      "title": "挑战者",
+      "cond_keys": [
+        "daily_2"
+      ],
+      "cond_text": "通关死亡之塔 30次",
+      "reward_text": "奖励 : 霸王项链",
+      "reward_flag": "n_8",
+      "return_slot": [
+        "necklaces",
+        8
+      ]
+    },
+    {
+      "id": "daily_3",
+      "tab": "normal",
+      "page": 2,
+      "title": "塔之死神",
+      "cond_keys": [
+        "daily_3"
+      ],
+      "cond_text": "不穿戴装备, 时装 通关死亡之塔",
+      "reward_text": "奖励 : 死神的气息",
+      "reward_flag": "r_7",
+      "return_slot": [
+        "rings",
+        7
+      ]
+    },
+    {
+      "id": "daily_4",
+      "tab": "normal",
+      "page": 2,
+      "title": "雷巴的冒险大师 (重复)",
+      "cond_keys": [
+        "daily_4"
+      ],
+      "cond_text": "不穿戴装备, 时装 通关 Slayer 难度",
+      "reward_text": "奖励 : 全职业2觉时装",
+      "repeatable": true
+    }
+  ],
+  "cheat_codes": [
+    "可可和雷巴",
+    "showmethemoney",
+    "greedisgood",
+    "blacksheepwall",
+    "thereisnospoon",
+    "morethanbeast",
+    "weaponmaster",
+    "secretweapon",
+    "wing",
+    "showurl",
+    "showfps",
+    "levitation"
+  ]
+}

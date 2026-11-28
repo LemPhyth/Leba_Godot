@@ -1,0 +1,563 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_2v5n1"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_lobby_bg.png" id="2_b1id5"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_quests_f2.png" id="3_e66ix"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_up.png" id="4_ye0p0"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_down.png" id="5_2vd6o"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_over.png" id="6_hgdud"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_quest_status_1.png" id="7_xpp67"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_quest_claim_up.png" id="8_5m7bh"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_quest_claim_down.png" id="9_56ct7"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_quest_claim_over.png" id="10_2g7ss"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8qrk"]
+texture = ExtResource("4_ye0p0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lfb6y"]
+texture = ExtResource("5_2vd6o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgooc"]
+texture = ExtResource("6_hgdud")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_weju1"]
+texture = ExtResource("4_ye0p0")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3kqdy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_646xk"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ueuq"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkenk"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48i8j"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nk5ng"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2re1"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xba77"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_812pi"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atyao"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_223pc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_102et"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isva3"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0b73"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x30lm"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2iqae"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ejgk"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t37t2"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqa3"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fl0u7"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vj2pn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfnbi"]
+texture = ExtResource("8_5m7bh")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vga2"]
+texture = ExtResource("9_56ct7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gvu7t"]
+texture = ExtResource("10_2g7ss")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6o2ih"]
+texture = ExtResource("8_5m7bh")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v5ccm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ccpnc"]
+texture = ExtResource("8_5m7bh")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_swwf3"]
+texture = ExtResource("9_56ct7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ujnic"]
+texture = ExtResource("10_2g7ss")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xqpa6"]
+texture = ExtResource("8_5m7bh")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h6wcj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2r553"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_457yl"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vvlw"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aq48j"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qukfo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_78uwn"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfosd"]
+bg_color = Color(1, 0.82, 0.2, 0.38)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n73cs"]
+bg_color = Color(1, 0.92, 0.35, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.35, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbfhi"]
+bg_color = Color(0.15, 0.15, 0.15, 0.45)
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y202a"]
+
+[node name="Quests" type="Control" unique_id=144012201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_2v5n1")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=1078986548]
+layout_mode = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
+texture = ExtResource("2_b1id5")
+expand_mode = 1
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1785280717]
+layout_mode = 0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 0.15)
+
+[node name="PanelArt" type="TextureRect" parent="." unique_id=360211431]
+layout_mode = 0
+offset_left = 121.65
+offset_top = 20.9
+offset_right = 430.65
+offset_bottom = 377.9
+mouse_filter = 2
+texture = ExtResource("3_e66ix")
+expand_mode = 1
+
+[node name="Close" type="Button" parent="." unique_id=823830139]
+layout_mode = 0
+offset_left = 409.5
+offset_top = 22.0
+offset_right = 430.5
+offset_bottom = 43.0
+tooltip_text = "关闭任务"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_y8qrk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lfb6y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tgooc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_weju1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3kqdy")
+
+[node name="TabAwaken" type="Button" parent="." unique_id=258474044]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 62.0
+offset_right = 274.0
+offset_bottom = 88.0
+tooltip_text = "觉醒任务"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_646xk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2ueuq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xkenk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_48i8j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nk5ng")
+
+[node name="TabNormal" type="Button" parent="." unique_id=667399929]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 62.0
+offset_right = 403.0
+offset_bottom = 88.0
+tooltip_text = "普通任务"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2re1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xba77")
+theme_override_styles/hover = SubResource("StyleBoxFlat_812pi")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_atyao")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_223pc")
+
+[node name="PagePrev" type="Button" parent="." unique_id=143788484]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 350.0
+offset_right = 270.0
+offset_bottom = 374.0
+tooltip_text = "上一页"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_102et")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_isva3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y0b73")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_x30lm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2iqae")
+
+[node name="PageNext" type="Button" parent="." unique_id=1041980942]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 350.0
+offset_right = 322.0
+offset_bottom = 374.0
+tooltip_text = "下一页"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_7ejgk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t37t2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xuqa3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_fl0u7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vj2pn")
+
+[node name="Status_Top1" type="TextureRect" parent="." unique_id=654519151]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 140.0
+offset_right = 403.0
+offset_bottom = 153.0
+mouse_filter = 2
+texture = ExtResource("7_xpp67")
+
+[node name="Status_Top2" type="TextureRect" parent="." unique_id=176999088]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 160.0
+offset_right = 403.0
+offset_bottom = 173.0
+mouse_filter = 2
+texture = ExtResource("7_xpp67")
+
+[node name="Status_Bot1" type="TextureRect" parent="." unique_id=975028932]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 264.0
+offset_right = 402.0
+offset_bottom = 277.0
+mouse_filter = 2
+texture = ExtResource("7_xpp67")
+
+[node name="Status_Bot2" type="TextureRect" parent="." unique_id=31583637]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 284.0
+offset_right = 402.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = ExtResource("7_xpp67")
+
+[node name="PamaCountLabel" type="Label" parent="." unique_id=1097186938]
+visible = false
+layout_mode = 0
+offset_left = 280.0
+offset_top = 134.0
+offset_right = 326.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(0.15, 0.15, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TowerCountLabel" type="Label" parent="." unique_id=176571045]
+visible = false
+layout_mode = 0
+offset_left = 284.0
+offset_top = 256.0
+offset_right = 330.0
+offset_bottom = 279.0
+theme_override_colors/font_color = Color(0.15, 0.15, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ClaimTop" type="Button" parent="." unique_id=1598459806]
+layout_mode = 0
+offset_left = 335.75
+offset_top = 183.05
+offset_right = 406.75
+offset_bottom = 211.05
+tooltip_text = "领取上方任务奖励"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_nfnbi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6vga2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gvu7t")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6o2ih")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v5ccm")
+
+[node name="ClaimBot" type="Button" parent="." unique_id=1398941270]
+layout_mode = 0
+offset_left = 334.75
+offset_top = 306.05
+offset_right = 405.75
+offset_bottom = 334.05
+tooltip_text = "领取下方任务奖励"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ccpnc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_swwf3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ujnic")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xqpa6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h6wcj")
+
+[node name="ReturnTop" type="Button" parent="." unique_id=1199841709]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 178.0
+offset_right = 198.0
+offset_bottom = 212.0
+tooltip_text = "将已装备的该任务饰品放回仓库"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_2r553")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_457yl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4vvlw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_aq48j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qukfo")
+
+[node name="ReturnBot" type="Button" parent="." unique_id=419835417]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 302.0
+offset_right = 198.0
+offset_bottom = 336.0
+tooltip_text = "将已装备的该任务饰品放回仓库"
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_78uwn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tfosd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n73cs")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cbfhi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y202a")
+
+[node name="FeedbackLabel" type="Label" parent="." unique_id=1866809090]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 378.0
+offset_right = 428.0
+offset_bottom = 401.0
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -260,10 +260,13 @@ func _hud_matches(character: int, battle: Node2D) -> void:
 	_check("HUD HP MP read actual encounter "+str(character),is_equal_approx(float(hud.state.hp),battle.player.hp) and is_equal_approx(float(hud.state.mp),battle.player.mp) and str(hud.state.character_id)=="crt_"+str(character),hud.state.get("character_id"))
 
 func _locked_characters(context: String) -> void:
-	# ACT06 registers CRT4; CRT5 remains outside the restored default set.
-	for index in [5]:
+	# ACT08 restores original Flash Story Lobby unlock gates (crt_0..3 open, crt_4..5 locked until unlocked);
+	# Training quick-entry keeps all 6 original characters unlocked.
+	var is_training: bool = str(app.screen) == "training_characters"
+	for index in range(6):
 		var button:=_button("Character_crt_"+str(index))
-		_check(context+" character "+str(index)+" remains disabled",is_instance_valid(button) and button.disabled)
+		var expect_enabled: bool = true if (is_training or index < 4) else bool(app.progression.is_character_unlocked_for_story(app.session.profile,"crt_"+str(index)))
+		_check(context+" original character "+str(index)+" gate matches",is_instance_valid(button) and button.disabled==(not expect_enabled))
 
 func _return_title() -> bool:
 	if not await _click(_button("Pause")):return false

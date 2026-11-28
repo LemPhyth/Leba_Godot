@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_yfp7x"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_jyo4k"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_caller.tres" id="3_u76ex"]
+
+[node name="SatelliteCaller" type="Node2D" unique_id=1908943070]
+script = ExtResource("1_yfp7x")
+effect_kind = "satellite_caller"
+source_id = 1074
+duration_frames = 21
+flip_with_facing = false
+animation_key = "crt5_y_caller"
+audio_cues = Array[Dictionary]([{
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_1074_sound_1"
+}, {
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_1074_sound_2"
+}, {
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_1074_sound_3"
+}, {
+"frame": 1,
+"offset": 0.0,
+"sound": "crt5_source_1074_sound_4"
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=849901545]
+script = ExtResource("2_jyo4k")
+source_animation = ExtResource("3_u76ex")

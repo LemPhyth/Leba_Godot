@@ -1,0 +1,273 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_skill_s.tres" id="1_o13qv"]
+[ext_resource type="AudioStream" path="res://assets/audio/4649.mp3" id="2_n2f5v"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_h7i4y"]
+[ext_resource type="AudioStream" path="res://assets/audio/345.mp3" id="4_l6488"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="5_0defl"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="6_ktbqa"]
+
+[sub_resource type="Resource" id="Resource_gpk08"]
+script = ExtResource("3_h7i4y")
+frame = 6
+sound = "crt5_source_6603_sound_1"
+audio_stream = ExtResource("2_n2f5v")
+parameters = {
+"envelope": [{
+"left": 21101.0,
+"right": 19611.0,
+"sample": 0.0
+}, {
+"left": 21101.0,
+"right": 16632.0,
+"sample": 0.0
+}, {
+"left": 21845.0,
+"right": 16880.0,
+"sample": 0.0
+}, {
+"left": 20356.0,
+"right": 17129.0,
+"sample": 0.0
+}, {
+"left": 18122.0,
+"right": 19363.0,
+"sample": 0.0
+}, {
+"left": 27555.0,
+"right": 19363.0,
+"sample": 0.0
+}, {
+"left": 22838.0,
+"right": 19363.0,
+"sample": 0.0
+}],
+"in_point_samples_44100": 0.0,
+"sound_id": 4649.0,
+"source_id": 6603,
+"source_sound_info": {
+"envelopes": [{
+"leftLevel": "21101",
+"pos44": "0",
+"rightLevel": "19611",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "21101",
+"pos44": "0",
+"rightLevel": "16632",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "21845",
+"pos44": "0",
+"rightLevel": "16880",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "20356",
+"pos44": "0",
+"rightLevel": "17129",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "18122",
+"pos44": "0",
+"rightLevel": "19363",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "27555",
+"pos44": "0",
+"rightLevel": "19363",
+"type": "SOUNDENVELOPE"
+}, {
+"leftLevel": "22838",
+"pos44": "0",
+"rightLevel": "19363",
+"type": "SOUNDENVELOPE"
+}],
+"hasEnvelope": "true",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6603.0
+}
+
+[sub_resource type="Resource" id="Resource_lw65v"]
+script = ExtResource("3_h7i4y")
+frame = 11
+sound = "crt5_source_6590_sound_1"
+audio_stream = ExtResource("4_l6488")
+audio_offset = 0.30158730158730157
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 13300.0,
+"sound_id": 345.0,
+"source_id": 6590,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "true",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"inPoint": "13300",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6590.0
+}
+
+[sub_resource type="Resource" id="Resource_1ndek"]
+script = ExtResource("6_ktbqa")
+from_frame = 3
+until_frame = 3
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(-3.0265598, -45.52272, 90.87439, 76.37809)])
+once_per_action = false
+parameters = {
+"source_birth_frame": 3,
+"source_depth": 80,
+"source_frame": 3,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -5.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_ijnhg"]
+script = ExtResource("6_ktbqa")
+from_frame = 4
+until_frame = 4
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(-3.0265598, -45.52272, 90.87439, 76.37809)])
+once_per_action = false
+parameters = {
+"source_birth_frame": 3,
+"source_depth": 80,
+"source_frame": 4,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -5.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_0wrxa"]
+script = ExtResource("6_ktbqa")
+from_frame = 5
+until_frame = 5
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(-3.0265598, -45.52272, 90.87439, 76.37809)])
+once_per_action = false
+parameters = {
+"source_birth_frame": 3,
+"source_depth": 80,
+"source_frame": 5,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -5.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_lw36q"]
+script = ExtResource("6_ktbqa")
+from_frame = 9
+until_frame = 9
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(60.882816, -85.74778, 195.91263, 158.28246)])
+damage = 40.0
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 9,
+"source_depth": 41,
+"source_frame": 9,
+"source_helper": 300,
+"source_rule": {
+"damage": 40.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 2.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_rn552"]
+script = ExtResource("6_ktbqa")
+from_frame = 10
+until_frame = 10
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(60.882816, -85.74778, 195.91263, 158.28246)])
+damage = 40.0
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 9,
+"source_depth": 41,
+"source_frame": 10,
+"source_helper": 300,
+"source_rule": {
+"damage": 40.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 2.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_pcotm"]
+script = ExtResource("6_ktbqa")
+from_frame = 11
+until_frame = 11
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(60.882816, -85.74778, 195.91263, 158.28246)])
+damage = 40.0
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 9,
+"source_depth": 41,
+"source_frame": 11,
+"source_helper": 300,
+"source_rule": {
+"damage": 40.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 2.0
+}
+}
+
+[resource]
+script = ExtResource("5_0defl")
+identifier = "skill_s"
+title = "skill_s"
+animation = ExtResource("1_o13qv")
+animation_key = "crt5_skill_s"
+source_parent = 187
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+input_id = "skill_s"
+allowed_states = PackedStringArray("idle", "move", "basic", "basic2")
+cost = 3.0
+required_mp = 3.0
+cooldown_ticks = 85
+cooldown_key = "skill_s"
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_gpk08"), SubResource("Resource_lw65v")])
+windows = Array[Resource]([SubResource("Resource_1ndek"), SubResource("Resource_ijnhg"), SubResource("Resource_0wrxa"), SubResource("Resource_lw36q"), SubResource("Resource_rn552"), SubResource("Resource_pcotm")])
+source = "Original 6732 parent 187 / sprite 6603; res://data/act07_crt5_rules.json.actions.skill_s"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, 21.45, 2.6],
+"required_cubes": 0.0,
+"slot_source_id": 4356.0,
+"source_displacement": [],
+"source_id": 6603.0
+}

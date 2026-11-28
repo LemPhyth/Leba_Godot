@@ -261,17 +261,14 @@ func _test_menu() -> void:
 	_check("source-backed second character is selectable",not second_character.disabled)
 	var third_character: Button = app.ui.get_button("Character_crt_2")
 	_check("source-backed third character is selectable",not third_character.disabled)
-	var all_disabled := true
 	var fourth_character: Button = app.ui.get_button("Character_crt_3")
 	_check("source-backed fourth character is selectable",not fourth_character.disabled)
 	var fifth_character: Button = app.ui.get_button("Character_crt_4")
-	_check("source-backed fifth character is selectable",not fifth_character.disabled)
-	for index in [5]:
-		var button: Button = app.ui.get_button("Character_crt_%d" % index)
-		all_disabled = all_disabled and button.disabled and not button.tooltip_text.is_empty()
-	_check("remaining unimplemented character entrance is explained",all_disabled)
-	app._on_intent("select_character","crt_5")
-	_check("disabled character cannot change authoritative selection",app.session.profile.selection.character_id == "crt_0")
+	_check("original Story Lobby locks fifth character crt_4 until unlocked",fifth_character.disabled)
+	var sixth_character: Button = app.ui.get_button("Character_crt_5")
+	_check("original Story Lobby locks sixth character crt_5 until unlocked",sixth_character.disabled)
+	app._on_intent("select_character","crt_99")
+	_check("unknown character cannot change authoritative selection",app.session.profile.selection.character_id == "crt_0")
 	_click("Character_crt_0")
 	_check("character selection opens original difficulty step",app.screen == "difficulty")
 	for id: String in ["expert","master","king"]:

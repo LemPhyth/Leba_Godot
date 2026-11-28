@@ -1,0 +1,66 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_qmbp7"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_skill_r.png" id="2_5o4mp"]
+
+[resource]
+script = ExtResource("1_qmbp7")
+identifier = "crt5_skill_r"
+texture = ExtResource("2_5o4mp")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-87.3, -93.85, 174.0, 175.0],
+"pivot": [87.3, 93.85],
+"region": [2.0, 2.0, 174.0, 175.0],
+"source_crop": [77.0, 40.0, 251.0, 215.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-87.3, -93.85, 174.0, 175.0],
+"pivot": [87.3, 93.85],
+"region": [180.0, 2.0, 174.0, 175.0],
+"source_crop": [77.0, 40.0, 251.0, 215.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-120.3, -93.85, 182.0, 187.0],
+"pivot": [120.3, 93.85],
+"region": [358.0, 2.0, 182.0, 187.0],
+"source_crop": [44.0, 40.0, 226.0, 227.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-120.3, -93.85, 182.0, 187.0],
+"pivot": [120.3, 93.85],
+"region": [544.0, 2.0, 182.0, 187.0],
+"source_crop": [44.0, 40.0, 226.0, 227.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-86.3, -87.85, 174.0, 169.0],
+"pivot": [86.3, 87.85],
+"region": [730.0, 2.0, 174.0, 169.0],
+"source_crop": [78.0, 46.0, 252.0, 215.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-86.3, -87.85, 174.0, 169.0],
+"pivot": [86.3, 87.85],
+"region": [908.0, 2.0, 174.0, 169.0],
+"source_crop": [78.0, 46.0, 252.0, 215.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-86.3, -87.85, 174.0, 169.0],
+"pivot": [86.3, 87.85],
+"region": [1086.0, 2.0, 174.0, 169.0],
+"source_crop": [78.0, 46.0, 252.0, 215.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-86.3, -87.85, 174.0, 169.0],
+"pivot": [86.3, 87.85],
+"region": [1264.0, 2.0, 174.0, 169.0],
+"source_crop": [78.0, 46.0, 252.0, 215.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-86.3, -87.85, 174.0, 169.0],
+"pivot": [86.3, 87.85],
+"region": [1442.0, 2.0, 174.0, 169.0],
+"source_crop": [78.0, 46.0, 252.0, 215.0],
+"source_frame": 9.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_skill_r；派生图集；来源与pivot见catalog。"

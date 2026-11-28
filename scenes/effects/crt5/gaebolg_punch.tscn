@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_ophya"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_kn48a"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_gaebolg_punch.tres" id="3_7xxb0"]
+
+[node name="GaebolgPunch" type="Node2D" unique_id=892920883]
+script = ExtResource("1_ophya")
+effect_kind = "gaebolg_punch"
+source_id = 4517
+start_frame = 2
+duration_frames = 80
+flip_with_facing = false
+animation_key = "crt5_gaebolg_punch"
+audio_cues = Array[Dictionary]([{
+"frame": 2,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_1"
+}, {
+"frame": 5,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_2"
+}, {
+"frame": 7,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_3"
+}, {
+"frame": 27,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_4"
+}, {
+"frame": 55,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_5"
+}, {
+"frame": 77,
+"offset": 0.0,
+"sound": "crt5_source_4517_sound_6"
+}])
+hit_windows = Array[Dictionary]([{
+"damage": 20.0,
+"from": 27,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(111.86349, 76.2, 486.9647, 222.05)]),
+"until": 27
+}, {
+"damage": 20.0,
+"from": 28,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(111.86349, 76.2, 486.9647, 222.05)]),
+"until": 28
+}, {
+"damage": 20.0,
+"from": 29,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(209.31349, 75.45, 486.9647, 222.05)]),
+"until": 29
+}, {
+"damage": 20.0,
+"from": 30,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(209.31349, 75.45, 486.9647, 222.05)]),
+"until": 30
+}, {
+"damage": 20.0,
+"from": 31,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(306.2635, 70.2, 486.9647, 222.05)]),
+"until": 31
+}, {
+"damage": 20.0,
+"from": 32,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(306.2635, 70.2, 486.9647, 222.05)]),
+"until": 32
+}, {
+"damage": 20.0,
+"from": 33,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 33
+}, {
+"damage": 20.0,
+"from": 34,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 34
+}, {
+"damage": 20.0,
+"from": 35,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 35
+}, {
+"damage": 20.0,
+"from": 36,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 36
+}, {
+"damage": 20.0,
+"from": 37,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 37
+}, {
+"damage": 20.0,
+"from": 38,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 38
+}, {
+"damage": 20.0,
+"from": 39,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 39
+}, {
+"damage": 20.0,
+"from": 40,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 40
+}, {
+"damage": 20.0,
+"from": 41,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 41
+}, {
+"damage": 20.0,
+"from": 42,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 42
+}, {
+"damage": 20.0,
+"from": 43,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 43
+}, {
+"damage": 20.0,
+"from": 44,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 44
+}, {
+"damage": 20.0,
+"from": 45,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 45
+}, {
+"damage": 20.0,
+"from": 46,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 46
+}, {
+"damage": 20.0,
+"from": 47,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 47
+}, {
+"damage": 20.0,
+"from": 48,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 48
+}, {
+"damage": 20.0,
+"from": 49,
+"gravity": -5.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(398.6135, 72.2, 486.9647, 222.05)]),
+"until": 49
+}])
+push_frames = PackedInt32Array(33, 49)
+push_speed = 10.0
+actor_return_frame = 49
+
+[node name="Visual" type="Node2D" parent="." unique_id=1270272600]
+script = ExtResource("2_kn48a")
+source_animation = ExtResource("3_7xxb0")

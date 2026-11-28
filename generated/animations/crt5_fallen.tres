@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_i1tjo"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_fallen.png" id="2_frnso"]
+
+[resource]
+script = ExtResource("1_i1tjo")
+identifier = "crt5_fallen"
+texture = ExtResource("2_frnso")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-98.9, -18.5, 184.0, 181.0],
+"pivot": [98.9, 18.5],
+"region": [2.0, 2.0, 184.0, 181.0],
+"source_crop": [50.0, 38.0, 234.0, 219.0],
+"source_frame": 1.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_fallen；派生图集；来源与pivot见catalog。"

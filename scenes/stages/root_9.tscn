@@ -19,6 +19,7 @@ rules = ExtResource("2_h0xsl")
 metadata/act04_crt2_hud = true
 metadata/act05_crt3_hud = true
 metadata/act06_crt4_hud = true
+metadata/act07_crt5_hud = true
 
 [node name="Map" type="Sprite2D" parent="." unique_id=283706096]
 z_index = 3
@@ -131,6 +132,12 @@ z_index = 412
 z_index = 414
 
 [node name="MPLayout" parent="HUD/Characters/CRT4" parent_id_path=PackedInt32Array(50973086, 873569203) index="7" unique_id=732376077]
+z_index = 412
+
+[node name="HPLayout" parent="HUD/Characters/CRT5" parent_id_path=PackedInt32Array(50973086, 1226271989) index="6" unique_id=1656093182]
+z_index = 414
+
+[node name="MPLayout" parent="HUD/Characters/CRT5" parent_id_path=PackedInt32Array(50973086, 1226271989) index="7" unique_id=864537421]
 z_index = 412
 
 [editable path="EnemySpawns/Enemy0/Actor"]

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/extruder_orb_effect.gd" id="1_25yoe"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_6s6wq"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_extruder_orb.tres" id="3_h87bs"]
+
+[node name="ExtruderOrb" type="Node2D" unique_id=1533758485]
+script = ExtResource("1_25yoe")
+grab_rects = Array[Rect2]([Rect2(-19.948292, -52.25544, 46.887848, 44.52396)])
+tier_hit_rects = {
+"tier1": Array[Rect2]([Rect2(-84.0875, -134.79814, 199.43771, 187.20238)]),
+"tier2": Array[Rect2]([Rect2(-113.42812, -149.0431, 252.38347, 223.52165)]),
+"tier3": Array[Rect2]([Rect2(-113.42812, -149.0431, 252.38347, 223.52165)])
+}
+effect_kind = "extruder_orb"
+source_id = 430
+duration_frames = 156
+scale_multiplier = Vector2(2, 2)
+animation_key = "crt5_extruder_orb"
+audio_cues = Array[Dictionary]([{
+"frame": 2,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_1"
+}, {
+"frame": 56,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_2"
+}, {
+"frame": 56,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_3"
+}, {
+"frame": 98,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_4"
+}, {
+"frame": 98,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_5"
+}, {
+"frame": 140,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_6"
+}, {
+"frame": 140,
+"offset": 0.0,
+"sound": "crt5_source_430_sound_7"
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1212787822]
+script = ExtResource("2_6s6wq")
+source_animation = ExtResource("3_h87bs")

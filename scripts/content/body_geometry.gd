@@ -34,6 +34,10 @@ static func crt4_rect(geometry: Dictionary, parent: int, clock: int, kind: Strin
 	var r:Array=rows[0];var m:Array=placement.matrix
 	return Transform2D(Vector2(m[0],m[1]),Vector2(m[2],m[3]),Vector2(m[4],m[5]))*Rect2(r[0],r[1],r[2],r[3])
 
+static func by_key(geometry: Dictionary, key: String, parent: int, clock: int, kind: String) -> Rect2:
+	if not geometry.has(key):return Rect2()
+	return timeline_rect(geometry[key],parent,clock,kind)
+
 static func timeline_rect(bodies: Dictionary, parent: int, clock: int, kind: String) -> Rect2:
 	var placement: Variant = bodies.parents.get(str(parent),{}).get(kind)
 	if placement == null:return Rect2()

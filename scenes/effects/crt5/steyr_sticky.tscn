@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/steyr_sticky_effect.gd" id="1_sld2d"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_fdch3"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_steyr_sticky.tres" id="3_muyrp"]
+
+[node name="SteyrSticky" type="Node2D" unique_id=657511808]
+script = ExtResource("1_sld2d")
+blast_rects = Array[Rect2]([Rect2(-102.4, -104.4, 198.3, 217.65)])
+burst_frames = PackedInt32Array(83, 87, 91)
+effect_kind = "steyr_sticky"
+source_id = 4021
+start_frame = 66
+duration_frames = 31
+flip_with_facing = false
+audio_cues = Array[Dictionary]([{
+"frame": 66,
+"offset": 0.0,
+"sound": "crt5_source_4021_sound_1"
+}, {
+"frame": 66,
+"offset": 0.0,
+"sound": "crt5_source_4021_sound_2"
+}, {
+"frame": 79,
+"offset": 0.0,
+"sound": "crt5_source_4021_sound_3"
+}, {
+"frame": 87,
+"offset": 0.0,
+"sound": "crt5_source_4021_sound_4"
+}, {
+"frame": 91,
+"offset": 0.0,
+"sound": "crt5_source_4021_sound_5"
+}])
+push_frames = PackedInt32Array()
+
+[node name="Burst1" type="Node2D" parent="." unique_id=1755887119]
+visible = false
+position = Vector2(35.7, 39.4)
+script = ExtResource("2_fdch3")
+source_animation = ExtResource("3_muyrp")
+
+[node name="Burst2" type="Node2D" parent="." unique_id=435286569]
+visible = false
+position = Vector2(-4.25, -41.55)
+script = ExtResource("2_fdch3")
+source_animation = ExtResource("3_muyrp")
+
+[node name="Burst3" type="Node2D" parent="." unique_id=125758244]
+visible = false
+position = Vector2(-44.25, 23.4)
+script = ExtResource("2_fdch3")
+source_animation = ExtResource("3_muyrp")

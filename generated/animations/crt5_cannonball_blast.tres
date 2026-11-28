@@ -1,0 +1,72 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_vaaop"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_cannonball_blast.png" id="2_iact0"]
+
+[resource]
+script = ExtResource("1_vaaop")
+identifier = "crt5_cannonball_blast"
+texture = ExtResource("2_iact0")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-75.15, -69.9, 152.0, 140.0],
+"pivot": [75.15, 69.9],
+"region": [2.0, 2.0, 152.0, 140.0],
+"source_crop": [85.0, 95.0, 237.0, 235.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-80.15, -79.9, 161.0, 158.0],
+"pivot": [80.15, 79.9],
+"region": [158.0, 2.0, 161.0, 158.0],
+"source_crop": [80.0, 85.0, 241.0, 243.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-87.15, -84.9, 173.0, 170.0],
+"pivot": [87.15, 84.9],
+"region": [323.0, 2.0, 173.0, 170.0],
+"source_crop": [73.0, 80.0, 246.0, 250.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-95.15, -90.9, 184.0, 189.0],
+"pivot": [95.15, 90.9],
+"region": [500.0, 2.0, 184.0, 189.0],
+"source_crop": [65.0, 74.0, 249.0, 263.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-117.15, -111.9, 226.0, 232.0],
+"pivot": [117.15, 111.9],
+"region": [688.0, 2.0, 226.0, 232.0],
+"source_crop": [43.0, 53.0, 269.0, 285.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-90.15, -85.9, 191.0, 182.0],
+"pivot": [90.15, 85.9],
+"region": [918.0, 2.0, 191.0, 182.0],
+"source_crop": [70.0, 79.0, 261.0, 261.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-101.15, -87.9, 214.0, 195.0],
+"pivot": [101.15, 87.9],
+"region": [1113.0, 2.0, 214.0, 195.0],
+"source_crop": [59.0, 77.0, 273.0, 272.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [160.15, 164.9],
+"region": [1331.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [160.15, 164.9],
+"region": [1336.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [160.15, 164.9],
+"region": [1341.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 10.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_cannonball_blast；派生图集；来源与pivot见catalog。"

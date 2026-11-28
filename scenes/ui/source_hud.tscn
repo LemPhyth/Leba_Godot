@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/hud_panel_crt2_ready.png" id="22_3inff"]
 [ext_resource type="Texture2D" path="res://assets/ui/hud_panel_crt3_ready.png" id="23_bfnhh"]
 [ext_resource type="Texture2D" path="res://assets/ui/hud_panel_crt4_ready.png" id="24_fqcys"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_panel_crt5_ready.png" id="25_fl0ky"]
 
 [node name="SourceHUD" type="Node2D" unique_id=50973086]
 z_index = 567
@@ -1404,3 +1405,253 @@ position = Vector2(224.25, 111.5)
 color = Color(0.004, 0.004, 0.004, 0.6)
 polygon = PackedVector2Array(-15, -13.7, -15, 11.3, 13, 11.3, 13, -13.7, -15, -13.7)
 metadata/skill_key = "y"
+
+[node name="CRT5" type="Node2D" parent="Characters" unique_id=1226271989]
+visible = false
+metadata/character_id = 5
+
+[node name="SkillPanel" type="Sprite2D" parent="Characters/CRT5" unique_id=1359073988]
+position = Vector2(9.5, 30.55)
+texture = ExtResource("25_fl0ky")
+centered = false
+metadata/ui_role = "panel"
+
+[node name="Gold" type="Label" parent="Characters/CRT5" unique_id=1298415524]
+offset_left = 22.25
+offset_top = 130.2
+offset_right = 77.75
+offset_bottom = 153.2
+theme = ExtResource("3_r0xth")
+theme_override_fonts/font = ExtResource("4_3inff")
+theme_override_font_sizes/font_size = 10
+text = "0"
+horizontal_alignment = 2
+metadata/ui_role = "gold"
+
+[node name="ClearCubes" type="Label" parent="Characters/CRT5" unique_id=1462734911]
+offset_left = 112.25
+offset_top = 130.2
+offset_right = 156.75
+offset_bottom = 153.2
+theme = ExtResource("3_r0xth")
+theme_override_fonts/font = ExtResource("4_3inff")
+theme_override_font_sizes/font_size = 10
+text = "200"
+metadata/ui_role = "cubes"
+
+[node name="ComboLayout" type="Node2D" parent="Characters/CRT5" unique_id=919530902]
+visible = false
+z_index = 4095
+z_as_relative = false
+metadata/ui_role = "combo"
+
+[node name="_Sprite2D_55" type="Sprite2D" parent="Characters/CRT5/ComboLayout" unique_id=915923041]
+position = Vector2(418.3, 115.45)
+texture = ExtResource("5_bfnhh")
+centered = false
+
+[node name="NumberMotion" type="Node2D" parent="Characters/CRT5/ComboLayout" unique_id=2083177768]
+metadata/ui_role = "combo_motion"
+
+[node name="Number" type="Label" parent="Characters/CRT5/ComboLayout/NumberMotion" unique_id=1219490240]
+offset_right = 102.6
+offset_bottom = 40.55
+theme = ExtResource("3_r0xth")
+theme_override_colors/font_color = Color(0, 0.4, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_fqcys")
+theme_override_font_sizes/font_size = 35
+text = "1"
+horizontal_alignment = 2
+metadata/ui_role = "combo_number"
+
+[node name="HPHoverLayout" type="Node2D" parent="Characters/CRT5" unique_id=1748910778]
+visible = false
+z_index = 300
+metadata/hover_key = "hp"
+
+[node name="_Sprite2D_58" type="Sprite2D" parent="Characters/CRT5/HPHoverLayout" unique_id=1561488013]
+position = Vector2(72.5, 41.95)
+texture = ExtResource("7_fl0ky")
+centered = false
+
+[node name="Value0" type="Label" parent="Characters/CRT5/HPHoverLayout" unique_id=703593664]
+offset_left = 115.87411
+offset_top = 42.47411
+offset_right = 136.87411
+offset_bottom = 65.474106
+scale = Vector2(1.2379456, 1.2379456)
+theme = ExtResource("3_r0xth")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_djnom")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="Value1" type="Label" parent="Characters/CRT5/HPHoverLayout" unique_id=781520580]
+offset_left = 140.87411
+offset_top = 42.47411
+offset_right = 161.87411
+offset_bottom = 65.474106
+scale = Vector2(1.2379456, 1.2379456)
+theme = ExtResource("3_r0xth")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_djnom")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="MPHoverLayout" type="Node2D" parent="Characters/CRT5" unique_id=1803370852]
+visible = false
+z_index = 300
+metadata/hover_key = "mp"
+
+[node name="_Sprite2D_62" type="Sprite2D" parent="Characters/CRT5/MPHoverLayout" unique_id=190313623]
+position = Vector2(72.55, 53.4)
+texture = ExtResource("9_02o00")
+centered = false
+
+[node name="Value0" type="Label" parent="Characters/CRT5/MPHoverLayout" unique_id=866867774]
+offset_left = 115.92411
+offset_top = 54.17411
+offset_right = 136.9241
+offset_bottom = 77.17411
+scale = Vector2(1.2379456, 1.2379456)
+theme = ExtResource("3_r0xth")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_djnom")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="Value1" type="Label" parent="Characters/CRT5/MPHoverLayout" unique_id=2038716878]
+offset_left = 140.9241
+offset_top = 54.17411
+offset_right = 161.9241
+offset_bottom = 77.17411
+scale = Vector2(1.2379456, 1.2379456)
+theme = ExtResource("3_r0xth")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_djnom")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="HPLayout" type="Node2D" parent="Characters/CRT5" unique_id=1656093182]
+z_index = 224
+position = Vector2(24.05, 39.2)
+metadata/ui_role = "hp_layout"
+
+[node name="FillState" type="Node2D" parent="Characters/CRT5/HPLayout" unique_id=1682317156]
+metadata/ui_role = "hp_fill"
+
+[node name="Artwork" type="Sprite2D" parent="Characters/CRT5/HPLayout/FillState" unique_id=170169542]
+texture = ExtResource("17_sk8yb")
+centered = false
+
+[node name="MPLayout" type="Node2D" parent="Characters/CRT5" unique_id=864537421]
+z_index = 222
+position = Vector2(23.9, 50.65)
+metadata/ui_role = "mp_layout"
+
+[node name="FillState" type="Node2D" parent="Characters/CRT5/MPLayout" unique_id=1867930044]
+metadata/ui_role = "mp_fill"
+
+[node name="Artwork" type="Sprite2D" parent="Characters/CRT5/MPLayout/FillState" unique_id=1372205977]
+texture = ExtResource("18_q0kvq")
+centered = false
+
+[node name="HPHoverArea" type="Control" parent="Characters/CRT5" unique_id=1586148724]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 23.25
+offset_top = 38.0
+offset_right = 121.5
+offset_bottom = 46.75
+mouse_filter = 2
+metadata/hover_target = "hp"
+
+[node name="MPHoverArea" type="Control" parent="Characters/CRT5" unique_id=1810266101]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 23.3
+offset_top = 49.45
+offset_right = 121.55
+offset_bottom = 58.2
+mouse_filter = 2
+metadata/hover_target = "mp"
+
+[node name="Cooldown_t" type="Polygon2D" parent="Characters/CRT5" unique_id=906087085]
+position = Vector2(185, 109.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-14, -13.6, -14, 11.4, 14, 11.4, 14, -13.6, -14, -13.6)
+metadata/skill_key = "t"
+
+[node name="Cooldown_y" type="Polygon2D" parent="Characters/CRT5" unique_id=1302609899]
+position = Vector2(222.95, 110.85)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-15, -13.7, -15, 11.3, 13, 11.3, 13, -13.7, -15, -13.7)
+metadata/skill_key = "y"
+
+[node name="Cooldown_space" type="Polygon2D" parent="Characters/CRT5" unique_id=1357629]
+position = Vector2(266.7, 111.7)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-15, -13.55, -15, 11.3, 13, 11.3, 13, -13.55, -15, -13.55)
+metadata/skill_key = "space"
+
+[node name="Cooldown_a" type="Polygon2D" parent="Characters/CRT5" unique_id=706115435]
+position = Vector2(34.95, 78.55)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "a"
+
+[node name="Cooldown_s" type="Polygon2D" parent="Characters/CRT5" unique_id=735798660]
+position = Vector2(74.2, 78.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "s"
+
+[node name="Cooldown_d" type="Polygon2D" parent="Characters/CRT5" unique_id=993524864]
+position = Vector2(109.15, 78.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "d"
+
+[node name="Cooldown_f" type="Polygon2D" parent="Characters/CRT5" unique_id=252655114]
+position = Vector2(147.45, 78.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "f"
+
+[node name="Cooldown_g" type="Polygon2D" parent="Characters/CRT5" unique_id=1795865202]
+position = Vector2(186.2, 78.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "g"
+
+[node name="Cooldown_h" type="Polygon2D" parent="Characters/CRT5" unique_id=301606711]
+position = Vector2(223.45, 77.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "h"
+
+[node name="Cooldown_q" type="Polygon2D" parent="Characters/CRT5" unique_id=855167166]
+position = Vector2(34.95, 110.25)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "q"
+
+[node name="Cooldown_w" type="Polygon2D" parent="Characters/CRT5" unique_id=43088149]
+position = Vector2(72.15, 110.25)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.15, -12.85, -13.15, 12.15, 12.85, 12.15, 12.85, -12.85, -13.15, -12.85)
+metadata/skill_key = "w"
+
+[node name="Cooldown_e" type="Polygon2D" parent="Characters/CRT5" unique_id=922946405]
+position = Vector2(110.05, 110.75)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-13.5, -13.7, -13.5, 11.3, 13, 11.3, 13, -13.7, -13.5, -13.7)
+metadata/skill_key = "e"
+
+[node name="Cooldown_r" type="Polygon2D" parent="Characters/CRT5" unique_id=1446501774]
+position = Vector2(147.45, 110.5)
+color = Color(0.004, 0.004, 0.004, 0.6)
+polygon = PackedVector2Array(-14, -13.6, -14, 11.4, 14, 11.4, 14, -13.6, -14, -13.6)
+metadata/skill_key = "r"

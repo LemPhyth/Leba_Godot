@@ -1,0 +1,89 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_skill_r.tres" id="1_iml65"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="2_c173n"]
+[ext_resource type="AudioStream" path="res://assets/audio/6685.mp3" id="3_eqj7g"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="4_d7l2s"]
+
+[sub_resource type="Resource" id="Resource_vhkkf"]
+script = ExtResource("2_c173n")
+frame = 4
+kind = "crt5_spawn_quantum"
+
+[sub_resource type="Resource" id="Resource_m2wjo"]
+script = ExtResource("2_c173n")
+frame = 4
+sound = "crt5_source_6686_sound_1"
+audio_stream = ExtResource("3_eqj7g")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"out_point_samples_44100": 26130.0,
+"sound_id": 6685.0,
+"source_id": 6686,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "true",
+"outPoint": "26130",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6686.0
+}
+
+[sub_resource type="Resource" id="Resource_jty5t"]
+script = ExtResource("2_c173n")
+frame = 6
+sound = "crt5_source_6686_sound_2"
+audio_stream = ExtResource("3_eqj7g")
+audio_offset = 1.599795918367347
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 70551.0,
+"sound_id": 6685.0,
+"source_id": 6686,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "true",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"inPoint": "70551",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6686.0
+}
+
+[resource]
+script = ExtResource("4_d7l2s")
+identifier = "skill_r"
+title = "skill_r"
+animation = ExtResource("1_iml65")
+animation_key = "crt5_skill_r"
+source_parent = 203
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9)
+input_id = "skill_r"
+allowed_states = PackedStringArray("idle", "move", "basic", "basic2", "skill_z", "move_z", "skill_f", "skill_s", "skill_d", "skill_g", "skill_h", "skill_w", "skill_q")
+cost = 10.0
+required_mp = 10.0
+cubes = 2
+cooldown_ticks = 554
+cooldown_key = "skill_r"
+hold_at = PackedInt32Array(5)
+events = Array[Resource]([SubResource("Resource_vhkkf"), SubResource("Resource_m2wjo"), SubResource("Resource_jty5t")])
+source = "Original 6732 parent 203 / sprite 6686; res://data/act07_crt5_rules.json.actions.skill_r"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, -8.55, 0.65],
+"required_cubes": 2.0,
+"slot_source_id": 4388.0,
+"source_displacement": [],
+"source_id": 6686.0
+}

@@ -27,16 +27,27 @@ func configure(assets: Dictionary, _theme: Theme, character := 0, depths: Dictio
 	source_depths = depths
 	var geometry_key := "battle_hud" if character == 0 else "battle_hud_crt%d"%character
 	if not catalog.source_geometry.has(geometry_key):
-		push_error("缺少角色HUD来源："+geometry_key)
-		return
+		# Future custom characters without a dedicated Flash HUD page fall back cleanly to CRT0 geometry.
+		if catalog.source_geometry.has("battle_hud"):
+			geometry_key = "battle_hud"
+		else:
+			push_error("缺少角色HUD来源："+geometry_key)
+			return
 	geometry = catalog.source_geometry[geometry_key]
 	var pages := get_node_or_null("Characters")
 	if pages == null:
 		push_error("SourceHUD requires scenes/ui/source_hud.tscn; a script-only node has no author layout.")
 		return
+	_page = null
+	var fallback_page: Node2D = null
 	for child: Node2D in pages.get_children():
-		child.visible = int(child.get_meta("character_id",-1)) == character
-		if child.visible:_page = child
+		var matched := int(child.get_meta("character_id",-1)) == character
+		child.visible = matched
+		if matched:_page = child
+		if int(child.get_meta("character_id",-1)) == 0:fallback_page = child
+	if _page == null and fallback_page != null:
+		_page = fallback_page
+		_page.visible = true
 	_roles.clear()
 	skill_masks.clear()
 	_grenade_views.clear()
@@ -79,13 +90,14 @@ func _scan(node: Node) -> void:
 	for child: Node in node.get_children():_scan(child)
 
 func update_state(snapshot: Dictionary) -> void:
-	state = snapshot.duplicate(true)
+	state = snapshot
 	var present := int(state.get("skill_bar_frame",1)) != 7
 	_panel.visible = present
 	hp_fill.scale.x = clampf(float(state.hp)/float(state.max_hp),0.0,1.0)
 	mp_fill.scale.x = clampf(float(state.mp)/float(state.max_mp),0.0,1.0)
-	_gold.text = str(int(state.gold))
-	_cubes.text = str(int(state.get("clear_cubes",0)))
+	var inf_currency := bool(state.get("cheats", {}).get("infinite_currency", false))
+	_gold.text = "∞" if inf_currency else str(int(state.gold))
+	_cubes.text = "∞" if inf_currency else str(int(state.get("clear_cubes",0)))
 	_gold.visible = present
 	_cubes.visible = present
 	for key: String in skill_masks:

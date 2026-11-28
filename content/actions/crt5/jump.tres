@@ -1,0 +1,76 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_jump.tres" id="1_jwpst"]
+[ext_resource type="AudioStream" path="res://assets/audio/4624.mp3" id="2_225kd"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_2se58"]
+[ext_resource type="AudioStream" path="res://assets/audio/4616.mp3" id="4_un3m2"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="5_h5ysu"]
+
+[sub_resource type="Resource" id="Resource_kjuwt"]
+script = ExtResource("3_2se58")
+frame = 2
+sound = "crt5_source_6691_sound_1"
+audio_stream = ExtResource("2_225kd")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 4624.0,
+"source_id": 6691,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6691.0
+}
+
+[sub_resource type="Resource" id="Resource_g6ig7"]
+script = ExtResource("3_2se58")
+frame = 31
+sound = "crt5_source_6691_sound_2"
+audio_stream = ExtResource("4_un3m2")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 4616.0,
+"source_id": 6691,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6691.0
+}
+
+[resource]
+script = ExtResource("5_h5ysu")
+identifier = "jump"
+title = "jump"
+animation = ExtResource("1_jwpst")
+animation_key = "crt5_jump"
+source_parent = 204
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33)
+input_id = "jump"
+allowed_states = PackedStringArray("idle", "move")
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_kjuwt"), SubResource("Resource_g6ig7")])
+source = "Original 6732 parent 204 / sprite 6691; res://data/act07_crt5_rules.json.actions.jump"
+extra = {
+"parent_matrix": [0.9941711, 0.0, 0.0, 0.9941711, -0.2, 78.7],
+"required_cubes": 0.0,
+"slot_source_id": 0.0,
+"source_displacement": [],
+"source_id": 6691.0
+}

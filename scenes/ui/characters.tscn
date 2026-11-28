@@ -1,153 +1,664 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_ym2rg"]
-[ext_resource type="Texture2D" path="res://assets/ui/title.png" id="2_5jqls"]
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_kk6ox"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_lobby_bg.png" id="2_4ur7v"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_save_up.png" id="3_fwu8j"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_save_down.png" id="4_pb6uo"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_save_over.png" id="5_8q645"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_load_up.png" id="6_ncxep"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_load_down.png" id="7_w5rfs"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_load_over.png" id="8_r2onm"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_warehouse_up.png" id="9_kr0lw"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_warehouse_down.png" id="10_j8s8r"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_warehouse_over.png" id="11_21d7l"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_wardrobe_up.png" id="12_48r6x"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_wardrobe_down.png" id="13_x1wws"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_wardrobe_over.png" id="14_4oucy"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_shop_up.png" id="15_u5t52"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_shop_down.png" id="16_q2dsf"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_shop_over.png" id="17_x30uj"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_quests_up.png" id="18_7yas5"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_quests_down.png" id="19_qdwh0"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_quests_over.png" id="20_5jb3w"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_options_up.png" id="21_0cb6x"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_options_down.png" id="22_tfif8"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_options_over.png" id="23_xqbyn"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_back_up.png" id="24_op236"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_back_down.png" id="25_dn2dq"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_lobby_back_over.png" id="26_sv62x"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt4_lock_up.png" id="27_tnjwo"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt4_lock_down.png" id="28_glglo"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt4_lock_over.png" id="29_vwqcx"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt0_up.png" id="30_xoade"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt0_down.png" id="31_8y1c7"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt0_over.png" id="32_o3dhd"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt1_up.png" id="33_f4ftr"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt1_down.png" id="34_qxixt"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt1_over.png" id="35_mo3n0"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt2_up.png" id="36_usjxk"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt2_down.png" id="37_r03ve"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt2_over.png" id="38_72emb"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt3_up.png" id="39_0erl2"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt3_down.png" id="40_hp7or"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt3_over.png" id="41_bxfwt"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt5_lock_up.png" id="42_w8gat"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt5_lock_down.png" id="43_hel3t"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt5_lock_over.png" id="44_iic6f"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_master_crown.png" id="45_t8u62"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rndkp"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.07, 0.075, 0.1, 0.96)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v24vl"]
+texture = ExtResource("3_fwu8j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o77v4"]
+texture = ExtResource("4_pb6uo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ywkp"]
+texture = ExtResource("5_8q645")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ej8ue"]
+texture = ExtResource("3_fwu8j")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb6ci"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bn3gy"]
+texture = ExtResource("6_ncxep")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_csnf2"]
+texture = ExtResource("7_w5rfs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hpne7"]
+texture = ExtResource("8_r2onm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bfwh6"]
+texture = ExtResource("6_ncxep")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gtwt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fplq3"]
+texture = ExtResource("9_kr0lw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1p3j"]
+texture = ExtResource("10_j8s8r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_37uq7"]
+texture = ExtResource("11_21d7l")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j0soj"]
+texture = ExtResource("9_kr0lw")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cnrvg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6hspq"]
+texture = ExtResource("12_48r6x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1o6on"]
+texture = ExtResource("13_x1wws")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6sqtd"]
+texture = ExtResource("14_4oucy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yhevo"]
+texture = ExtResource("12_48r6x")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vx18n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fotg3"]
+texture = ExtResource("15_u5t52")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h0mfx"]
+texture = ExtResource("16_q2dsf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_07umw"]
+texture = ExtResource("17_x30uj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x2ci6"]
+texture = ExtResource("15_u5t52")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a23qa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_71gcn"]
+texture = ExtResource("18_7yas5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tnx44"]
+texture = ExtResource("19_qdwh0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kyiux"]
+texture = ExtResource("20_5jb3w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fj8og"]
+texture = ExtResource("18_7yas5")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yjukr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u3na0"]
+texture = ExtResource("21_0cb6x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fsk3l"]
+texture = ExtResource("22_tfif8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ds1t"]
+texture = ExtResource("23_xqbyn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1tfai"]
+texture = ExtResource("21_0cb6x")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g5gos"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f03xw"]
+texture = ExtResource("24_op236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yu6k5"]
+texture = ExtResource("25_dn2dq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hogsu"]
+texture = ExtResource("26_sv62x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v85c5"]
+texture = ExtResource("24_op236")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_um0j3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mljc4"]
+texture = ExtResource("27_tnjwo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7me75"]
+texture = ExtResource("28_glglo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c7p6u"]
+texture = ExtResource("29_vwqcx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jcpxk"]
+texture = ExtResource("27_tnjwo")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c0ikp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ypvi"]
+texture = ExtResource("30_xoade")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0fyx"]
+texture = ExtResource("31_8y1c7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57sla"]
+texture = ExtResource("32_o3dhd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_il73d"]
+texture = ExtResource("30_xoade")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2msb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_msds0"]
+texture = ExtResource("33_f4ftr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ndmni"]
+texture = ExtResource("34_qxixt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7roa4"]
+texture = ExtResource("35_mo3n0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7cvtg"]
+texture = ExtResource("33_f4ftr")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lqwd4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fxjbt"]
+texture = ExtResource("36_usjxk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vtern"]
+texture = ExtResource("37_r03ve")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdlpu"]
+texture = ExtResource("38_72emb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwbwn"]
+texture = ExtResource("36_usjxk")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gcqqu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vupt4"]
+texture = ExtResource("39_0erl2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ja46x"]
+texture = ExtResource("40_hp7or")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iuo31"]
+texture = ExtResource("41_bxfwt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v10vy"]
+texture = ExtResource("39_0erl2")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oulnu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uspvb"]
+texture = ExtResource("42_w8gat")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sj743"]
+texture = ExtResource("43_hel3t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wcrfe"]
+texture = ExtResource("44_iic6f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7a7ev"]
+texture = ExtResource("42_w8gat")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbyoi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fdi0"]
+bg_color = Color(0.16, 0.17, 0.22, 0.94)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.33333334, 0.29411766, 0.38039216, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.55, 0.56, 0.65, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[node name="Characters" type="Control" unique_id=1712149104]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4mfl"]
+bg_color = Color(0.1, 0.11, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0od2c"]
+bg_color = Color(0.25, 0.27, 0.34, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg2b5"]
+bg_color = Color(0.12, 0.12, 0.14, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.3, 0.35, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_60ud8"]
+
+[node name="Characters" type="Control" unique_id=978364723]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("1_ym2rg")
+theme = ExtResource("1_kk6ox")
 
-[node name="@TextureRect@10" type="TextureRect" parent="." unique_id=984889120]
-layout_mode = 0
-offset_right = 550.0
-offset_bottom = 265.0
-mouse_filter = 2
-texture = ExtResource("2_5jqls")
-expand_mode = 1
-
-[node name="@ColorRect@11" type="ColorRect" parent="." unique_id=1224404802]
+[node name="Background" type="TextureRect" parent="." unique_id=544539854]
 layout_mode = 0
 offset_right = 550.0
 offset_bottom = 400.0
 mouse_filter = 2
-color = Color(0.025, 0.03, 0.04, 0.85)
+texture = ExtResource("2_4ur7v")
+expand_mode = 1
 
-[node name="@Panel@12" type="Panel" parent="." unique_id=2044170148]
+[node name="SaveGame" type="Button" parent="." unique_id=1019214024]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 30.0
-offset_right = 515.0
-offset_bottom = 375.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_rndkp")
+offset_left = 207.55
+offset_top = 4.65
+offset_right = 280.55
+offset_bottom = 31.65
+tooltip_text = "保存游戏数据"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_v24vl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o77v4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1ywkp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ej8ue")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bb6ci")
 
-[node name="Title" type="Label" parent="." unique_id=264112471]
+[node name="LoadGame" type="Button" parent="." unique_id=2022217015]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 43.0
-offset_right = 455.0
-offset_bottom = 69.0
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.93333334, 0.9098039, 0.8627451, 1)
-text = "选择角色"
-autowrap_mode = 3
+offset_left = 278.7
+offset_top = 4.65
+offset_right = 351.7
+offset_bottom = 31.65
+tooltip_text = "读取游戏数据"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_bn3gy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_csnf2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hpne7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_bfwh6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7gtwt")
 
-[node name="Character_crt_0" type="Button" parent="." unique_id=1732142456]
+[node name="Warehouse" type="Button" parent="." unique_id=1563184857]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 92.0
-offset_right = 270.0
-offset_bottom = 134.0
-tooltip_text = "选择此角色，继续选择难度。"
-text = "角色编号 0  ✓"
+offset_left = 207.5
+offset_top = 30.65
+offset_right = 280.5
+offset_bottom = 57.65
+tooltip_text = "打开仓库"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fplq3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d1p3j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_37uq7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j0soj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cnrvg")
 
-[node name="Character_crt_1" type="Button" parent="." unique_id=861796796]
+[node name="Wardrobe" type="Button" parent="." unique_id=530567403]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 92.0
-offset_right = 495.0
-offset_bottom = 134.0
-tooltip_text = "选择此角色，继续选择难度。"
-text = "角色编号 1"
+offset_left = 278.65
+offset_top = 30.65
+offset_right = 351.65
+offset_bottom = 57.65
+tooltip_text = "时装背包"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6hspq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1o6on")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6sqtd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yhevo")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vx18n")
 
-[node name="Character_crt_2" type="Button" parent="." unique_id=1911414358]
+[node name="Store" type="Button" parent="." unique_id=1038331756]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 144.0
-offset_right = 270.0
-offset_bottom = 186.0
-tooltip_text = "选择编号已确认，动作与能力尚未接入。"
-disabled = true
-text = "角色编号 2 · 待还原"
+offset_left = 207.55
+offset_top = 56.65
+offset_right = 280.55
+offset_bottom = 83.65
+tooltip_text = "进入商城"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fotg3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h0mfx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_07umw")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_x2ci6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a23qa")
 
-[node name="Character_crt_3" type="Button" parent="." unique_id=1770537115]
+[node name="Quests" type="Button" parent="." unique_id=251843943]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 144.0
-offset_right = 495.0
-offset_bottom = 186.0
-tooltip_text = "选择编号已确认，动作与能力尚未接入。"
-disabled = true
-text = "角色编号 3 · 待还原"
+offset_left = 278.65
+offset_top = 56.65
+offset_right = 351.65
+offset_bottom = 83.65
+tooltip_text = "查看任务"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_71gcn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tnx44")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kyiux")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fj8og")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yjukr")
 
-[node name="Character_crt_4" type="Button" parent="." unique_id=178045328]
+[node name="LobbyOptions" type="Button" parent="." unique_id=615167581]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 196.0
-offset_right = 270.0
-offset_bottom = 238.0
-tooltip_text = "选择编号已确认，动作与能力尚未接入。"
-disabled = true
-text = "角色编号 4 · 待还原"
+offset_left = 353.1
+offset_top = 59.15
+offset_right = 379.1
+offset_bottom = 84.15
+tooltip_text = "大厅选项"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_u3na0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fsk3l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ds1t")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_1tfai")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g5gos")
 
-[node name="Character_crt_5" type="Button" parent="." unique_id=785998883]
+[node name="Back" type="Button" parent="." unique_id=1422923393]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 196.0
-offset_right = 495.0
-offset_bottom = 238.0
-tooltip_text = "选择编号已确认，动作与能力尚未接入。"
-disabled = true
-text = "角色编号 5 · 待还原"
+offset_left = 462.0
+offset_top = 45.0
+offset_right = 554.0
+offset_bottom = 78.0
+tooltip_text = "返回标题"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_f03xw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yu6k5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hogsu")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_v85c5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_um0j3")
 
-[node name="Controls" type="Label" parent="." unique_id=1253180178]
+[node name="Gold" type="Label" parent="." unique_id=1964459306]
 layout_mode = 0
-offset_left = 58.0
-offset_top = 253.0
-offset_right = 493.0
-offset_bottom = 328.0
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(0.93333334, 0.9098039, 0.8627451, 1)
-text = "← → 移动 · X 连段 · C 跳跃 · 空中X · ↓ 后撤\nZ/A/S/D/W/F/G/H/Q/T/E/R/V；Y用于角色0、4\nEsc 工程暂停 · 技能以当前角色实际槽位为准"
-autowrap_mode = 3
+offset_left = 388.0
+offset_top = 7.0
+offset_right = 534.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "0 G"
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="Back" type="Button" parent="." unique_id=1254816218]
+[node name="Character_crt_4" type="Button" parent="." unique_id=406076504]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 323.0
-offset_right = 160.0
-offset_bottom = 355.0
-text = "返回标题"
+offset_left = -3.1
+offset_top = 305.0
+offset_right = 93.9
+offset_bottom = 391.0
+tooltip_text = "鬼泣"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_mljc4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7me75")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c7p6u")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_jcpxk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c0ikp")
 
-[node name="Store" type="Button" parent="." unique_id=801086950]
+[node name="Character_crt_0" type="Button" parent="." unique_id=1159129970]
 layout_mode = 0
-offset_left = 170.0
-offset_top = 323.0
-offset_right = 295.0
-offset_bottom = 355.0
-text = "商店 / 装备"
+offset_left = 94.3
+offset_top = 306.45
+offset_right = 183.3
+offset_bottom = 387.45
+tooltip_text = "弹药专家"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ypvi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_r0fyx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57sla")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_il73d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u2msb")
 
-[node name="Begin" type="Button" parent="." unique_id=231804399]
+[node name="Character_crt_1" type="Button" parent="." unique_id=1429900254]
 layout_mode = 0
-offset_left = 305.0
-offset_top = 323.0
-offset_right = 495.0
-offset_bottom = 355.0
+offset_left = 185.35
+offset_top = 306.3
+offset_right = 274.35
+offset_bottom = 387.3
+tooltip_text = "漫游枪手"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_msds0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ndmni")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7roa4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7cvtg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lqwd4")
+
+[node name="Character_crt_2" type="Button" parent="." unique_id=1409896875]
+layout_mode = 0
+offset_left = 276.6
+offset_top = 306.3
+offset_right = 368.6
+offset_bottom = 385.3
+tooltip_text = "狂战士"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxjbt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vtern")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wdlpu")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_dwbwn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gcqqu")
+
+[node name="Character_crt_3" type="Button" parent="." unique_id=576106898]
+layout_mode = 0
+offset_left = 367.8
+offset_top = 305.95
+offset_right = 456.8
+offset_bottom = 385.95
+tooltip_text = "剑魂"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_vupt4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ja46x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iuo31")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_v10vy")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oulnu")
+
+[node name="Character_crt_5" type="Button" parent="." unique_id=939195651]
+layout_mode = 0
+offset_left = 456.65
+offset_top = 307.7
+offset_right = 550.65
+offset_bottom = 390.7
+tooltip_text = "枪炮师"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_uspvb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sj743")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wcrfe")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7a7ev")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hbyoi")
+
+[node name="Master_crt_0" type="TextureRect" parent="." unique_id=560740650]
+visible = false
+layout_mode = 0
+offset_left = 110.95
+offset_top = 291.05
+offset_right = 168.95
+offset_bottom = 321.05
+mouse_filter = 2
+texture = ExtResource("45_t8u62")
+expand_mode = 1
+
+[node name="Master_crt_1" type="TextureRect" parent="." unique_id=1832871640]
+visible = false
+layout_mode = 0
+offset_left = 201.9
+offset_top = 291.05
+offset_right = 259.9
+offset_bottom = 321.05
+mouse_filter = 2
+texture = ExtResource("45_t8u62")
+expand_mode = 1
+
+[node name="Master_crt_2" type="TextureRect" parent="." unique_id=757607487]
+visible = false
+layout_mode = 0
+offset_left = 292.9
+offset_top = 291.05
+offset_right = 350.9
+offset_bottom = 321.05
+mouse_filter = 2
+texture = ExtResource("45_t8u62")
+expand_mode = 1
+
+[node name="Master_crt_3" type="TextureRect" parent="." unique_id=453023885]
+visible = false
+layout_mode = 0
+offset_left = 383.3
+offset_top = 291.05
+offset_right = 441.3
+offset_bottom = 321.05
+mouse_filter = 2
+texture = ExtResource("45_t8u62")
+expand_mode = 1
+
+[node name="Begin" type="Button" parent="." unique_id=1353062068]
+visible = false
+layout_mode = 0
+offset_left = 462.0
+offset_top = 82.0
+offset_right = 540.0
+offset_bottom = 104.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_8fdi0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b4mfl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0od2c")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tg2b5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_60ud8")
 text = "选择难度"

@@ -103,6 +103,16 @@ class UiRenderer {
     PlaceObjectTypeTag p=(PlaceObjectTypeTag)((Tag)found).cloneTag();
     MATRIX matrix=new MATRIX(p.getMatrix());matrix.translateX=0;matrix.translateY=0;
     p.setMatrix(matrix);p.setDepth(1);s=wrap(swf,p);
+   } else if(mode.equals("panel_crt5_ready")) {
+    for(int control:new int[]{4340,4353,4356,4360,4364,4369,4372,4376,4380,4384,4388,4389,4390})readyFrame(swf,control,false);
+    selectedStaticPage(swf,4344,291);
+    selectedStaticPage(swf,4349,155);
+    s=(DefineSpriteTag)swf.getCharacter(id);renderFrame=5;
+    for(Tag t:s.getTags().toArrayList())if(t instanceof PlaceObjectTypeTag) {
+     int child=((PlaceObjectTypeTag)t).getCharacterId();
+     if(swf.getCharacter(child) instanceof DefineEditTextTag || child==4112 || child==4118)s.removeTag(t);
+    }
+    s.resetTimeline();s.setModified(true);
    } else if(mode.equals("panel_crt4_ready")) {
     for(int control:new int[]{4291,4292,4296,4300,4304,4308,4312,4316,4318,4322,4326,4330,4334,4337})readyFrame(swf,control,false);
     s=(DefineSpriteTag)swf.getCharacter(id);renderFrame=4;
@@ -153,7 +163,8 @@ class UiRenderer {
     if(renderFrame==3)for(int child:new int[]{2662,2663,2664,2665,2666,2667,2668,2669,2670})selectedStaticPage(swf,child,1);
     if(renderFrame==4)for(int child:new int[]{2682,2687,2690,2691,2692,2693,2694,2695,2696})selectedStaticPage(swf,child,1);
     if(renderFrame==5)for(int child:new int[]{2699,2700,2701,2702,2703,2704,2705,2706})selectedStaticPage(swf,child,1);
-    for(int child:new int[]{2349,2401,2444,2502})selectedStaticPage(swf,child,renderFrame==7?4:renderFrame==5 && child==2401?2:1);
+    if(renderFrame==6)for(int child:new int[]{2709,2710,2712,2713,2714,2715,2716,2717,2301})selectedStaticPage(swf,child,1);
+    for(int child:new int[]{2349,2401,2444,2502})selectedStaticPage(swf,child,renderFrame==7?4:renderFrame==6 && child==2401?3:renderFrame==5 && child==2401?2:1);
     s=(DefineSpriteTag)swf.getCharacter(id);
     for(Tag t:s.getTags().toArrayList())if(t instanceof PlaceObjectTypeTag) {
      int child=((PlaceObjectTypeTag)t).getCharacterId();
@@ -218,7 +229,7 @@ def render_ui_frames(directory: Path, specs: dict) -> tuple[dict,dict]:
         if line.startswith("UIBOUNDS "):
             v=line.split();bounds[v[1]]=list(map(int,v[2:]))
     for key in specs:
-        mode=specs[key].get("mode","");frame=int(mode.split("_")[2]) if mode.startswith(("sprite_frame_","screen_static_","warehouse_static_")) else 2 if mode=="panel_crt1_ready" else 3 if mode=="panel_crt2_ready" else 4 if mode=="panel_crt3_ready" else 5 if mode=="panel_crt4_ready" else 1
+        mode=specs[key].get("mode","");frame=int(mode.split("_")[2]) if mode.startswith(("sprite_frame_","screen_static_","warehouse_static_")) else 2 if mode=="panel_crt1_ready" else 3 if mode=="panel_crt2_ready" else 4 if mode=="panel_crt3_ready" else 5 if mode=="panel_crt4_ready" else 6 if mode=="panel_crt5_ready" else 1
         paths=list((directory/key).rglob(f"{frame}.png"))
         if len(paths)!=1:raise RuntimeError(f"Expected one selected UI frame for {key}: {paths}")
         images[key]=paths[0]
@@ -1545,13 +1556,14 @@ def append_act02_hit_geometry():
 def hud_source_geometry(character_id: int = 0) -> dict:
     """Read selected original display lists; no PNG alpha is used as UI geometry."""
     controls={"a":4064,"s":4066,"d":4068,"f":4060,"g":4056,"h":4054,"q":4070,"w":4083,"e":4074,"r":4076,"t":4072,"y":4078,"v":4081}
-    if character_id not in (0,1,2,3,4):raise ValueError("Unreviewed HUD character page")
+    if character_id not in (0,1,2,3,4,5):raise ValueError("Unreviewed HUD character page")
     parent_frame=character_id+1
     if character_id==1:controls={"a":4121,"s":4123,"d":4125,"f":4128,"q":4130,"h":4133,"w":4136,"e":4138,"r":4140,"revenger":4142,"v":4144,"t":4147,"g":4149,"z":4157}
     if character_id==2:controls={"a":4176,"s":4178,"d":4182,"g":4185,"f":4189,"h":4191,"w":4193,"e":4197,"r":4200,"z":4201,"v":4202,"q":4206,"air_z":4229}
     if character_id==3:controls={"a":4234,"s":4238,"d":4242,"f":4246,"g":4251,"q":4255,"h":4259,"w":4263,"e":4266,"v":4267,"air_z":4229,"unknown":4268,"locked_weapon":4272,"locked_b":4276,"locked_master":4283,"locked_awakening":4288}
     if character_id==4:controls={"v":4291,"z":4292,"a":4296,"s":4300,"d":4304,"f":4308,"g":4312,"h":4316,"q":4318,"w":4322,"e":4326,"r":4330,"t":4334,"y":4337}
-    field_ids=((4114,4119),(4173,4174),(4230,4231),(4289,4290),(4289,4290))[character_id]
+    if character_id==5:controls={"t":4340,"y":4344,"space":4349,"a":4353,"s":4356,"d":4360,"f":4364,"g":4369,"h":4372,"q":4376,"w":4380,"e":4384,"r":4388,"v":4389,"z":4390}
+    field_ids=((4114,4119),(4173,4174),(4230,4231),(4289,4290),(4289,4290),(4289,4290))[character_id]
     symbols=read_source_symbols({4391,4030,7176,*field_ids,*controls.values()})
     frames=source_frames;matrix=source_matrix
     bar=frames(symbols[4391])[parent_frame]
@@ -1582,8 +1594,8 @@ def hud_source_geometry(character_id: int = 0) -> dict:
             cooldown.update({"start_vertices":points(shapes[0]),"end_vertices":points(shapes[-1]),"fill":path.get("fill"),"fill_end":fill_anim.get("values").split(";")[-1] if fill_anim is not None else path.get("fill"),"alpha":float(path.get("fill-opacity",1)),"source":f"res/morphshapes/{morph}.svg"})
         skills[key]={"source_id":ident,"source_parent_id":4391,"source_parent_frame":parent_frame,"name":placement.get("name"),"depth":int(placement["depth"]),
                      "matrix":pm,"local_position":pm[4:6],"stage_position":[round(12.95+pm[4],6),round(57.1+pm[5],6)],
-                     "source_frame_count":len(timeline),"cooldown":cooldown,"input_keys":["Z","A"] if key=="a"and character_id in(0,3) else ["Z"]if key in("revenger","air_z")else []if key.startswith("locked_")or key=="unknown"else[key.upper()],
-                     "visible_slot":key!="v"if character_id==0 else key!="z"if character_id==1 else key not in ("z","v","air_z")if character_id==2 else int(placement.get("colorTransform",{}).get("alphaMultTerm",256))!=0}
+                     "source_frame_count":len(timeline),"cooldown":cooldown,"input_keys":["SPACE"] if key=="space" else ["Z","A"] if key=="a"and character_id in(0,3) else ["Z"]if key in("revenger","air_z")else []if key.startswith("locked_")or key=="unknown"else[key.upper()],
+                     "visible_slot":key!="v"if character_id==0 else key!="z"if character_id==1 else key not in ("z","v","air_z")if character_id==2 else key not in ("v","z") if character_id==5 else int(placement.get("colorTransform",{}).get("alphaMultTerm",256))!=0}
     fields={}
     for key,ident in zip(("gold","clear_cubes"),field_ids):
         tag=symbols[ident];placement=next(v for v in bar.values() if v.get("characterId")==str(ident));pm=matrix(placement.get("matrix",{}))
@@ -1595,8 +1607,8 @@ def hud_source_geometry(character_id: int = 0) -> dict:
     for ident in (4030,7176):
         placements=frames(symbols[ident])[1]
         enemy[str(ident)]={str(child):{"matrix":matrix(row.get("matrix",{})),"depth":int(row["depth"])} for row in placements.values() if (child:=int(row.get("characterId",-1))) in (3900,3902)}
-    return {"source_stage_size":[550,400],"panel":{"texture":("hud_panel_ready","hud_panel_crt1_ready","hud_panel_crt2_ready","hud_panel_crt3_ready","hud_panel_crt4_ready")[character_id],"source_id":4391,"source_frame":parent_frame,"stage_position":[12.95,57.1],"source_depth":567,
-                "removed_dynamic_ids":[*field_ids,4112,4118],"cooldown_morphs_separate":True,"note":"Original fifth page; all14 source slots; Y291 preparation and independent world completion; no CRT3 lock-slot assumptions." if character_id==4 else "Ready static art has icons/labels/frame only. Original Y begins cooldown after setup; draw its live overlay, do not treat the base texture as an enabled-state claim." if character_id==0 else "Default original second-page slots.4157 Z is offstage;4142 Z is hurt-only.4151/4155/4165/4172 stay locked under the default profile; static icons are not enabled-state claims." if character_id==1 else "Original fourth page. S is actor-input; A/Z share a slot; V/airZ/4268 are alpha0.4272/4276/4283/4288 remain locked by3841 defaults." if character_id==3 else "Original third page.4201 Z/4202 V/4229 air Z have alpha0;4209/4213/4221/4227 remain locked in fresh defaults. Availability is controlled by source rules, not icon presence."},
+    return {"source_stage_size":[550,400],"panel":{"texture":("hud_panel_ready","hud_panel_crt1_ready","hud_panel_crt2_ready","hud_panel_crt3_ready","hud_panel_crt4_ready","hud_panel_crt5_ready")[character_id],"source_id":4391,"source_frame":parent_frame,"stage_position":[12.95,57.1],"source_depth":567,
+                "removed_dynamic_ids":[*field_ids,4112,4118],"cooldown_morphs_separate":True,"note":"Original sixth page; all15 source slots including Y(291) and SPACE(155) Gaebolg Punch." if character_id==5 else "Original fifth page; all14 source slots; Y291 preparation and independent world completion; no CRT3 lock-slot assumptions." if character_id==4 else "Ready static art has icons/labels/frame only. Original Y begins cooldown after setup; draw its live overlay, do not treat the base texture as an enabled-state claim." if character_id==0 else "Default original second-page slots.4157 Z is offstage;4142 Z is hurt-only.4151/4155/4165/4172 stay locked under the default profile; static icons are not enabled-state claims." if character_id==1 else "Original fourth page. S is actor-input; A/Z share a slot; V/airZ/4268 are alpha0.4272/4276/4283/4288 remain locked by3841 defaults." if character_id==3 else "Original third page.4201 Z/4202 V/4229 air Z have alpha0;4209/4213/4221/4227 remain locked in fresh defaults. Availability is controlled by source rules, not icon presence."},
             "hp":{"texture":"hud_hp_fill","source_id":4398,"stage_position":[24.05,42.6],"source_depth":791,"scale_x":"hp/hpm","empty_source_frame":2},
             "mp":{"texture":"hud_mp_fill","source_id":4395,"stage_position":[23.9,54.05],"source_depth":789,"scale_x":"mp/mpm"},
             "skills":skills,"dynamic_fields":fields,"enemy_bars":enemy,"enemy_bar_textures":{"3900":"enemy_hp_frame","3902":"enemy_hp_fill"},

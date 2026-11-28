@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/quantum_bomb_effect.gd" id="1_6br43"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_wmnw3"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_quantum_bomb.tres" id="3_vca6r"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_quantum_crater.tres" id="4_dy1en"]
+[ext_resource type="Material" path="res://shaders/flash_screen_blend.tres" id="5_gpjj7"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_quantum_dome.tres" id="6_vk3mh"]
+[ext_resource type="Material" path="res://shaders/flash_add_blend.tres" id="7_7hfr0"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_quantum_puddle.tres" id="8_3m32w"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_quantum_cloud.tres" id="9_s7128"]
+
+[node name="QuantumBomb" type="Node2D" unique_id=558233135]
+script = ExtResource("1_6br43")
+effect_kind = "quantum_bomb"
+source_id = 1104
+duration_frames = 89
+animation_key = "crt5_quantum_bomb"
+audio_cues = Array[Dictionary]([{
+"frame": 12,
+"offset": 0.0,
+"sound": "crt5_source_1104_sound_1"
+}, {
+"frame": 32,
+"offset": 0.0,
+"sound": "crt5_source_1104_sound_2"
+}, {
+"frame": 46,
+"offset": 0.0,
+"sound": "crt5_source_1104_sound_3"
+}])
+shake_offsets = {
+"32": Vector2(5, 0),
+"33": Vector2(-5, -5),
+"34": Vector2(0, 5),
+"35": Vector2(3, 0),
+"36": Vector2(-3, 3),
+"37": Vector2(0, -3),
+"38": Vector2(0, 0),
+"46": Vector2(9, 0),
+"47": Vector2(-9, -9),
+"48": Vector2(0, 9),
+"49": Vector2(5, 0),
+"50": Vector2(-5, 5),
+"51": Vector2(0, -5),
+"52": Vector2(0, 0)
+}
+hit_windows = Array[Dictionary]([{
+"damage": 50.0,
+"from": 31,
+"gravity": -8.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-112.71301, -60.382763, 215.32602, 121.89946)]),
+"until": 33
+}, {
+"damage": 300.0,
+"from": 46,
+"gravity": -9.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-137.675, -194.63173, 274.1633, 257.34348)]),
+"shock": true,
+"until": 48
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1295403349]
+script = ExtResource("2_wmnw3")
+source_animation = ExtResource("3_vca6r")
+
+[node name="GroundCrater" type="Node2D" parent="." unique_id=1514319379]
+visible = false
+position = Vector2(-36.1, -8)
+script = ExtResource("2_wmnw3")
+source_animation = ExtResource("4_dy1en")
+
+[node name="BlastDome" type="Node2D" parent="." unique_id=1657046195]
+visible = false
+material = ExtResource("5_gpjj7")
+position = Vector2(11.05, 22.4)
+scale = Vector2(0.8769226, 0.8769226)
+script = ExtResource("2_wmnw3")
+source_animation = ExtResource("6_vk3mh")
+
+[node name="GroundPuddle" type="Node2D" parent="." unique_id=220819995]
+visible = false
+material = ExtResource("7_7hfr0")
+position = Vector2(7.05, 42.35)
+scale = Vector2(0.44747925, 0.38853455)
+script = ExtResource("2_wmnw3")
+source_animation = ExtResource("8_3m32w")
+
+[node name="BlastCloud" type="Node2D" parent="." unique_id=755384528]
+visible = false
+material = ExtResource("5_gpjj7")
+position = Vector2(-1.25, 15.9)
+scale = Vector2(1.2789764, 1.2789764)
+script = ExtResource("2_wmnw3")
+source_animation = ExtResource("9_s7128")

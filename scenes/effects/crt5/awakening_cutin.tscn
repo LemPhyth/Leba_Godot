@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="1_ith12"]
+[ext_resource type="Resource" path="res://generated/animations/hud_crt5_cutin.tres" id="2_34386"]
+
+[node name="AwakeningCutin" type="Node2D" unique_id=337560619]
+
+[node name="Visual" type="Node2D" parent="." unique_id=1800395383]
+script = ExtResource("1_ith12")
+source_animation = ExtResource("2_34386")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_3igb1"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_n8d6k"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_y_scorch.tres" id="3_v8o1k"]
+
+[node name="SatelliteScorch" type="Node2D" unique_id=1467679017]
+script = ExtResource("1_3igb1")
+effect_kind = "satellite_scorch"
+source_id = 801
+duration_frames = 30
+flip_with_facing = false
+animation_key = "crt5_y_scorch"
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1982650513]
+script = ExtResource("2_n8d6k")
+source_animation = ExtResource("3_v8o1k")

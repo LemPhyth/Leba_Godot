@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_6ejwc"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_r1cx1"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_laser_charged.tres" id="3_mchx7"]
+
+[node name="LaserCharged" type="Node2D" unique_id=1650967528]
+script = ExtResource("1_6ejwc")
+effect_kind = "laser_charged"
+source_id = 1323
+duration_frames = 21
+scale_multiplier = Vector2(2, 2)
+animation_key = "crt5_laser_charged"
+shake_offsets = {
+"1": Vector2(9, 0),
+"2": Vector2(-9, -9),
+"3": Vector2(0, 9),
+"4": Vector2(5, 0),
+"5": Vector2(-5, 5),
+"6": Vector2(0, -5),
+"7": Vector2(0, 0)
+}
+hit_windows = Array[Dictionary]([{
+"buff_stun_chance": 0.5,
+"damage": 300.0,
+"from": 1,
+"gravity": -6.0,
+"marker_seek": 2,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(106.37768, -50.94997, 843.72235, 93.45255)]),
+"shock": true,
+"until": 3
+}])
+push_frames = PackedInt32Array(1, 18)
+push_speed = 7.0
+push_away_from_owner = true
+
+[node name="Visual" type="Node2D" parent="." unique_id=715056310]
+script = ExtResource("2_r1cx1")
+source_animation = ExtResource("3_mchx7")

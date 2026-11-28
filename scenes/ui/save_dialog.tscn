@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_tgcwj"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_lobby_bg.png" id="2_bxvga"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_save_f2.png" id="3_ami3d"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_ok_up.png" id="4_dye8d"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_ok_down.png" id="5_2ugyt"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_ok_over.png" id="6_lcjvr"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_cancel_up.png" id="7_dhi6c"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_cancel_down.png" id="8_fq72q"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_dialog_cancel_over.png" id="9_it8of"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ggjxj"]
+texture = ExtResource("4_dye8d")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3bun"]
+texture = ExtResource("5_2ugyt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gli0n"]
+texture = ExtResource("6_lcjvr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yp1eu"]
+texture = ExtResource("4_dye8d")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t5o1x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqfn8"]
+texture = ExtResource("7_dhi6c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fb5it"]
+texture = ExtResource("8_fq72q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egf4w"]
+texture = ExtResource("9_it8of")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pkffp"]
+texture = ExtResource("7_dhi6c")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6yxac"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qokov"]
+bg_color = Color(0.16, 0.17, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.56, 0.65, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tu0j"]
+bg_color = Color(0.1, 0.11, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q7pad"]
+bg_color = Color(0.25, 0.27, 0.34, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7wdex"]
+bg_color = Color(0.12, 0.12, 0.14, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.3, 0.35, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xux78"]
+
+[node name="SaveDialog" type="Control" unique_id=426862330]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_tgcwj")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=1151906299]
+layout_mode = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
+texture = ExtResource("2_bxvga")
+expand_mode = 1
+
+[node name="Dim" type="ColorRect" parent="." unique_id=673173526]
+layout_mode = 0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 0.15)
+
+[node name="PanelArt" type="TextureRect" parent="." unique_id=441049528]
+layout_mode = 0
+offset_left = 143.65
+offset_top = 102.0
+offset_right = 425.65
+offset_bottom = 253.0
+mouse_filter = 2
+texture = ExtResource("3_ami3d")
+expand_mode = 1
+
+[node name="DialogConfirm" type="Button" parent="." unique_id=2031724070]
+layout_mode = 0
+offset_left = 214.45
+offset_top = 220.25
+offset_right = 248.45
+offset_bottom = 239.25
+tooltip_text = "确定"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ggjxj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k3bun")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gli0n")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yp1eu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t5o1x")
+
+[node name="DialogCancel" type="Button" parent="." unique_id=1440093834]
+layout_mode = 0
+offset_left = 312.2
+offset_top = 220.25
+offset_right = 346.2
+offset_bottom = 239.25
+tooltip_text = "取消"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_mqfn8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fb5it")
+theme_override_styles/hover = SubResource("StyleBoxTexture_egf4w")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_pkffp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yxac")
+
+[node name="DoneOk" type="Button" parent="." unique_id=1226454421]
+visible = false
+layout_mode = 0
+offset_left = 236.0
+offset_top = 212.0
+offset_right = 314.0
+offset_bottom = 238.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_qokov")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4tu0j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q7pad")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7wdex")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xux78")
+text = "确认"

@@ -1,0 +1,96 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_6vu66"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_flame_end.png" id="2_8cmqo"]
+
+[resource]
+script = ExtResource("1_6vu66")
+identifier = "crt5_flame_end"
+texture = ExtResource("2_8cmqo")
+frames = Array[Dictionary]([{
+"alpha_bounds": [101.9, -83.4, 212.0, 127.0],
+"pivot": [-101.9, 83.4],
+"region": [2.0, 2.0, 212.0, 127.0],
+"source_crop": [39.0, 8.0, 251.0, 135.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [101.9, -84.4, 214.0, 129.0],
+"pivot": [-101.9, 84.4],
+"region": [218.0, 2.0, 214.0, 129.0],
+"source_crop": [39.0, 7.0, 253.0, 136.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [103.9, -83.4, 203.0, 127.0],
+"pivot": [-103.9, 83.4],
+"region": [436.0, 2.0, 203.0, 127.0],
+"source_crop": [41.0, 8.0, 244.0, 135.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [102.9, -84.4, 207.0, 128.0],
+"pivot": [-102.9, 84.4],
+"region": [643.0, 2.0, 207.0, 128.0],
+"source_crop": [40.0, 7.0, 247.0, 135.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [102.9, -88.4, 207.0, 132.0],
+"pivot": [-102.9, 88.4],
+"region": [854.0, 2.0, 207.0, 132.0],
+"source_crop": [40.0, 3.0, 247.0, 135.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [102.9, -89.4, 210.0, 135.0],
+"pivot": [-102.9, 89.4],
+"region": [1065.0, 2.0, 210.0, 135.0],
+"source_crop": [40.0, 2.0, 250.0, 137.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [102.9, -76.4, 215.0, 121.0],
+"pivot": [-102.9, 76.4],
+"region": [1279.0, 2.0, 215.0, 121.0],
+"source_crop": [40.0, 15.0, 255.0, 136.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [102.9, -76.4, 218.0, 122.0],
+"pivot": [-102.9, 76.4],
+"region": [1498.0, 2.0, 218.0, 122.0],
+"source_crop": [40.0, 15.0, 258.0, 137.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [103.9, -88.4, 226.0, 136.0],
+"pivot": [-103.9, 88.4],
+"region": [1720.0, 2.0, 226.0, 136.0],
+"source_crop": [41.0, 3.0, 267.0, 139.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [103.9, -88.4, 229.0, 136.0],
+"pivot": [-103.9, 88.4],
+"region": [1950.0, 2.0, 229.0, 136.0],
+"source_crop": [41.0, 3.0, 270.0, 139.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [105.9, -88.4, 219.0, 136.0],
+"pivot": [-105.9, 88.4],
+"region": [2183.0, 2.0, 219.0, 136.0],
+"source_crop": [43.0, 3.0, 262.0, 139.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [104.9, -89.4, 221.0, 137.0],
+"pivot": [-104.9, 89.4],
+"region": [2406.0, 2.0, 221.0, 137.0],
+"source_crop": [42.0, 2.0, 263.0, 139.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [104.9, -91.4, 222.0, 140.0],
+"pivot": [-104.9, 91.4],
+"region": [2631.0, 2.0, 222.0, 140.0],
+"source_crop": [42.0, 0.0, 264.0, 140.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [-62.9, 91.4],
+"region": [2857.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 14.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_flame_end；派生图集；来源与pivot见catalog。"

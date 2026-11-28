@@ -1,0 +1,138 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_c2rc1"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_laser_charged.png" id="2_eatre"]
+
+[resource]
+script = ExtResource("1_c2rc1")
+identifier = "crt5_laser_charged"
+texture = ExtResource("2_eatre")
+frames = Array[Dictionary]([{
+"alpha_bounds": [56.25, -73.45, 711.0, 144.0],
+"pivot": [-56.25, 73.45],
+"region": [2.0, 2.0, 711.0, 144.0],
+"source_crop": [86.0, 245.0, 797.0, 389.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [58.25, -72.45, 709.0, 142.0],
+"pivot": [-58.25, 72.45],
+"region": [717.0, 2.0, 709.0, 142.0],
+"source_crop": [88.0, 246.0, 797.0, 388.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [59.25, -71.45, 717.0, 140.0],
+"pivot": [-59.25, 71.45],
+"region": [1430.0, 2.0, 717.0, 140.0],
+"source_crop": [89.0, 247.0, 806.0, 387.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [58.25, -71.45, 718.0, 139.0],
+"pivot": [-58.25, 71.45],
+"region": [2151.0, 2.0, 718.0, 139.0],
+"source_crop": [88.0, 247.0, 806.0, 386.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [67.25, -61.45, 709.0, 121.0],
+"pivot": [-67.25, 61.45],
+"region": [2873.0, 2.0, 709.0, 121.0],
+"source_crop": [97.0, 257.0, 806.0, 378.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [76.25, -59.45, 700.0, 118.0],
+"pivot": [-76.25, 59.45],
+"region": [2.0, 150.0, 700.0, 118.0],
+"source_crop": [106.0, 259.0, 806.0, 377.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [83.25, -64.45, 684.0, 129.0],
+"pivot": [-83.25, 64.45],
+"region": [706.0, 150.0, 684.0, 129.0],
+"source_crop": [113.0, 254.0, 797.0, 383.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [91.25, -68.45, 676.0, 138.0],
+"pivot": [-91.25, 68.45],
+"region": [1394.0, 150.0, 676.0, 138.0],
+"source_crop": [121.0, 250.0, 797.0, 388.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [94.25, -73.45, 682.0, 148.0],
+"pivot": [-94.25, 73.45],
+"region": [2074.0, 150.0, 682.0, 148.0],
+"source_crop": [124.0, 245.0, 806.0, 393.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [107.25, -38.45, 669.0, 75.0],
+"pivot": [-107.25, 38.45],
+"region": [2760.0, 150.0, 669.0, 75.0],
+"source_crop": [137.0, 280.0, 806.0, 355.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [107.25, -38.45, 669.0, 75.0],
+"pivot": [-107.25, 38.45],
+"region": [2.0, 302.0, 669.0, 75.0],
+"source_crop": [137.0, 280.0, 806.0, 355.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [107.25, -38.45, 669.0, 75.0],
+"pivot": [-107.25, 38.45],
+"region": [675.0, 302.0, 669.0, 75.0],
+"source_crop": [137.0, 280.0, 806.0, 355.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [107.25, -37.45, 660.0, 74.0],
+"pivot": [-107.25, 37.45],
+"region": [1348.0, 302.0, 660.0, 74.0],
+"source_crop": [137.0, 281.0, 797.0, 355.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [107.25, -37.45, 660.0, 74.0],
+"pivot": [-107.25, 37.45],
+"region": [2012.0, 302.0, 660.0, 74.0],
+"source_crop": [137.0, 281.0, 797.0, 355.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [107.25, -37.45, 660.0, 73.0],
+"pivot": [-107.25, 37.45],
+"region": [2676.0, 302.0, 660.0, 73.0],
+"source_crop": [137.0, 281.0, 797.0, 354.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [107.25, -36.45, 659.0, 71.0],
+"pivot": [-107.25, 36.45],
+"region": [3340.0, 302.0, 659.0, 71.0],
+"source_crop": [137.0, 282.0, 796.0, 353.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [107.25, -35.45, 668.0, 70.0],
+"pivot": [-107.25, 35.45],
+"region": [2.0, 381.0, 668.0, 70.0],
+"source_crop": [137.0, 283.0, 805.0, 353.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [107.25, -35.45, 667.0, 68.0],
+"pivot": [-107.25, 35.45],
+"region": [674.0, 381.0, 667.0, 68.0],
+"source_crop": [137.0, 283.0, 804.0, 351.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [108.25, -20.45, 37.0, 38.0],
+"pivot": [-108.25, 20.45],
+"region": [1345.0, 381.0, 37.0, 38.0],
+"source_crop": [138.0, 298.0, 175.0, 336.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [29.75, 318.45],
+"region": [1386.0, 381.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [29.75, 318.45],
+"region": [1391.0, 381.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 21.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_laser_charged；派生图集；来源与pivot见catalog。"

@@ -12,13 +12,14 @@
 [ext_resource type="Resource" path="res://content/characters/crt_4.tres" id="6_5c3sr"]
 [ext_resource type="PackedScene" path="res://scenes/stages/root_4.tscn" id="6_31q3r"]
 [ext_resource type="Resource" path="res://content/flow.tres" id="6_fjuav"]
+[ext_resource type="Resource" path="res://content/characters/crt_5.tres" id="7_2i2fo"]
 [ext_resource type="PackedScene" path="res://scenes/stages/root_6.tscn" id="7_fjuav"]
 [ext_resource type="PackedScene" path="res://scenes/stages/root_41.tscn" id="8_5c3sr"]
 [ext_resource type="PackedScene" path="res://scenes/stages/root_9.tscn" id="12_5c3sr"]
 
 [resource]
 script = ExtResource("4_jryn6")
-characters = Array[Resource]([ExtResource("2_3bwsy"), ExtResource("3_0j8un"), ExtResource("4_fjuav"), ExtResource("5_fjuav"), ExtResource("6_5c3sr")])
+characters = Array[Resource]([ExtResource("2_3bwsy"), ExtResource("3_0j8un"), ExtResource("4_fjuav"), ExtResource("5_fjuav"), ExtResource("6_5c3sr"), ExtResource("7_2i2fo")])
 stage_scenes = Array[PackedScene]([ExtResource("5_0j8un"), ExtResource("6_31q3r"), ExtResource("7_fjuav"), ExtResource("8_5c3sr"), ExtResource("12_5c3sr")])
 enemy_definitions = Array[Resource]([ExtResource("4_31q3r")])
 actor_scene = ExtResource("1_k7sil")

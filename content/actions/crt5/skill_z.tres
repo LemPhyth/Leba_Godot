@@ -1,0 +1,167 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_skill_z.tres" id="1_4uhf0"]
+[ext_resource type="AudioStream" path="res://assets/audio/4620.mp3" id="2_xs5rq"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_3x4rw"]
+[ext_resource type="AudioStream" path="res://assets/audio/4621.mp3" id="4_clg0y"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="5_ab3j6"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="6_qwykd"]
+
+[sub_resource type="Resource" id="Resource_xybno"]
+script = ExtResource("3_3x4rw")
+frame = 6
+sound = "crt5_source_6594_sound_1"
+audio_stream = ExtResource("2_xs5rq")
+audio_offset = 0.05668934240362812
+parameters = {
+"envelope": [{
+"left": 10332.0,
+"right": 9447.0,
+"sample": 0.0
+}],
+"in_point_samples_44100": 2500.0,
+"sound_id": 4620.0,
+"source_id": 6594,
+"source_sound_info": {
+"envelopes": [{
+"leftLevel": "10332",
+"pos44": "0",
+"rightLevel": "9447",
+"type": "SOUNDENVELOPE"
+}],
+"hasEnvelope": "true",
+"hasInPoint": "true",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"inPoint": "2500",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6594.0
+}
+
+[sub_resource type="Resource" id="Resource_ffc54"]
+script = ExtResource("3_3x4rw")
+frame = 6
+sound = "crt5_source_6594_sound_2"
+audio_stream = ExtResource("4_clg0y")
+parameters = {
+"envelope": [{
+"left": 9077.0,
+"right": 8000.0,
+"sample": 0.0
+}],
+"in_point_samples_44100": 0.0,
+"out_point_samples_44100": 59904.0,
+"sound_id": 4621.0,
+"source_id": 6594,
+"source_sound_info": {
+"envelopes": [{
+"leftLevel": "9077",
+"pos44": "0",
+"rightLevel": "8000",
+"type": "SOUNDENVELOPE"
+}],
+"hasEnvelope": "true",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "true",
+"outPoint": "59904",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6594.0
+}
+
+[sub_resource type="Resource" id="Resource_bpme4"]
+script = ExtResource("6_qwykd")
+from_frame = 6
+until_frame = 6
+kind = "crt5_z_launch"
+rectangles = Array[Rect2]([Rect2(-6.011628, -121.6623, 120.12325, 173.23488)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 6,
+"source_depth": 35,
+"source_frame": 6,
+"source_helper": 1234,
+"source_rule": {
+"damage": 0.0,
+"flying_interval": true,
+"gacc_delta": 0.1,
+"gravity": -15.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_242ml"]
+script = ExtResource("6_qwykd")
+from_frame = 7
+until_frame = 7
+kind = "crt5_z_launch"
+rectangles = Array[Rect2]([Rect2(-6.011628, -121.6623, 120.12325, 173.23488)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 6,
+"source_depth": 35,
+"source_frame": 7,
+"source_helper": 1234,
+"source_rule": {
+"damage": 0.0,
+"flying_interval": true,
+"gacc_delta": 0.1,
+"gravity": -15.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_r3y5b"]
+script = ExtResource("6_qwykd")
+from_frame = 8
+until_frame = 8
+kind = "crt5_z_launch"
+rectangles = Array[Rect2]([Rect2(-6.011628, -121.6623, 120.12325, 173.23488)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 6,
+"source_depth": 35,
+"source_frame": 8,
+"source_helper": 1234,
+"source_rule": {
+"damage": 0.0,
+"flying_interval": true,
+"gacc_delta": 0.1,
+"gravity": -15.0
+}
+}
+
+[resource]
+script = ExtResource("5_ab3j6")
+identifier = "skill_z"
+title = "skill_z"
+animation = ExtResource("1_4uhf0")
+animation_key = "crt5_skill_z"
+source_parent = 184
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+input_id = "skill_z"
+allowed_states = PackedStringArray("idle", "basic", "basic2", "hit")
+cost = 3.0
+required_mp = 3.0
+cooldown_ticks = 67
+cooldown_key = "skill_z"
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_xybno"), SubResource("Resource_ffc54")])
+windows = Array[Resource]([SubResource("Resource_bpme4"), SubResource("Resource_242ml"), SubResource("Resource_r3y5b")])
+source = "Original 6732 parent 184 / sprite 6594; res://data/act07_crt5_rules.json.actions.skill_z"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, -3.0, 3.25],
+"required_cubes": 0.0,
+"slot_source_id": 4390.0,
+"source_displacement": [],
+"source_id": 6594.0
+}

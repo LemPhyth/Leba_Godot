@@ -1,128 +1,444 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_mdliy"]
-[ext_resource type="Texture2D" path="res://assets/ui/title.png" id="2_uij6s"]
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_052dx"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_lobby_bg.png" id="2_horo3"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_diff_normal.png" id="3_yg4jm"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_diff_char_0.png" id="4_fljq2"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_expert_up.png" id="5_ff8pa"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_expert_down.png" id="6_nlqfc"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_expert_over.png" id="7_w6qc4"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_master_up.png" id="8_52x2q"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_master_down.png" id="9_njg2t"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_master_over.png" id="10_c0fhb"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_king_up.png" id="11_iecdj"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_king_down.png" id="12_2qcmy"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_king_over.png" id="13_ne67y"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_slayer_up.png" id="14_pnnkn"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_slayer_down.png" id="15_y5xt0"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_slayer_over.png" id="16_3cgqe"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_beast_up.png" id="17_hl42h"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_beast_down.png" id="18_5egts"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_beast_over.png" id="19_4ly86"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_next_up.png" id="20_0cfgm"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_next_down.png" id="21_x4r7v"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_next_over.png" id="22_o6asu"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_training_up.png" id="23_xl8td"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_training_down.png" id="24_q7kaq"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_training_over.png" id="25_81360"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_tower_up.png" id="26_pbxiy"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_tower_down.png" id="27_tpwqp"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_tower_over.png" id="28_dy2rn"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_prev_up.png" id="29_gpjdk"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_prev_down.png" id="30_yhip0"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_prev_over.png" id="31_lyax3"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_up.png" id="32_b8vfo"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_down.png" id="33_7jphh"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_over.png" id="34_8agmv"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_doc1g"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.07, 0.075, 0.1, 0.96)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.33333334, 0.29411766, 0.38039216, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0q6ff"]
+texture = ExtResource("5_ff8pa")
 
-[node name="Difficulty" type="Control" unique_id=1115152735]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqu3c"]
+texture = ExtResource("6_nlqfc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i3f3p"]
+texture = ExtResource("7_w6qc4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nx4ye"]
+texture = ExtResource("5_ff8pa")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6nw5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_joopd"]
+texture = ExtResource("8_52x2q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o34rx"]
+texture = ExtResource("9_njg2t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ve01j"]
+texture = ExtResource("10_c0fhb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jvtkc"]
+texture = ExtResource("8_52x2q")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yvxd0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_238hh"]
+texture = ExtResource("11_iecdj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b1laa"]
+texture = ExtResource("12_2qcmy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ywuv"]
+texture = ExtResource("13_ne67y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ti3x1"]
+texture = ExtResource("11_iecdj")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ut3cq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ic64k"]
+texture = ExtResource("14_pnnkn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wp1nx"]
+texture = ExtResource("15_y5xt0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e3xi4"]
+texture = ExtResource("16_3cgqe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wub46"]
+texture = ExtResource("14_pnnkn")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cccu1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yry8b"]
+texture = ExtResource("17_hl42h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_557g6"]
+texture = ExtResource("18_5egts")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h6x62"]
+texture = ExtResource("19_4ly86")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6jbv"]
+texture = ExtResource("17_hl42h")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8k4hf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fxynd"]
+texture = ExtResource("20_0cfgm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pio4l"]
+texture = ExtResource("21_x4r7v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ddojc"]
+texture = ExtResource("22_o6asu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3f8e"]
+texture = ExtResource("20_0cfgm")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n6spj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qxt8"]
+texture = ExtResource("23_xl8td")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f200j"]
+texture = ExtResource("24_q7kaq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2moh"]
+texture = ExtResource("25_81360")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vm82d"]
+texture = ExtResource("23_xl8td")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x8pd0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5scf6"]
+texture = ExtResource("26_pbxiy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5i3rf"]
+texture = ExtResource("27_tpwqp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2wcra"]
+texture = ExtResource("28_dy2rn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mk8rt"]
+texture = ExtResource("26_pbxiy")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0qhpw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4a18b"]
+texture = ExtResource("29_gpjdk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vi5tj"]
+texture = ExtResource("30_yhip0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m2uct"]
+texture = ExtResource("31_lyax3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_na71p"]
+texture = ExtResource("29_gpjdk")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1fil5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4c7lp"]
+texture = ExtResource("32_b8vfo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ir1pa"]
+texture = ExtResource("33_7jphh")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3680k"]
+texture = ExtResource("34_8agmv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_geqmu"]
+texture = ExtResource("32_b8vfo")
+modulate_color = Color(0.55, 0.55, 0.55, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aw4ak"]
+
+[node name="Difficulty" type="Control" unique_id=542389139]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("1_mdliy")
+theme = ExtResource("1_052dx")
 
-[node name="@TextureRect@20" type="TextureRect" parent="." unique_id=105901512]
-layout_mode = 0
-offset_right = 550.0
-offset_bottom = 265.0
-mouse_filter = 2
-texture = ExtResource("2_uij6s")
-expand_mode = 1
-
-[node name="@ColorRect@21" type="ColorRect" parent="." unique_id=1320666291]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=875930540]
 layout_mode = 0
 offset_right = 550.0
 offset_bottom = 400.0
 mouse_filter = 2
-color = Color(0.025, 0.03, 0.04, 0.85)
+texture = ExtResource("2_horo3")
+expand_mode = 1
 
-[node name="@Panel@22" type="Panel" parent="." unique_id=1745420287]
+[node name="Dim" type="ColorRect" parent="." unique_id=2097822428]
 layout_mode = 0
-offset_left = 65.0
-offset_top = 30.0
-offset_right = 485.0
-offset_bottom = 375.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_doc1g")
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 0.45)
 
-[node name="Title" type="Label" parent="." unique_id=1628905958]
+[node name="PanelArt" type="TextureRect" parent="." unique_id=1131146530]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 45.0
-offset_right = 440.0
-offset_bottom = 71.0
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.93333334, 0.9098039, 0.8627451, 1)
-text = "选择难度"
-autowrap_mode = 3
+offset_left = 127.65
+offset_top = 35.5
+offset_right = 411.65
+offset_bottom = 303.5
+mouse_filter = 2
+texture = ExtResource("3_yg4jm")
+expand_mode = 1
 
-[node name="Difficulty_expert" type="Button" parent="." unique_id=608130627]
+[node name="CharNameArt" type="TextureRect" parent="." unique_id=1768509716]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 94.0
-offset_right = 460.0
-offset_bottom = 131.0
-tooltip_text = "选择后进入冒险。"
-text = "Expert  ✓"
+offset_left = 134.7
+offset_top = 56.8
+offset_right = 146.7
+offset_bottom = 111.8
+mouse_filter = 2
+texture = ExtResource("4_fljq2")
 
-[node name="Difficulty_master" type="Button" parent="." unique_id=48788947]
-layout_mode = 0
-offset_left = 90.0
-offset_top = 141.0
-offset_right = 460.0
-offset_bottom = 178.0
-tooltip_text = "选择后进入冒险。"
-text = "Master"
+[node name="NormalGroup" type="Control" parent="." unique_id=1446344944]
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
 
-[node name="Difficulty_king" type="Button" parent="." unique_id=662097339]
+[node name="Difficulty_expert" type="Button" parent="NormalGroup" unique_id=821336142]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 188.0
-offset_right = 460.0
-offset_bottom = 225.0
-tooltip_text = "选择后进入冒险。"
-text = "King"
+offset_left = 201.05
+offset_top = 112.6
+offset_right = 367.05
+offset_bottom = 148.6
+tooltip_text = "Expert (1.0x HP)"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_0q6ff")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rqu3c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i3f3p")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nx4ye")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j6nw5")
 
-[node name="Locked" type="Label" parent="." unique_id=1514772049]
+[node name="Difficulty_master" type="Button" parent="NormalGroup" unique_id=1724687526]
 layout_mode = 0
-offset_left = 92.0
-offset_top = 240.0
-offset_right = 457.0
-offset_bottom = 289.0
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(0.93333334, 0.9098039, 0.8627451, 1)
-text = "Slayer / Beast：尚未开放
-高难度的解锁与后续流程仍待还原。"
-autowrap_mode = 3
+offset_left = 201.05
+offset_top = 147.6
+offset_right = 367.05
+offset_bottom = 183.6
+tooltip_text = "Master (1.5x HP)"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_joopd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o34rx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ve01j")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_jvtkc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yvxd0")
 
-[node name="VolumeLabel" type="Label" parent="." unique_id=1394658589]
+[node name="Difficulty_king" type="Button" parent="NormalGroup" unique_id=1382273035]
 layout_mode = 0
-offset_left = 92.0
-offset_top = 296.0
-offset_right = 152.0
-offset_bottom = 322.0
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(0.93333334, 0.9098039, 0.8627451, 1)
-text = "音量"
-autowrap_mode = 3
+offset_left = 201.05
+offset_top = 182.55
+offset_right = 367.05
+offset_bottom = 219.55
+tooltip_text = "King (2.0x HP)"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_238hh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b1laa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4ywuv")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ti3x1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ut3cq")
 
-[node name="Volume" type="HSlider" parent="." unique_id=671210617]
+[node name="Difficulty_slayer" type="Button" parent="NormalGroup" unique_id=1572700548]
 layout_mode = 0
-offset_left = 151.0
-offset_top = 297.0
-offset_right = 401.0
-offset_bottom = 319.0
+offset_left = 201.05
+offset_top = 217.55
+offset_right = 367.05
+offset_bottom = 254.55
+tooltip_text = "Slayer (2.5x HP)"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ic64k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wp1nx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e3xi4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_wub46")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cccu1")
+
+[node name="Difficulty_beast" type="Button" parent="NormalGroup" unique_id=2072677611]
+layout_mode = 0
+offset_left = 201.05
+offset_top = 252.0
+offset_right = 367.05
+offset_bottom = 288.0
+tooltip_text = "Beast (3.0x HP)"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_yry8b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_557g6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h6x62")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_l6jbv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8k4hf")
+
+[node name="DiffNext" type="Button" parent="NormalGroup" unique_id=70024283]
+layout_mode = 0
+offset_left = 416.5
+offset_top = 175.85
+offset_right = 434.5
+offset_bottom = 197.85
+tooltip_text = "切换特殊关卡（练习模式 / 死亡之塔）"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxynd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pio4l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ddojc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_h3f8e")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n6spj")
+
+[node name="SpecialGroup" type="Control" parent="." unique_id=1146047491]
+visible = false
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="TrainingMode" type="Button" parent="SpecialGroup" unique_id=1807050151]
+layout_mode = 0
+offset_left = 212.15
+offset_top = 109.75
+offset_right = 352.15
+offset_bottom = 196.75
+tooltip_text = "进入练习模式"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_5qxt8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_f200j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e2moh")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_vm82d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_x8pd0")
+
+[node name="TowerMode" type="Button" parent="SpecialGroup" unique_id=2029377437]
+layout_mode = 0
+offset_left = 212.15
+offset_top = 205.25
+offset_right = 352.15
+offset_bottom = 292.25
+tooltip_text = "死亡之塔未纳入本轮范围"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_5scf6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5i3rf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2wcra")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_mk8rt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0qhpw")
+disabled = true
+
+[node name="DiffPrev" type="Button" parent="SpecialGroup" unique_id=140852474]
+layout_mode = 0
+offset_left = 127.7
+offset_top = 175.85
+offset_right = 145.7
+offset_bottom = 197.85
+tooltip_text = "返回难度选择"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4a18b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vi5tj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_m2uct")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_na71p")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1fil5")
+
+[node name="Back" type="Button" parent="." unique_id=759672804]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 38.5
+offset_right = 409.0
+offset_bottom = 59.5
+tooltip_text = "关闭并返回大厅"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4c7lp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ir1pa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3680k")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_geqmu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_aw4ak")
+
+[node name="Volume" type="HSlider" parent="." unique_id=36866623]
+visible = false
+layout_mode = 0
+offset_left = 160.0
+offset_top = 360.0
+offset_right = 390.0
+offset_bottom = 378.0
 max_value = 1.0
 step = 0.05
 value = 0.8
-
-[node name="Back" type="Button" parent="." unique_id=45043839]
-layout_mode = 0
-offset_left = 90.0
-offset_top = 331.0
-offset_right = 200.0
-offset_bottom = 362.0
-text = "返回选人"

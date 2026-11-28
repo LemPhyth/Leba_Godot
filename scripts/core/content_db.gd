@@ -128,8 +128,8 @@ func _build_content() -> void:
 		"expert":{"title":"Expert","nan":0,"enabled":true,"source_button":2000,"enemy_hp_multiplier":1.0},
 		"master":{"title":"Master","nan":1,"enabled":true,"source_button":1994,"enemy_hp_multiplier":1.5},
 		"king":{"title":"King","nan":2,"enabled":true,"source_button":1997,"enemy_hp_multiplier":2.0},
-		"slayer":{"title":"Slayer","nan":3,"enabled":false,"source_button":2017,"reason":"需要原作难度解锁层；相关流程尚未还原。"},
-		"beast":{"title":"Beast","nan":4,"enabled":false,"source_button":2019,"reason":"需要原作难度解锁层；相关流程尚未还原。"}}
+		"slayer":{"title":"Slayer","nan":3,"enabled":true,"source_button":2017,"enemy_hp_multiplier":2.5,"required_level":3},
+		"beast":{"title":"Beast","nan":4,"enabled":true,"source_button":2019,"enemy_hp_multiplier":3.0,"required_level":4}}
 	characters = {"crt_0": {"title": "角色编号 0", "enabled": true, "source_crt": 0,
 		"max_hp": 100.0, "max_mp": 100.0, "move_per_tick": 6.0,
 		"actions": {

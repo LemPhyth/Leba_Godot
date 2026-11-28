@@ -15,6 +15,7 @@ var _music: AudioStreamPlayer
 var _voices: Array[AudioStreamPlayer] = []
 var _voice_cursor: int = 0
 var _volume: float = 0.65
+var _music_muted: bool = false
 var _current_music: String = ""
 var _loop_restarts: int = 0
 var _playback_refs: Array[WeakRef] = []
@@ -62,9 +63,19 @@ func set_volume(value: float) -> void:
 		return
 	_volume = clampf(value, 0.0, 1.0)
 	if is_instance_valid(_music):
-		_music.volume_linear = _volume
+		_music.volume_linear = 0.0 if _music_muted else _volume
 	for voice: AudioStreamPlayer in _voices:
 		voice.volume_linear = _volume
+
+
+func set_music_muted(muted: bool) -> void:
+	_music_muted = muted
+	if is_instance_valid(_music):
+		_music.volume_linear = 0.0 if _music_muted else _volume
+
+
+func is_music_muted() -> bool:
+	return _music_muted
 
 
 func play_music(track_id: String) -> bool:
@@ -102,14 +113,7 @@ func play_sfx(sound_id: String, from_seconds: float = 0.0) -> bool:
 	if not is_inside_tree():
 		return _report_error("AudioDirector 尚未进入场景树，不能播放音效。")
 	_ensure_players()
-	var target: AudioStreamPlayer = null
-	for voice: AudioStreamPlayer in _voices:
-		if not voice.playing:
-			target = voice
-			break
-	if target == null:
-		target = _voices[_voice_cursor]
-		_voice_cursor = (_voice_cursor + 1) % SFX_CAPACITY
+	var target: AudioStreamPlayer = _acquire_voice()
 	target.stop()
 	target.stream = source
 	target.play(from_seconds)
@@ -130,20 +134,28 @@ func stop_all() -> void:
 		voice.stream = null
 
 func play_stream(stream: AudioStream, from_seconds := 0.0, source_alias := "") -> bool:
+	if _draining:
+		return _report_error("正在等待音频停止，不能启动新音效。")
 	if stream == null or not is_finite(from_seconds) or from_seconds < 0.0 or from_seconds >= stream.get_length():
 		return _report_error("作者动作音效或播放起点无效。")
 	if not is_inside_tree():return _report_error("音频尚未进入场景树。")
 	_ensure_players()
-	var target: AudioStreamPlayer = _voices[_voice_cursor]
-	_voice_cursor = (_voice_cursor+1)%SFX_CAPACITY
-	for voice: AudioStreamPlayer in _voices:
-		if not voice.playing:target = voice;break
+	var target: AudioStreamPlayer = _acquire_voice()
 	target.stop()
 	target.stream = stream
 	target.play(from_seconds)
 	_remember_playback(target)
 	sound_played.emit(source_alias,stream,from_seconds,target)
+	last_error = ""
 	return true
+
+func _acquire_voice() -> AudioStreamPlayer:
+	for voice: AudioStreamPlayer in _voices:
+		if not voice.playing:
+			return voice
+	var target: AudioStreamPlayer = _voices[_voice_cursor]
+	_voice_cursor = (_voice_cursor + 1) % SFX_CAPACITY
+	return target
 
 
 func stop_and_drain(timeout_seconds: float = 1.0) -> bool:

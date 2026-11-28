@@ -158,10 +158,24 @@ func _read_profile(file_path: String) -> Dictionary:
 		profile["progress"]["clears"][key] = int(profile["progress"]["clears"][key])
 	# JSON numbers are floats. Restore only fields already validated as integers;
 	# unknown profile fields retain their original JSON meaning.
-	if profile.progress.has("clear_cubes"):profile.progress.clear_cubes = int(profile.progress.clear_cubes)
-	if profile.get("inventory",{}).has("haring"):profile.inventory.haring = int(profile.inventory.haring)
-	if profile.equipment.get("rings",{}) is Dictionary:
-		for id: String in profile.equipment.get("rings",{}):profile.equipment.rings[id] = int(profile.equipment.rings[id])
+	for int_key: String in ["clear_cubes", "pama_stones", "difficulty_level", "tower_clears"]:
+		if profile.progress.has(int_key):
+			profile.progress[int_key] = int(profile.progress[int_key])
+	if profile.get("inventory") is Dictionary:
+		for inv_key: String in profile.inventory:
+			if _integer(profile.inventory[inv_key]):
+				profile.inventory[inv_key] = int(profile.inventory[inv_key])
+	for eq_group: String in ["weapons", "necklaces", "bracelets", "rings", "avatars"]:
+		if profile.equipment.get(eq_group) is Dictionary:
+			for id: String in profile.equipment[eq_group]:
+				if _integer(profile.equipment[eq_group][id]):
+					profile.equipment[eq_group][id] = int(profile.equipment[eq_group][id])
+	if profile.get("quests") is Dictionary:
+		for q_key: String in profile.quests:
+			if _integer(profile.quests[q_key]):
+				profile.quests[q_key] = int(profile.quests[q_key])
+	if profile.get("cheats") is Dictionary and profile.cheats.has("moretb") and _integer(profile.cheats.moretb):
+		profile.cheats.moretb = int(profile.cheats.moretb)
 	return {"ok": true, "status": "loaded", "profile": profile, "message": ""}
 
 
@@ -188,16 +202,29 @@ func _validate_profile(profile: Dictionary) -> String:
 			return "inventory 必须是对象。"
 		if profile.inventory.has("haring") and (not _integer(profile.inventory.haring) or int(profile.inventory.haring) not in [0,1]):
 			return "inventory.haring 必须为 0 或 1。"
-	if profile.equipment.has("rings"):
-		if not profile.equipment.rings is Dictionary:
-			return "equipment.rings 必须是对象。"
-		for actor_id: Variant in profile.equipment.rings:
-			if not _identifier(actor_id) or not _integer(profile.equipment.rings[actor_id]) or float(profile.equipment.rings[actor_id]) < 0:
-				return "戒指装备槽必须是非负整数。"
+	for eq_group: String in ["weapons", "necklaces", "bracelets", "rings", "avatars"]:
+		if profile.equipment.has(eq_group):
+			if not profile.equipment[eq_group] is Dictionary:
+				return "equipment.%s 必须是对象。" % eq_group
+			for actor_id: Variant in profile.equipment[eq_group]:
+				if not _identifier(actor_id) or not _integer(profile.equipment[eq_group][actor_id]) or float(profile.equipment[eq_group][actor_id]) < 0:
+					return "装备槽 %s 必须是非负整数。" % eq_group
 	var clears: Variant = profile["progress"].get("clears")
 	var gold: Variant = profile["progress"].get("gold")
-	if profile.progress.has("clear_cubes") and (not _integer(profile.progress.clear_cubes) or float(profile.progress.clear_cubes) < 0):
-		return "progress.clear_cubes 必须是非负整数。"
+	for int_key: String in ["clear_cubes", "pama_stones", "difficulty_level", "tower_clears"]:
+		if profile.progress.has(int_key) and (not _integer(profile.progress[int_key]) or float(profile.progress[int_key]) < 0):
+			return "progress.%s 必须是非负整数。" % int_key
+	if profile.has("quests"):
+		if not profile.quests is Dictionary:
+			return "quests 必须是对象。"
+		for qk: Variant in profile.quests:
+			if not _identifier(qk) or not _integer(profile.quests[qk]) or float(profile.quests[qk]) < 0:
+				return "任务进度必须是非负整数。"
+	if profile.has("cheats"):
+		if not profile.cheats is Dictionary:
+			return "cheats 必须是对象。"
+		if profile.cheats.has("moretb") and (not _integer(profile.cheats.moretb) or float(profile.cheats.moretb) < 0):
+			return "cheats.moretb 必须是非负整数。"
 	if not _integer(gold) or float(gold) < 0:
 		return "progress.gold 必须是非负整数。"
 	if typeof(clears) != TYPE_DICTIONARY:
@@ -232,14 +259,17 @@ func _json_value(value: Variant, depth: int) -> bool:
 			if value.size() > 10000:
 				return false
 			for key: Variant in value:
-				if typeof(key) != TYPE_STRING or not _json_value(value[key], depth + 1):
+				if typeof(key) not in [TYPE_STRING, TYPE_STRING_NAME] or not _json_value(value[key], depth + 1):
 					return false
 			return true
 	return false
 
 
 func _identifier(value: Variant) -> bool:
-	return typeof(value) == TYPE_STRING and not value.strip_edges().is_empty() and value.length() <= 128
+	if typeof(value) not in [TYPE_STRING, TYPE_STRING_NAME]:
+		return false
+	var s := str(value)
+	return not s.strip_edges().is_empty() and s.length() <= 128
 
 
 func _number(value: Variant) -> bool:

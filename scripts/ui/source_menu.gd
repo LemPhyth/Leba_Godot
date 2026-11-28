@@ -200,9 +200,11 @@ func _pressed(button: BaseButton) -> void:
 	elif key == "auto_save":intent.emit("auto_save",not bool(state.get("settings",{}).get("auto_save",false)))
 	elif key.begins_with("dropdown_"):intent.emit("menu_page",{"dropdown_settings":6,"dropdown_actions":3,"dropdown_keys":2}[key])
 	elif key == "warehouse_close":intent.emit("storage_close",null)
-	elif key in ["warehouse_weapons","warehouse_rings","warehouse_crt1_rings","warehouse_crt2_rings","warehouse_crt3_rings","warehouse_crt4_rings"]:
+	elif key in ["warehouse_weapons","warehouse_rings","warehouse_crt1_rings","warehouse_crt2_rings","warehouse_crt3_rings","warehouse_crt4_rings","warehouse_crt5_rings"]:
 		var character := str(state.get("profile",{}).get("selection",{}).get("character_id","crt_0"))
-		intent.emit("storage_page",2+character.right(1).to_int() if key == "warehouse_weapons" else 8)
+		var crt_num := character.trim_prefix("crt_")
+		var weapon_page := clampi(2 + (int(crt_num) if crt_num.is_valid_int() else 0), 2, 7)
+		intent.emit("storage_page",weapon_page if key == "warehouse_weapons" else 8)
 	elif key in ["ring_owned","ring_cancel"]:intent.emit("storage_ring_choose",key == "ring_owned")
 	elif key.begins_with("ring_equip_crt"):intent.emit("storage_action",{"operation":"equip","character_id":"crt_"+key.right(1)})
 	elif key.begins_with("ring_unequip_crt_"):intent.emit("storage_action",{"operation":"unequip","character_id":"crt_"+key.right(1)})

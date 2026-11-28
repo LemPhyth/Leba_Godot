@@ -69,17 +69,17 @@ func _draw() -> void:
 	if show_body:
 		var body: Rect2 = action.hurt_rect
 		if not action.override_hurt_rect:
-			if str(action.animation_key).begins_with("crt1_") and _geometry_cache.has("act03_crt1_body"):
-				var body_clock := maxi(1,Array(action.sequence).find(source_frame)+1)
+			var body_key := str(action.extra.get("body_geometry_key",""))
+			var body_clock := maxi(1,Array(action.sequence).find(source_frame)+1)
+			if not body_key.is_empty() and _geometry_cache.has(body_key):
+				body = BodyGeometry.by_key(_geometry_cache,body_key,int(action.source_parent),body_clock,"몸빵")
+			elif str(action.animation_key).begins_with("crt1_") and _geometry_cache.has("act03_crt1_body"):
 				body = BodyGeometry.crt1_rect(_geometry_cache,int(action.source_parent),body_clock,"몸빵")
 			elif str(action.animation_key).begins_with("crt2_") and _geometry_cache.has("act04_crt2_body"):
-				var body_clock := maxi(1,Array(action.sequence).find(source_frame)+1)
 				body = BodyGeometry.crt2_rect(_geometry_cache,int(action.source_parent),body_clock,"몸빵")
 			elif str(action.animation_key).begins_with("crt3_") and _geometry_cache.has("act05_crt3_body"):
-				var body_clock := maxi(1,Array(action.sequence).find(source_frame)+1)
 				body = BodyGeometry.crt3_rect(_geometry_cache,int(action.source_parent),body_clock,"몸빵")
 			elif str(action.animation_key).begins_with("crt4_") and _geometry_cache.has("act06_crt4_body"):
-				var body_clock := maxi(1,Array(action.sequence).find(source_frame)+1)
 				body = BodyGeometry.crt4_rect(_geometry_cache,int(action.source_parent),body_clock,"몸빵")
 			elif _geometry_cache.has("crt0_body"):
 				var r: Array = _geometry_cache.crt0_body.rect

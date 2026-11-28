@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/tracked_projectile_effect.gd" id="1_dyggv"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_xy00j"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_gatling_bullet.tres" id="3_spiur"]
+
+[node name="GatlingBullet" type="Node2D" unique_id=345652841]
+script = ExtResource("1_dyggv")
+track_matrices = {
+"1": [1.0, 0.0, 0.0, 1.0, 118.45, 7.0],
+"10": [1.0, 0.0, 0.0, 1.0, 388.15, 7.0],
+"11": [1.0, 0.0, 0.0, 1.0, 418.15, 7.0],
+"12": [1.0, 0.0, 0.0, 1.0, 448.1, 7.0],
+"13": [1.0, 0.0, 0.0, 1.0, 478.05, 7.0],
+"14": [1.0, 0.0, 0.0, 1.0, 508.05, 7.0],
+"15": [1.0, 0.0, 0.0, 1.0, 538.0, 7.0],
+"2": [1.0, 0.0, 0.0, 1.0, 148.4, 7.0],
+"3": [1.0, 0.0, 0.0, 1.0, 178.4, 7.0],
+"4": [1.0, 0.0, 0.0, 1.0, 208.35, 7.0],
+"5": [1.0, 0.0, 0.0, 1.0, 238.3, 7.0],
+"6": [1.0, 0.0, 0.0, 1.0, 268.3, 7.0],
+"7": [1.0, 0.0, 0.0, 1.0, 298.25, 7.0],
+"8": [1.0, 0.0, 0.0, 1.0, 328.25, 7.0],
+"9": [1.0, 0.0, 0.0, 1.0, 358.2, 7.0]
+}
+projectile_rects = Array[Rect2]([Rect2(-19.7, -16.15, 38.15, 28.9)])
+effect_kind = "gatling_bullet"
+source_id = 1270
+duration_frames = 15
+animation_key = "crt5_gatling_bullet"
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1394260820]
+script = ExtResource("2_xy00j")
+source_animation = ExtResource("3_spiur")

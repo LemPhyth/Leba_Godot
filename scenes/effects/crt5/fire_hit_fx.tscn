@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_hjlji"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_yjdr0"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_fire_hit_fx.tres" id="3_sv0e3"]
+
+[node name="FireHitFx" type="Node2D" unique_id=1924132456]
+script = ExtResource("1_hjlji")
+effect_kind = "fire_hit_fx"
+source_id = 586
+duration_frames = 9
+flip_with_facing = false
+animation_key = "crt5_fire_hit_fx"
+audio_cues = Array[Dictionary]([{
+"frame": 2,
+"offset": 0.08616780045351474,
+"sound": "crt5_source_585_sound_1"
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1661626427]
+script = ExtResource("2_yjdr0")
+source_animation = ExtResource("3_sv0e3")

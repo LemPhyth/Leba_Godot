@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_4ybuv"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_cah5f"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_slide_dust_left.tres" id="3_3idtt"]
+
+[node name="SlideDustLeft" type="Node2D" unique_id=1334697211]
+script = ExtResource("1_4ybuv")
+effect_kind = "slide_dust_left"
+source_id = 593
+duration_frames = 7
+flip_with_facing = false
+animation_key = "crt5_slide_dust_left"
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=1764353029]
+script = ExtResource("2_cah5f")
+source_animation = ExtResource("3_3idtt")

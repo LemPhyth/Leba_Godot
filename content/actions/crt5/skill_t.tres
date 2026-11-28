@@ -1,0 +1,188 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_skill_t.tres" id="1_jucbp"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="2_0na8q"]
+[ext_resource type="AudioStream" path="res://assets/audio/6694.mp3" id="3_trugn"]
+[ext_resource type="AudioStream" path="res://assets/audio/6695.mp3" id="4_rihba"]
+[ext_resource type="AudioStream" path="res://assets/audio/6717.mp3" id="5_4i0ag"]
+[ext_resource type="AudioStream" path="res://assets/audio/345.mp3" id="6_mqh8w"]
+[ext_resource type="AudioStream" path="res://assets/audio/6723.mp3" id="7_hedx3"]
+[ext_resource type="AudioStream" path="res://assets/audio/6724.mp3" id="8_j4ijn"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="9_w4hlp"]
+
+[sub_resource type="Resource" id="Resource_w0ms7"]
+script = ExtResource("2_0na8q")
+frame = 38
+kind = "crt5_spawn_extruder"
+
+[sub_resource type="Resource" id="Resource_w2qkt"]
+script = ExtResource("2_0na8q")
+frame = 2
+sound = "crt5_source_6729_sound_1"
+audio_stream = ExtResource("3_trugn")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6694.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[sub_resource type="Resource" id="Resource_0rcg3"]
+script = ExtResource("2_0na8q")
+frame = 2
+sound = "crt5_source_6729_sound_2"
+audio_stream = ExtResource("4_rihba")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6695.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[sub_resource type="Resource" id="Resource_f8o3v"]
+script = ExtResource("2_0na8q")
+frame = 39
+sound = "crt5_source_6729_sound_3"
+audio_stream = ExtResource("5_4i0ag")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6717.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[sub_resource type="Resource" id="Resource_oxlbj"]
+script = ExtResource("2_0na8q")
+frame = 40
+sound = "crt5_source_6729_sound_4"
+audio_stream = ExtResource("6_mqh8w")
+audio_offset = 0.30158730158730157
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 13300.0,
+"sound_id": 345.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "true",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"inPoint": "13300",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[sub_resource type="Resource" id="Resource_13363"]
+script = ExtResource("2_0na8q")
+frame = 40
+sound = "crt5_source_6729_sound_5"
+audio_stream = ExtResource("7_hedx3")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6723.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[sub_resource type="Resource" id="Resource_plhdr"]
+script = ExtResource("2_0na8q")
+frame = 40
+sound = "crt5_source_6729_sound_6"
+audio_stream = ExtResource("8_j4ijn")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 6724.0,
+"source_id": 6729,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6729.0
+}
+
+[resource]
+script = ExtResource("9_w4hlp")
+identifier = "skill_t"
+title = "skill_t"
+animation = ExtResource("1_jucbp")
+animation_key = "crt5_skill_t"
+source_parent = 207
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76)
+input_id = "skill_t"
+allowed_states = PackedStringArray("idle", "move", "basic", "basic2", "skill_z", "move_z", "skill_f", "skill_s", "skill_d", "skill_g", "skill_h", "skill_w", "skill_q", "skill_e", "skill_r", "skill_y")
+cost = 10.0
+required_mp = 10.0
+cubes = 2
+cooldown_ticks = 554
+cooldown_key = "skill_t"
+hold_at = PackedInt32Array(39)
+events = Array[Resource]([SubResource("Resource_w0ms7"), SubResource("Resource_w2qkt"), SubResource("Resource_0rcg3"), SubResource("Resource_f8o3v"), SubResource("Resource_oxlbj"), SubResource("Resource_13363"), SubResource("Resource_plhdr")])
+source = "Original 6732 parent 207 / sprite 6729; res://data/act07_crt5_rules.json.actions.skill_t"
+extra = {
+"parent_matrix": [1.5444641, 0.0, 0.0, 1.5444641, 0.25, 7.55],
+"required_cubes": 2.0,
+"slot_source_id": 4340.0,
+"source_displacement": [],
+"source_id": 6729.0
+}

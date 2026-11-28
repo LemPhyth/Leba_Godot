@@ -1,0 +1,162 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/crt5_move_z.tres" id="1_3kdqp"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="2_tm31i"]
+[ext_resource type="AudioStream" path="res://assets/audio/4624.mp3" id="3_aaynh"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="4_c4xfy"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_i2t2g"]
+
+[sub_resource type="Resource" id="Resource_ho3vv"]
+script = ExtResource("2_tm31i")
+frame = 11
+kind = "crt5_slide_dust"
+
+[sub_resource type="Resource" id="Resource_g28e8"]
+script = ExtResource("2_tm31i")
+frame = 7
+sound = "crt5_source_6595_sound_1"
+audio_stream = ExtResource("3_aaynh")
+parameters = {
+"envelope": [],
+"in_point_samples_44100": 0.0,
+"sound_id": 4624.0,
+"source_id": 6595,
+"source_sound_info": {
+"envelopes": [],
+"hasEnvelope": "false",
+"hasInPoint": "false",
+"hasLoops": "false",
+"hasOutPoint": "false",
+"reserved": "0",
+"syncNoMultiple": "false",
+"syncStop": "false",
+"type": "SOUNDINFO"
+},
+"sprite_id": 6595.0
+}
+
+[sub_resource type="Resource" id="Resource_6h1lx"]
+script = ExtResource("5_i2t2g")
+from_frame = 7
+until_frame = 7
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(66.47344, 8.927283, 90.8744, 76.37809)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 7,
+"source_depth": 42,
+"source_frame": 7,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_v6w5b"]
+script = ExtResource("5_i2t2g")
+from_frame = 8
+until_frame = 8
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(66.47344, 8.927283, 90.8744, 76.37809)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 7,
+"source_depth": 42,
+"source_frame": 8,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_iwxu6"]
+script = ExtResource("5_i2t2g")
+from_frame = 9
+until_frame = 9
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(66.47344, 8.927283, 90.8744, 76.37809)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 7,
+"source_depth": 42,
+"source_frame": 9,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 0.0
+}
+}
+
+[sub_resource type="Resource" id="Resource_nkipc"]
+script = ExtResource("5_i2t2g")
+from_frame = 10
+until_frame = 10
+kind = "crt5_hit"
+rectangles = Array[Rect2]([Rect2(66.47344, 8.927283, 90.8744, 76.37809)])
+gravity = -15.0
+once_per_action = false
+parameters = {
+"source_birth_frame": 7,
+"source_depth": 42,
+"source_frame": 10,
+"source_helper": 300,
+"source_rule": {
+"damage": 0.0,
+"gacc_delta": 0.1,
+"gravity": -15.0,
+"marker_seek": 0.0
+}
+}
+
+[resource]
+script = ExtResource("4_c4xfy")
+identifier = "move_z"
+title = "move_z"
+animation = ExtResource("1_3kdqp")
+animation_key = "crt5_move_z"
+source_parent = 185
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22)
+input_id = "skill_z"
+allowed_states = PackedStringArray("move")
+hold_at = PackedInt32Array()
+events = Array[Resource]([SubResource("Resource_ho3vv"), SubResource("Resource_g28e8")])
+windows = Array[Resource]([SubResource("Resource_6h1lx"), SubResource("Resource_v6w5b"), SubResource("Resource_iwxu6"), SubResource("Resource_nkipc")])
+source = "Original 6732 parent 185 / sprite 6595; res://data/act07_crt5_rules.json.actions.move_z"
+extra = {
+"parent_matrix": [1.0, 0.0, 0.0, 1.0, -45.0, 0.85],
+"required_cubes": 0.0,
+"slot_source_id": 0.0,
+"source_displacement": [{
+"dx_per_tick": 20.0,
+"facing_relative": true,
+"from": 7.0,
+"until": 10.0
+}, {
+"dx_per_tick": 10.0,
+"facing_relative": true,
+"from": 11.0,
+"until": 14.0
+}, {
+"dx_per_tick": 6.0,
+"facing_relative": true,
+"from": 15.0,
+"until": 18.0
+}, {
+"dx_per_tick": 4.0,
+"facing_relative": true,
+"from": 19.0,
+"until": 22.0
+}],
+"source_id": 6595.0
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_m7b4u"]
+[ext_resource type="Texture2D" path="res://assets/atlases/crt5_quantum_crater.png" id="2_qbb1l"]
+
+[resource]
+script = ExtResource("1_m7b4u")
+identifier = "crt5_quantum_crater"
+texture = ExtResource("2_qbb1l")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-67.75, -53.8, 136.0, 108.0],
+"pivot": [67.75, 53.8],
+"region": [2.0, 2.0, 136.0, 108.0],
+"source_crop": [0.0, 0.0, 136.0, 108.0],
+"source_frame": 1.0
+}])
+baked_placement_matrix = PackedFloat64Array(1, 0, 0, 1, 0, 0)
+source = "asset_catalog.animations.crt5_quantum_crater；派生图集；来源与pivot见catalog。"

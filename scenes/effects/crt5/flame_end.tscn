@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/effects/source_effect_node.gd" id="1_y87mp"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_pxnkg"]
+[ext_resource type="Resource" path="res://generated/animations/crt5_flame_end.tres" id="3_rkmcg"]
+
+[node name="FlameEnd" type="Node2D" unique_id=870560870]
+script = ExtResource("1_y87mp")
+effect_kind = "flame_end"
+source_id = 175
+duration_frames = 14
+animation_key = "crt5_flame_end"
+hit_windows = Array[Dictionary]([{
+"damage": 7.0,
+"fire_fx": true,
+"from": 1,
+"gravity": -2.5,
+"marker_seek": 2,
+"once_per_window": false,
+"rects": Array[Rect2]([Rect2(62.942223, -83.03724, 240.51555, 122.74047)]),
+"tick_interval": 4,
+"until": 14
+}])
+push_frames = PackedInt32Array()
+
+[node name="Visual" type="Node2D" parent="." unique_id=142084171]
+script = ExtResource("2_pxnkg")
+source_animation = ExtResource("3_rkmcg")
