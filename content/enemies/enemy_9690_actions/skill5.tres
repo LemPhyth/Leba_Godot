@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9690_skills_b.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 168
+until_frame = 188
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-190.0, -115.0, 220.0, 115.0)])
+damage = 18.0
+knockback = 20.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "skill5"
+title = "enemy_9690_skill5"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9690_skills_b"
+source_parent = 161
+sequence = PackedInt32Array(161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192)
+input_id = "skill5"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_77/PlaceObject3_9690; DefineSprite_9684 (222f), 9668 (death); Tower 5F & 19F"

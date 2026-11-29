@@ -1,0 +1,79 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9336_base.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9336_base"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [65.55, 117.9],
+"region": [157.0, 2.0, 153.0, 126.0],
+"source_frame": 1.0
+}, {
+"pivot": [58.55, 117.9],
+"region": [312.0, 2.0, 143.0, 123.0],
+"source_frame": 2.0
+}, {
+"pivot": [58.55, 117.9],
+"region": [312.0, 2.0, 143.0, 123.0],
+"source_frame": 3.0
+}, {
+"pivot": [86.55, 118.9],
+"region": [602.0, 2.0, 162.0, 121.0],
+"source_frame": 4.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [766.0, 2.0, 139.0, 121.0],
+"source_frame": 5.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [907.0, 2.0, 139.0, 121.0],
+"source_frame": 6.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1048.0, 2.0, 139.0, 121.0],
+"source_frame": 7.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1189.0, 2.0, 139.0, 121.0],
+"source_frame": 8.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1330.0, 2.0, 139.0, 121.0],
+"source_frame": 9.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1471.0, 2.0, 139.0, 121.0],
+"source_frame": 10.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1612.0, 2.0, 139.0, 121.0],
+"source_frame": 11.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1753.0, 2.0, 139.0, 121.0],
+"source_frame": 12.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1753.0, 2.0, 139.0, 121.0],
+"source_frame": 13.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1753.0, 2.0, 139.0, 121.0],
+"source_frame": 14.0
+}, {
+"pivot": [78.55, 123.9],
+"region": [1753.0, 2.0, 139.0, 121.0],
+"source_frame": 15.0
+}, {
+"pivot": [77.55, 130.9],
+"region": [2.0, 2.0, 153.0, 139.0],
+"source_frame": 16.0
+}, {
+"pivot": [95.55, 116.9],
+"region": [457.0, 2.0, 143.0, 123.0],
+"source_frame": 17.0
+}])
+source = "DefineSprite_9330 (exported); 17 frames (13 unique tiles); parent_off=[7.05, -45.95], parent_scale=[1.0, 1.0]"

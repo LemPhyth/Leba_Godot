@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9411.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_94"
+title = "控制室"
+source_root_frame = 94
+enemy_type = "enemy_9962"
+enemy_hp = 2900.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_63"
+music = "bgm_9411"
+reward = 500
+difficulty_observer = true
+extra = {"source_map_key": "map_9888", "source_bgm_file": "9411.mp3", "clear_counter_frame": 2, "enemy_types": ["enemy_9962"], "enemy_hps": [2900.0], "enemy_names": ["적"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [1538], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 1980, "skills": 595, "sniper": 2734, "y": 809}, "open_dialogue": "root_94_open", "clear_dialogue": "root_94_clear", "hidden_stage": true, "true_ending_stage_reward": 2, "boss_drop_flag": "r_6", "bgm_stream": ExtResource("2_bgm")}
+source = "res/scripts/frame_94; res/structure/game.xml root94"

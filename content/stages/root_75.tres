@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9638.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_75"
+title = "死亡之塔 3层 - 狂战与修罗"
+source_root_frame = 75
+enemy_type = "goblin_7437"
+enemy_hp = 1600.0
+player_max_hp = 200.0
+player_max_mp = 200.0
+next_stage = "root_76"
+music = "bgm_9638"
+reward = 0
+difficulty_observer = false
+extra = {"source_map_key": "map_9631", "source_bgm_file": "9638.mp3", "clear_counter_frame": 3, "enemy_types": ["goblin_7437", "enemy_7657"], "enemy_hps": [1600.0, 2500.0], "enemy_names": ["적", "적2"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [994, 1278], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 1610, "skills": 595, "sniper": 2734, "y": 809}, "tower_floor": 3, "tower_mode": true, "allow_retry": false, "allow_potions": false, "difficulty_nan": 6, "enemy_hp_multiplier": 1.0, "hp_carry_gain": 30.0, "mp_carry_gain": 50.0, "bgm_stream": ExtResource("2_bgm")}
+source = "res/scripts/frame_75; res/structure/game.xml root75"

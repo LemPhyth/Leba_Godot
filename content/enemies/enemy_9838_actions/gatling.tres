@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9838_skills_b.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 114
+until_frame = 142
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-260.0, -110.0, 260.0, 110.0)])
+damage = 12.0
+knockback = 10.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "gatling"
+title = "enemy_9838_gatling"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9838_skills_b"
+source_parent = 109
+sequence = PackedInt32Array(109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146)
+input_id = "gatling"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_92/PlaceObject3_9838; DefineSprite_9830 (279f, HP 8000, <5000 Satellite), 9783 (death), 1381/9843/9529"

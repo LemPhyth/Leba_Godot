@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9962_base.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "move"
+title = "enemy_9962_move"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9962_base"
+source_parent = 2
+sequence = PackedInt32Array(2, 3, 4)
+input_id = "move"
+loop = true
+hold = false
+next_action = "idle"
+source = "res/scripts/frame_94/PlaceObject3_9962; DefineSprite_9955 (374f), 9927 (death -> 진엔딩=2, drops r_6)"

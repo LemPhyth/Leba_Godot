@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/hit.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/frozen.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/attack.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill1.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill2.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill3.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill4.tres" id="9_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill5.tres" id="10_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill6.tres" id="11_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill7.tres" id="12_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/skill8.tres" id="13_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/dead.tres" id="14_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9962_actions/air_pose.tres" id="15_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9962.tscn" id="16_scene"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="17_char"]
+
+[resource]
+script = ExtResource("17_char")
+identifier = "enemy_9962"
+title = "弗雷德（9962）"
+source_crt = -1
+max_hp = 2900.0
+max_mp = 0.0
+move_per_tick = 6.0
+actor_scene = ExtResource("16_scene")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act"), ExtResource("10_act"), ExtResource("11_act"), ExtResource("12_act"), ExtResource("13_act"), ExtResource("14_act"), ExtResource("15_act")])
+extra = {"source_id": 9962, "source_facing": -1, "hurt_rect": [-40.0, -110.0, 80.0, 110.0], "gravity_rect": [-42.0, -114.0, 84.0, 114.0], "reward_by_difficulty": {"expert": 800, "master": 900, "king": 1000, "slayer": 1100, "beast": 1200}, "ai_controller_script": "res://scripts/combat/enemies/tower_hidden/enemy_9962_boss.gd", "freeze_duration": 145, "knockdown_hurt_observer": 15.0, "knockdown_push_per_tick": 3.0, "airborne_drift_per_tick": 0.8, "air_animation": "enemy_9962_air", "air_hit_animation": "enemy7437_air_hit_marker", "air_hurt_rect": [-40.0, -98.0, 80.0, 98.0]}
+source = "res/scripts/frame_94/PlaceObject3_9962; DefineSprite_9955 (374f), 9927 (death -> 진엔딩=2, drops r_6)"

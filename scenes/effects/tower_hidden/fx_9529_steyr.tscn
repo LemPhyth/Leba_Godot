@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/source_effect_player.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/fx_9529_steyr.tres" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_vis"]
+
+[node name="fx_9529_steyr" type="Node2D"]
+script = ExtResource("1_ctrl")
+animation_resource = ExtResource("2_anim")
+loop = false
+auto_free = true
+active_hit_from = 8
+active_hit_until = 45
+damage = 18.0
+hazard_note = "泰德 雷 斯泰尔反坦克炮 (DefineSprite_9529)"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_vis")
+source_animation = ExtResource("2_anim")

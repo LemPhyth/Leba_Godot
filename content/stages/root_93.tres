@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_93"
+title = "死亡之塔 CLEAR"
+source_root_frame = 93
+enemy_type = ""
+enemy_hp = 0.0
+next_stage = "title"
+music = "bgm_9638"
+reward = 0
+difficulty_observer = false
+extra = {"non_combat": true, "scene_kind": "tower_clear", "true_ending_redirect": "root_94", "conqueror_pot_outcomes": 25}
+source = "res/scripts/frame_93; DefineSprite_9885, DefineSprite_9884, DefineButton2_9880"

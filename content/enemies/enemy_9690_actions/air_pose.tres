@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9690_air.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "air_pose"
+title = "enemy_9690_air_pose"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9690_air"
+source_parent = 1
+sequence = PackedInt32Array(1, 2)
+input_id = "air_pose"
+loop = false
+hold = true
+next_action = "idle"
+source = "res/scripts/frame_77/PlaceObject3_9690; DefineSprite_9684 (222f), 9668 (death); Tower 5F & 19F"

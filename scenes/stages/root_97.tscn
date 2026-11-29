@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/true_ending_scene.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://content/stages/root_97.tres" id="2_rules"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/ending_9614_card.png" id="3_card"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/ending_9588_hidden.png" id="4_hidden"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/ending_9587_unlock.png" id="5_unlock"]
+
+[node name="root_97" type="Node2D"]
+script = ExtResource("1_ctrl")
+rules = ExtResource("2_rules")
+initial_phase = 1
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("3_card")
+centered = false
+
+[node name="CornerMask" type="ColorRect" parent="."]
+offset_left = 360.0
+offset_top = 300.0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 1)
+
+[node name="HiddenEndingBadge" type="Sprite2D" parent="."]
+position = Vector2(275, 132)
+scale = Vector2(1.85, 1.85)
+texture = ExtResource("4_hidden")
+
+[node name="UnlockCrt5Badge" type="Sprite2D" parent="."]
+position = Vector2(275, 246)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_unlock")
+
+[node name="BottomBar" type="ColorRect" parent="."]
+offset_top = 316.0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.05, 0.06, 0.11, 1)
+
+[node name="TopDivider" type="ColorRect" parent="BottomBar"]
+offset_right = 550.0
+offset_bottom = 2.0
+color = Color(0.45, 0.36, 0.14, 1)
+
+[node name="EndingTitleLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 324.0
+offset_right = 408.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_font_sizes/font_size = 17
+text = "隐藏结局 - 发现了魔剑的秘密"
+
+[node name="SummaryLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 356.0
+offset_right = 408.0
+offset_bottom = 388.0
+theme_override_font_sizes/font_size = 13
+text = "隐藏角色 '大枪' (CRT5) 解锁！死亡之塔已开放！"
+
+[node name="NextButton" type="Button" parent="."]
+offset_left = 420.0
+offset_top = 340.0
+offset_right = 534.0
+offset_bottom = 376.0
+text = "结算奖励"

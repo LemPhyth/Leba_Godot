@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9398_base.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "evade"
+title = "enemy_9398_evade"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9398_base"
+source_parent = 18
+sequence = PackedInt32Array(18)
+input_id = "evade"
+loop = false
+hold = false
+next_action = "idle"
+source = "res/scripts/frame_68/PlaceObject3_9398; DefineSprite_9392 (345f, f265..330 dont-press-key), 9391 (death -> 진엔딩=1)"

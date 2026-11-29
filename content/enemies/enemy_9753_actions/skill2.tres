@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9753_skills_b.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 247
+until_frame = 292
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-220.0, -120.0, 240.0, 120.0)])
+damage = 16.0
+knockback = 18.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "skill2"
+title = "enemy_9753_skill2"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9753_skills_b"
+source_parent = 235
+sequence = PackedInt32Array(235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302)
+input_id = "skill2"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_82/PlaceObject3_9753; DefineSprite_9740 (403f), 9733 (death); Tower 10F clears awaken_*_2"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9838_base.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "frozen"
+title = "enemy_9838_frozen"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9838_base"
+source_parent = 17
+sequence = PackedInt32Array(17)
+input_id = "frozen"
+loop = false
+hold = true
+next_action = "idle"
+source = "res/scripts/frame_92/PlaceObject3_9838; DefineSprite_9830 (279f, HP 8000, <5000 Satellite), 9783 (death), 1381/9843/9529"

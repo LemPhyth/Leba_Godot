@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9690_dead.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9690_dead"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(0.908, 0.942)
+frames = Array[Dictionary]([{
+"pivot": [49.800661, 127.855414],
+"region": [435.0, 2.0, 145.0, 123.0],
+"source_frame": 1.0
+}, {
+"pivot": [74.800661, 123.855414],
+"region": [749.0, 2.0, 165.0, 110.0],
+"source_frame": 2.0
+}, {
+"pivot": [71.800661, 117.855414],
+"region": [582.0, 2.0, 165.0, 114.0],
+"source_frame": 3.0
+}, {
+"pivot": [39.800661, 112.855414],
+"region": [2.0, 2.0, 123.0, 154.0],
+"source_frame": 4.0
+}, {
+"pivot": [38.800661, 117.855414],
+"region": [127.0, 2.0, 122.0, 149.0],
+"source_frame": 5.0
+}, {
+"pivot": [98.800661, 96.855414],
+"region": [251.0, 2.0, 182.0, 138.0],
+"source_frame": 6.0
+}])
+source = "DefineSprite_9668 (exported); 6 frames (6 unique tiles); parent_off=[-0.5, -48.0], parent_scale=[0.908, 0.942]"

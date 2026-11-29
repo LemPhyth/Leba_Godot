@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/airship_crash_scene.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://content/stages/root_95.tres" id="2_rules"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_vis"]
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/cutscene_9977.tres" id="4_anim"]
+
+[node name="root_95" type="Node2D"]
+script = ExtResource("1_ctrl")
+rules = ExtResource("2_rules")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(298, 185)
+script = ExtResource("3_vis")
+source_animation = ExtResource("4_anim")
+
+[node name="CaptionPanel" type="ColorRect" parent="."]
+offset_top = 342.0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 0.72)
+
+[node name="CaptionLabel" type="Label" parent="."]
+offset_left = 18.0
+offset_top = 352.0
+offset_right = 400.0
+offset_bottom = 392.0
+theme_override_font_sizes/font_size = 14
+text = "晓之车密码 car() 触发 —— 飞船迫降，前往坠落现场！"
+
+[node name="SkipButton" type="Button" parent="."]
+offset_left = 415.0
+offset_top = 356.0
+offset_right = 536.0
+offset_bottom = 386.0
+text = "进入坠落飞船"

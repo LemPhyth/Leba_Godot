@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_10008_counter.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "counter_aura"
+title = "enemy_10008_counter_aura"
+animation = ExtResource("1_anim")
+animation_key = "enemy_10008_counter"
+source_parent = 161
+sequence = PackedInt32Array(161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213)
+input_id = "counter_aura"
+loop = false
+hold = false
+next_action = "idle"
+source = "res/scripts/frame_96/PlaceObject3_10008; DefineSprite_9999 (f1..213, counter_aura rea=1 reflect -1000), 9998 (death), 9989 (wave)"
