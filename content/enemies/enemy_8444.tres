@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/move.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/attack.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/flame.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/hit.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/frozen.tres" id="6_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/dead.tres" id="7_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8444_actions/air.tres" id="8_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8444.tscn" id="9_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="10_cd"]
+
+[resource]
+script = ExtResource("10_cd")
+identifier = "enemy_8444"
+title = "火焰的利昂娜（8444）"
+source_crt = -1
+max_hp = 850.0
+max_mp = 0.0
+move_per_tick = 2.2
+actor_scene = ExtResource("9_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a"), ExtResource("7_a"), ExtResource("8_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/boss_8444_leona.gd",
+"hurt_rect": [-36.0, -96.0, 72.0, 96.0],
+"reward_by_nan": {
+"0": 400,
+"1": 450,
+"2": 500,
+"3": 550,
+"4": 650
+},
+"source_facing": -1,
+"source_id": 8444,
+"track": "stages_late"
+}
+source = "DefineSprite_8444 via tools/build_stages_late_content.py"

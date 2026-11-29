@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8760_idle.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8760_idle"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(-1.0, 1.0)
+frames = Array[Dictionary]([{
+"alpha_bounds": [28.75, -46.3, -49.0, 47.0],
+"pivot": [28.75, 46.3],
+"region": [2.0, 2.0, 49.0, 47.0],
+"source_frame": 1.0
+}])
+source = "DefineSprite_8752 via tools/import_stages_late.py; lossless pivot-preserving atlas."

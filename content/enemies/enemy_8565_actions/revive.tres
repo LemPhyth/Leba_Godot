@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8565_revive.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "revive"
+title = "revive"
+animation = ExtResource("1_anim")
+animation_key = "enemy8565_revive"
+source_parent = 240
+sequence = PackedInt32Array(240, 242, 244, 246, 248, 250, 252, 254, 256, 258, 260, 262, 264, 266, 268, 270, 272, 274, 276, 278, 280, 282, 284, 286, 288, 290, 291)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_8565 action revive"

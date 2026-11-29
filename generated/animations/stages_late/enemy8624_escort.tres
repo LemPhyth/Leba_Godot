@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8624_escort.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8624_escort"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-39.2, -85.25, 83.0, 88.0],
+"pivot": [39.2, 85.25],
+"region": [89.0, 2.0, 83.0, 88.0],
+"source_frame": 151.0
+}, {
+"alpha_bounds": [-39.2, -85.25, 83.0, 88.0],
+"pivot": [39.2, 85.25],
+"region": [176.0, 2.0, 83.0, 88.0],
+"source_frame": 152.0
+}, {
+"alpha_bounds": [-39.2, -85.25, 83.0, 88.0],
+"pivot": [39.2, 85.25],
+"region": [263.0, 2.0, 83.0, 88.0],
+"source_frame": 153.0
+}, {
+"alpha_bounds": [-39.2, -85.25, 83.0, 89.0],
+"pivot": [39.2, 85.25],
+"region": [2.0, 2.0, 83.0, 89.0],
+"source_frame": 154.0
+}])
+source = "DefineSprite_8620 via tools/import_stages_late.py; lossless pivot-preserving atlas."

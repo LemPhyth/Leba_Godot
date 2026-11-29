@@ -1,0 +1,136 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9260_p1_cannon.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9260_p1_cannon"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-166.1, -314.75, 322.0, 323.0],
+"pivot": [166.1, 314.75],
+"region": [1534.0, 656.0, 322.0, 323.0],
+"source_frame": 76.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [2272.0, 329.0, 379.0, 323.0],
+"source_frame": 80.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [2655.0, 329.0, 379.0, 323.0],
+"source_frame": 84.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [3038.0, 329.0, 379.0, 323.0],
+"source_frame": 85.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [3421.0, 329.0, 379.0, 323.0],
+"source_frame": 88.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [2.0, 656.0, 379.0, 323.0],
+"source_frame": 92.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [385.0, 656.0, 379.0, 323.0],
+"source_frame": 96.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [768.0, 656.0, 379.0, 323.0],
+"source_frame": 100.0
+}, {
+"alpha_bounds": [-185.1, -314.75, 379.0, 323.0],
+"pivot": [185.1, 314.75],
+"region": [1151.0, 656.0, 379.0, 323.0],
+"source_frame": 104.0
+}, {
+"alpha_bounds": [-200.1, -314.75, 394.0, 323.0],
+"pivot": [200.1, 314.75],
+"region": [1874.0, 329.0, 394.0, 323.0],
+"source_frame": 108.0
+}, {
+"alpha_bounds": [-269.1, -314.75, 463.0, 323.0],
+"pivot": [269.1, 314.75],
+"region": [940.0, 329.0, 463.0, 323.0],
+"source_frame": 109.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [2.0, 2.0, 467.0, 323.0],
+"source_frame": 112.0
+}, {
+"alpha_bounds": [-271.1, -314.75, 465.0, 323.0],
+"pivot": [271.1, 314.75],
+"region": [2828.0, 2.0, 465.0, 323.0],
+"source_frame": 116.0
+}, {
+"alpha_bounds": [-269.1, -314.75, 463.0, 323.0],
+"pivot": [269.1, 314.75],
+"region": [1407.0, 329.0, 463.0, 323.0],
+"source_frame": 117.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [473.0, 2.0, 467.0, 323.0],
+"source_frame": 120.0
+}, {
+"alpha_bounds": [-271.1, -314.75, 465.0, 323.0],
+"pivot": [271.1, 314.75],
+"region": [3297.0, 2.0, 465.0, 323.0],
+"source_frame": 124.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [944.0, 2.0, 467.0, 323.0],
+"source_frame": 127.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [1415.0, 2.0, 467.0, 323.0],
+"source_frame": 128.0
+}, {
+"alpha_bounds": [-271.1, -314.75, 465.0, 323.0],
+"pivot": [271.1, 314.75],
+"region": [2.0, 329.0, 465.0, 323.0],
+"source_frame": 132.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [1886.0, 2.0, 467.0, 323.0],
+"source_frame": 136.0
+}, {
+"alpha_bounds": [-271.1, -314.75, 465.0, 323.0],
+"pivot": [271.1, 314.75],
+"region": [471.0, 329.0, 465.0, 323.0],
+"source_frame": 140.0
+}, {
+"alpha_bounds": [-273.1, -314.75, 467.0, 323.0],
+"pivot": [273.1, 314.75],
+"region": [2357.0, 2.0, 467.0, 323.0],
+"source_frame": 144.0
+}, {
+"alpha_bounds": [-166.1, -314.75, 322.0, 323.0],
+"pivot": [166.1, 314.75],
+"region": [1860.0, 656.0, 322.0, 323.0],
+"source_frame": 148.0
+}, {
+"alpha_bounds": [-166.1, -314.75, 322.0, 323.0],
+"pivot": [166.1, 314.75],
+"region": [2186.0, 656.0, 322.0, 323.0],
+"source_frame": 152.0
+}, {
+"alpha_bounds": [-166.1, -314.75, 322.0, 323.0],
+"pivot": [166.1, 314.75],
+"region": [2512.0, 656.0, 322.0, 323.0],
+"source_frame": 155.0
+}])
+source = "DefineSprite_9252 via tools/import_stages_late.py; lossless pivot-preserving atlas."

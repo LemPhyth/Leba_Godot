@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_hurricane.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8830.mp3" id="4_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 96
+sound = "monk_hurricane"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("5_hw")
+from_frame = 96
+until_frame = 102
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 5.0
+knockback = 20.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "hurricane"
+title = "hurricane"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_hurricane"
+source_parent = 81
+sequence = PackedInt32Array(81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8890 action hurricane"

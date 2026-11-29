@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_35"
+title = "Stage 7 CLEAR - 废墟通关"
+source_root_frame = 35
+next_stage = "root_37"
+music = "battle"
+extra = {
+"clear_screen": true,
+"companion_choice": -1,
+"retry_stage": "root_34",
+"speed_bonus": 1,
+"track": "stages_late"
+}
+source = "res/scripts/frame_35"

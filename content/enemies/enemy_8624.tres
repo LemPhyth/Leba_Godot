@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/move.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/attack.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/slam.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/escort.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/explode.tres" id="6_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/hit.tres" id="7_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/frozen.tres" id="8_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/dead.tres" id="9_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8624_actions/air.tres" id="10_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8624.tscn" id="11_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="12_cd"]
+
+[resource]
+script = ExtResource("12_cd")
+identifier = "enemy_8624"
+title = "机械丧尸（8624）"
+source_crt = -1
+max_hp = 700.0
+max_mp = 0.0
+move_per_tick = 2.0
+actor_scene = ExtResource("11_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a"), ExtResource("7_a"), ExtResource("8_a"), ExtResource("9_a"), ExtResource("10_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/enemy_8624_zombie.gd",
+"hurt_rect": [-32.0, -84.0, 64.0, 84.0],
+"reward_by_nan": {
+"0": 250,
+"1": 300,
+"2": 350,
+"3": 400,
+"4": 500
+},
+"source_facing": -1,
+"source_id": 8624,
+"track": "stages_late"
+}
+source = "DefineSprite_8624 via tools/build_stages_late_content.py"

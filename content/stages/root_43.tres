@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_43"
+title = "Stage 9 1闸 - 丧尸防线与特工 T"
+source_root_frame = 43
+enemy_type = "enemy_8565"
+enemy_hp = 1600.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_45"
+music = "stage9_gates13"
+reward = 600
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gates13",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 8677,
+"enemy_instances": ["적5", "적4", "적3", "적2", "적"],
+"enemy_roster": ["enemy_8565", "enemy_8624", "enemy_8624", "enemy_8624", "enemy_8624"],
+"retry_source_root_frame": 42,
+"source_map_id": 8508,
+"track": "stages_late"
+}
+source = "res/scripts/frame_43; res/structure/game.xml root43"

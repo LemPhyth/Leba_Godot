@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_satellite.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9175.mp3" id="4_snd"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 382
+sound = "agent_r_heavy"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "satellite"
+title = "satellite"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_satellite"
+source_parent = 379
+sequence = PackedInt32Array(379, 382, 384, 389, 394, 399, 404, 409, 414, 419, 420, 424, 429, 434, 439, 444, 449, 454, 459, 460, 464, 469, 474, 479, 484, 489, 494, 499, 500, 504, 509, 514, 519, 524, 529, 534, 535)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([])
+source = "DefineSprite_9526 action satellite"

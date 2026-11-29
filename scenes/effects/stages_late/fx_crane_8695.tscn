@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/late/late_effect_controller.gd" id="1_ec"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_ss"]
+[ext_resource type="Resource" path="res://generated/animations/stages_late/fx_crane_8695.tres" id="3_anim"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8694.mp3" id="4_sfx"]
+
+[node name="fx_crane_8695" type="Node2D"]
+script = ExtResource("1_ec")
+effect_id = "fx_crane_8695"
+source_id = 8695
+source_animation = ExtResource("3_anim")
+loop = true
+start_frame = 1
+trigger_sfx_frame = 5
+trigger_sfx_stream = ExtResource("4_sfx")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_ss")
+source_animation = ExtResource("3_anim")
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]

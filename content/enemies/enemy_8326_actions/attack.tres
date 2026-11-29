@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8326_attack.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 9
+until_frame = 49
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 3.0
+knockback = 18.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "attack"
+title = "attack"
+animation = ExtResource("1_anim")
+animation_key = "enemy8326_attack"
+source_parent = 5
+sequence = PackedInt32Array(5, 7, 9, 11, 13, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 31, 33, 35, 37, 39, 41, 43, 45, 46, 47, 49, 51, 53, 55, 57, 59, 61, 63, 64)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8326 action attack"

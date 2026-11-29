@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p1_sweep.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 185
+until_frame = 195
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 10.0
+knockback = 20.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p1_sweep"
+title = "p1_sweep"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p1_sweep"
+source_parent = 156
+sequence = PackedInt32Array(156, 160, 164, 168, 172, 176, 180, 184, 185, 188, 192, 196, 200, 204, 208, 212, 216, 220, 223)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9260 action p1_sweep"

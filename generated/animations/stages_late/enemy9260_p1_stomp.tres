@@ -1,0 +1,121 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9260_p1_stomp.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9260_p1_stomp"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-161.1, -314.75, 313.0, 321.0],
+"pivot": [161.1, 314.75],
+"region": [323.0, 769.0, 313.0, 321.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 321.0],
+"pivot": [161.1, 314.75],
+"region": [640.0, 769.0, 313.0, 321.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 321.0],
+"pivot": [161.1, 314.75],
+"region": [957.0, 769.0, 313.0, 321.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 321.0],
+"pivot": [161.1, 314.75],
+"region": [1274.0, 769.0, 313.0, 321.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 321.0],
+"pivot": [161.1, 314.75],
+"region": [1591.0, 769.0, 313.0, 321.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 333.0],
+"pivot": [161.1, 314.75],
+"region": [629.0, 421.0, 313.0, 333.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 313.0, 333.0],
+"pivot": [161.1, 314.75],
+"region": [946.0, 421.0, 313.0, 333.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-228.1, -365.75, 380.0, 397.0],
+"pivot": [228.1, 365.75],
+"region": [732.0, 2.0, 380.0, 397.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-249.1, -387.75, 405.0, 415.0],
+"pivot": [249.1, 387.75],
+"region": [2.0, 2.0, 405.0, 415.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-228.1, -365.75, 384.0, 374.0],
+"pivot": [228.1, 365.75],
+"region": [1116.0, 2.0, 384.0, 374.0],
+"source_frame": 34.0
+}, {
+"alpha_bounds": [-161.1, -387.75, 317.0, 406.0],
+"pivot": [161.1, 387.75],
+"region": [411.0, 2.0, 317.0, 406.0],
+"source_frame": 38.0
+}, {
+"alpha_bounds": [-416.1, -314.75, 572.0, 326.0],
+"pivot": [416.1, 314.75],
+"region": [1263.0, 421.0, 572.0, 326.0],
+"source_frame": 42.0
+}, {
+"alpha_bounds": [-416.1, -314.75, 572.0, 326.0],
+"pivot": [416.1, 314.75],
+"region": [1839.0, 421.0, 572.0, 326.0],
+"source_frame": 46.0
+}, {
+"alpha_bounds": [-417.1, -353.75, 573.0, 362.0],
+"pivot": [417.1, 353.75],
+"region": [1504.0, 2.0, 573.0, 362.0],
+"source_frame": 50.0
+}, {
+"alpha_bounds": [-421.1, -314.75, 577.0, 323.0],
+"pivot": [421.1, 314.75],
+"region": [3046.0, 421.0, 577.0, 323.0],
+"source_frame": 54.0
+}, {
+"alpha_bounds": [-429.1, -314.75, 585.0, 345.0],
+"pivot": [429.1, 314.75],
+"region": [3333.0, 2.0, 585.0, 345.0],
+"source_frame": 58.0
+}, {
+"alpha_bounds": [-466.1, -314.75, 622.0, 346.0],
+"pivot": [466.1, 314.75],
+"region": [2081.0, 2.0, 622.0, 346.0],
+"source_frame": 61.0
+}, {
+"alpha_bounds": [-466.1, -314.75, 622.0, 346.0],
+"pivot": [466.1, 314.75],
+"region": [2707.0, 2.0, 622.0, 346.0],
+"source_frame": 62.0
+}, {
+"alpha_bounds": [-467.1, -314.75, 623.0, 344.0],
+"pivot": [467.1, 314.75],
+"region": [2.0, 421.0, 623.0, 344.0],
+"source_frame": 66.0
+}, {
+"alpha_bounds": [-471.1, -314.75, 627.0, 323.0],
+"pivot": [471.1, 314.75],
+"region": [2415.0, 421.0, 627.0, 323.0],
+"source_frame": 70.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 317.0, 323.0],
+"pivot": [161.1, 314.75],
+"region": [3627.0, 421.0, 317.0, 323.0],
+"source_frame": 74.0
+}, {
+"alpha_bounds": [-161.1, -314.75, 317.0, 323.0],
+"pivot": [161.1, 314.75],
+"region": [2.0, 769.0, 317.0, 323.0],
+"source_frame": 75.0
+}])
+source = "DefineSprite_9252 via tools/import_stages_late.py; lossless pivot-preserving atlas."

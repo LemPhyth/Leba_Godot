@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p1_cannon.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9176.mp3" id="4_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 85
+sound = "agent_r_cannon"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("5_hw")
+from_frame = 109
+until_frame = 136
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 8.0
+knockback = 14.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p1_cannon"
+title = "p1_cannon"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p1_cannon"
+source_parent = 76
+sequence = PackedInt32Array(76, 80, 84, 85, 88, 92, 96, 100, 104, 108, 109, 112, 116, 117, 120, 124, 127, 128, 132, 136, 140, 144, 148, 152, 155)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9260 action p1_cannon"

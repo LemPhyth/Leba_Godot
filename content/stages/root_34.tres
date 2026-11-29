@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_34"
+title = "Stage 7 - 废墟"
+source_root_frame = 34
+enemy_type = "enemy_8326"
+enemy_hp = 1100.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_35"
+music = "battle"
+reward = 600
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "battle",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"cross_track_spawns": [{
+"depth": 173,
+"enemy_id": "enemy_8132",
+"hp": 500.0,
+"instance": "적3",
+"position": [476.4, 360.8],
+"scale": [1.0, 1.0],
+"source_id": 8132
+}],
+"dialogue_id": 8409,
+"enemy_instances": ["적"],
+"enemy_roster": ["enemy_8326"],
+"retry_source_root_frame": 33,
+"source_map_id": 8278,
+"track": "stages_late"
+}
+source = "res/scripts/frame_34; res/structure/game.xml root34"

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/salvo1.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/salvo2.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/sweep.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/dead.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8721_actions/air.tres" id="6_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8721.tscn" id="7_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="8_cd"]
+
+[resource]
+script = ExtResource("8_cd")
+identifier = "enemy_8721"
+title = "导弹炮塔（8721）"
+source_crt = -1
+max_hp = 65.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("7_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/enemy_8721_turret.gd",
+"hurt_rect": [-70.0, -64.0, 140.0, 128.0],
+"reward_by_nan": {
+"0": 200,
+"1": 250,
+"2": 300,
+"3": 350,
+"4": 450
+},
+"source_facing": -1,
+"source_id": 8721,
+"track": "stages_late"
+}
+source = "DefineSprite_8721 via tools/build_stages_late_content.py"

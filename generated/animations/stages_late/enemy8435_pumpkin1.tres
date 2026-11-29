@@ -1,0 +1,146 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8435_pumpkin1.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8435_pumpkin1"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-47.6, -123.6, 106.0, 129.0],
+"pivot": [47.6, 123.6],
+"region": [1828.0, 2.0, 106.0, 129.0],
+"source_frame": 34.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [932.0, 2.0, 108.0, 133.0],
+"source_frame": 35.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1044.0, 2.0, 108.0, 133.0],
+"source_frame": 36.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 112.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [123.0, 2.0, 112.0, 133.0],
+"source_frame": 37.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1156.0, 2.0, 108.0, 133.0],
+"source_frame": 38.0
+}, {
+"alpha_bounds": [-42.6, -123.6, 97.0, 126.0],
+"pivot": [42.6, 123.6],
+"region": [2455.0, 2.0, 97.0, 126.0],
+"source_frame": 39.0
+}, {
+"alpha_bounds": [-47.6, -123.6, 106.0, 129.0],
+"pivot": [47.6, 123.6],
+"region": [1938.0, 2.0, 106.0, 129.0],
+"source_frame": 40.0
+}, {
+"alpha_bounds": [-19.6, -123.6, 74.0, 127.0],
+"pivot": [19.6, 123.6],
+"region": [2377.0, 2.0, 74.0, 127.0],
+"source_frame": 41.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1268.0, 2.0, 108.0, 133.0],
+"source_frame": 42.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 112.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [239.0, 2.0, 112.0, 133.0],
+"source_frame": 43.0
+}, {
+"alpha_bounds": [-15.6, -123.6, 70.0, 126.0],
+"pivot": [15.6, 123.6],
+"region": [2758.0, 2.0, 70.0, 126.0],
+"source_frame": 44.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1380.0, 2.0, 108.0, 133.0],
+"source_frame": 45.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 112.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [355.0, 2.0, 112.0, 133.0],
+"source_frame": 46.0
+}, {
+"alpha_bounds": [-47.6, -123.6, 102.0, 129.0],
+"pivot": [47.6, 123.6],
+"region": [2158.0, 2.0, 102.0, 129.0],
+"source_frame": 47.0
+}, {
+"alpha_bounds": [-42.6, -123.6, 97.0, 126.0],
+"pivot": [42.6, 123.6],
+"region": [2556.0, 2.0, 97.0, 126.0],
+"source_frame": 48.0
+}, {
+"alpha_bounds": [-47.6, -123.6, 106.0, 129.0],
+"pivot": [47.6, 123.6],
+"region": [2048.0, 2.0, 106.0, 129.0],
+"source_frame": 49.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1492.0, 2.0, 108.0, 133.0],
+"source_frame": 50.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1604.0, 2.0, 108.0, 133.0],
+"source_frame": 51.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 112.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [471.0, 2.0, 112.0, 133.0],
+"source_frame": 52.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 108.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [1716.0, 2.0, 108.0, 133.0],
+"source_frame": 53.0
+}, {
+"alpha_bounds": [-42.6, -123.6, 97.0, 126.0],
+"pivot": [42.6, 123.6],
+"region": [2657.0, 2.0, 97.0, 126.0],
+"source_frame": 54.0
+}, {
+"alpha_bounds": [-47.6, -123.6, 109.0, 127.0],
+"pivot": [47.6, 123.6],
+"region": [2264.0, 2.0, 109.0, 127.0],
+"source_frame": 55.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 111.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [587.0, 2.0, 111.0, 133.0],
+"source_frame": 56.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 111.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [702.0, 2.0, 111.0, 133.0],
+"source_frame": 57.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 117.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [2.0, 2.0, 117.0, 133.0],
+"source_frame": 58.0
+}, {
+"alpha_bounds": [-23.6, -123.6, 81.0, 125.0],
+"pivot": [23.6, 123.6],
+"region": [2832.0, 2.0, 81.0, 125.0],
+"source_frame": 59.0
+}, {
+"alpha_bounds": [-53.6, -123.6, 111.0, 133.0],
+"pivot": [53.6, 123.6],
+"region": [817.0, 2.0, 111.0, 133.0],
+"source_frame": 60.0
+}])
+source = "DefineSprite_8432 via tools/import_stages_late.py; lossless pivot-preserving atlas."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9036_overload.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 216
+until_frame = 220
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 500.0
+knockback = 28.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "overload"
+title = "overload"
+animation = ExtResource("1_anim")
+animation_key = "enemy9036_overload"
+source_parent = 186
+sequence = PackedInt32Array(186, 188, 190, 192, 194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 248, 249)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9036 action overload"

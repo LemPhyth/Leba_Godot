@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_rush.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8802.mp3" id="4_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8805.mp3" id="5_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="6_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 139
+sound = "monk_jab"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.03
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("3_ae")
+frame = 148
+sound = "monk_hook"
+audio_stream = ExtResource("5_snd")
+audio_offset = 0.01
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("6_hw")
+from_frame = 141
+until_frame = 148
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 3.5
+knockback = 12.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "rush"
+title = "rush"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_rush"
+source_parent = 139
+sequence = PackedInt32Array(139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0"), SubResource("Event_1")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8890 action rush"

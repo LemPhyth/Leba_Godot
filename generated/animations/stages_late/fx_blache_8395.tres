@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/fx_blache_8395.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "fx_blache_8395"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [876.65, 562.85],
+"region": [866.0, 2.0, 1.0, 1.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-661.65, -133.85, 860.0, 352.0],
+"pivot": [661.65, 133.85],
+"region": [2.0, 2.0, 860.0, 352.0],
+"source_frame": 2.0
+}])
+source = "DefineSprite_8395 via tools/import_stages_late.py; lossless pivot-preserving atlas."

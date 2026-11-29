@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_47"
+title = "Stage 9 3闸 - 图腾顺序谜题"
+source_root_frame = 47
+enemy_type = "enemy_8890"
+enemy_hp = 900.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_52"
+music = "stage9_gates13"
+reward = 350
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gates13",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 8930,
+"enemy_instances": ["적", "적2", "적3"],
+"enemy_roster": ["enemy_8890", "enemy_8890", "enemy_8890"],
+"retry_source_root_frame": 46,
+"source_map_id": 8783,
+"track": "stages_late"
+}
+source = "res/scripts/frame_47; res/structure/game.xml root47"

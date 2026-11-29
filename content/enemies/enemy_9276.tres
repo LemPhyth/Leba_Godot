@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9276_actions/idle.tres" id="1_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9276.tscn" id="2_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="3_cd"]
+
+[resource]
+script = ExtResource("3_cd")
+identifier = "enemy_9276"
+title = "R 特工装甲核心（9276）"
+source_crt = -1
+max_hp = 6500.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("2_sc")
+actions = Array[Resource]([ExtResource("1_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/late_enemy_controller.gd",
+"hurt_rect": [-64.0, -180.0, 128.0, 180.0],
+"reward_by_nan": {
+"0": 0,
+"1": 0,
+"2": 0,
+"3": 0,
+"4": 0
+},
+"source_facing": -1,
+"source_id": 9276,
+"track": "stages_late"
+}
+source = "DefineSprite_9276 via tools/build_stages_late_content.py"

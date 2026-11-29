@@ -1,0 +1,211 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9036_melee.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9036_melee"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-69.7, -134.3, 138.0, 146.0],
+"pivot": [69.7, 134.3],
+"region": [3670.0, 2.0, 138.0, 146.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-69.7, -134.3, 140.0, 146.0],
+"pivot": [69.7, 134.3],
+"region": [3526.0, 2.0, 140.0, 146.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 134.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [3812.0, 2.0, 134.0, 146.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 134.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [3950.0, 2.0, 134.0, 146.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 174.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [3183.0, 2.0, 174.0, 146.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 176.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [3003.0, 2.0, 176.0, 146.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 178.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [2821.0, 2.0, 178.0, 146.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-63.7, -135.3, 180.0, 147.0],
+"pivot": [63.7, 135.3],
+"region": [2271.0, 2.0, 180.0, 147.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-63.7, -139.3, 182.0, 151.0],
+"pivot": [63.7, 139.3],
+"region": [1899.0, 2.0, 182.0, 151.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-63.7, -143.3, 184.0, 155.0],
+"pivot": [63.7, 143.3],
+"region": [1532.0, 2.0, 184.0, 155.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-63.7, -148.3, 186.0, 160.0],
+"pivot": [63.7, 148.3],
+"region": [756.0, 2.0, 186.0, 160.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-63.7, -152.3, 190.0, 164.0],
+"pivot": [63.7, 152.3],
+"region": [399.0, 2.0, 190.0, 164.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-63.7, -157.3, 193.0, 169.0],
+"pivot": [63.7, 157.3],
+"region": [202.0, 2.0, 193.0, 169.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-63.7, -161.3, 196.0, 173.0],
+"pivot": [63.7, 161.3],
+"region": [2.0, 2.0, 196.0, 173.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [2.0, 179.0, 132.0, 146.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [138.0, 179.0, 132.0, 146.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [274.0, 179.0, 132.0, 146.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 142.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [2119.0, 179.0, 142.0, 144.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 142.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [2265.0, 179.0, 142.0, 144.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 142.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [2411.0, 179.0, 142.0, 144.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 174.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [1941.0, 179.0, 174.0, 144.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 176.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [1761.0, 179.0, 176.0, 144.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-63.7, -132.3, 178.0, 144.0],
+"pivot": [63.7, 132.3],
+"region": [1579.0, 179.0, 178.0, 144.0],
+"source_frame": 27.0
+}, {
+"alpha_bounds": [-63.7, -135.3, 180.0, 147.0],
+"pivot": [63.7, 135.3],
+"region": [2455.0, 2.0, 180.0, 147.0],
+"source_frame": 28.0
+}, {
+"alpha_bounds": [-63.7, -139.3, 182.0, 151.0],
+"pivot": [63.7, 139.3],
+"region": [2085.0, 2.0, 182.0, 151.0],
+"source_frame": 29.0
+}, {
+"alpha_bounds": [-95.7, -134.3, 161.0, 146.0],
+"pivot": [95.7, 134.3],
+"region": [3361.0, 2.0, 161.0, 146.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-100.7, -134.3, 178.0, 147.0],
+"pivot": [100.7, 134.3],
+"region": [2639.0, 2.0, 178.0, 147.0],
+"source_frame": 31.0
+}, {
+"alpha_bounds": [-93.7, -134.3, 159.0, 162.0],
+"pivot": [93.7, 134.3],
+"region": [593.0, 2.0, 159.0, 162.0],
+"source_frame": 32.0
+}, {
+"alpha_bounds": [-109.7, -134.3, 175.0, 153.0],
+"pivot": [109.7, 134.3],
+"region": [1720.0, 2.0, 175.0, 153.0],
+"source_frame": 33.0
+}, {
+"alpha_bounds": [-150.7, -134.3, 216.0, 155.0],
+"pivot": [150.7, 134.3],
+"region": [1312.0, 2.0, 216.0, 155.0],
+"source_frame": 34.0
+}, {
+"alpha_bounds": [-120.7, -134.3, 186.0, 156.0],
+"pivot": [120.7, 134.3],
+"region": [1122.0, 2.0, 186.0, 156.0],
+"source_frame": 35.0
+}, {
+"alpha_bounds": [-71.7, -133.3, 137.0, 145.0],
+"pivot": [71.7, 133.3],
+"region": [1438.0, 179.0, 137.0, 145.0],
+"source_frame": 36.0
+}, {
+"alpha_bounds": [-95.7, -133.3, 161.0, 145.0],
+"pivot": [95.7, 133.3],
+"region": [1273.0, 179.0, 161.0, 145.0],
+"source_frame": 37.0
+}, {
+"alpha_bounds": [-100.7, -132.3, 179.0, 145.0],
+"pivot": [100.7, 132.3],
+"region": [1090.0, 179.0, 179.0, 145.0],
+"source_frame": 38.0
+}, {
+"alpha_bounds": [-93.7, -132.3, 172.0, 160.0],
+"pivot": [93.7, 132.3],
+"region": [946.0, 2.0, 172.0, 160.0],
+"source_frame": 39.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [410.0, 179.0, 132.0, 146.0],
+"source_frame": 40.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [546.0, 179.0, 132.0, 146.0],
+"source_frame": 41.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [682.0, 179.0, 132.0, 146.0],
+"source_frame": 42.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [818.0, 179.0, 132.0, 146.0],
+"source_frame": 43.0
+}, {
+"alpha_bounds": [-63.7, -134.3, 132.0, 146.0],
+"pivot": [63.7, 134.3],
+"region": [954.0, 179.0, 132.0, 146.0],
+"source_frame": 44.0
+}])
+source = "DefineSprite_9031 via tools/import_stages_late.py; lossless pivot-preserving atlas."

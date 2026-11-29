@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p2_shift.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9175.mp3" id="4_snd"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 344
+sound = "agent_r_heavy"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p2_shift"
+title = "p2_shift"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p2_shift"
+source_parent = 314
+sequence = PackedInt32Array(314, 317, 320, 323, 326, 329, 332, 335, 338, 341, 344, 347, 350, 353, 356, 359, 362, 365)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([])
+source = "DefineSprite_9260 action p2_shift"

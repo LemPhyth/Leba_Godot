@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p2_attack.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 382
+until_frame = 437
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 18.0
+knockback = 28.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p2_attack"
+title = "p2_attack"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p2_attack"
+source_parent = 366
+sequence = PackedInt32Array(366, 372, 378, 382, 384, 390, 396, 401, 402, 408, 414, 420, 426, 432, 437, 438, 444, 450, 455, 456, 462, 468, 474, 480, 486, 492, 498, 504, 510)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9260 action p2_attack"

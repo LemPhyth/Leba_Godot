@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_62"
+title = "Stage 9 4闸-6 - 狂风坠落逃生"
+source_root_frame = 62
+enemy_type = "enemy_9158"
+enemy_hp = 9999.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_64"
+music = "stage9_gate4"
+reward = 0
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gate4",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 0,
+"enemy_instances": ["잔해"],
+"enemy_roster": ["enemy_9158"],
+"retry_source_root_frame": 61,
+"source_map_id": 9153,
+"track": "stages_late"
+}
+source = "res/scripts/frame_62; res/structure/game.xml root62"

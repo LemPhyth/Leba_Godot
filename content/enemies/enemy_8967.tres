@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8967_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8967_actions/blast.tres" id="2_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8967.tscn" id="3_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="4_cd"]
+
+[resource]
+script = ExtResource("4_cd")
+identifier = "enemy_8967"
+title = "监狱警戒机关（8967）"
+source_crt = -1
+max_hp = 9999.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("3_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/hazard_8967_warning.gd",
+"hurt_rect": [-40.0, -40.0, 80.0, 80.0],
+"reward_by_nan": {
+"0": 0,
+"1": 0,
+"2": 0,
+"3": 0,
+"4": 0
+},
+"source_facing": -1,
+"source_id": 8967,
+"track": "stages_late"
+}
+source = "DefineSprite_8967 via tools/build_stages_late_content.py"

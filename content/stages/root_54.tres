@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_54"
+title = "Stage 9 4闸-2 - 重型警卫阻击"
+source_root_frame = 54
+enemy_type = "enemy_9036"
+enemy_hp = 700.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_56"
+music = "stage9_gate4"
+reward = 450
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gate4",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 9040,
+"enemy_instances": ["적", "적2", "enemy_8967"],
+"enemy_roster": ["enemy_8624", "enemy_9036", "enemy_8967"],
+"retry_source_root_frame": 53,
+"source_map_id": 8967,
+"track": "stages_late"
+}
+source = "res/scripts/frame_54; res/structure/game.xml root54"

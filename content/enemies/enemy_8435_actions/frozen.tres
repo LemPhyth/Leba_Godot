@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8435_frozen.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "frozen"
+title = "frozen"
+animation = ExtResource("1_anim")
+animation_key = "enemy8435_frozen"
+source_parent = 176
+sequence = PackedInt32Array(176)
+loop = false
+hold = true
+next_action = "frozen"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_8435 action frozen"

@@ -1,0 +1,91 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8890_totem.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8890_totem"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-50.1, -101.95, 125.0, 106.0],
+"pivot": [50.1, 101.95],
+"region": [1487.0, 2.0, 125.0, 106.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-20.1, -97.95, 60.0, 101.0],
+"pivot": [20.1, 97.95],
+"region": [1681.0, 2.0, 60.0, 101.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-44.1, -104.95, 110.0, 108.0],
+"pivot": [44.1, 104.95],
+"region": [1373.0, 2.0, 110.0, 108.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-51.1, -121.95, 126.0, 128.0],
+"pivot": [51.1, 121.95],
+"region": [250.0, 2.0, 126.0, 128.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-51.1, -104.95, 121.0, 111.0],
+"pivot": [51.1, 104.95],
+"region": [1134.0, 2.0, 121.0, 111.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-44.1, -107.95, 110.0, 111.0],
+"pivot": [44.1, 107.95],
+"region": [1259.0, 2.0, 110.0, 111.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-51.1, -104.95, 126.0, 111.0],
+"pivot": [51.1, 104.95],
+"region": [1004.0, 2.0, 126.0, 111.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-25.1, -98.95, 61.0, 102.0],
+"pivot": [25.1, 98.95],
+"region": [1616.0, 2.0, 61.0, 102.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-43.1, -85.95, 101.0, 113.0],
+"pivot": [43.1, 85.95],
+"region": [899.0, 2.0, 101.0, 113.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-48.1, -113.95, 120.0, 141.0],
+"pivot": [48.1, 113.95],
+"region": [2.0, 2.0, 120.0, 141.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-30.1, -90.95, 53.0, 118.0],
+"pivot": [30.1, 90.95],
+"region": [722.0, 2.0, 53.0, 118.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-43.1, -98.95, 105.0, 126.0],
+"pivot": [43.1, 98.95],
+"region": [380.0, 2.0, 105.0, 126.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-48.1, -94.95, 120.0, 122.0],
+"pivot": [48.1, 94.95],
+"region": [489.0, 2.0, 120.0, 122.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-48.1, -88.95, 116.0, 116.0],
+"pivot": [48.1, 88.95],
+"region": [779.0, 2.0, 116.0, 116.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-43.1, -92.95, 105.0, 120.0],
+"pivot": [43.1, 92.95],
+"region": [613.0, 2.0, 105.0, 120.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-48.1, -113.95, 120.0, 131.0],
+"pivot": [48.1, 113.95],
+"region": [126.0, 2.0, 120.0, 131.0],
+"source_frame": 20.0
+}])
+source = "DefineSprite_8888 via tools/import_stages_late.py; lossless pivot-preserving atlas."

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/ending_all_clear_9569.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ending_all_clear_9569"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-135.45, -24.65, 275.0, 27.0],
+"pivot": [135.45, 24.65],
+"region": [2.0, 2.0, 275.0, 27.0],
+"source_frame": 1.0
+}])
+source = "DefineSprite_9569 via tools/import_stages_late.py; lossless pivot-preserving atlas."

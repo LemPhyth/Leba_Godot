@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_dead.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "dead"
+title = "dead"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_dead"
+source_parent = 1
+sequence = PackedInt32Array(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 50)
+loop = false
+hold = true
+next_action = "dead"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_9526 action dead"

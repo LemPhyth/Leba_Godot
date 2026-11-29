@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p1_laser.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9175.mp3" id="4_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8708.mp3" id="5_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="6_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 251
+sound = "agent_r_heavy"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("3_ae")
+frame = 277
+sound = "missile_launch"
+audio_stream = ExtResource("5_snd")
+audio_offset = 0.05
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("6_hw")
+from_frame = 251
+until_frame = 304
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 18.0
+knockback = 30.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p1_laser"
+title = "p1_laser"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p1_laser"
+source_parent = 224
+sequence = PackedInt32Array(224, 228, 232, 236, 240, 244, 248, 251, 252, 256, 260, 264, 268, 272, 276, 277, 280, 284, 288, 292, 296, 300, 304, 308, 312, 313)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0"), SubResource("Event_1")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9260 action p1_laser"

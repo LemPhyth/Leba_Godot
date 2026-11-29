@@ -1,0 +1,66 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/fx_prison_8968.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "fx_prison_8968"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-73.25, -238.7, 118.0, 454.0],
+"pivot": [73.25, 238.7],
+"region": [734.0, 2.0, 118.0, 454.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-73.25, -238.7, 118.0, 454.0],
+"pivot": [73.25, 238.7],
+"region": [734.0, 2.0, 118.0, 454.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-73.25, -238.7, 118.0, 430.0],
+"pivot": [73.25, 238.7],
+"region": [978.0, 2.0, 118.0, 430.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-73.25, -253.7, 118.0, 436.0],
+"pivot": [73.25, 253.7],
+"region": [856.0, 2.0, 118.0, 436.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-73.25, -278.7, 118.0, 461.0],
+"pivot": [73.25, 278.7],
+"region": [612.0, 2.0, 118.0, 461.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-73.25, -302.7, 118.0, 485.0],
+"pivot": [73.25, 302.7],
+"region": [490.0, 2.0, 118.0, 485.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-73.25, -326.7, 118.0, 509.0],
+"pivot": [73.25, 326.7],
+"region": [368.0, 2.0, 118.0, 509.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-73.25, -351.7, 118.0, 534.0],
+"pivot": [73.25, 351.7],
+"region": [246.0, 2.0, 118.0, 534.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-73.25, -375.7, 118.0, 558.0],
+"pivot": [73.25, 375.7],
+"region": [124.0, 2.0, 118.0, 558.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-73.25, -400.7, 118.0, 583.0],
+"pivot": [73.25, 400.7],
+"region": [2.0, 2.0, 118.0, 583.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-73.25, -400.7, 118.0, 583.0],
+"pivot": [73.25, 400.7],
+"region": [2.0, 2.0, 118.0, 583.0],
+"source_frame": 11.0
+}])
+source = "DefineSprite_8968 via tools/import_stages_late.py; lossless pivot-preserving atlas."

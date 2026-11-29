@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_56"
+title = "Stage 9 4闸-3 - 崩塌密室"
+source_root_frame = 56
+enemy_type = "enemy_8967"
+enemy_hp = 9999.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_58"
+music = "stage9_gate4"
+reward = 0
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gate4",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 9139,
+"enemy_instances": ["enemy_8967"],
+"enemy_roster": ["enemy_8967"],
+"retry_source_root_frame": 55,
+"source_map_id": 9132,
+"track": "stages_late"
+}
+source = "res/scripts/frame_56; res/structure/game.xml root56"

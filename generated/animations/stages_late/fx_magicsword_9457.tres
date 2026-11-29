@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/fx_magicsword_9457.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "fx_magicsword_9457"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [811.65, 537.55],
+"region": [1619.0, 2.0, 1.0, 1.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [811.65, 537.55],
+"region": [1619.0, 2.0, 1.0, 1.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-65.65, -20.55, 131.0, 41.0],
+"pivot": [65.65, 20.55],
+"region": [1484.0, 2.0, 131.0, 41.0],
+"source_frame": 69.0
+}, {
+"alpha_bounds": [-375.65, -77.55, 79.0, 113.0],
+"pivot": [375.65, 77.55],
+"region": [1401.0, 2.0, 79.0, 113.0],
+"source_frame": 100.0
+}, {
+"alpha_bounds": [-357.65, -122.55, 42.0, 131.0],
+"pivot": [357.65, 122.55],
+"region": [1355.0, 2.0, 42.0, 131.0],
+"source_frame": 124.0
+}, {
+"alpha_bounds": [-611.65, -285.55, 544.0, 457.0],
+"pivot": [611.65, 285.55],
+"region": [807.0, 2.0, 544.0, 457.0],
+"source_frame": 160.0
+}, {
+"alpha_bounds": [-756.65, -482.55, 801.0, 649.0],
+"pivot": [756.65, 482.55],
+"region": [2.0, 2.0, 801.0, 649.0],
+"source_frame": 201.0
+}])
+source = "DefineSprite_9457 via tools/import_stages_late.py; lossless pivot-preserving atlas."

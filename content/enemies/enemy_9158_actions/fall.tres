@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9158_fall.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 25
+until_frame = 40
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 15.0
+knockback = 20.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "fall"
+title = "fall"
+animation = ExtResource("1_anim")
+animation_key = "enemy9158_fall"
+source_parent = 2
+sequence = PackedInt32Array(2, 5, 8, 11, 14, 17, 20, 23, 25, 26, 29, 32, 33, 35, 38, 40, 41, 44, 47, 50, 53, 56, 59, 62, 63)
+loop = true
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9158 action fall"

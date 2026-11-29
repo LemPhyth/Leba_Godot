@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_64"
+title = "Stage 9 Boss - R 特工终极兵器"
+source_root_frame = 64
+enemy_type = "enemy_9260"
+enemy_hp = 6500.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_65"
+music = "stage9_boss_r"
+reward = 1000
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_boss_r",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 9284,
+"enemy_instances": ["적", "적2", "적3"],
+"enemy_roster": ["enemy_9260", "enemy_9271", "enemy_9276"],
+"retry_source_root_frame": 63,
+"source_map_id": 9163,
+"track": "stages_late"
+}
+source = "res/scripts/frame_64; res/structure/game.xml root64"

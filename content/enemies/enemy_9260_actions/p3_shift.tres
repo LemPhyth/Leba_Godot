@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_p3_shift.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "p3_shift"
+title = "p3_shift"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_p3_shift"
+source_parent = 511
+sequence = PackedInt32Array(511, 514, 517, 520, 523, 526, 529, 532, 535, 538, 541, 544, 547, 550, 551)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_9260 action p3_shift"

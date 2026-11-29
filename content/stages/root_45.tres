@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_45"
+title = "Stage 9 2闸 - 导弹炮塔与特工 G"
+source_root_frame = 45
+enemy_type = "enemy_8760"
+enemy_hp = 250.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_47"
+music = "stage9_gates13"
+reward = 650
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gates13",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 8775,
+"enemy_instances": ["적6", "적4", "적2"],
+"enemy_roster": ["enemy_8721", "enemy_8760", "enemy_8624"],
+"retry_source_root_frame": 44,
+"source_map_id": 8679,
+"track": "stages_late"
+}
+source = "res/scripts/frame_45; res/structure/game.xml root45"

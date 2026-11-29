@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_layout.gd" id="1_sl"]
+[ext_resource type="Resource" path="res://content/stages/root_70.tres" id="2_rules"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_ss"]
+[ext_resource type="Resource" path="res://generated/animations/stages_late/map_9458.tres" id="4_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/training_ground.png" id="5_gnd"]
+[ext_resource type="PackedScene" path="res://scenes/actors/combatant.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/source_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/late/late_stage_coordinator.gd" id="8_coord"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9474.tscn" id="9_en"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9526.tscn" id="10_en"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stages_late/fx_quantum_1381.tscn" id="11_fx"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stages_late/fx_steyr_9529.tscn" id="12_fx"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stages_late/fx_satellite_9540.tscn" id="13_fx"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stages_late/fx_magicsword_9457.tscn" id="14_fx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9413.mp3" id="15_bgm"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9440.mp3" id="16_qk"]
+
+[sub_resource type="RectangleShape2D" id="Rect_floor"]
+size = Vector2(761.05, 39)
+
+[node name="root_70" type="Node2D"]
+script = ExtResource("1_sl")
+rules = ExtResource("2_rules")
+metadata/stages_late = true
+
+[node name="Map" type="Node2D" parent="."]
+z_index = 2
+position = Vector2(266.2, 123.45)
+scale = Vector2(1.0, 1.0)
+script = ExtResource("3_ss")
+source_animation = ExtResource("4_map")
+
+[node name="SourceGround" type="Sprite2D" parent="."]
+z_index = 400
+position = Vector2(-74.65, 359.65)
+texture = ExtResource("5_gnd")
+centered = false
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="Left" type="Marker2D" parent="Bounds"]
+
+[node name="Right" type="Marker2D" parent="Bounds"]
+position = Vector2(550, 0)
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 360.15)
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+position = Vector2(275, 19)
+shape = SubResource("Rect_floor")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+z_index = 1921
+position = Vector2(46.45, 314.95)
+scale = Vector2(0.6375, 0.6525)
+
+[node name="Actor" parent="PlayerSpawn" instance=ExtResource("6_player")]
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Enemy0" type="Marker2D" parent="EnemySpawns"]
+z_index = 335
+position = Vector2(270.05, 366.2)
+scale = Vector2(1.0, 1.0)
+metadata/enemy_id = "enemy_9474"
+metadata/instance_name = "적2"
+
+[node name="Actor" parent="EnemySpawns/Enemy0" instance=ExtResource("9_en")]
+
+[node name="Enemy1" type="Marker2D" parent="EnemySpawns"]
+z_index = 1184
+position = Vector2(498.0, 362.4)
+scale = Vector2(1.0, 1.0)
+metadata/enemy_id = "enemy_9526"
+metadata/instance_name = "적"
+
+[node name="Actor" parent="EnemySpawns/Enemy1" instance=ExtResource("10_en")]
+
+[node name="FxQuantum1381" parent="." instance=ExtResource("11_fx")]
+z_index = 380
+position = Vector2(285.05, 345.65)
+scale = Vector2(1.0, 1.0)
+visible = false
+
+[node name="FxSteyr9529" parent="." instance=ExtResource("12_fx")]
+z_index = 381
+position = Vector2(200.95, 301.05)
+scale = Vector2(1.0, 1.0)
+visible = false
+
+[node name="FxSatellite9540" parent="." instance=ExtResource("13_fx")]
+z_index = 382
+position = Vector2(314.9, 359.15)
+scale = Vector2(1.0, 1.0)
+visible = false
+
+[node name="FxMagicSword9457" parent="." instance=ExtResource("14_fx")]
+z_index = 383
+position = Vector2(345.9, 148.6)
+scale = Vector2(1.0, 1.0)
+visible = false
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+z_index = 600
+
+[node name="LateCoordinator" type="Node" parent="."]
+script = ExtResource("8_coord")
+
+[node name="StageBgm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_bgm")
+
+[node name="QuakeSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_qk")
