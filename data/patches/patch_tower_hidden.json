@@ -274,7 +274,7 @@
         ],
         "source_frame": 2,
         "source_id": 9885,
-        "note": "root_93 死亡之塔 CLEAR 结算底板 (9885 f2)"
+        "note": "root_93 死亡之塔 CLEAR 结算底板 (9885 f2, omit 9850/9884)"
       },
       "ui_9884_pot_closed": {
         "path": "res://assets/atlases/tower_hidden/ui_9884_pot_closed.png",
@@ -282,7 +282,7 @@
           0,
           0,
           282,
-          243
+          204
         ],
         "pivot": [
           140.95,
@@ -298,11 +298,11 @@
           36,
           36,
           318,
-          279
+          240
         ],
         "source_frame": 1,
         "source_id": 9884,
-        "note": "root_93 征服者袖珍罐待开启 (9884 f1)"
+        "note": "root_93 征服者袖珍罐待开启 (9884 f1, omit baked button 9859)"
       },
       "ui_9884_pot_open": {
         "path": "res://assets/atlases/tower_hidden/ui_9884_pot_open.png",
@@ -33124,13 +33124,13 @@
       },
       {
         "path": "assets/atlases/tower_hidden/ui_9885_clear.png",
-        "sha256": "ad172b530253b081209d0104f3f97dc8b56cb8b3514ab3f2d80e16ad9d51c98f",
-        "bytes": 60396
+        "sha256": "e87a82a4d7ee4d98db14de505c610bba46213b80fd039561e52b4681a983d729",
+        "bytes": 24671
       },
       {
         "path": "assets/atlases/tower_hidden/ui_9884_pot_closed.png",
-        "sha256": "51539b42fcc42a8b2b84085ecccc9d22a098747f66c756182deee69dc7068ee9",
-        "bytes": 24307
+        "sha256": "114b6930b854be69a6bade36cb5b16fb0c8d072cc71081e09c9df8535481798e",
+        "bytes": 21628
       },
       {
         "path": "assets/atlases/tower_hidden/ui_9884_pot_open.png",
@@ -34353,7 +34353,8 @@
         "sets": {
           "met_magic_sword": 1,
           "ending_type": 2
-        }
+        },
+        "boss_drop": "w_crt2_5"
       },
       "root_97": {
         "from_stage": "root_96",

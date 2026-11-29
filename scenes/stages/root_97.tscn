@@ -58,7 +58,7 @@ offset_top = 356.0
 offset_right = 408.0
 offset_bottom = 388.0
 theme_override_font_sizes/font_size = 13
-text = "隐藏角色 '大枪' (CRT5) 解锁！死亡之塔已开放！"
+text = "隐藏角色 '大枪' 已解锁！死亡之塔现已开放！"
 
 [node name="NextButton" type="Button" parent="."]
 offset_left = 420.0

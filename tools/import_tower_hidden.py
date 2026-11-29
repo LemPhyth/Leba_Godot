@@ -110,6 +110,42 @@ class TowerHiddenHelper {
                     frames.add(Integer.parseInt(f) - 1);
                 }
                 new FrameExporter().exportSpriteFrames(null, outDir.getAbsolutePath(), swf, sid, frames, 1, new SpriteExportSettings(SpriteExportMode.PNG, 1.0, 1), null);
+            } else if ("OMIT".equals(mode)) {
+                // OMIT:<sid>:<frame>:<omit_cid1,omit_cid2,...>
+                int targetFrame = Integer.parseInt(parts[2]);
+                Set<Integer> omitSet = new HashSet<>();
+                for (String c : parts[3].split(",")) {
+                    omitSet.add(Integer.parseInt(c));
+                }
+                Map<Integer, Boolean> omittedDepths = new HashMap<>();
+                for (Tag t : s.getTags().toArrayList()) {
+                    if (t instanceof PlaceObjectTypeTag) {
+                        PlaceObjectTypeTag p = (PlaceObjectTypeTag) t;
+                        if (p.getCharacterId() > 0) {
+                            omittedDepths.put(p.getDepth(), omitSet.contains(p.getCharacterId()));
+                        }
+                        if (omittedDepths.getOrDefault(p.getDepth(), false)) {
+                            s.removeTag(t);
+                        }
+                    } else if (t instanceof RemoveObject2Tag) {
+                        int d = ((RemoveObject2Tag) t).depth;
+                        if (omittedDepths.getOrDefault(d, false)) {
+                            s.removeTag(t);
+                        }
+                        omittedDepths.remove(d);
+                    }
+                }
+                s.resetTimeline();
+                s.setModified(true);
+                swf.clearAllCache();
+                RECT r = s.getRectWithStrokes();
+                RECT b = s.getTimeline().getDisplayRectWithFilters();
+                System.out.printf("OMITBOUNDS %d_%d %d %d %d %d %d %d %d %d%n",
+                    sid, targetFrame, r.Xmin, r.Ymin, r.Xmax, r.Ymax, b.Xmin, b.Ymin, b.Xmax, b.Ymax);
+                File outDir = new File(outRoot, "omit_" + sid + "_" + targetFrame);
+                outDir.mkdirs();
+                List<Integer> frames = Arrays.asList(targetFrame - 1);
+                new FrameExporter().exportSpriteFrames(null, outDir.getAbsolutePath(), swf, sid, frames, 1, new SpriteExportSettings(SpriteExportMode.PNG, 1.0, 1), null);
             }
         }
     }
@@ -349,13 +385,17 @@ def run_java_helper(temp_dir: Path) -> tuple[dict[int, dict], dict[int, Path]]:
         cmd.append(f"AIR:{sid}")
     for sid, frames in sorted(render_specs.items()):
         cmd.append(f"RENDER:{sid}:" + ",".join(map(str, frames)))
+    # Clean UI renders for root_93 (omit placeholder cleartime 9850 & child pot 9884 from 9885 f2;
+    # omit static baked open button 9859 from 9884 f1)
+    cmd.append("OMIT:9885:2:9850,9884")
+    cmd.append("OMIT:9884:1:9859")
 
     res = subprocess.run(cmd, cwd=WORKSPACE, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0:
         raise RuntimeError(f"FFDec helper failed:\n{res.stdout}\n{res.stderr}")
 
-    bounds: dict[int, dict] = {}
-    rendered_dirs: dict[int, Path] = {}
+    bounds: dict[int | str, dict] = {}
+    rendered_dirs: dict[int | str, Path] = {}
     for line in res.stdout.splitlines():
         parts = line.split()
         if not parts:
@@ -372,6 +412,13 @@ def run_java_helper(temp_dir: Path) -> tuple[dict[int, dict], dict[int, Path]]:
                 d = temp_dir / f"render_{sid}"
                 sub = list(d.glob("DefineSprite_*"))
                 rendered_dirs[sid] = sub[0] if sub else d
+        elif parts[0] == "OMITBOUNDS":
+            okey = parts[1]
+            vals = list(map(int, parts[2:10]))
+            bounds[okey] = {"stroke_twips": vals[:4], "filter_twips": vals[4:]}
+            d = temp_dir / f"omit_{okey}"
+            sub = list(d.glob("DefineSprite_*"))
+            rendered_dirs[okey] = sub[0] if sub else d
     return bounds, rendered_dirs
 
 
@@ -494,12 +541,16 @@ def import_all() -> dict:
             print(f"[MAP] {key}: {cropped.size}, pivot={pivot}, stage_pos={stage_pos}")
 
         # 2. Import UI / Clear / True Ending textures
-        def export_ui_single(key: str, sid: int, frame_num: int, note: str, viewport_crop: tuple[int, int, int, int] | None = None) -> None:
-            src_png = SPRITES_DIR / f"DefineSprite_{sid}" / f"{frame_num}.png"
+        def export_ui_single(key: str, sid: int, frame_num: int, note: str, viewport_crop: tuple[int, int, int, int] | None = None, omit_key: str | None = None) -> None:
+            if omit_key is not None and omit_key in rendered_dirs:
+                src_png = rendered_dirs[omit_key] / f"{frame_num}.png"
+                ft = bounds[omit_key]["filter_twips"]
+            else:
+                src_png = SPRITES_DIR / f"DefineSprite_{sid}" / f"{frame_num}.png"
+                ft = bounds[sid]["filter_twips"]
             with Image.open(src_png) as raw:
                 rgba = raw.convert("RGBA")
                 rgba.load()
-            ft = bounds[sid]["filter_twips"]
             if viewport_crop is not None:
                 # viewport_crop is (vx0, vy0, vx1, vy1) in Flash stage coords relative to origin (0,0)
                 ox = -ft[0] / 20.0
@@ -534,9 +585,9 @@ def import_all() -> dict:
             outputs_patch.append({"path": out_png.relative_to(PROJECT).as_posix(), "sha256": sha256_file(out_png), "bytes": out_png.stat().st_size})
             print(f"[UI]  {key}: {cropped.size}, pivot={pivot}")
 
-        # F93 Death Tower Clear UI & Conqueror Pot
-        export_ui_single("ui_9885_clear", 9885, 2, "root_93 死亡之塔 CLEAR 结算底板 (9885 f2)")
-        export_ui_single("ui_9884_pot_closed", 9884, 1, "root_93 征服者袖珍罐待开启 (9884 f1)")
+        # F93 Death Tower Clear UI & Conqueror Pot (clean SWF renders omitting baked placeholder timer 9850, baked pot 9884, and baked button 9859)
+        export_ui_single("ui_9885_clear", 9885, 2, "root_93 死亡之塔 CLEAR 结算底板 (9885 f2, omit 9850/9884)", omit_key="9885_2")
+        export_ui_single("ui_9884_pot_closed", 9884, 1, "root_93 征服者袖珍罐待开启 (9884 f1, omit baked button 9859)", omit_key="9884_1")
         export_ui_single("ui_9884_pot_open", 9884, 2, "root_93 征服者袖珍罐开启中 (9884 f2)")
         # F97 True Ending screens (alpha bbox matches exact 550x400 viewport cleanly without vertical scroll canvas)
         export_ui_single("ending_9614_clear", 9614, 50, "root_97 ALL STAGE CLEAR (9614 f50)")

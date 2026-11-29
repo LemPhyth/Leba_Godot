@@ -13,64 +13,57 @@ rules = ExtResource("2_rules")
 texture = ExtResource("3_bg")
 centered = false
 
-[node name="TimerMask" type="ColorRect" parent="."]
-offset_left = 138.0
-offset_top = 86.0
-offset_right = 415.0
-offset_bottom = 134.0
-color = Color(0.58, 0.58, 0.58, 1)
-
-[node name="PotBackdropMask" type="ColorRect" parent="."]
-offset_left = 128.0
-offset_top = 138.0
-offset_right = 428.0
-offset_bottom = 392.0
-color = Color(0.08, 0.08, 0.1, 1)
-
-[node name="PotSprite" type="Sprite2D" parent="."]
-position = Vector2(278, 210)
-scale = Vector2(0.68, 0.68)
-texture = ExtResource("4_pot")
-
 [node name="ClearTimeLabel" type="Label" parent="."]
-offset_left = 148.0
-offset_top = 92.0
-offset_right = 408.0
+offset_left = 152.0
+offset_top = 86.0
+offset_right = 412.0
 offset_bottom = 128.0
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
 text = "00分 00秒 00"
 
+[node name="PotSprite" type="Sprite2D" parent="."]
+position = Vector2(275, 224)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("4_pot")
+
 [node name="RewardLabel" type="Label" parent="."]
-offset_left = 70.0
+offset_left = 72.0
 offset_top = 310.0
-offset_right = 480.0
-offset_bottom = 334.0
+offset_right = 478.0
+offset_bottom = 332.0
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
-theme_override_font_sizes/font_size = 14
-text = "点击开启 征服者袖珍罐（25种稀有奖励）"
+theme_override_colors/font_color = Color(1, 0.88, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "点击下方按钮开启征服者袖珍罐（25种稀有奖励）"
 
 [node name="StatusLabel" type="Label" parent="."]
-offset_left = 70.0
-offset_top = 334.0
-offset_right = 480.0
-offset_bottom = 354.0
+offset_left = 72.0
+offset_top = 332.0
+offset_right = 478.0
+offset_bottom = 352.0
 horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 12
-text = "已通关死亡之塔：0 / 30 次 | 裸装通塔：达成"
+text = "累计通塔：0 / 30 次 | 当前配置：符合裸装条件"
 
 [node name="OpenPotButton" type="Button" parent="."]
-offset_left = 136.0
-offset_top = 358.0
-offset_right = 272.0
-offset_bottom = 386.0
-text = "开启征服者袖珍罐"
+offset_left = 140.0
+offset_top = 356.0
+offset_right = 270.0
+offset_bottom = 384.0
+text = "开启袖珍罐"
 
 [node name="ConfirmButton" type="Button" parent="."]
-offset_left = 284.0
-offset_top = 358.0
-offset_right = 420.0
-offset_bottom = 386.0
+offset_left = 282.0
+offset_top = 356.0
+offset_right = 412.0
+offset_bottom = 384.0
 text = "确认领取并返回"

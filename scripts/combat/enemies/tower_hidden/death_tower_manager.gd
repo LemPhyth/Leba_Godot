@@ -438,16 +438,58 @@ static func nan_from_difficulty(difficulty_id: String) -> int:
 			return 0
 
 
-func _check_boss_drop(profile: Dictionary, difficulty_id: String, rng_value: float, flag: String) -> bool:
-	if int(profile.inventory.get(flag, 0)) > 0:
-		return false
+## Exact per-stage Boss drop formulas from original SWF AS2:
+## - root_66 (9336 -> n_2 왕가):   nan<4: 0.02 + nan*0.01;     nan==4: 0.02 + moretb*0.01
+## - root_68 (9398 -> b_6 패팔):   nan<4: 0.01 + nan*0.01;     nan==4: 0.01 + moretb*0.01
+## - root_94 (9962 -> r_6 패반):   nan<4: 0.016 + nan*0.002;   nan==4: 0.016 + moretb*0.002
+## - root_96 (10008 -> w_crt2_5):  nan<4: 0.002 + nan*0.002;   nan==4: 0.022 + moretb*0.002
+const HIDDEN_BOSS_DROPS := {
+	"root_66": {"flag": "n_2", "kind": "ornament", "group": "necklaces", "slot": 2, "base": 0.02, "step": 0.01, "beast_base": 0.02, "beast_step": 0.01},
+	"root_68": {"flag": "b_6", "kind": "ornament", "group": "bracelets", "slot": 6, "base": 0.01, "step": 0.01, "beast_base": 0.01, "beast_step": 0.01},
+	"root_94": {"flag": "r_6", "kind": "ornament", "group": "rings", "slot": 6, "base": 0.016, "step": 0.002, "beast_base": 0.016, "beast_step": 0.002},
+	"root_96": {"flag": "w_crt2_5", "kind": "weapon", "family": "crt_2", "slot": 5, "base": 0.002, "step": 0.002, "beast_base": 0.022, "beast_step": 0.002},
+}
+
+
+func compute_hidden_boss_drop_chance(stage_id: String, difficulty_id: String, moretb := 0) -> float:
+	if not HIDDEN_BOSS_DROPS.has(stage_id):
+		return 0.0
+	var cfg: Dictionary = HIDDEN_BOSS_DROPS[stage_id]
 	var nan := nan_from_difficulty(difficulty_id)
-	var moretb := int(profile.get("cheats", {}).get("moretb", 0))
-	var chance := (0.02 + float(moretb) * 0.01) if nan == 4 else (0.02 + float(nan) * 0.01)
-	if rng_value < chance:
-		profile.inventory[flag] = 1
+	if nan == 4:
+		return float(cfg.beast_base) + float(moretb) * float(cfg.beast_step)
+	return float(cfg.base) + float(nan) * float(cfg.step)
+
+
+func _already_owns_drop(profile: Dictionary, cfg: Dictionary) -> bool:
+	var flag := str(cfg.flag)
+	if int(profile.inventory.get(flag, 0)) > 0:
 		return true
+	var kind := str(cfg.get("kind", ""))
+	if kind == "weapon":
+		return int(profile.equipment.weapons.get(str(cfg.family), 0)) == int(cfg.slot)
+	if kind == "ornament":
+		var grp := str(cfg.group)
+		var slot := int(cfg.slot)
+		for fam: String in ["crt_0", "crt_1", "crt_2", "crt_3"]:
+			if int(profile.equipment[grp].get(fam, 0)) == slot:
+				return true
 	return false
+
+
+func _check_hidden_stage_drop(profile: Dictionary, stage_id: String, difficulty_id: String, rng_value: float) -> String:
+	if not HIDDEN_BOSS_DROPS.has(stage_id):
+		return ""
+	var cfg: Dictionary = HIDDEN_BOSS_DROPS[stage_id]
+	if _already_owns_drop(profile, cfg):
+		return ""
+	var moretb := int(profile.get("cheats", {}).get("moretb", 0))
+	var chance := compute_hidden_boss_drop_chance(stage_id, difficulty_id, moretb)
+	if rng_value < chance:
+		var flag := str(cfg.flag)
+		profile.inventory[flag] = 1
+		return flag
+	return ""
 
 
 func apply_hidden_stage_clear(profile: Dictionary, stage_id: String, difficulty_id := "expert", rng_value := -1.0) -> Dictionary:
@@ -461,50 +503,58 @@ func apply_hidden_stage_clear(profile: Dictionary, stage_id: String, difficulty_
 			result.unlocks.append("unlock_crt4")
 			result.next_stage = "root_23"
 		"root_66":
-			# Goblin Kingdom: Boss 9336 drops n_2 (왕가), returns to root_3.
-			if _check_boss_drop(profile, difficulty_id, roll, "n_2"):
-				result.drops.append("n_2")
+			# Goblin Kingdom: Boss 9336 drops n_2 (왕가, 0.02 + nan*0.01), returns to root_3.
+			var drop66 := _check_hidden_stage_drop(profile, "root_66", difficulty_id, roll)
+			if not drop66.is_empty():
+				result.drops.append(drop66)
 			result.next_stage = "root_3"
 		"root_68":
-			# Below Sky Castle: Boss 9398 death sets 진엔딩 = 1, dialogue f10 sets 참격 = 1, drops b_6 (패팔), returns to root_30.
+			# Below Sky Castle: Boss 9398 death sets 진엔딩 = 1, dialogue f10 sets 참격 = 1, drops b_6 (패팔, 0.01 + nan*0.01), returns to root_30.
 			profile.progress.true_ending_stage = maxi(int(profile.progress.true_ending_stage), 1)
 			profile.progress.slash_upgrade = 1
 			result.true_ending_stage = int(profile.progress.true_ending_stage)
 			result.unlocks.append("true_ending_stage_1")
 			result.unlocks.append("slash_upgrade")
-			if _check_boss_drop(profile, difficulty_id, roll, "b_6"):
-				result.drops.append("b_6")
+			var drop68 := _check_hidden_stage_drop(profile, "root_68", difficulty_id, roll)
+			if not drop68.is_empty():
+				result.drops.append(drop68)
 			result.next_stage = "root_30"
 		"root_94":
-			# Control Room: Boss 9962 Fred death sets 진엔딩 = 2, drops r_6 (패반), returns to root_63.
+			# Control Room: Boss 9962 Fred death sets 진엔딩 = 2, drops r_6 (패반, 0.016 + nan*0.002), returns to root_63.
 			profile.progress.true_ending_stage = maxi(int(profile.progress.true_ending_stage), 2)
 			result.true_ending_stage = int(profile.progress.true_ending_stage)
 			result.unlocks.append("true_ending_stage_2")
-			if _check_boss_drop(profile, difficulty_id, roll, "r_6"):
-				result.drops.append("r_6")
+			var drop94 := _check_hidden_stage_drop(profile, "root_94", difficulty_id, roll)
+			if not drop94.is_empty():
+				result.drops.append(drop94)
 			result.next_stage = "root_63"
 		"root_95":
 			# Xiaozhiche crash cutscene -> Crashed Ship root_96.
 			result.next_stage = "root_96"
 		"root_96":
-			# Crashed Ship: Boss 10008 Magic Sword Hyperion clear sets met_magic_sword = 1, ending_type = 2 -> root_97 True Ending.
+			# Crashed Ship: Boss 10008 Hyperion drops w_crt2_5 (0.002 + nan*0.002 / beast 0.022 + moretb*0.002),
+			# sets met_magic_sword = 1, ending_type = 2 -> root_97 True Ending.
 			profile.progress.met_magic_sword = 1
 			profile.progress.ending_type = 2
 			result.unlocks.append("ending_type_2")
+			var drop96 := _check_hidden_stage_drop(profile, "root_96", difficulty_id, roll)
+			if not drop96.is_empty():
+				result.drops.append(drop96)
 			result.next_stage = "root_97"
 	return result
 
 
-## Stage 10 boss clear branch (DefineSprite_9457/f201):
+## Stage 10 boss clear branch (DefineSprite_9457/f201 & DefineSprite_9486/f50 -> DefineSprite_9566/f100):
 ## When 진엔딩 >= 2, triggers car() -> root_95 -> root_96 -> root_97 True Ending.
+## Otherwise routes to normal Stage 10 clear / ending root_71.
 func resolve_stage10_branch(profile: Dictionary) -> String:
 	ensure_profile_fields(profile)
 	if int(profile.progress.get("true_ending_stage", 0)) >= 2:
 		return "root_95"
-	return "root_97"
+	return "root_71"
 
 
-## Exact True Ending settlement from DefineSprite_9614/frame_140 & frame_273 + DefineSprite_9588/9587.
+## Exact True Ending settlement from DefineSprite_9614/frame_140 & frame_273 + DefineSprite_9613/frame_2 + DefineSprite_9588/9587.
 func settle_true_ending(profile: Dictionary, character_id: String, difficulty_id: String, ending_type := -1) -> Dictionary:
 	ensure_profile_fields(profile)
 	var eff_ending := ending_type if ending_type >= 0 else int(profile.progress.get("ending_type", 2))
@@ -520,9 +570,10 @@ func settle_true_ending(profile: Dictionary, character_id: String, difficulty_id
 	if eff_ending == 2:
 		profile.inventory["unlock_crt5"] = 1
 		unlocked_crt5 = true
+	# Original DefineSprite_9613/frame_2/DoAction.as (triggered unconditionally alongside f273):
+	# _root.난이도변수 = 4; _root.패탑 = 2;
 	profile.progress.tower_unlocked = true
-	if nan in [2, 3]:
-		profile.progress.difficulty_level = maxi(int(profile.progress.get("difficulty_level", 2)), 4)
+	profile.progress.difficulty_level = maxi(int(profile.progress.get("difficulty_level", 2)), 4)
 	# Original DefineSprite_9614/frame_273/DoAction.as:
 	# Sets awaken_{crt+1}_1 = 1 strictly for the active base character (crt_0..crt_3) when nan in [2, 3].
 	var unlocked_awaken_1 := ""

@@ -24,6 +24,7 @@ func _on_bound() -> void:
 	chase_speed = 5.5
 	melee_range = 115.0
 	ranged_range = 340.0
+	drop_flag = "w_crt2_5"
 	combo_break_thresholds = PackedInt32Array([15, 20, 25, 30, 44])
 	cooldown_defs = {
 		"cd1": 120,

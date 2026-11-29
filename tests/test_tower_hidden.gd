@@ -215,12 +215,42 @@ func _run() -> void:
 		int(settle_30.tower_clears) == 30 and bool(settle_30.daily_2_ready) and int(naked_prof.quests.daily_2) == 1)
 
 	# ------------------------------------------------------------------
-	# 4. 5 Hidden Stages, car(), 진엔딩, Non-Combat Scenes (F93, F95, F97)
+	# 4. 5 Hidden Stages, Exact Boss Drop Formulas, car(), 진엔딩, Non-Combat Scenes (F93, F95, F97)
 	# ------------------------------------------------------------------
+	# 4a. Verify exact AS2 boss drop probabilities for all 4 hidden bosses (normal nan & beast moretb)
+	_check("root_66 Boss 9336 (n_2) drop formula: 0.02 + nan*0.01 / beast 0.02 + moretb*0.01",
+		is_equal_approx(tm.compute_hidden_boss_drop_chance("root_66", "expert"), 0.02)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_66", "king"), 0.04)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_66", "beast", 10), 0.12))
+	_check("root_68 Boss 9398 (b_6) drop formula: 0.01 + nan*0.01 / beast 0.01 + moretb*0.01",
+		is_equal_approx(tm.compute_hidden_boss_drop_chance("root_68", "expert"), 0.01)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_68", "king"), 0.03)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_68", "beast", 10), 0.11))
+	_check("root_94 Boss 9962 (r_6) drop formula: 0.016 + nan*0.002 / beast 0.016 + moretb*0.002",
+		is_equal_approx(tm.compute_hidden_boss_drop_chance("root_94", "expert"), 0.016)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_94", "king"), 0.020)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_94", "beast", 10), 0.036))
+	_check("root_96 Boss 10008 (w_crt2_5) drop formula: 0.002 + nan*0.002 / beast 0.022 + moretb*0.002",
+		is_equal_approx(tm.compute_hidden_boss_drop_chance("root_96", "expert"), 0.002)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_96", "slayer"), 0.008)
+		and is_equal_approx(tm.compute_hidden_boss_drop_chance("root_96", "beast", 10), 0.042))
+
+	# Boundary miss/hit verification (rejects old inflated 0.02+nan*0.01 on root_68/root_94 & verifies w_crt2_5 drop on root_96)
+	var drop_prof := _fresh_profile()
+	var miss68 := tm.apply_hidden_stage_clear(drop_prof, "root_68", "expert", 0.015)
+	var miss94 := tm.apply_hidden_stage_clear(drop_prof, "root_94", "expert", 0.018)
+	var miss96 := tm.apply_hidden_stage_clear(drop_prof, "root_96", "expert", 0.005)
+	var hit96 := tm.apply_hidden_stage_clear(drop_prof, "root_96", "expert", 0.001)
+	_check("hidden boss drop boundaries enforce exact SWF rates and root_96 drops w_crt2_5",
+		miss68.drops.is_empty() and miss94.drops.is_empty() and miss96.drops.is_empty()
+		and "w_crt2_5" in hit96.drops and int(drop_prof.inventory.get("w_crt2_5", 0)) == 1)
+
 	var hid_prof := _fresh_profile()
+	_check("Stage 10 branch routes to root_71 when 진엔딩 == 0", tm.resolve_stage10_branch(hid_prof) == "root_71")
 	var r50 := tm.apply_hidden_stage_clear(hid_prof, "root_50")
 	var r66 := tm.apply_hidden_stage_clear(hid_prof, "root_66", "king", 0.01)
 	var r68 := tm.apply_hidden_stage_clear(hid_prof, "root_68", "king", 0.01)
+	_check("Stage 10 branch still routes to root_71 when 진엔딩 == 1", tm.resolve_stage10_branch(hid_prof) == "root_71")
 	_check("F50/F66/F68 hidden clears unlock crt4, drop n_2/b_6, set 진엔딩=1 & slash_upgrade=1",
 		r50.next_stage == "root_23" and int(hid_prof.inventory.unlock_crt4) == 1
 		and r66.next_stage == "root_3" and int(hid_prof.inventory.get("n_2", 0)) == 1
@@ -231,20 +261,24 @@ func _run() -> void:
 	var r94 := tm.apply_hidden_stage_clear(hid_prof, "root_94", "king", 0.01)
 	var car_res := TowerManager.car_password_trigger("car()")
 	var branch10 := tm.resolve_stage10_branch(hid_prof)
-	var r96 := tm.apply_hidden_stage_clear(hid_prof, "root_96")
-	_check("F94 sets 진엔딩=2, car() & Stage10 branch -> root_95, F96 sets ending_type=2 -> root_97",
+	var r96 := tm.apply_hidden_stage_clear(hid_prof, "root_96", "king", 0.005)
+	_check("F94 sets 진엔딩=2, car() & Stage10 branch -> root_95, F96 drops w_crt2_5 & sets ending_type=2 -> root_97",
 		r94.next_stage == "root_63" and int(hid_prof.progress.true_ending_stage) == 2 and int(hid_prof.inventory.get("r_6", 0)) == 1
 		and bool(car_res.accepted) and car_res.stage_id == "root_95" and branch10 == "root_95"
-		and r96.next_stage == "root_97" and int(hid_prof.progress.ending_type) == 2 and int(hid_prof.progress.met_magic_sword) == 1)
+		and r96.next_stage == "root_97" and int(hid_prof.progress.ending_type) == 2 and int(hid_prof.progress.met_magic_sword) == 1
+		and int(hid_prof.inventory.get("w_crt2_5", 0)) == 1)
 
 	# Test non-combat scenes F93, F95, F97 live instantiation & interaction
 	var s93: Node2D = db.stage_scenes["root_93"].instantiate()
 	root.add_child(s93)
 	s93.configure(_fresh_profile(), "crt_0", 65430)
+	var s93_pre_status: String = str((s93.get_node("StatusLabel") as Label).text)
+	var s93_has_no_masks: bool = s93.get_node_or_null("TimerMask") == null and s93.get_node_or_null("PotBackdropMask") == null
 	var pot_res: Dictionary = s93.open_conqueror_pot(0.005, 0)
 	var s93_done: Dictionary = s93.confirm_settlement()
-	_check("root_93 Tower Clear scene opens Conqueror's Pot and settles tower_clears",
-		pot_res.flag == "w_crt0_5" and int(s93_done.tower_clears) == 1)
+	_check("root_93 Tower Clear scene has clean UI (no mask patches, non-misleading pre-clear status) and settles pot/tower_clears",
+		s93_has_no_masks and "符合裸装条件" in s93_pre_status and not ("裸装通塔：达成" in s93_pre_status)
+		and pot_res.flag == "w_crt0_5" and int(s93_done.tower_clears) == 1)
 	s93.queue_free()
 
 	var s95: Node2D = db.stage_scenes["root_95"].instantiate()
@@ -262,15 +296,19 @@ func _run() -> void:
 	var end_prof := _fresh_profile()
 	s97.configure(end_prof, "crt_0", "slayer", 2, 0)
 	s97.set_phase(1)
+	var s97_p1_summary: String = str((s97.get_node("SummaryLabel") as Label).text)
 	s97.set_phase(2)
+	var s97_p2_summary: String = str((s97.get_node("SummaryLabel") as Label).text)
 	var expert_end_prof := _fresh_profile()
 	tm.settle_true_ending(expert_end_prof, "crt_0", "expert", 2)
-	_check("root_97 True Ending unlocks CRT5, Death Tower, diff 4, pama +3, ONLY active awaken_1_1 (nan 2/3), daily_4",
+	_check("root_97 True Ending aligns DefineSprite_9613/f2 (diff=4 & tower on all nan), keeps awaken_1_1 nan 2/3 only, and leaks no CRT5 codename",
 		int(end_prof.inventory.unlock_crt5) == 1 and bool(end_prof.progress.tower_unlocked)
 		and int(end_prof.progress.difficulty_level) == 4 and int(end_prof.progress.pama_stones) == 3
 		and int(end_prof.quests.awaken_1_1) == 1 and int(end_prof.quests.awaken_2_1) == 0
 		and int(end_prof.quests.daily_4) == 1
-		and int(expert_end_prof.quests.awaken_1_1) == 0 and int(expert_end_prof.progress.pama_stones) == 2)
+		and int(expert_end_prof.progress.difficulty_level) == 4 and bool(expert_end_prof.progress.tower_unlocked)
+		and int(expert_end_prof.quests.awaken_1_1) == 0 and int(expert_end_prof.progress.pama_stones) == 2
+		and not ("CRT5" in s97_p1_summary) and not ("CRT5" in s97_p2_summary))
 	s97.queue_free()
 
 	# ------------------------------------------------------------------

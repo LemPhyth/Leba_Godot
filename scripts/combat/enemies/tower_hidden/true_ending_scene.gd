@@ -92,7 +92,7 @@ func set_phase(next_phase: int) -> void:
 			if _title_label != null:
 				_title_label.text = "隐藏结局 - 发现了魔剑的秘密" if ending_type == 2 else "全关卡通关"
 			if _summary_label != null:
-				_summary_label.text = "隐藏角色 '大枪' (CRT5) 解锁！死亡之塔已开放！" if ending_type == 2 else "死亡之塔已开放！"
+				_summary_label.text = "隐藏角色 '大枪' 已解锁！死亡之塔现已开放！" if ending_type == 2 else "死亡之塔现已开放！"
 			if _next_button != null:
 				_next_button.text = "结算奖励"
 		2:
