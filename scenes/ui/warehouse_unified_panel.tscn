@@ -1,0 +1,1070 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="1_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wing"]
+bg_color = Color(0.08, 0.09, 0.13, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.54, 0.34, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_n"]
+bg_color = Color(0.15, 0.17, 0.23, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.47, 0.56, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_h"]
+bg_color = Color(0.24, 0.27, 0.36, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.35, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_p"]
+bg_color = Color(0.11, 0.13, 0.18, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.86, 0.22, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_d"]
+bg_color = Color(0.1, 0.11, 0.14, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.3, 0.36, 0.65)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_n"]
+bg_color = Color(0.11, 0.12, 0.17, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.44, 0.54, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_h"]
+bg_color = Color(0.2, 0.22, 0.3, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.85, 0.32, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_d"]
+bg_color = Color(0.08, 0.09, 0.12, 0.68)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.26, 0.28, 0.34, 0.65)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(0.06, 0.08, 0.12, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.84, 0.3, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f"]
+
+[node name="UnifiedWarehousePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 400.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="LeftWing" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 118.0
+offset_bottom = 395.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wing")
+
+[node name="StatsTitle" type="Label" parent="LeftWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 111.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "角色实时属性"
+horizontal_alignment = 1
+
+[node name="CharNameLabel" type="Label" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 20.0
+offset_right = 110.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.74, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "弹药专家 (crt_0)"
+horizontal_alignment = 1
+
+[node name="StatsBody" type="Label" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 34.0
+offset_right = 111.0
+offset_bottom = 148.0
+clip_contents = true
+theme_override_colors/font_color = Color(0.92, 0.93, 0.96, 1)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "HP +0 | MP +0\n移速 +0.0 | 固伤 +0\n武器: 默认\n饰品: 无"
+autowrap_mode = 3
+
+[node name="CatTitle" type="Label" parent="LeftWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 150.0
+offset_right = 111.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 9
+text = "全量仓库 (36武/24饰)"
+horizontal_alignment = 1
+
+[node name="UnifiedTab_2" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 168.0
+offset_right = 110.0
+offset_bottom = 191.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "弹药武器 (9)"
+metadata/unified_key = "unified_tab_2"
+
+[node name="UnifiedTab_3" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 194.0
+offset_right = 110.0
+offset_bottom = 217.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "漫游武器 (9)"
+metadata/unified_key = "unified_tab_3"
+
+[node name="UnifiedTab_4" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 220.0
+offset_right = 110.0
+offset_bottom = 243.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "狂战武器 (9)"
+metadata/unified_key = "unified_tab_4"
+
+[node name="UnifiedTab_5" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 246.0
+offset_right = 110.0
+offset_bottom = 269.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "剑魂武器 (9)"
+metadata/unified_key = "unified_tab_5"
+
+[node name="UnifiedTab_6" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 272.0
+offset_right = 110.0
+offset_bottom = 295.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "项链饰品 (8)"
+metadata/unified_key = "unified_tab_6"
+
+[node name="UnifiedTab_7" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 298.0
+offset_right = 110.0
+offset_bottom = 321.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "手镯饰品 (8)"
+metadata/unified_key = "unified_tab_7"
+
+[node name="UnifiedTab_8" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 324.0
+offset_right = 110.0
+offset_bottom = 347.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "戒指饰品 (8)"
+metadata/unified_key = "unified_tab_8"
+
+[node name="OpenFullWarehouseBtn" type="Button" parent="LeftWing"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 356.0
+offset_right = 110.0
+offset_bottom = 385.0
+tooltip_text = "打开大厅风格完整仓库界面"
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "打开完整仓库"
+metadata/unified_key = "open_full_warehouse"
+
+[node name="ItemGridOverlay" type="Control" parent="."]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 46.0
+offset_right = 419.0
+offset_bottom = 186.0
+mouse_filter = 2
+
+[node name="USlot_0" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 63.0
+offset_bottom = 43.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_0"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_0"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_0"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_0"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_1" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 0.0
+offset_right = 132.0
+offset_bottom = 43.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_1"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_1"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_1"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_1"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_2" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 0.0
+offset_right = 201.0
+offset_bottom = 43.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_2"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_2"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_2"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_2"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_3" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 47.0
+offset_right = 63.0
+offset_bottom = 90.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_3"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_3"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_3"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_3"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_4" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 47.0
+offset_right = 132.0
+offset_bottom = 90.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_4"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_4"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_4"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_4"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_5" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 47.0
+offset_right = 201.0
+offset_bottom = 90.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_5"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_5"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_5"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_5"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_6" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 94.0
+offset_right = 63.0
+offset_bottom = 137.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_6"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_6"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_6"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_6"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_7" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 94.0
+offset_right = 132.0
+offset_bottom = 137.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_7"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_7"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_7"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_7"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="USlot_8" type="Button" parent="ItemGridOverlay"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 94.0
+offset_right = 201.0
+offset_bottom = 137.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uslot_8"
+
+[node name="Icon" type="TextureRect" parent="ItemGridOverlay/USlot_8"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 27.0
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="ItemGridOverlay/USlot_8"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 61.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 3
+clip_text = true
+
+[node name="StateLabel" type="Label" parent="ItemGridOverlay/USlot_8"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 28.0
+offset_right = 61.0
+offset_bottom = 41.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="RightWing" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 30.0
+offset_right = 547.0
+offset_bottom = 395.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wing")
+
+[node name="EquipTitle" type="Label" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 99.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 9
+text = "已装备 (点击卸下)"
+horizontal_alignment = 1
+
+[node name="UEquip_crt_0" type="Button" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 24.0
+offset_right = 99.0
+offset_bottom = 71.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uequip_crt_0"
+
+[node name="FamLabel" type="Label" parent="RightWing/UEquip_crt_0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+text = "弹药组"
+
+[node name="Icon" type="TextureRect" parent="RightWing/UEquip_crt_0"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EqName" type="Label" parent="RightWing/UEquip_crt_0"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 92.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "无"
+autowrap_mode = 3
+clip_text = true
+
+[node name="UEquip_crt_1" type="Button" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 75.0
+offset_right = 99.0
+offset_bottom = 122.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uequip_crt_1"
+
+[node name="FamLabel" type="Label" parent="RightWing/UEquip_crt_1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+text = "漫游组"
+
+[node name="Icon" type="TextureRect" parent="RightWing/UEquip_crt_1"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EqName" type="Label" parent="RightWing/UEquip_crt_1"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 92.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "无"
+autowrap_mode = 3
+clip_text = true
+
+[node name="UEquip_crt_2" type="Button" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 126.0
+offset_right = 99.0
+offset_bottom = 173.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uequip_crt_2"
+
+[node name="FamLabel" type="Label" parent="RightWing/UEquip_crt_2"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+text = "狂战组"
+
+[node name="Icon" type="TextureRect" parent="RightWing/UEquip_crt_2"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EqName" type="Label" parent="RightWing/UEquip_crt_2"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 92.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "无"
+autowrap_mode = 3
+clip_text = true
+
+[node name="UEquip_crt_3" type="Button" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 177.0
+offset_right = 99.0
+offset_bottom = 224.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slot_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_slot_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+metadata/unified_key = "uequip_crt_3"
+
+[node name="FamLabel" type="Label" parent="RightWing/UEquip_crt_3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 8
+text = "剑魂/鬼/炮"
+
+[node name="Icon" type="TextureRect" parent="RightWing/UEquip_crt_3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EqName" type="Label" parent="RightWing/UEquip_crt_3"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 92.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "无"
+autowrap_mode = 3
+clip_text = true
+
+[node name="OrnamentChoiceBox" type="Panel" parent="RightWing"]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 230.0
+offset_right = 99.0
+offset_bottom = 338.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choice")
+
+[node name="ChoiceLabel" type="Label" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 91.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_font_sizes/font_size = 8
+text = "选择装备角色组"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UChoose_crt_0" type="Button" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 27.0
+offset_right = 46.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "弹药"
+metadata/unified_key = "uchoose_crt_0"
+
+[node name="UChoose_crt_1" type="Button" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 27.0
+offset_right = 92.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "漫游"
+metadata/unified_key = "uchoose_crt_1"
+
+[node name="UChoose_crt_2" type="Button" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 54.0
+offset_right = 46.0
+offset_bottom = 77.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "狂战"
+metadata/unified_key = "uchoose_crt_2"
+
+[node name="UChoose_crt_3" type="Button" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 54.0
+offset_right = 92.0
+offset_bottom = 77.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "剑魂"
+metadata/unified_key = "uchoose_crt_3"
+
+[node name="UChooseCancel" type="Button" parent="RightWing/OrnamentChoiceBox"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 82.0
+offset_right = 92.0
+offset_bottom = 103.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.9, 0.86, 0.86, 1)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f")
+text = "取消"
+metadata/unified_key = "uchoose_cancel"
+
+[node name="StatusLabel" type="Label" parent="RightWing"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 340.0
+offset_right = 99.0
+offset_bottom = 362.0
+theme_override_colors/font_color = Color(0.78, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+autowrap_mode = 3

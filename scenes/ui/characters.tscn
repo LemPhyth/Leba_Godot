@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt5_lock_down.png" id="43_hel3t"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_card_crt5_lock_over.png" id="44_iic6f"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_master_crown.png" id="45_t8u62"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/lobby_bg.jpg" id="46_lbg01"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v24vl"]
 texture = ExtResource("3_fwu8j")
@@ -322,6 +323,24 @@ offset_right = 550.0
 offset_bottom = 400.0
 mouse_filter = 2
 texture = ExtResource("2_4ur7v")
+expand_mode = 1
+
+[node name="ExternalBgClip" type="Control" parent="." unique_id=544539855]
+layout_mode = 0
+offset_left = 1.3
+offset_top = 42.0
+offset_right = 551.3
+offset_bottom = 400.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="ExternalLobbyBG" type="TextureRect" parent="ExternalBgClip" unique_id=544539856]
+layout_mode = 0
+offset_top = -42.05
+offset_right = 550.0
+offset_bottom = 357.95
+mouse_filter = 2
+texture = ExtResource("46_lbg01")
 expand_mode = 1
 
 [node name="SaveGame" type="Button" parent="." unique_id=1019214024]

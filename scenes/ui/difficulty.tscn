@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_up.png" id="32_b8vfo"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_down.png" id="33_7jphh"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_diff_close_over.png" id="34_8agmv"]
+[ext_resource type="Texture2D" path="res://assets/ui/act08/lobby_bg.jpg" id="35_lbg01"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0q6ff"]
 texture = ExtResource("5_ff8pa")
@@ -201,6 +202,24 @@ offset_right = 550.0
 offset_bottom = 400.0
 mouse_filter = 2
 texture = ExtResource("2_horo3")
+expand_mode = 1
+
+[node name="ExternalBgClip" type="Control" parent="." unique_id=875930541]
+layout_mode = 0
+offset_left = 1.3
+offset_top = 42.0
+offset_right = 551.3
+offset_bottom = 400.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="ExternalLobbyBG" type="TextureRect" parent="ExternalBgClip" unique_id=875930542]
+layout_mode = 0
+offset_top = -42.05
+offset_right = 550.0
+offset_bottom = 357.95
+mouse_filter = 2
+texture = ExtResource("35_lbg01")
 expand_mode = 1
 
 [node name="Dim" type="ColorRect" parent="." unique_id=2097822428]
@@ -380,7 +399,7 @@ offset_left = 212.15
 offset_top = 205.25
 offset_right = 352.15
 offset_bottom = 292.25
-tooltip_text = "死亡之塔未纳入本轮范围"
+tooltip_text = "死亡之塔 20 层挑战（解锁死亡之塔后开放）"
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 0)
