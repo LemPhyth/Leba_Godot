@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_sd")
 identifier = "root_38"
-title = "Stage 8 CLEAR - 天照的埃斯特入队"
+title = "Stage 8 CLEAR - 火焰的利昂娜入队"
 source_root_frame = 38
 next_stage = "root_43"
 music = "battle"

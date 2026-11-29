@@ -43627,8 +43627,8 @@
       {
         "from": "root_37",
         "to_branch": {
-          "esther": "root_38",
-          "leona": "root_39"
+          "leona": "root_38",
+          "esther": "root_39"
         },
         "retry_frame": 36,
         "dialogue": "dialogue_8469"
@@ -43638,14 +43638,16 @@
         "to": "root_43",
         "sets": {
           "mage_companion_choice": 1
-        }
+        },
+        "companion": "leona_8444"
       },
       {
         "from": "root_39",
         "to": "root_43",
         "sets": {
           "mage_companion_choice": 0
-        }
+        },
+        "companion": "esther_8435"
       },
       {
         "from": "root_43",
@@ -43712,6 +43714,11 @@
       {
         "from": "root_70",
         "to": "root_71",
+        "to_branch": {
+          "normal_or_tragic": "root_71",
+          "magic_sword_true_ending": "root_95"
+        },
+        "true_ending_condition": "true_ending_progress == 2 -> DefineSprite_9457 f201 car() -> root_95 -> root_96 -> root_97",
         "retry_frame": 69,
         "dialogue": "dialogue_9563"
       },
@@ -44517,8 +44524,8 @@
       "default": 0,
       "swf_var": "법사변수",
       "values": {
-        "0": "leona",
-        "1": "esther"
+        "0": "esther",
+        "1": "leona"
       }
     },
     "stage7_tuna_speed_bonus": {

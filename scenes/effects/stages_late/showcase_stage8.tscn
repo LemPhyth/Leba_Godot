@@ -10,7 +10,14 @@ stage_label = "Stage 8 Dual Boss - Esther & Leona"
 showcase_map_frame = -1
 hide_hud = false
 show_fx_frames = {
-"FxPumpkin1": 37,
-"FxPumpkin2": 41,
-"FxPumpkin3": 37
+"FxPumpkin1": 2,
+"FxPumpkin2": 18,
+"FxPumpkin3": 35
+}
+fx_position_overrides = {
+
+}
+actor_animations = {
+"Enemy0": "res://generated/animations/stages_late/enemy8435_pumpkin_all.tres",
+"Enemy1": "res://generated/animations/stages_late/enemy8444_flame.tres"
 }

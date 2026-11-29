@@ -10,5 +10,11 @@ stage_label = "Stage 10 Final Boss - Launcher Pop & Kiri"
 showcase_map_frame = 1
 hide_hud = false
 show_fx_frames = {
-"FxSatellite9540": 34
+"FxSatellite9540": 10
+}
+fx_position_overrides = {
+"FxSatellite9540": [155.0, 359.15]
+}
+actor_animations = {
+"Enemy1": "res://generated/animations/stages_late/enemy9526_gatling.tres"
 }

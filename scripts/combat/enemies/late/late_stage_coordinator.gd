@@ -38,7 +38,7 @@ var tick := 0
 var map_frame := 1
 var true_ending_progress := 0  # _root.진엔딩: 0, 1, 2
 var ending_type := 0           # _root.엔딩종류: 0=Tragic, 1=Normal, 2=Hidden
-var mage_companion_choice := 0 # _root.법사변수: 0=Leona, 1=Esther
+var mage_companion_choice := 0 # _root.법사변수: 0=Esther (root_39 / 8435), 1=Leona (root_38 / 8444)
 var stage7_tuna_speed_bonus := 0
 
 # Stage 7 Swamp + Blache state (8280 / 8395)
@@ -180,9 +180,8 @@ func handle_enemy_event(event_name: String, payload: Dictionary) -> void:
 		"stage10_magic_sword_descent":
 			magic_sword_active = true
 			kiri_alive = false
-			ending_type = 2
-			_emit_mechanic("magic_sword_hidden_ending", {"ending_type": 2})
-			stage_clear_ready.emit("root_70", "root_71", {"ending_type": 2})
+			_emit_mechanic("magic_sword_hidden_route", {"next_stage": "root_95", "sprite_id": 9457, "car_target_frame": 95})
+			stage_clear_ready.emit("root_70", "root_95", {"true_ending_route": true, "sprite_id": 9457, "car_target_frame": 95})
 		"stage10_sky_fadeout":
 			var final_ending := resolve_ending_type()
 			_emit_mechanic("stage10_fadeout_to_ending", {"ending_type": final_ending})
@@ -298,11 +297,15 @@ func _evaluate_gate3_kill(slot: int) -> void:
 
 
 func select_stage8_companion(choose_esther: bool) -> Dictionary:
-	mage_companion_choice = 1 if choose_esther else 0
-	var next_clear := "root_38" if choose_esther else "root_39"
+	## Original SWF (frame_37/38/39 + DefineSprite_8631):
+	## - root_38 (DefineSprite_8476 + DefineButton2_8474): 火焰的利昂娜 (8444), sets _root.법사변수 = 1 -> gotoAndPlay(42)
+	## - root_39 (DefineSprite_8481 + DefineButton2_8479): 天照的埃斯特 (8435), keeps _root.법사변수 = 0 -> gotoAndPlay(42)
+	mage_companion_choice = 0 if choose_esther else 1
+	var next_clear := "root_39" if choose_esther else "root_38"
 	return {
 		"mage_companion_choice": mage_companion_choice,
 		"companion_name": "天照的埃斯特" if choose_esther else "火焰的利昂娜",
+		"companion_source_id": 8435 if choose_esther else 8444,
 		"clear_stage": next_clear,
 		"next_battle": "root_43",
 	}

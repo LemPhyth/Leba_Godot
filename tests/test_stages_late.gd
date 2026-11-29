@@ -68,6 +68,7 @@ func _run_all() -> void:
 	_test_stage9_boss_agent_r_3part()
 	_test_stage10_boss_kiri_and_3endings()
 	_test_patch_manifest()
+	_test_showcase_multiframe_animation()
 	_test_100pct_audio_triggered()
 
 	print(JSON.stringify({
@@ -124,10 +125,14 @@ func _test_clear_and_ending_scenes() -> void:
 			_check(int(p.get("stage7_tuna_speed_bonus", 0)) == 1, "root_35 tuna speed bonus")
 		elif sid == "root_38":
 			var p: Dictionary = inst.call("get_clear_payload")
-			_check(int(p.get("mage_companion_choice", -1)) == 1, "root_38 Esther choice == 1")
+			_check(int(p.get("mage_companion_choice", -1)) == 1, "root_38 Leona choice == 1 (법사변수=1)")
+			var portrait_anim: Resource = inst.get("portrait_animation")
+			_check(portrait_anim != null and str(portrait_anim.get("identifier")) == "enemy8444_idle", "root_38 portrait is Leona (8444)")
 		elif sid == "root_39":
 			var p: Dictionary = inst.call("get_clear_payload")
-			_check(int(p.get("mage_companion_choice", -1)) == 0, "root_39 Leona choice == 0")
+			_check(int(p.get("mage_companion_choice", -1)) == 0, "root_39 Esther choice == 0 (법사변수=0)")
+			var portrait_anim: Resource = inst.get("portrait_animation")
+			_check(portrait_anim != null and str(portrait_anim.get("identifier")) == "enemy8435_idle", "root_39 portrait is Esther (8435)")
 		elif sid == "root_65":
 			var p: Dictionary = inst.call("get_clear_payload")
 			_check(str(p.get("next_stage", "")) == "root_70", "root_65 next_stage == root_70")
@@ -136,6 +141,8 @@ func _test_clear_and_ending_scenes() -> void:
 			for e_type: int in [0, 1, 2]:
 				var s: Dictionary = inst.call("configure_ending", {"ending_type": e_type, "difficulty_nan": 3, "crt": 0, "avatar_id": 1, "weapon_id": 0, "necklace_id": 0, "bracelet_id": 0, "ring_id": 0}, "clear_settlement")
 				_check(int(s.get("ending_type", -1)) == e_type, "root_71 ending_type %d" % e_type)
+			var sum_lbl := inst.get_node_or_null("CanvasLayer/Overlay/SummaryLabel") as Label
+			_check(sum_lbl != null and sum_lbl.text.contains("觉醒任务一阶段") and not sum_lbl.text.contains("awaken_"), "root_71 SummaryLabel localized Chinese with no internal key")
 			var bgm_node := inst.get_node_or_null("BgmPlayer") as AudioStreamPlayer
 			_check(bgm_node != null and bgm_node.stream != null, "root_71 BGM 9599 mounted")
 			if bgm_node != null:
@@ -222,11 +229,11 @@ func _test_stage8_dual_boss_and_choice() -> void:
 		leona.step_ai({"player_x": 260.0, "enemy_x": 20.0})
 	_check(_triggered_sfx.has("8366.mp3") and _triggered_sfx.has("8367.mp3") and _triggered_sfx.has("8383.mp3"), "Stage 8 dual boss SFX 8366/8367/8383 triggered")
 
-	# Dual companion recruitment branch
+	# Dual companion recruitment branch (SWF: root_38=Leona/법사변수=1, root_39=Esther/법사변수=0)
 	var pick_esther := coord.select_stage8_companion(true)
 	var pick_leona := coord.select_stage8_companion(false)
-	_check(pick_esther.clear_stage == "root_38" and int(pick_esther.mage_companion_choice) == 1, "Stage 8 Esther branch")
-	_check(pick_leona.clear_stage == "root_39" and int(pick_leona.mage_companion_choice) == 0, "Stage 8 Leona branch")
+	_check(pick_esther.clear_stage == "root_39" and int(pick_esther.mage_companion_choice) == 0 and int(pick_esther.companion_source_id) == 8435, "Stage 8 Esther branch -> root_39 (법사변수=0)")
+	_check(pick_leona.clear_stage == "root_38" and int(pick_leona.mage_companion_choice) == 1 and int(pick_leona.companion_source_id) == 8444, "Stage 8 Leona branch -> root_38 (법사변수=1)")
 	esther.free()
 	leona.free()
 	coord.free()
@@ -460,9 +467,14 @@ func _test_stage10_boss_kiri_and_3endings() -> void:
 		coord.step_tick({"player_x": 80.0})
 	_check(_triggered_sfx.has("9440.mp3") and coord.stage10_intro_done, "Stage 10 map 9458 triggers SFX 9440 at f42 & finishes intro")
 
-	# Ending 0 (Tragic): Kiri alive, Boss killed, true_ending_progress == 0
+	# Ending 0 (Tragic): Kiri alive, Boss killed, true_ending_progress == 0 -> root_71
 	var kiri := Enemy9474KiriController.new()
 	var pop := Boss9526LauncherController.new()
+	var route_box := {"last_next": "", "last_payload": {}}
+	coord.stage_clear_ready.connect(func(_cur: String, nxt: String, pl: Dictionary) -> void:
+		route_box["last_next"] = nxt
+		route_box["last_payload"] = pl
+	)
 	kiri.reset_runtime(0)
 	pop.reset_runtime(0)
 	kiri.stage_event.connect(func(ev: String, p: Dictionary) -> void: coord.handle_enemy_event(ev, p))
@@ -472,19 +484,19 @@ func _test_stage10_boss_kiri_and_3endings() -> void:
 	pop.apply_damage(2000.0)
 	for _i: int in range(55):
 		pop.step_ai({"true_ending_progress": 0})
-	_check(coord.resolve_ending_type() == 0, "Stage 10 Ending 0 (Tragic) when Kiri survives")
+	_check(coord.resolve_ending_type() == 0 and str(route_box["last_next"]) == "root_71", "Stage 10 Ending 0 (Tragic) -> root_71 when Kiri survives")
 
-	# Ending 1 (Normal): Kiri killed
+	# Ending 1 (Normal): Kiri killed -> root_71
 	kiri.apply_damage(600.0)
 	_check(not kiri.alive and coord.resolve_ending_type() == 1, "Stage 10 Ending 1 (Normal) when Kiri is killed")
 
-	# Ending 2 (Hidden): true_ending_progress == 2 -> Magic Sword 9457 descent!
+	# True Ending Route (진엔딩 == 2): Magic Sword 9457 f201 car() -> jumps to root_95 (NOT skipping root_95/root_96!)
 	coord.setup_stage("root_70", {"true_ending_progress": 2})
 	pop.reset_runtime(0)
 	pop.apply_damage(9999.0)
 	for _i: int in range(55):
 		pop.step_ai({"true_ending_progress": 2})
-	_check(coord.magic_sword_active and coord.resolve_ending_type() == 2, "Stage 10 Ending 2 (Hidden) via Magic Sword 9457")
+	_check(coord.magic_sword_active and str(route_box["last_next"]) == "root_95" and coord.resolve_ending_type() == 2, "Stage 10 진엔딩==2 Magic Sword 9457 jumps to root_95 (car())")
 
 	# Settlement verification (Pama stones, Slayer & Tower unlock, Awakening, Daily 4)
 	var s_king := LateStageCoordinator.compute_stage10_settlement({"difficulty_nan": 2, "crt": 0, "ending_type": 1})
@@ -511,6 +523,26 @@ func _test_patch_manifest() -> void:
 	_check(str(d.get("track", "")) == "stages_late", "patch track == stages_late")
 	var dlgs: Dictionary = d.get("flow_patch", {}).get("dialogues", {})
 	_check(dlgs.size() == 11, "patch contains all 11 Stage 7-10 dialogues (got %d)" % dlgs.size())
+
+
+func _test_showcase_multiframe_animation() -> void:
+	for sc_path: String in [
+		"res://scenes/effects/stages_late/showcase_stage8.tscn",
+		"res://scenes/effects/stages_late/showcase_stage9_boss.tscn",
+		"res://scenes/effects/stages_late/showcase_stage10_boss.tscn",
+	]:
+		var packed := ResourceLoader.load(sc_path) as PackedScene
+		_check(packed != null, "Load showcase scene: " + sc_path)
+		if packed == null:
+			continue
+		var inst := packed.instantiate()
+		root.add_child(inst)
+		inst.call("_process", 0.04)
+		inst.call("_process", 0.04)
+		inst.call("_process", 0.04)
+		_check(int(inst.get("_frame_step_count")) >= 3, "Showcase advances multi-frame animation: " + sc_path)
+		root.remove_child(inst)
+		inst.free()
 
 
 func _test_100pct_audio_triggered() -> void:

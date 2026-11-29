@@ -77,7 +77,7 @@ func _step_behavior(context: Dictionary) -> float:
 			death_branch_emitted = true
 			var true_ending := int(context.get("true_ending_progress", 0))
 			if true_ending == 2:
-				emit_stage_event("stage10_magic_sword_descent", {"sprite_id": 9457, "ending_type": 2})
+				emit_stage_event("stage10_magic_sword_descent", {"sprite_id": 9457, "next_stage": "root_95", "car_target_frame": 95})
 			else:
 				emit_stage_event("stage10_sky_fadeout", {"sprite_id": 9452, "fadeout_id": 9566})
 		return 0.0

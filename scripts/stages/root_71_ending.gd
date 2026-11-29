@@ -89,11 +89,18 @@ func configure_ending(profile: Dictionary, phase: String = "ending_card") -> Dic
 
 	if bgm_player != null:
 		bgm_player.stream = BGM_ENDING
-		if not bgm_player.playing:
+		var muted := "--mute-audio" in OS.get_cmdline_user_args() or DisplayServer.get_name() == "headless"
+		if not muted and not bgm_player.playing:
 			bgm_player.play()
 
 	set_phase(phase)
 	return settlement
+
+
+func _exit_tree() -> void:
+	if bgm_player != null:
+		bgm_player.stop()
+		bgm_player.stream = null
 
 
 func set_phase(phase: String) -> void:
@@ -127,16 +134,16 @@ func set_phase(phase: String) -> void:
 		summary_label.visible = show_clear
 		var parts: PackedStringArray = PackedStringArray()
 		parts.append("泰拉石+%d" % int(settlement.get("pama_gain", 2)))
-		if bool(settlement.get("unlock_slayer", false)):
+		if bool(settlement.get("unlock_slayer", false)) and bool(settlement.get("unlock_tower_of_death", false)):
+			parts.append("解锁Slayer/死亡之塔")
+		elif bool(settlement.get("unlock_slayer", false)):
 			parts.append("解锁Slayer")
-		if bool(settlement.get("unlock_tower_of_death", false)):
-			parts.append("解锁死亡之塔")
 		var aw := str(settlement.get("awakening_quest_unlocked", ""))
 		if not aw.is_empty():
-			parts.append("觉醒:%s" % aw)
+			parts.append("觉醒任务一阶段")
 		var dq4 := int(settlement.get("daily_quest_4_completed", 0))
 		if dq4 > 0:
-			parts.append("每日4达成")
+			parts.append("每日任务4达成")
 		summary_label.text = " | ".join(parts)
 
 

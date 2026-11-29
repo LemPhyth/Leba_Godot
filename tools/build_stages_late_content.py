@@ -1091,18 +1091,18 @@ def build_clear_and_ending_scenes(manifest: dict) -> list[str]:
             "backdrop": "map_8278", "portrait": "enemy8326_idle",
         },
         {
-            "frame": 38, "id": "root_38", "title": "Stage 8 CLEAR - 天照的埃斯特入队",
-            "reward_text": "选择了天照的埃斯特成为同伴！\n(mage_companion_choice = 1，后续关卡可按 3 键召唤援助)",
+            "frame": 38, "id": "root_38", "title": "Stage 8 CLEAR - 火焰的利昂娜入队",
+            "reward_text": "选择了火焰的利昂娜成为同伴！\n(법사변수 / mage_companion_choice = 1，后续关卡可按 3 键召唤利昂娜援助)",
             "next_stage": "root_43", "retry_stage": "root_37",
             "companion_choice": 1, "speed_bonus": 0,
-            "backdrop": "map_8419", "portrait": "enemy8435_idle",
+            "backdrop": "map_8419", "portrait": "enemy8444_idle",
         },
         {
-            "frame": 39, "id": "root_39", "title": "Stage 8 CLEAR - 火焰的利昂娜入队",
-            "reward_text": "选择了火焰的利昂娜成为同伴！\n(mage_companion_choice = 0，后续关卡可按 3 键召唤援助)",
+            "frame": 39, "id": "root_39", "title": "Stage 8 CLEAR - 天照的埃斯特入队",
+            "reward_text": "选择了天照的埃斯特成为同伴！\n(법사변수 / mage_companion_choice = 0，后续关卡可按 3 键召唤埃斯特援助)",
             "next_stage": "root_43", "retry_stage": "root_37",
             "companion_choice": 0, "speed_bonus": 0,
-            "backdrop": "map_8419", "portrait": "enemy8444_idle",
+            "backdrop": "map_8419", "portrait": "enemy8435_idle",
         },
         {
             "frame": 65, "id": "root_65", "title": "Stage 9 CLEAR - R 特工终极兵器击破",
@@ -1245,21 +1245,21 @@ def build_clear_and_ending_scenes(manifest: dict) -> list[str]:
         'stream = ExtResource("3_bgm")\n\n'
         '[node name="CanvasLayer" type="CanvasLayer" parent="."]\n\n'
         '[node name="Overlay" type="VBoxContainer" parent="CanvasLayer"]\n'
-        "offset_left = 112.0\n"
-        "offset_top = 338.0\n"
-        "offset_right = 442.0\n"
-        "offset_bottom = 388.0\n"
+        "offset_left = 114.0\n"
+        "offset_top = 340.0\n"
+        "offset_right = 396.0\n"
+        "offset_bottom = 386.0\n"
         "alignment = 1\n\n"
         '[node name="EndingBadge" type="Label" parent="CanvasLayer/Overlay"]\n'
         "theme_override_colors/font_color = Color(0.08, 0.1, 0.16, 1)\n"
-        "theme_override_font_sizes/font_size = 15\n"
+        "theme_override_font_sizes/font_size = 14\n"
         "horizontal_alignment = 1\n"
         'text = "普通结局 — 奸商和BOSS都死了"\n\n'
         '[node name="SummaryLabel" type="Label" parent="CanvasLayer/Overlay"]\n'
         "theme_override_colors/font_color = Color(0.18, 0.22, 0.3, 1)\n"
-        "theme_override_font_sizes/font_size = 11\n"
+        "theme_override_font_sizes/font_size = 10\n"
         "horizontal_alignment = 1\n"
-        'text = "泰拉石+2 | 解锁Slayer | 解锁死亡之塔"\n'
+        'text = "泰拉石+2 | 解锁Slayer/死亡之塔 | 觉醒任务一阶段"\n'
     )
     write_text(PROJECT / "scenes" / "stages" / "root_71.tscn", root71_tscn)
     created.append("root_71")
@@ -1273,24 +1273,37 @@ def build_showcase_scenes() -> None:
             "res://scenes/stages/root_37.tscn",
             "Stage 8 Dual Boss - Esther & Leona",
             -1,
-            {"FxPumpkin1": 37, "FxPumpkin2": 41, "FxPumpkin3": 37},
+            {"FxPumpkin1": 2, "FxPumpkin2": 18, "FxPumpkin3": 35},
+            {},
+            {
+                "Enemy0": "res://generated/animations/stages_late/enemy8435_pumpkin_all.tres",
+                "Enemy1": "res://generated/animations/stages_late/enemy8444_flame.tres",
+            },
         ),
         (
             "showcase_stage9_boss.tscn",
             "res://scenes/stages/root_64.tscn",
             "Stage 9 Boss - Agent R Ultimate Weapon",
             -1,
-            {"FxRbossMissile9259": 16},
+            {"FxRbossMissile9259": 2},
+            {},
+            {
+                "Enemy0": "res://generated/animations/stages_late/enemy9260_p1_cannon.tres",
+            },
         ),
         (
             "showcase_stage10_boss.tscn",
             "res://scenes/stages/root_70.tscn",
             "Stage 10 Final Boss - Launcher Pop & Kiri",
             1,
-            {"FxSatellite9540": 34},
+            {"FxSatellite9540": 10},
+            {"FxSatellite9540": [155.0, 359.15]},
+            {
+                "Enemy1": "res://generated/animations/stages_late/enemy9526_gatling.tres",
+            },
         ),
     ]
-    for fname, st_path, lbl, mf, fx_map in showcases:
+    for fname, st_path, lbl, mf, fx_map, fx_pos, act_anims in showcases:
         tscn = (
             "[gd_scene format=3]\n\n"
             '[ext_resource type="Script" path="res://scripts/stages/late_showcase_stage.gd" id="1_sh"]\n'
@@ -1302,6 +1315,8 @@ def build_showcase_scenes() -> None:
             f"showcase_map_frame = {mf}\n"
             "hide_hud = false\n"
             f"show_fx_frames = {gd_val(fx_map)}\n"
+            f"fx_position_overrides = {gd_val(fx_pos)}\n"
+            f"actor_animations = {gd_val(act_anims)}\n"
         )
         write_text(PROJECT / "scenes" / "effects" / "stages_late" / fname, tscn)
 
@@ -1358,9 +1373,9 @@ def build_patch_manifest(manifest: dict, dialogues: dict[str, dict], stages: lis
             "progression": [
                 {"from": "root_34", "to": "root_35", "retry_frame": 33, "dialogue": "dialogue_8409"},
                 {"from": "root_35", "to": "root_37", "reward": "stage7_tuna_speed_bonus"},
-                {"from": "root_37", "to_branch": {"esther": "root_38", "leona": "root_39"}, "retry_frame": 36, "dialogue": "dialogue_8469"},
-                {"from": "root_38", "to": "root_43", "sets": {"mage_companion_choice": 1}},
-                {"from": "root_39", "to": "root_43", "sets": {"mage_companion_choice": 0}},
+                {"from": "root_37", "to_branch": {"leona": "root_38", "esther": "root_39"}, "retry_frame": 36, "dialogue": "dialogue_8469"},
+                {"from": "root_38", "to": "root_43", "sets": {"mage_companion_choice": 1}, "companion": "leona_8444"},
+                {"from": "root_39", "to": "root_43", "sets": {"mage_companion_choice": 0}, "companion": "esther_8435"},
                 {"from": "root_43", "to": "root_45", "retry_frame": 42, "dialogue": "dialogue_8677"},
                 {"from": "root_45", "to": "root_47", "retry_frame": 44, "dialogue": "dialogue_8775"},
                 {"from": "root_47", "to": "root_52", "retry_frame": 46, "dialogue": "dialogue_8930"},
@@ -1372,7 +1387,7 @@ def build_patch_manifest(manifest: dict, dialogues: dict[str, dict], stages: lis
                 {"from": "root_62", "to": "root_64", "retry_frame": 61},
                 {"from": "root_64", "to": "root_65", "retry_frame": 63, "dialogue": "dialogue_9284"},
                 {"from": "root_65", "to": "root_70"},
-                {"from": "root_70", "to": "root_71", "retry_frame": 69, "dialogue": "dialogue_9563"},
+                {"from": "root_70", "to": "root_71", "to_branch": {"normal_or_tragic": "root_71", "magic_sword_true_ending": "root_95"}, "true_ending_condition": "true_ending_progress == 2 -> DefineSprite_9457 f201 car() -> root_95 -> root_96 -> root_97", "retry_frame": 69, "dialogue": "dialogue_9563"},
                 {"from": "root_71", "to": "root_1", "endings": {"0": "悲剧结局", "1": "普通结局", "2": "隐藏结局"}},
             ],
             "dialogues": dialogues,
@@ -1415,7 +1430,7 @@ def build_patch_manifest(manifest: dict, dialogues: dict[str, dict], stages: lis
         "save_fields": {
             "ending_type": {"type": "int", "default": 0, "swf_var": "엔딩종류", "values": {"0": "tragic", "1": "normal", "2": "hidden"}},
             "true_ending_progress": {"type": "int", "default": 0, "swf_var": "진엔딩", "values": {"0": "none", "1": "gate4_unlocked", "2": "magic_sword_ready"}},
-            "mage_companion_choice": {"type": "int", "default": 0, "swf_var": "법사변수", "values": {"0": "leona", "1": "esther"}},
+            "mage_companion_choice": {"type": "int", "default": 0, "swf_var": "법사변수", "values": {"0": "esther", "1": "leona"}},
             "stage7_tuna_speed_bonus": {"type": "int", "default": 0, "swf_var": "stage7_tuna_speed"},
             "difficulty_level": {"type": "int", "default": 0, "swf_var": "난이도변수", "unlock_value": 4},
             "tower_unlocked": {"type": "int", "default": 0, "swf_var": "패탑", "unlock_value": 2},

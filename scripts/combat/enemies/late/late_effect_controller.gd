@@ -64,8 +64,30 @@ func _apply_current_frame() -> void:
 	var sf := _frame_sequence[current_frame_index]
 	visual.call("set_source_frame", sf)
 	if trigger_sfx_frame > 0 and sf == trigger_sfx_frame and trigger_sfx_stream != null and sfx_player != null:
-		sfx_player.stream = trigger_sfx_stream
-		sfx_player.play()
+		var muted := "--mute-audio" in OS.get_cmdline_user_args() or DisplayServer.get_name() == "headless"
+		if not muted:
+			sfx_player.stream = trigger_sfx_stream
+			sfx_player.play()
+
+
+func _exit_tree() -> void:
+	if sfx_player != null:
+		sfx_player.stop()
+		sfx_player.stream = null
+
+
+func step_one_frame() -> void:
+	if not playing or _frame_sequence.size() <= 1:
+		return
+	current_frame_index += 1
+	if current_frame_index >= _frame_sequence.size():
+		if loop:
+			current_frame_index = 0
+		else:
+			current_frame_index = _frame_sequence.size() - 1
+			playing = false
+			return
+	_apply_current_frame()
 
 
 func _process(delta: float) -> void:
@@ -75,12 +97,6 @@ func _process(delta: float) -> void:
 	var step := 1.0 / 25.0
 	while _tick_accum >= step:
 		_tick_accum -= step
-		current_frame_index += 1
-		if current_frame_index >= _frame_sequence.size():
-			if loop:
-				current_frame_index = 0
-			else:
-				current_frame_index = _frame_sequence.size() - 1
-				playing = false
-				break
-		_apply_current_frame()
+		step_one_frame()
+		if not playing:
+			break

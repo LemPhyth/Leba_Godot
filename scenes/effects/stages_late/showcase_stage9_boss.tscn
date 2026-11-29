@@ -10,5 +10,11 @@ stage_label = "Stage 9 Boss - Agent R Ultimate Weapon"
 showcase_map_frame = -1
 hide_hud = false
 show_fx_frames = {
-"FxRbossMissile9259": 16
+"FxRbossMissile9259": 2
+}
+fx_position_overrides = {
+
+}
+actor_animations = {
+"Enemy0": "res://generated/animations/stages_late/enemy9260_p1_cannon.tres"
 }
