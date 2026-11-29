@@ -8,7 +8,17 @@ const Visual = preload("res://scripts/combat/source_sprite.gd")
 const Clock = preload("res://scripts/core/source_clock.gd")
 const Progression = preload("res://scripts/core/progression.gd")
 const ControllerBase = preload("res://scripts/combat/character_controller.gd")
-const EXTRA_INPUTS = ["skill_a","skill_w","load_f","load_g","load_h","skill_q","skill_t","skill_e","skill_r","skill_y","skill_v","skill_space","aim_up"]
+const AvatarSwapperScript = preload("res://scripts/combat/visuals/avatar_swapper.gd")
+const WingAnimatorScript = preload("res://scripts/combat/visuals/wing_animator.gd")
+const ExSkillSubsystemScript = preload("res://scripts/combat/skills_ex/ex_skill_subsystem.gd")
+const CompanionManagerScript = preload("res://scripts/combat/companions/companion_manager.gd")
+const CompanionHudScene = preload("res://scenes/ui/companion_hud.tscn")
+const EquipmentEffectEngineScript = preload("res://scripts/combat/equipment_effects/equipment_effect_engine.gd")
+const MidEnemySubsystemScript = preload("res://scripts/combat/enemies/mid/mid_enemy_subsystem.gd")
+const LateStageCoordinatorScript = preload("res://scripts/combat/enemies/late/late_stage_coordinator.gd")
+const TowerHiddenDriverScript = preload("res://scripts/combat/enemies/tower_hidden/tower_hidden_encounter_driver.gd")
+const TowerManagerScript = preload("res://scripts/combat/enemies/tower_hidden/death_tower_manager.gd")
+const EXTRA_INPUTS = ["skill_a","skill_w","load_f","load_g","load_h","skill_q","skill_t","skill_e","skill_r","skill_y","skill_v","skill_space","aim_up","skill_b","skill_ex_shift","skill_ex_ctrl","companion_1","companion_2","companion_3","companion_4"]
 var database: RefCounted
 var session: RefCounted
 var audio: Node
@@ -97,6 +107,20 @@ var _progression := Progression.new()
 var combat_bonuses: Dictionary = {}
 var _cheat_cube_drain_tick := 0
 var _wing_overlay: Sprite2D
+var avatar_swapper: Node = null
+var ex_skills: Node = null
+var companion_manager: Node2D = null
+var companion_hud: Control = null
+var equip_engine: RefCounted = null
+var mid_subsystem: RefCounted = null
+var late_coordinator: Node = null
+var tower_driver: Node = null
+var _ex_hud_layer: CanvasLayer = null
+var _ex_hud_root: Control = null
+var _equip_effects: Array[Node2D] = []
+var _secret_weapon_overlay: Node2D = null
+var _in_equip_proc := false
+var _late_controllers: Dictionary = {}
 
 func _source_dynamic_parent() -> Node:
 	# Flash positive attachMovie depths sort above root static display-list tags
@@ -228,27 +252,54 @@ func setup(db: RefCounted, state: RefCounted, sound: Node, stage_id: String) -> 
 		ground_sprite.position = _vec(ground.stage_position)-_vec(ground.pivot)
 		ground_sprite.z_index = int(stage.source_depths.ground)
 		add_child(ground_sprite)
+	var enemy_types: Array = stage.get("enemy_types", stage.get("enemy_roster", []))
+	var enemy_hps: Array = stage.get("enemy_hps", [])
+	var is_tower := TowerManagerScript.floor_for_stage_id(stage_id) > 0
+	var moretb := int(combat_bonuses.get("moretb", 0))
+	var diff_mult := 1.0
+	if not is_training() and not is_tower:
+		diff_mult = MidEnemySubsystemScript.evaluate_difficulty_multiplier(str(session.run.difficulty_id), moretb if moretb > 0 else 4)
 	for index in range(stage.enemy_positions.size()):
-		var enemy_data: Dictionary = db.enemy_definition(str(stage.get("enemy_type","goblin_4030")))
+		var slot_type := str(enemy_types[index]) if index < enemy_types.size() and not str(enemy_types[index]).is_empty() else str(stage.get("enemy_type","goblin_4030"))
+		var enemy_data: Dictionary = db.enemy_definition(slot_type)
 		# Source6968 frame1 applies this once on stage entry, to hp AND hpm.
-		if is_training():enemy_data.max_hp = float(stage.enemy_hp)
-		else:
-			var diff_mult := float(db.difficulties[session.run.difficulty_id].get("enemy_hp_multiplier",1.0))
-			var moretb := int(combat_bonuses.get("moretb", 0))
-			if moretb > 4 and session.run.difficulty_id in ["king", "slayer", "beast"]:
-				diff_mult = maxf(diff_mult, float(moretb) * 0.5)
-			enemy_data.max_hp = float(stage.get("enemy_hp",enemy_data.max_hp)) * diff_mult
+		var base_hp := float(enemy_hps[index]) if index < enemy_hps.size() else float(stage.get("enemy_hp",enemy_data.max_hp))
+		enemy_data.max_hp = base_hp if is_training() else base_hp * diff_mult
 		var size: Array = stage.enemy_scales[index] if stage.has("enemy_scales") else stage.enemy_scale
 		var enemy: Node2D = _make_actor("enemy_%d" % index,"enemy",enemy_data,_vec(stage.enemy_positions[index]),_vec(size))
 		enemy.ground_y = float(stage.floor_y)
-		if not is_training():enemy.position.y = enemy.ground_y
+		if not is_training() and int(enemy_data.get("source_id", 0)) != 9307:enemy.position.y = enemy.ground_y
 		enemy.z_index = int(stage.get("enemy_depths",[100])[index]) if stage.has("enemy_depths") else 100
 		enemy.set_facing(-1 if enemy.position.x > player.position.x else 1)
 		enemies.append(enemy)
+	for extra_raw: Variant in stage.get("cross_track_spawns", []):
+		if not (extra_raw is Dictionary):
+			continue
+		var extra: Dictionary = extra_raw
+		var etype := str(extra.get("enemy_id", ""))
+		if etype.is_empty():
+			continue
+		var edata: Dictionary = db.enemy_definition(etype)
+		if edata.is_empty():
+			continue
+		var ehp := float(extra.get("hp", edata.get("max_hp", 200.0)))
+		edata.max_hp = ehp if is_training() else ehp * diff_mult
+		var epos: Array = extra.get("position", [360.0, float(stage.floor_y)])
+		var eidx := enemies.size()
+		var extra_enemy: Node2D = _make_actor("enemy_%d" % eidx, "enemy", edata, _vec(epos), Vector2.ONE)
+		extra_enemy.ground_y = float(stage.floor_y)
+		if not is_training():
+			extra_enemy.position.y = extra_enemy.ground_y
+		extra_enemy.z_index = 100 + eidx
+		extra_enemy.set_facing(-1 if extra_enemy.position.x > player.position.x else 1)
+		enemies.append(extra_enemy)
+	if enemies.size() != int(session.run.enemies_remaining):
+		session.run.enemies_remaining = enemies.size()
 	bar_initialization_pending = true
 	controller = player.controller as ControllerBase
 	if controller != null:
 		controller.bind(self,player)
+	_attach_subsystems(stage_id)
 	refresh_combat_bonuses(false)
 	if int(player.definition.source_crt) == 0:_y_initialize()
 	_bar_new_tick = 0
@@ -271,7 +322,19 @@ func refresh_combat_bonuses(update_max := true) -> void:
 		player.mp = minf(player.mp, float(player.definition.max_mp))
 	if controller != null and controller.has_method("refresh_equipment_visuals"):
 		controller.refresh_equipment_visuals(combat_bonuses)
+	if is_instance_valid(avatar_swapper):
+		avatar_swapper.refresh_equipment_visuals(combat_bonuses)
+	if equip_engine != null:
+		var prev_stacks := int(equip_engine.dgun_stacks)
+		var prev_w := int(equip_engine.weapon_id)
+		equip_engine.configure(combat_bonuses, session.profile)
+		if int(equip_engine.weapon_id) == prev_w:
+			equip_engine.dgun_stacks = prev_stacks
+	if is_instance_valid(companion_manager):
+		companion_manager.zero_cooldown = bool(combat_bonuses.get("zero_cooldown", false))
+	_refresh_secret_weapon_overlay()
 	_refresh_wing_overlay()
+	_update_ex_hud()
 
 func _refresh_wing_overlay() -> void:
 	if not is_instance_valid(player):
@@ -288,22 +351,304 @@ func _refresh_wing_overlay() -> void:
 		if is_instance_valid(_wing_overlay):
 			_wing_overlay.visible = false
 		return
-	if not database.assets.textures.has("act08_wing_f1"):
-		return
-	var tex_info: Dictionary = database.assets.textures["act08_wing_f1"]
-	var tex_path := str(tex_info.get("path", ""))
-	if tex_path.is_empty() or not ResourceLoader.exists(tex_path):
-		return
 	if not is_instance_valid(_wing_overlay):
-		_wing_overlay = Sprite2D.new()
-		_wing_overlay.name = "CheatWingOverlay"
-		_wing_overlay.centered = true
-		_wing_overlay.z_index = -1
-		player.visual_parent().add_child(_wing_overlay)
-	_wing_overlay.texture = load(tex_path)
-	_wing_overlay.position = Vector2(-12.0 * player.facing, -54.0) * player.visual_scale
-	_wing_overlay.scale = Vector2(player.visual_scale.x * player.facing * 0.75, player.visual_scale.y * 0.75)
-	_wing_overlay.visible = player.visual.visible
+		var wing_node: Sprite2D = WingAnimatorScript.new()
+		wing_node.name = "CheatWingOverlay"
+		wing_node.use_process_clock = false
+		player.visual_parent().add_child(wing_node)
+		wing_node.configure()
+		_wing_overlay = wing_node
+	if _wing_overlay.has_method("sync_to_actor"):
+		_wing_overlay.sync_to_actor(player, combat_bonuses)
+
+func _attach_subsystems(stage_id: String) -> void:
+	var cid := str(session.run.get("character_id", session.profile.selection.character_id))
+	# 1. AvatarSwapper for crt_0..4 (crt_5 uses Crt5Controller.refresh_equipment_visuals)
+	if int(player.definition.source_crt) in [0, 1, 2, 3, 4]:
+		avatar_swapper = AvatarSwapperScript.new()
+		avatar_swapper.name = "AvatarSwapper"
+		add_child(avatar_swapper)
+		avatar_swapper.bind(player, database.assets)
+	# 2. ExSkillSubsystem (16 EX / 2nd-Awakening / Weapon-EX / Master-EX + CombatSfxRouter)
+	ex_skills = ExSkillSubsystemScript.new()
+	ex_skills.name = "ExSkillSubsystem"
+	add_child(ex_skills)
+	ex_skills.bind(self, player)
+	# 3. CompanionManager + CompanionHud (keys 1..4)
+	companion_manager = CompanionManagerScript.new()
+	companion_manager.name = "CompanionManager"
+	companion_manager.z_index = 1100
+	_source_dynamic_parent().add_child(companion_manager)
+	var comp_ctx := {}
+	if stage_id == "root_96":
+		comp_ctx["unlock_hidden"] = true
+	companion_manager.configure(session.profile, comp_ctx, self, player)
+	_ex_hud_layer = CanvasLayer.new()
+	_ex_hud_layer.name = "SubsystemHudLayer"
+	_ex_hud_layer.layer = 3
+	add_child(_ex_hud_layer)
+	companion_hud = CompanionHudScene.instantiate() as Control
+	if companion_hud != null:
+		companion_hud.name = "CompanionHud"
+		_ex_hud_layer.add_child(companion_hud)
+		companion_hud.sync_from_manager(companion_manager.snapshot())
+	_build_ex_hud()
+	# 4. EquipmentEffectEngine (36 weapons + 24 ornaments + secretweapon)
+	equip_engine = EquipmentEffectEngineScript.new()
+	equip_engine.configure(combat_bonuses, session.profile)
+	# 5. Tower & Hidden stage encounter driver first (in case mixed roster slots upgrade)
+	var is_tower_or_hidden := TowerManagerScript.floor_for_stage_id(stage_id) > 0 or stage_id in ["root_50", "root_66", "root_68", "root_94", "root_96"]
+	if is_tower_or_hidden:
+		tower_driver = TowerHiddenDriverScript.new()
+		tower_driver.attach(self)
+	# 6. Mid-stage enemy subsystem (Stage 3..6 and reused Mid enemies in Tower/Hidden)
+	var has_mid := false
+	for enemy: Node2D in enemies:
+		if is_instance_valid(enemy) and enemy.get_node_or_null("Controller") is MidEnemyController:
+			has_mid = true
+			break
+	if has_mid or (authored_stage != null and stage_id in ["root_12", "root_14", "root_16", "root_19", "root_22", "root_24", "root_27", "root_29", "root_31"]):
+		mid_subsystem = MidEnemySubsystemScript.new()
+		mid_subsystem.attach_stage(self, authored_stage, stage, enemies, audio)
+	# 7. Late-stage coordinator & LateEnemyControllers (Stage 7..10 and reused Late enemies)
+	_late_controllers.clear()
+	var has_late := stage_id in ["root_34", "root_37", "root_43", "root_45", "root_47", "root_52", "root_54", "root_56", "root_58", "root_60", "root_62", "root_64", "root_70"]
+	for enemy: Node2D in enemies:
+		if is_instance_valid(enemy):
+			var ctrl := enemy.get_node_or_null("Controller")
+			if ctrl is LateEnemyController:
+				has_late = true
+				_late_controllers[enemy.identifier] = ctrl
+	if has_late:
+		late_coordinator = LateStageCoordinatorScript.new()
+		late_coordinator.name = "LateStageCoordinator"
+		add_child(late_coordinator)
+		late_coordinator.setup_stage(stage_id, {
+			"true_ending_progress": int(session.profile.progress.get("true_ending_stage", 0)),
+			"ending_type": int(session.profile.progress.get("ending_type", 0)),
+		})
+		late_coordinator.player_hazard_damage.connect(func(amount: float, reason: String) -> void:
+			if is_instance_valid(player) and player.hp > 0.0 and not ended:
+				deal_damage(player, player, amount, "late_hazard:" + reason, false)
+		)
+		late_coordinator.stage_audio_requested.connect(func(kind: String, alias: String, stream: AudioStream) -> void:
+			if not is_instance_valid(audio) or stream == null:
+				return
+			if kind == "sfx":
+				audio.play_stream(stream, 0.0, alias)
+		)
+		for enemy_id: String in _late_controllers:
+			var lctrl: LateEnemyController = _late_controllers[enemy_id]
+			for enemy: Node2D in enemies:
+				if is_instance_valid(enemy) and enemy.identifier == enemy_id:
+					lctrl.max_hp = enemy.definition.max_hp
+					lctrl.reset_runtime(0)
+					lctrl.hp = enemy.hp
+					break
+			if not lctrl.stage_event.is_connected(late_coordinator.handle_enemy_event):
+				lctrl.stage_event.connect(late_coordinator.handle_enemy_event)
+			if not lctrl.sfx_requested.is_connected(_on_late_enemy_sfx):
+				lctrl.sfx_requested.connect(_on_late_enemy_sfx)
+
+func _on_late_enemy_sfx(alias: String, stream: AudioStream, offset_sec: float) -> void:
+	if is_instance_valid(audio) and stream != null:
+		audio.play_stream(stream, offset_sec, alias)
+
+func _refresh_secret_weapon_overlay() -> void:
+	if not is_instance_valid(player) or equip_engine == null:
+		return
+	var spec: Dictionary = equip_engine.get_secret_weapon_override()
+	if not bool(spec.get("active", false)):
+		if is_instance_valid(_secret_weapon_overlay):
+			_secret_weapon_overlay.queue_free()
+			_secret_weapon_overlay = null
+		return
+	if not is_instance_valid(_secret_weapon_overlay):
+		_secret_weapon_overlay = equip_engine.spawn_effect_prefab("secret_weapon_overlay", player.visual_parent(), Vector2.ZERO, player.facing, spec)
+		if is_instance_valid(_secret_weapon_overlay):
+			_secret_weapon_overlay.name = "SecretWeaponOverlay"
+			_secret_weapon_overlay.z_index = 2
+	if is_instance_valid(_secret_weapon_overlay):
+		_secret_weapon_overlay.scale.x = -absf(_secret_weapon_overlay.scale.x) if player.facing < 0 else absf(_secret_weapon_overlay.scale.x)
+		_secret_weapon_overlay.visible = is_instance_valid(player.visual) and player.visual.visible
+
+func _build_ex_hud() -> void:
+	if not is_instance_valid(_ex_hud_layer):
+		return
+	_ex_hud_root = HBoxContainer.new()
+	_ex_hud_root.name = "ExSkillHudStrip"
+	_ex_hud_root.position = Vector2(360.0, 32.0)
+	_ex_hud_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ex_hud_root.add_theme_constant_override("separation", 4)
+	_ex_hud_layer.add_child(_ex_hud_root)
+	_update_ex_hud()
+
+func _update_ex_hud() -> void:
+	if not is_instance_valid(_ex_hud_root) or not is_instance_valid(ex_skills):
+		return
+	var slots: Array = ex_skills.get_hud_slots()
+	var unlocked_slots: Array[Dictionary] = []
+	for s: Dictionary in slots:
+		if bool(s.get("unlocked", false)):
+			unlocked_slots.append(s)
+	_ex_hud_root.visible = not unlocked_slots.is_empty()
+	if unlocked_slots.is_empty():
+		return
+	while _ex_hud_root.get_child_count() > unlocked_slots.size():
+		var old := _ex_hud_root.get_child(_ex_hud_root.get_child_count() - 1)
+		_ex_hud_root.remove_child(old)
+		old.queue_free()
+	while _ex_hud_root.get_child_count() < unlocked_slots.size():
+		var cell := Panel.new()
+		cell.custom_minimum_size = Vector2(30, 26)
+		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var lbl := Label.new()
+		lbl.name = "Lbl"
+		lbl.size = Vector2(30, 26)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 9)
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(lbl)
+		_ex_hud_root.add_child(cell)
+	var key_tags := {"skill_b": "B", "skill_space": "SP", "skill_ex_shift": "SH", "skill_ex_ctrl": "CT"}
+	for idx in range(unlocked_slots.size()):
+		var s: Dictionary = unlocked_slots[idx]
+		var cell := _ex_hud_root.get_child(idx) as Control
+		var lbl := cell.get_node_or_null("Lbl") as Label
+		var ready := bool(s.get("ready", false))
+		cell.modulate = Color(1.0, 0.95, 0.6, 0.95) if ready else Color(0.5, 0.5, 0.55, 0.78)
+		if lbl != null:
+			var rem := int(s.get("cooldown_remaining", 0))
+			var tag := str(key_tags.get(str(s.get("input", "")), "EX"))
+			lbl.text = "%s\n%d" % [tag, int(ceil(float(rem) / 25.0))] if rem > 0 else tag
+
+func _handle_equip_spawns(spawns: Array) -> void:
+	if equip_engine == null or spawns.is_empty():
+		return
+	for sp: Variant in spawns:
+		if not (sp is Dictionary):
+			continue
+		var row: Dictionary = sp
+		var eff_id := str(row.get("effect_id", ""))
+		var pos: Vector2 = row.get("position", player.position)
+		var facing_dir := int(row.get("facing", player.facing))
+		var node: Node2D = equip_engine.spawn_effect_prefab(eff_id, _source_dynamic_parent(), pos, facing_dir, row)
+		if is_instance_valid(node):
+			if node.has_method("configure"):
+				node.configure(self, player, facing_dir, row)
+			node.z_index = 1200
+			_equip_effects.append(node)
+
+func _step_subsystems(commands: Dictionary) -> void:
+	var tick := _tick()
+	# 1. ExSkillSubsystem
+	if is_instance_valid(ex_skills):
+		ex_skills.step_tick(commands)
+	# 2. CompanionManager + CompanionHud
+	if is_instance_valid(companion_manager):
+		companion_manager.step_tick(enemies, {"position": player.position, "facing": player.facing, "hp": player.hp, "mp": player.mp}, audio)
+		if is_instance_valid(companion_hud):
+			companion_hud.sync_from_manager(companion_manager.snapshot())
+	# 3. EquipmentEffectEngine tick (crt_3 w2 shock pull + r8 Kalla aura + active proc prefabs)
+	if equip_engine != null and not ended:
+		var enemy_rows: Array = []
+		for enemy: Node2D in enemies:
+			if not is_instance_valid(enemy):
+				continue
+			var st: Dictionary = enemy_status.get(enemy.identifier, {})
+			enemy_rows.append({
+				"id": enemy.identifier,
+				"hp": enemy.hp,
+				"x": enemy.position.x,
+				"y": enemy.position.y,
+				"shocked": st.has("shock"),
+				"kalla_stacks": int(enemy.get_meta("kalla_stacks", 0)),
+			})
+		var eq_tick: Dictionary = equip_engine.step_tick({
+			"player_position": player.position,
+			"player_hp": player.hp,
+			"enemies": enemy_rows,
+		})
+		for pulled: Variant in eq_tick.get("pulled_enemies", []):
+			if pulled is Dictionary:
+				for enemy: Node2D in enemies:
+					if is_instance_valid(enemy) and enemy.identifier == str(pulled.id):
+						_source_shift_x(enemy, float(pulled.get("dx", 0.0)))
+						break
+		var kalla_hits: Array = eq_tick.get("kalla_hits", [])
+		if not kalla_hits.is_empty():
+			_in_equip_proc = true
+			for kh: Variant in kalla_hits:
+				if kh is Dictionary:
+					for enemy: Node2D in enemies:
+						if is_instance_valid(enemy) and enemy.identifier == str(kh.id) and enemy.hp > 0.0:
+							enemy.set_meta("kalla_stacks", int(kh.get("kalla_stacks", 0)))
+							deal_damage(player, enemy, float(kh.get("damage", 2.0)), "equip_r8_kalla", false)
+							break
+			_in_equip_proc = false
+		for i in range(_equip_effects.size() - 1, -1, -1):
+			var fx: Node2D = _equip_effects[i]
+			if not is_instance_valid(fx):
+				_equip_effects.remove_at(i)
+				continue
+			if fx.has_method("step_tick"):
+				fx.step_tick()
+			if fx.has_method("is_finished") and fx.is_finished():
+				fx.queue_free()
+				_equip_effects.remove_at(i)
+		_refresh_secret_weapon_overlay()
+	# 4. MidEnemySubsystem
+	if mid_subsystem != null:
+		mid_subsystem.step_tick(player, stage.bounds, tick)
+	# 5. LateStageCoordinator + LateEnemyControllers
+	if is_instance_valid(late_coordinator):
+		var coord_res: Dictionary = late_coordinator.step_tick({
+			"player_x": player.position.x,
+			"player_y": player.position.y,
+			"player_in_swamp": true,
+		})
+		var dx_ovr := float(coord_res.get("player_dx_override", 0.0))
+		if not is_zero_approx(dx_ovr):
+			player.position.x = clampf(player.position.x + dx_ovr, float(stage.bounds[0]), float(stage.bounds[1]))
+		if coord_res.get("player_x_clamp") != null:
+			player.position.x = minf(player.position.x, float(coord_res.player_x_clamp))
+		for enemy_id: String in _late_controllers:
+			var lctrl: LateEnemyController = _late_controllers[enemy_id]
+			if not is_instance_valid(lctrl):
+				continue
+			for enemy: Node2D in enemies:
+				if is_instance_valid(enemy) and enemy.identifier == enemy_id and enemy.hp > 0.0 and not enemy.airborne and not enemy.frozen:
+					var ai_res: Dictionary = lctrl.step_ai({
+						"player_x": player.position.x,
+						"player_y": player.position.y,
+						"enemy_x": enemy.position.x,
+						"enemy_y": enemy.position.y,
+					})
+					var edx := float(ai_res.get("dx", 0.0))
+					if not is_zero_approx(edx):
+						_source_shift_x(enemy, edx)
+					if ai_res.has("facing"):
+						enemy.set_facing(int(ai_res.facing))
+					break
+	# 6. TowerHiddenEncounterDriver (sync _last_tick so _process never double-steps)
+	if is_instance_valid(tower_driver):
+		tower_driver._last_tick = tick
+		tower_driver.step_all_controllers(tick)
+	_update_ex_hud()
+
+func _clear_subsystems() -> void:
+	for fx: Node2D in _equip_effects:
+		if is_instance_valid(fx):
+			fx.queue_free()
+	_equip_effects.clear()
+	if is_instance_valid(_secret_weapon_overlay):
+		_secret_weapon_overlay.queue_free()
+		_secret_weapon_overlay = null
+	if is_instance_valid(companion_manager):
+		companion_manager.reset_stage_cooldowns()
+	if is_instance_valid(ex_skills):
+		ex_skills.clear()
 
 func try_god_revive() -> bool:
 	if not is_instance_valid(player) or not bool(combat_bonuses.get("god_mode", false)):
@@ -544,10 +889,12 @@ func step(commands: Dictionary = {}) -> void:
 		var half_width: float = player.hurt_rect().size.x/2.0 if use_actor_width else float(database.assets.source_geometry.crt0_body.rect[2])/2.0
 		player.position.x = clampf(player.position.x,half_width,550.0-half_width)
 		player.position.y = clampf(player.position.y,half_width,400.0-half_width)
-	# The difficulty-display child polls before late enemy contacts. Only its
-	# frame1 (Expert) retains the listener; Master/King replace that child.
-	if player.state == "hit" and player.source_frame == 2 and session.run.difficulty_id == "expert" and bool(stage.get("difficulty_observer",true)):
-		deal_damage(player,player,1.0,"6968 Expert child observer: hurt source2",false)
+	# The difficulty-display child polls before late enemy contacts.
+	if player.state == "hit" and player.source_frame == 2 and bool(stage.get("difficulty_observer",true)) and not is_training() and TowerManagerScript.floor_for_stage_id(str(session.run.stage_id)) == 0:
+		var hurt_nan := TowerManagerScript.nan_from_difficulty(str(session.run.difficulty_id))
+		var obs_dmg := 1.0 if hurt_nan == 0 else MidEnemySubsystemScript.evaluate_difficulty_hurt_bonus(hurt_nan)
+		var obs_src := "6968 Expert child observer: hurt source2" if hurt_nan == 0 else "6968 difficulty child observer (nan=%d): hurt source2" % hurt_nan
+		deal_damage(player,player,obs_dmg,obs_src,false)
 	_advance_projectiles()
 	_resolve_transient_contacts()
 	for enemy: Node2D in enemies:
@@ -583,6 +930,7 @@ func step(commands: Dictionary = {}) -> void:
 	_observe_player_hurt()
 	if crt == 0:_sniper_contacts()
 	_observe_frozen()
+	_step_subsystems(commands)
 	player.hp = minf(float(player.definition.max_hp),player.hp)
 	player.mp = minf(float(player.definition.max_mp),player.mp + 0.05)
 	var hp_drain := float(combat_bonuses.get("hp_drain_per_tick", 0.0))
@@ -592,6 +940,8 @@ func step(commands: Dictionary = {}) -> void:
 		player.hp = float(player.definition.max_hp)
 		player.mp = float(player.definition.max_mp)
 	_refresh_wing_overlay()
+	if is_instance_valid(_wing_overlay) and _wing_overlay.visible and _wing_overlay.has_method("step_tick"):
+		_wing_overlay.step_tick(1)
 	if player.hp <= 0:
 		_end("defeat")
 	if is_instance_valid(_source_dynamic_layer):_source_dynamic_layer.transform=global_transform
@@ -649,6 +999,17 @@ func _ground_input(input: Dictionary) -> void:
 
 func _action_input(input: Dictionary) -> void:
 	if controller != null and controller.handle_action_input(input):
+		return
+	if is_instance_valid(companion_manager):
+		var comp_res: Dictionary = companion_manager.handle_input(input, {"position": player.position, "facing": player.facing}, player.mp)
+		if bool(comp_res.get("ok", false)):
+			player.mp = maxf(0.0, player.mp - float(comp_res.get("mp_spent", 0.0)))
+			if is_instance_valid(companion_hud):
+				companion_hud.sync_from_manager(companion_manager.snapshot())
+			_record("companion_summoned", {"slot": int(comp_res.get("slot", 0)), "variant": str(comp_res.get("variant", ""))})
+			return
+	if is_instance_valid(ex_skills) and ex_skills.try_handle_input(self, player, input):
+		_update_ex_hud()
 		return
 	if int(player.definition.source_crt) == 4:
 		_crt4_input(input)
@@ -858,6 +1219,8 @@ func _advance_air_action() -> void:
 func _enemy_input(enemy: Node2D) -> void:
 	if enemy.hp <= 0 or enemy.frozen:
 		return
+	if enemy.get_node_or_null("Controller") != null:
+		return
 	if int(_thaw_ticks.get(enemy.identifier,-1)) == int(session.run.source_ticks):return
 	if not enemy.airborne and enemy_status.get(enemy.identifier,{}).has("stun"):return
 	if enemy.definition.has("timer"):
@@ -939,8 +1302,8 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 			# New explicitly source-labelled events publish their canonical alias;
 			# legacy author streams retain their existing direct-stream contract.
 			var source_alias:=str(event.get("sound",""))if event.has("source_id")else""
-			audio.play_stream(event.audio_stream,float(event.get("offset",0.0)),source_alias)
-		else:audio.play_sfx(str(event.sound),float(event.get("offset",0.0)))
+			audio.play_stream(event.audio_stream,float(event.get("offset",0.0)),source_alias,event)
+		else:audio.play_sfx(str(event.sound),float(event.get("offset",0.0)),event)
 		return
 	if ended:
 		return
@@ -950,6 +1313,8 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 		_record("source_parent_enter",event)
 		return
 	if controller != null and controller.on_action_event(actor,event):
+		return
+	if is_instance_valid(ex_skills) and ex_skills.on_action_event(actor,event):
 		return
 	if str(event.kind).begins_with("crt1_"):
 		_crt1_event(actor,event)
@@ -1083,6 +1448,8 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 			var box: Rect2 = actor.transform_rect(local)
 			_active_boxes.append(box)
 			if player.hp > 0 and _overlaps(box,player.hurt_rect()):
+				if is_instance_valid(ex_skills) and ex_skills.is_actor_invincible():
+					return
 				if bool(combat_bonuses.get("no_knockback", false)):
 					_record("player_hurt_no_knockback", {"attacker": actor.identifier, "frame": actor.source_frame})
 				else:
@@ -1096,6 +1463,10 @@ func _on_action_event(actor: Node2D, event: Dictionary) -> void:
 		"death_settled":
 			if actor.team == "enemy" and not actor._dead_emitted:
 				actor._dead_emitted = true
+				if equip_engine != null:
+					equip_engine.on_kill({"enemy": actor.identifier})
+				if is_instance_valid(late_coordinator) and int(actor.definition.get("source_id", 0)) == 8624:
+					late_coordinator.notify_gate1_zombie_killed()
 				if is_training():
 					_record("training_enemy_dead",{"actor":actor.identifier})
 					return
@@ -1281,6 +1652,10 @@ func _apply_zero_cooldown_cheat(crt: int) -> void:
 		crt4.y_slot_frame = 291
 		crt4.y_slot_playing = true
 		bar_initialization_pending = false
+	if is_instance_valid(ex_skills):
+		ex_skills.apply_zero_cooldown()
+	if is_instance_valid(companion_manager):
+		companion_manager.zero_cooldown = true
 	if int(session.run.source_ticks) != _cheat_cube_drain_tick:
 		_cheat_cube_drain_tick = int(session.run.source_ticks)
 		if _cheat_cube_drain_tick % 24 == 0 and not bool(combat_bonuses.get("infinite_currency", false)):
@@ -1733,7 +2108,7 @@ func _render_sniper() -> void:
 		var group := Node2D.new()
 		add_child(group)
 		group.transform = _matrix(database.assets.source_geometry.sniper.root_matrix)
-		group.z_index = int(stage.source_depths.sniper)
+		group.z_index = int(stage.get("source_depths", {}).get("sniper", 2734))
 		sniper.views = {"group":group,"main":_new_source_visual("sniper_main",group),"reticle":_new_source_visual("sniper_reticle",group),"ammo":_new_source_visual("sniper_ammo",group),"timer":_new_source_visual("sniper_timer",group),"casings":[]}
 	var view: Dictionary = sniper.views
 	view.group.visible = int(sniper.root) > 1
@@ -1758,9 +2133,12 @@ func _start_source_feedback(kind: String) -> void:
 	var key := "hud_y_cutin" if kind == "cutin" else "sniper_glass"
 	var sprite := _new_source_visual(key,self)
 	if kind == "cutin":
-		var row: Dictionary = database.assets.source_geometry.skill_cutin.root_placements_by_source_frame[str(stage.source_root_frame)][0]
-		sprite.position = Vector2(row.matrix[4],row.matrix[5])
-		sprite.z_index = int(row.depth)
+		var cutin_by_frame: Dictionary = database.assets.source_geometry.skill_cutin.root_placements_by_source_frame
+		var frame_rows: Array = cutin_by_frame.get(str(stage.get("source_root_frame", 2)), cutin_by_frame.get("2", []))
+		if not frame_rows.is_empty():
+			var row: Dictionary = frame_rows[0]
+			sprite.position = Vector2(row.matrix[4],row.matrix[5])
+			sprite.z_index = int(row.depth)
 	else:
 		sprite.position = sniper.glass_helper
 		sprite.z_index = 4096
@@ -2386,12 +2764,71 @@ func _finish_stopped_markers() -> void:
 func deal_damage(attacker: Node2D, target: Node2D, amount: float, source: String, reaction := true) -> bool:
 	if ended or target.hp <= 0:
 		return false
+	if target == player and is_instance_valid(ex_skills) and ex_skills.is_actor_invincible():
+		return false
+	var eff_reaction := reaction
+	var tctrl: Node = null
+	if target.team == "enemy":
+		if mid_subsystem != null and mid_subsystem.handle_enemy_damage(target, amount, combo):
+			eff_reaction = false
+		tctrl = target.get_node_or_null("Controller")
+		if tctrl != null:
+			if tctrl is LateEnemyController and bool(tctrl.superarmor):
+				eff_reaction = false
+			elif tctrl.has_method("has_super_armor") and tctrl.has_super_armor():
+				eff_reaction = false
 	if target.team == "enemy" and target.hp <= amount and _crt1_t_touches(target):
 		target.source_death_locked = true
 		crt1.t_kill = true
-	if not target.receive_damage(amount,reaction):
+	if not target.receive_damage(amount,eff_reaction):
 		return false
 	_record("damage",{"attacker":attacker.identifier,"target":target.identifier,"amount":amount,"hp":target.hp,"source":source})
+	if target.team == "enemy" and tctrl != null:
+		if tctrl is LateEnemyController:
+			tctrl.apply_damage(amount)
+			tctrl.hp = target.hp
+		elif target.hp <= 0.0 and tctrl.has_method("_trigger_death_once"):
+			tctrl._trigger_death_once()
+	if attacker == player and target.team == "enemy" and not _in_equip_proc:
+		if is_instance_valid(ex_skills):
+			ex_skills.on_player_hit_enemy(target)
+		if equip_engine != null:
+			_in_equip_proc = true
+			var st: Dictionary = enemy_status.get(target.identifier, {})
+			var proc: Dictionary = equip_engine.on_hit_enemy({
+				"enemy_position": target.position,
+				"facing": player.facing,
+				"enemy_bleeding": st.has("bleed"),
+				"enemy_shocked": st.has("shock"),
+				"air_marker": target.airborne,
+			})
+			var heal_hp := float(proc.get("heal_hp", 0.0))
+			var heal_mp := float(proc.get("heal_mp", 0.0))
+			if heal_hp > 0.0:
+				player.hp = minf(float(player.definition.max_hp), player.hp + heal_hp)
+			if heal_mp > 0.0:
+				player.mp = minf(float(player.definition.max_mp), player.mp + heal_mp)
+			for st_ev: Variant in proc.get("statuses", []):
+				if st_ev is Dictionary:
+					var st_kind := str(st_ev.get("status", ""))
+					if not st_kind.is_empty():
+						_set_enemy_status(target, st_kind)
+			var bonus_dmg := float(proc.get("bonus_damage", 0.0))
+			if bonus_dmg > 0.0 and target.hp > 0.0:
+				deal_damage(player, target, bonus_dmg, "equip_proc_bonus", false)
+			_handle_equip_spawns(proc.get("spawns", []))
+			_in_equip_proc = false
+	elif target == player and attacker != player and not _in_equip_proc and equip_engine != null:
+		_in_equip_proc = true
+		var hurt_proc: Dictionary = equip_engine.on_player_hurt({
+			"player_position": player.position,
+			"facing": player.facing,
+		})
+		var restore_mp := float(hurt_proc.get("restore_mp", 0.0))
+		if restore_mp > 0.0:
+			player.mp = minf(float(player.definition.max_mp), player.mp + restore_mp)
+		_handle_equip_spawns(hurt_proc.get("spawns", []))
+		_in_equip_proc = false
 	return true
 
 func _end(outcome: String) -> void:
@@ -2430,6 +2867,9 @@ func _end(outcome: String) -> void:
 	_crt3_clear()
 	_crt4_clear()
 	if controller != null:controller.clear()
+	if outcome == "defeat" and is_instance_valid(ex_skills):
+		ex_skills.on_player_death()
+	_clear_subsystems()
 	_presses.clear()
 	_key_events.clear()
 	if session.finish(outcome) and not is_training():
@@ -2469,6 +2909,12 @@ func snapshot() -> Dictionary:
 		"combat_bonuses":combat_bonuses.duplicate(true),"cheats":session.profile.get("cheats",{}).duplicate(true)}
 	if controller != null:
 		result.merge(controller.snapshot_extra(),true)
+	result["avatar_id"] = int(combat_bonuses.get("avatar_id", 1))
+	if is_instance_valid(ex_skills):
+		result["ex_skills"] = ex_skills.snapshot()
+		result["ex_hud_slots"] = ex_skills.get_hud_slots()
+	if is_instance_valid(companion_manager):
+		result["companions"] = companion_manager.snapshot()
 	return result
 
 func skill_slots() -> Dictionary:
@@ -2568,15 +3014,17 @@ func _y_initialize() -> void:
 	var root := Node2D.new()
 	add_child(root)
 	var geometry: Dictionary = database.assets.source_geometry.y_summon
-	var stage_key := "training" if is_training() else "root_%d" % int(stage.source_root_frame)
-	var matrix: Array = stage.get("y_initial_matrix",geometry.root_initial_matrices_by_stage.get(stage_key,[]))
-	assert(matrix.size() == 6,"No source4491 stage placement")
+	var stage_key := "training" if is_training() else "root_%d" % int(stage.get("source_root_frame", 2))
+	var matrix: Array = stage.get("y_initial_matrix", geometry.root_initial_matrices_by_stage.get(stage_key, geometry.root_initial_matrices_by_stage.get("root_2", [1.0, 0.0, 0.0, 1.0, -6.3, 320.55])))
+	if matrix.size() != 6:
+		matrix = [1.0, 0.0, 0.0, 1.0, -6.3, 320.55]
 	root.transform = _y_matrix(matrix)
 	# Root41 source4491 depth358. Other stage depth must come from its placement;
 	# do not universally assert358 is an original depth on every stage.
-	root.z_index = int(stage.source_depths.y)
+	var y_depth := int(stage.get("source_depths", {}).get("y", 809))
+	root.z_index = y_depth
 	root.visible = true
-	_y_summon = {"kind":"y","visual":root,"depth":int(stage.source_depths.y),
+	_y_summon = {"kind":"y","visual":root,"depth":y_depth,
 		"phase":1,"frame":1,"child":1,"born":_y_tick(),"phase_born":_y_tick(),
 		"bk":false,"facing":1,"phase_age":1,"normal_frame":1,
 		"group":"","group_node":null,"parts":[],"effects":[],"timer_visual":null,
@@ -3945,7 +4393,10 @@ func _crt3_slash(target: Node2D,category: String) -> void:
 	view.z_index=int({"horizontal":1,"left":2,"right":3}[orientation])
 	view.set_meta("source_dynamic_depth",view.z_index)
 	crt3[id+"_born"]=int(session.run.source_ticks)
-	_crt3_sound("crt3_slash_contact")
+	if int(combat_bonuses.get("avatar_id", 1)) == 4 and is_instance_valid(audio):
+		audio.play_stream(EquipmentEffectEngineScript.SFX_CRT3_GUGU, 0.0, "sfx_crt3_gugu")
+	else:
+		_crt3_sound("crt3_slash_contact")
 func _crt3_marker_bonus(_target: Node2D,frame: int) -> float:
 	var amount:=0.0
 	var seen:={}
@@ -4138,9 +4589,15 @@ func _advance_crt3_objects() -> void:
 		elif int(item.source_id)in[574,971]:_crt3_independent_hit(int(item.source_id),int(item.frame),Transform2D.IDENTITY,str(item.id),item.position,1)
 
 func _crt3_wave_condition() -> bool:
-	var profile:Dictionary=player.definition.get("source_profile",{})
 	var spec:=_crt3_component("sword_wave")
-	return not spec.is_empty() and (int(profile.get("weapon",0))==int(spec.condition_weapon) or int(profile.get("weaponmaster",0))==int(spec.condition_weaponmaster))
+	if spec.is_empty():
+		return false
+	var live_weapon := int(combat_bonuses.get("weapon_id", 0))
+	var live_wm := bool(combat_bonuses.get("weaponmaster", false))
+	if live_weapon == int(spec.condition_weapon) or live_wm:
+		return true
+	var profile:Dictionary=player.definition.get("source_profile",{})
+	return int(profile.get("weapon",0))==int(spec.condition_weapon) or int(profile.get("weaponmaster",0))==int(spec.condition_weaponmaster)
 
 func _crt3_spawn_wave(origin: String) -> void:
 	var spec:=_crt3_component("sword_wave")
@@ -4155,7 +4612,16 @@ func _crt3_spawn_wave(origin: String) -> void:
 	view.z_index=mini(depth,4095)
 	view.set_meta("source_dynamic_depth",depth)
 	_crt3_objects.append({"id":id,"sword_wave":true,"source_id":source_id,"frame":1,"age":1,"born":int(session.run.source_ticks),"position":at,"depth":depth,"facing":player.facing,"visual":view,"mr":{},"r":{},"origin":origin})
-	_record("crt3_sword_wave_born",{"source_id":source_id,"depth":depth,"position":at,"origin":origin})
+	if int(combat_bonuses.get("avatar_id", 1)) == 4 and is_instance_valid(audio):
+		audio.play_stream(EquipmentEffectEngineScript.SFX_CRT3_GUGU, 0.0, "sfx_crt3_gugu")
+	if equip_engine != null:
+		var cast_res: Dictionary = equip_engine.on_skill_cast({
+			"skill_id": "backstep_cutter" if origin == "backstep" else "draw_sword",
+			"position": at,
+			"facing": player.facing,
+		})
+		_handle_equip_spawns(cast_res.get("spawns", []))
+	_record("crt3_sword_wave_born",{"source_id":source_id,"depth":depth,"position":at,"origin":origin,"weapon_id":int(combat_bonuses.get("weapon_id",0)),"avatar_id":int(combat_bonuses.get("avatar_id",1))})
 
 func _advance_crt3_wave(item: Dictionary) -> void:
 	var spec:=_crt3_component("sword_wave")

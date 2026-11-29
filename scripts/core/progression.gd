@@ -7,6 +7,7 @@ const RING_ID := 1
 const SUPPORTED_CHARACTERS := ["crt_0", "crt_1", "crt_2", "crt_3"]
 const MAX_SAFE_INT := 9007199254740991.0
 const CATALOG_PATH := "res://data/extra_systems_catalog.json"
+const TowerManagerScript = preload("res://scripts/combat/enemies/tower_hidden/death_tower_manager.gd")
 
 static var _cached_catalog: Dictionary = {}
 
@@ -36,14 +37,72 @@ func normalize(profile: Dictionary) -> void:
 			if not profile.settings.has(key):
 				profile.settings[key] = false
 	if profile.get("progress") is Dictionary:
-		if not profile.progress.has("clear_cubes"):
-			profile.progress["clear_cubes"] = 200
-		if not profile.progress.has("pama_stones"):
-			profile.progress["pama_stones"] = 0
-		if not profile.progress.has("difficulty_level"):
-			profile.progress["difficulty_level"] = 2
-		if not profile.progress.has("tower_clears"):
-			profile.progress["tower_clears"] = 0
+		var prog: Dictionary = profile.progress
+		if not prog.has("clear_cubes"):
+			prog["clear_cubes"] = 200
+		if not prog.has("pama_stones"):
+			prog["pama_stones"] = 0
+		if not prog.has("difficulty_level"):
+			prog["difficulty_level"] = 2
+		if not prog.has("tower_clears"):
+			prog["tower_clears"] = 0
+		if not prog.has("tower_unlocked"):
+			prog["tower_unlocked"] = bool(profile.get("tower_unlocked", false)) or int(prog.get("patap", 0)) >= 2
+		if not prog.has("patap"):
+			prog["patap"] = 2 if bool(prog.get("tower_unlocked", false)) else 0
+		elif int(prog.get("patap", 0)) >= 2:
+			prog["tower_unlocked"] = true
+		var hi_floor := maxi(int(prog.get("tower_highest_floor", 0)), int(prog.get("tower_max_floor", 0)))
+		prog["tower_highest_floor"] = hi_floor
+		prog["tower_max_floor"] = hi_floor
+		var te_stage := maxi(int(prog.get("true_ending_stage", 0)), int(prog.get("true_ending_progress", 0)))
+		prog["true_ending_stage"] = te_stage
+		prog["true_ending_progress"] = te_stage
+		if not prog.has("ending_type"):
+			prog["ending_type"] = 0
+		if not prog.has("ending_seen_flags") or not (prog.ending_seen_flags is Array):
+			prog["ending_seen_flags"] = []
+		if not prog.has("cleared_characters") or not (prog.cleared_characters is Array):
+			prog["cleared_characters"] = []
+		if not prog.has("companions") or not (prog.companions is Dictionary):
+			prog["companions"] = {"asura": false, "garder": false, "mage": false, "hidden": false}
+		else:
+			for ck: String in ["asura", "garder", "mage", "hidden"]:
+				if not prog.companions.has(ck):
+					prog.companions[ck] = false
+		if not prog.has("companions_unlocked") or not (prog.companions_unlocked is Array):
+			prog["companions_unlocked"] = []
+		for ck: String in ["asura", "garder", "mage", "hidden"]:
+			if bool(prog.companions.get(ck, false)) and ck not in prog.companions_unlocked:
+				prog.companions_unlocked.append(ck)
+			elif ck in prog.companions_unlocked:
+				prog.companions[ck] = true
+		if not prog.has("companion_modes") or not (prog.companion_modes is Dictionary):
+			prog["companion_modes"] = {"sura_mode": 0, "slash_mode": 0, "mage_mode": 0}
+		else:
+			for mk: String in ["sura_mode", "slash_mode", "mage_mode"]:
+				if not prog.companion_modes.has(mk):
+					prog.companion_modes[mk] = 0
+		var mage_choice := int(prog.get("mage_companion_choice", prog.companion_modes.get("mage_mode", 0)))
+		prog["mage_companion_choice"] = clampi(mage_choice, 0, 1)
+		prog.companion_modes["mage_mode"] = prog["mage_companion_choice"]
+		var asura_choice := maxi(int(prog.get("asura_weapon_choice", 0)), int(prog.companion_modes.get("sura_mode", 0)))
+		prog["asura_weapon_choice"] = asura_choice
+		prog.companion_modes["sura_mode"] = asura_choice
+		var slash_up := maxi(int(prog.get("slash_upgrade", 0)), int(prog.companion_modes.get("slash_mode", 0)))
+		prog["slash_upgrade"] = slash_up
+		if slash_up > 0 and int(prog.companion_modes.get("slash_mode", 0)) == 0:
+			prog.companion_modes["slash_mode"] = 2
+		if not prog.has("stage7_tuna_speed_bonus"):
+			prog["stage7_tuna_speed_bonus"] = 0
+		if not prog.has("met_magic_sword"):
+			prog["met_magic_sword"] = 0
+		if not prog.has("stage_hp_bonus"):
+			prog["stage_hp_bonus"] = 0
+		if not prog.has("stage_mp_bonus"):
+			prog["stage_mp_bonus"] = 0
+		if not prog.has("stage_speed_bonus"):
+			prog["stage_speed_bonus"] = 0.0
 	if profile.get("selection") is Dictionary and not profile.selection.has("difficulty_id"):
 		profile.selection["difficulty_id"] = "expert"
 	if not profile.has("inventory"):
@@ -119,6 +178,68 @@ func has_master_badge(profile: Dictionary, character_id: String) -> bool:
 
 func max_unlocked_difficulty_level(profile: Dictionary) -> int:
 	return clampi(int(profile.get("progress", {}).get("difficulty_level", 2)), 2, 4)
+
+
+func is_tower_unlocked(profile: Dictionary) -> bool:
+	var prog: Dictionary = profile.get("progress", {})
+	var inv: Dictionary = profile.get("inventory", {})
+	var ch: Dictionary = profile.get("cheats", {})
+	if bool(profile.get("tower_unlocked", false)) or bool(prog.get("tower_unlocked", false)):
+		return true
+	if int(prog.get("patap", 0)) >= 2 or int(inv.get("tower_unlocked", 0)) >= 1:
+		return true
+	if bool(ch.get("tower_unlocked", false)) or bool(ch.get("xiaozhiche_active", false)):
+		return true
+	return false
+
+
+func settle_stage_victory(profile: Dictionary, stage_id: String, context: Dictionary = {}) -> Dictionary:
+	normalize(profile)
+	var cid := str(context.get("character_id", profile.get("selection", {}).get("character_id", "crt_0")))
+	var ctx := context.duplicate(true)
+	ctx["character_id"] = cid
+	var res := SettlementRules.apply_stage_victory(profile, stage_id, ctx)
+	var prog: Dictionary = profile.progress
+	# Sync aliased fields across all 6 tracks
+	var te := maxi(int(prog.get("true_ending_stage", 0)), int(prog.get("true_ending_progress", 0)))
+	prog["true_ending_stage"] = te
+	prog["true_ending_progress"] = te
+	if stage_id in ["root_68"]:
+		prog["slash_upgrade"] = 1
+		prog.companion_modes["slash_mode"] = 2
+	if stage_id in ["root_96"]:
+		prog["met_magic_sword"] = 1
+		prog["ending_type"] = 2
+	if stage_id in ["root_70", "root_71", "root_96", "root_97"]:
+		if cid not in prog.cleared_characters:
+			prog.cleared_characters.append(cid)
+		var et := int(prog.get("ending_type", 0))
+		if et not in prog.ending_seen_flags:
+			prog.ending_seen_flags.append(et)
+	if bool(prog.get("tower_unlocked", false)):
+		prog["patap"] = maxi(int(prog.get("patap", 0)), 2)
+	if ctx.has("mage_choice"):
+		prog["mage_companion_choice"] = clampi(int(ctx.get("mage_choice", 0)), 0, 1)
+		prog.companion_modes["mage_mode"] = prog["mage_companion_choice"]
+	if bool(ctx.get("sura_enhanced", false)):
+		prog["asura_weapon_choice"] = 1
+		prog.companion_modes["sura_mode"] = 1
+	for ck: String in ["asura", "garder", "mage", "hidden"]:
+		if bool(prog.companions.get(ck, false)) and ck not in prog.companions_unlocked:
+			prog.companions_unlocked.append(ck)
+	refresh_quests(profile)
+	return res
+
+
+func settle_tower_clear(profile: Dictionary, character_id: String, context: Dictionary = {}) -> Dictionary:
+	normalize(profile)
+	var ctx := context.duplicate(true)
+	ctx["character_id"] = character_id
+	var res := SettlementRules.apply_tower_clear(profile, ctx)
+	profile.progress["tower_highest_floor"] = maxi(int(profile.progress.get("tower_highest_floor", 0)), 20)
+	profile.progress["tower_max_floor"] = int(profile.progress["tower_highest_floor"])
+	refresh_quests(profile)
+	return res
 
 
 func format_currency(profile: Dictionary, field: String) -> String:
@@ -620,6 +741,8 @@ func apply_xiaozhiche(profile: Dictionary) -> Dictionary:
 	profile.settings.auto_save = false
 	profile.progress.difficulty_level = 4
 	profile.progress.tower_clears = maxi(1, int(profile.progress.tower_clears))
+	profile.progress.tower_unlocked = true
+	profile.progress.patap = 2
 	# Unlock characters & master badges
 	for key: String in ["unlock_crt4", "unlock_crt5", "master_crt0", "master_crt1", "master_crt2", "master_crt3"]:
 		profile.inventory[key] = 1
@@ -685,6 +808,11 @@ func submit_cheat_code(profile: Dictionary, raw_code: String, stage: int = 1) ->
 			"levitation":
 				profile.cheats.levitation = true
 				return {"ok": true, "next_frame": 6, "message": "浮空射击模式已开启 (levitation)!"}
+			"car", "car()", "_global.car", "_global.car()":
+				var trig: Dictionary = TowerManagerScript.car_password_trigger(code)
+				if bool(trig.get("accepted", false)):
+					return {"ok": true, "next_frame": 6, "jump_stage": str(trig.stage_id), "message": "晓之车密码激活：进入坠落飞船过场 (root_95)!"}
+				return {"ok": false, "next_frame": 3, "replace_input": "", "message": "未知秘籍代码。"}
 			_:
 				return {"ok": false, "next_frame": 3, "replace_input": "", "message": "未知秘籍代码。"}
 	else:
@@ -767,7 +895,13 @@ func combat_bonuses(profile: Dictionary, character_id: String) -> Dictionary:
 	elif ring_id == 7:
 		flat_hit_damage += 12.0 # 3835 _17
 
+	var prog: Dictionary = profile.get("progress", {})
+	hp_bonus += float(prog.get("stage_hp_bonus", 0))
+	mp_bonus += float(prog.get("stage_mp_bonus", 0))
+	move_speed += float(prog.get("stage_speed_bonus", 0.0)) + float(prog.get("stage7_tuna_speed_bonus", 0))
+
 	return {
+		"character_id": character_id,
 		"family": fam,
 		"weapon_id": weapon_id,
 		"necklace_id": neck_id,

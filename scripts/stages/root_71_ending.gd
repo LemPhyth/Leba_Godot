@@ -18,6 +18,7 @@ const ANIM_CLEAR_PANEL := preload("res://generated/animations/stages_late/ending
 const ANIM_PAMA := preload("res://generated/animations/stages_late/ending_pama_9607.tres")
 const ANIM_UNLOCK := preload("res://generated/animations/stages_late/ending_unlock_9613.tres")
 
+@export var rules: Resource
 @export_enum("Tragic:0", "Normal:1", "Hidden:2") var ending_type := 1
 @export var difficulty_nan := 2
 @export var character_crt := 0
@@ -158,3 +159,10 @@ func _process(delta: float) -> void:
 		credits_sprite.position.y = credits_scroll_y
 		if credits_scroll_y < -2300.0:
 			skip_to_clear_settlement()
+
+
+func to_runtime() -> Dictionary:
+	var row: Dictionary = rules.to_runtime() if rules != null and rules.has_method("to_runtime") else {"identifier": "root_71", "title": "Stage 10 - 三大结局与通关结算", "source_root_frame": 71}
+	row["ending_screen"] = true
+	row["non_combat"] = true
+	return row

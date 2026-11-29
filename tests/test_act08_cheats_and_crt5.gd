@@ -242,9 +242,9 @@ func _run() -> void:
 	app.enter_battle("root_2")
 	b = _manual_battle()
 	var base_enemy_hp: float = float(app.database.stages.root_2.get("enemy_hp", 200.0))
-	_check("moretb=10 scales root_2 enemy HP to 5.0x base",
-		is_equal_approx(float(b.enemies[0].definition.max_hp), base_enemy_hp * 5.0),
-		{"actual": b.enemies[0].definition.max_hp, "expected": base_enemy_hp * 5.0})
+	_check("moretb=10 scales root_2 enemy HP to 10.0x base (SWF DefineSprite_6968)",
+		is_equal_approx(float(b.enemies[0].definition.max_hp), base_enemy_hp * 10.0),
+		{"actual": b.enemies[0].definition.max_hp, "expected": base_enemy_hp * 10.0})
 
 	app._dispose_battle()
 	await app.audio.stop_and_drain(1.0)

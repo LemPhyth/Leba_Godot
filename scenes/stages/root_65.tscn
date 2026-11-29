@@ -4,9 +4,11 @@
 [ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_ss"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/map_9163.tres" id="3_bd"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_idle.tres" id="4_pt"]
+[ext_resource type="Resource" path="res://content/stages/root_65.tres" id="5_rules"]
 
 [node name="root_65" type="Node2D"]
 script = ExtResource("1_cs")
+rules = ExtResource("5_rules")
 stage_id = "root_65"
 title_text = "Stage 9 CLEAR - R 特工终极兵器击破"
 reward_text = "重武器回收站全 4 闸与 R 特工终极兵器已攻破！\n即将前往 Stage 10 最终决战。"

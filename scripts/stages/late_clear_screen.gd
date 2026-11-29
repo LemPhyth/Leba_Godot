@@ -9,6 +9,7 @@ extends Node2D
 signal continue_requested(next_stage: String, payload: Dictionary)
 signal retry_requested(retry_stage: String)
 
+@export var rules: Resource
 @export var stage_id := "root_35"
 @export var title_text := "STAGE CLEAR"
 @export_multiline var reward_text := ""
@@ -56,3 +57,17 @@ func trigger_continue() -> void:
 
 func trigger_retry() -> void:
 	retry_requested.emit(retry_stage)
+
+
+func to_runtime() -> Dictionary:
+	var row: Dictionary = rules.to_runtime() if rules != null and rules.has_method("to_runtime") else {}
+	row["identifier"] = stage_id
+	row["clear_screen"] = true
+	row["stage_clear_title"] = title_text
+	row["reward_note"] = reward_text
+	row["next_stage"] = next_stage
+	row["continue_stage"] = next_stage
+	row["retry_stage"] = retry_stage
+	row["companion_choice"] = companion_choice
+	row["speed_bonus"] = speed_bonus
+	return row

@@ -477,21 +477,29 @@ func gravity_rect() -> Rect2:
 		var r: Array = definition.gravity_rect
 		return Rect2(position+Vector2(r[0],r[1])*visual_scale,Vector2(r[2],r[3])*visual_scale)
 	if assets.source_geometry.has("enemy_gravity_body"):
-		var data: Dictionary = assets.source_geometry.enemy_gravity_body[str(int(definition.source_id))]
-		var r: Array = data.placements_by_outer_source_frame["1"].rect_enemy_local
-		# Outer root never flips with its inner action or air pose.
-		return Rect2(position+Vector2(r[0],r[1])*visual_scale,Vector2(r[2],r[3])*visual_scale)
+		var eg_key := str(int(definition.get("source_id", 0)))
+		if assets.source_geometry.enemy_gravity_body.has(eg_key):
+			var data: Dictionary = assets.source_geometry.enemy_gravity_body[eg_key]
+			var r: Array = data.placements_by_outer_source_frame["1"].rect_enemy_local
+			# Outer root never flips with its inner action or air pose.
+			return Rect2(position+Vector2(r[0],r[1])*visual_scale,Vector2(r[2],r[3])*visual_scale)
 	return hurt_rect()
 
 func begin_freeze() -> void:
 	if hp <= 0:return
+	var frozen_table: Dictionary = assets.source_geometry.get("enemy_status", {}).get("frozen", {})
+	var fkey := str(int(definition.get("source_id", 0)))
+	if not frozen_table.has(fkey):
+		fkey = "4030"
+	if not frozen_table.has(fkey):
+		return
 	if not frozen:
 		set_action("idle")
 		frozen = true
 		freeze_hit_frame = 1
 		frozen_visual = Visual.new()
 		visual_parent().add_child(frozen_visual)
-		var row: Dictionary = assets.source_geometry.enemy_status.frozen[str(int(definition.source_id))]
+		var row: Dictionary = frozen_table[fkey]
 		frozen_visual.configure(assets.animations[row.body_animation])
 	freeze_frame = 1
 	airborne = false
@@ -501,7 +509,13 @@ func begin_freeze() -> void:
 
 func refresh_freeze() -> void:
 	if not frozen:return
-	var row: Dictionary = assets.source_geometry.enemy_status.frozen[str(int(definition.source_id))]
+	var frozen_table: Dictionary = assets.source_geometry.get("enemy_status", {}).get("frozen", {})
+	var fkey := str(int(definition.get("source_id", 0)))
+	if not frozen_table.has(fkey):
+		fkey = "4030"
+	if not frozen_table.has(fkey):
+		return
+	var row: Dictionary = frozen_table[fkey]
 	parent_frame = 1
 	source_frame = int(row.inner_source_frame)
 	visual.visible = false

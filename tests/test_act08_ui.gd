@@ -109,6 +109,11 @@ func _run() -> void:
 		and not _button("Character_crt_3").disabled
 		and _button("Character_crt_4").disabled
 		and _button("Character_crt_5").disabled)
+	await _click(_button("Character_crt_0"))
+	await _click(_button("DiffNext"))
+	_check("Fresh locked profile keeps TowerMode disabled on Special difficulty page",
+		app.difficulty_special and is_instance_valid(_button("TowerMode")) and _button("TowerMode").disabled)
+	await _click(_button("Back"))
 	await _click(_button("Back"))
 	_check("Lobby Back returns to Title", app.screen == "title")
 
@@ -131,9 +136,9 @@ func _run() -> void:
 		and not _button("Difficulty_slayer").disabled
 		and not _button("Difficulty_beast").disabled)
 	await _click(_button("DiffNext"))
-	_check("DiffNext switches to Special page with enabled TrainingMode and disabled TowerMode",
+	_check("DiffNext switches to Special page with enabled TrainingMode and enabled TowerMode after Xiaozhiche",
 		app.difficulty_special and is_instance_valid(_button("TrainingMode")) and not _button("TrainingMode").disabled
-		and is_instance_valid(_button("TowerMode")) and _button("TowerMode").disabled)
+		and is_instance_valid(_button("TowerMode")) and not _button("TowerMode").disabled)
 	await _click(_button("DiffPrev"))
 	_check("DiffPrev returns to Normal difficulty page", not app.difficulty_special)
 	await _click(_button("Back"))

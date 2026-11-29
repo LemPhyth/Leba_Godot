@@ -5,73 +5,804 @@
 [resource]
 script = ExtResource("1_4pkrj")
 dialogues = {
-"root_9_clear": {
+"dialogue_8409": {
 "click": "nextFrame",
-"entry_frame": 17.0,
-"finish": "root.gotoAndStop(10)",
+"entry_frame": 1,
 "frames": [{
-"source_frame": 17.0,
+"source_frame": 1,
 "texts": [{
-"source_path": "res/texts/7464.txt",
-"source_text_id": 7464.0,
-"text": "哇，这么厉害"
-}, {
-"source_path": "res/texts/7443.txt",
-"source_text_id": 7443.0,
-"text": "- 巨剑阿修罗"
-}]
-}, {
-"source_frame": 18.0,
-"texts": [{
-"source_path": "res/texts/6988.txt",
-"source_text_id": 6988.0,
 "text": "- 雷巴"
 }, {
-"source_path": "res/texts/7465.txt",
-"source_text_id": 7465.0,
-"text": "告诉我赫顿玛尔怎么走"
+"text": "？！村子发生了什么"
 }]
 }, {
-"source_frame": 19.0,
+"source_frame": 2,
 "texts": [{
-"source_path": "res/texts/7466.txt",
-"source_text_id": 7466.0,
-"text": "实际上，这后面就是赫顿玛尔了诶嘿嘿"
+"text": "- 弗雷德"
 }, {
-"source_path": "res/texts/7443.txt",
-"source_text_id": 7443.0,
-"text": "- 巨剑阿修罗"
+"text": "嗯？怎么还有个漏网之鱼"
 }]
 }, {
-"source_frame": 20.0,
+"source_frame": 3,
 "texts": [{
-"source_path": "res/texts/6988.txt",
-"source_text_id": 6988.0,
+"text": "- 弗雷德"
+}, {
+"text": "抱歉了，你必须死在这里。"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "哦？真是个不简单的家伙"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
 "text": "- 雷巴"
 }, {
-"source_path": "res/texts/7467.txt",
-"source_text_id": 7467.0,
-"text": "哈啊？但我不认识路，你还是跟我来吧"
+"text": "竟然这么傲慢"
 }]
 }, {
-"source_frame": 21.0,
+"source_frame": 7,
 "texts": [{
-"source_path": "res/texts/7468.txt",
-"source_text_id": 7468.0,
-"text": "不要，我为什么要当你的导游.......也不是不行"
+"text": "- 雷巴"
 }, {
-"source_path": "res/texts/7443.txt",
-"source_text_id": 7443.0,
-"text": "- 巨剑阿修罗"
+"text": "好了，我想知道重武器回收站在哪里 [ x 0 y 600 ]告诉我吧，自以为是的家伙"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "就在我的身后[ x 1050 y 600 ]如果是你的话，应该可以阻止他"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "当然了，只不过..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯...肚子饿了，想吃金枪鱼？"
 }]
 }],
-"next_stage": "root_10",
-"source": "res/scripts/DefineSprite_7469/frame_17,frame_21,frame_22",
-"source_sprite_id": 7469.0,
-"space_requires_item_window_frame": 1.0,
-"space_target": 22.0
+"next_stage": "root_35",
+"source_sprite_id": 8409,
+"space_target": 11
 },
-"root_9_open": {
+"dialogue_8469": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "我想大枪应该就在那里"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "真不敢相信有人会来这里！[ x 980 y 600 ]你还是快点回去吧"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈？你是不是傻[ x 0 y 600 ]幸幸苦苦来到这，竟然叫我回去？我还得尽快找到大枪呢"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "如果你不打败我们，是绝对没办法过去的[ x 4800 y 600 ]放马过来！"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "哦呵呵呵呵呵呵呵呵呵呵呵呵"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你们别吵了，我准备带一个人走。"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "哇，带我走，我我我我我我我我"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}]
+}],
+"next_stage": "root_38",
+"source_sprite_id": 8469,
+"space_target": 9
+},
+"dialogue_8677": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哇哦，这些都是重武器吗"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- T 特工"
+}, {
+"text": "擅闯回收站者！[ x 1550 y 600 ]立即击毙！"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "像你这样的家伙，我以前见过太多了。"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- T 特工"
+}, {
+"text": "可笑至极...进了重武器回收站[ x 1500 y 600 ]你也会变得像那个僵尸一样"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "把那个重武器永远变成一堆废铁吧"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "回答正确.[ x 1600 y 600 ]第三问. 请问赫顿玛尔后街的涂鸦是什么."
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "答案是"
+}, {
+"text": "没有错!!"
+}, {
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "回答正确.[ x 600 y 600 ]最后. 告诉我重武器回收站里有多少重武器."
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "..... 疯子"
+}]
+}, {
+"source_frame": 12,
+"texts": [{
+"text": "我就知道会这样，入侵者！[ x 2740 y 600 ]立即击毙！"
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 13,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "放马过来!"
+}]
+}, {
+"source_frame": 15,
+"texts": [{
+"text": "T T 我的僵尸们...[ x -200 y 600 ]呜啊啊啊，我生气了"
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 18,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这个地方已经搞定了。[ x 0 y 600 ]继续前进吧？"
+}]
+}],
+"next_stage": "root_45",
+"source_sprite_id": 8677,
+"space_target": 19
+},
+"dialogue_8775": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哎呀，好像被包围了"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "嗯？那是什么？又有东西要加工了"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "我可不是重武器，你没长眼睛吗"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "在你说废话的时候我会把你给杀掉！"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "起重机启动！"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "哇...这种东西也有"
+}, {
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "真有趣"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你是不是傻？"
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "当然不是，不用多久[ x 1600 y 600 ]大枪就会用史上最强的重武器将所有地方毁掉..."
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "别再嘴炮了"
+}, {
+"text": "- 雷巴"
+}]
+}],
+"next_stage": "root_47",
+"source_sprite_id": 8775,
+"space_target": 12
+},
+"dialogue_8930": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈...真累啊...是车轮战的原因么...[ x 0 y 600 ]顺带一提...越往里走我就越起疹子..."
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "只剩下我一个人了。[ x 2280 y 600 ]其他人这么弱真是值得庆幸。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈啊哈啊...赶紧...滚开..."
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "以这种状态，你不可能赢我这个队长...[ x 2100 y 600 ]就算坚持也是没有用的"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "很快你就会变得像这些废弃的重武器一样"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这些是什么人？怎么会变成兵器...[ x 0 y 600 ]啊...我已经精疲力尽了...到此为止了吗..."
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "哈哈，这就是你的结局[ x 2660 y 600 ]他们也是没有成功通过这里的人"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "一个人想要通过这里是绝对不可能的。[ x 2520 y 600 ]不管多少人也是一样的..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "嗯，但是，看起来，好像并不是一个人...[ x 3500 y 600 spacingpair \"吧\" \"\" 16 ]...可能是我眼花了吧"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "现在...你会被特别地囚禁于地下监狱。[ x 1800 y 600 spacingpair \"吧\" \"。\" 16 ]我会给你打麻醉的，好好休息吧。"
+}]
+}],
+"next_stage": "root_52",
+"source_sprite_id": 8930,
+"space_target": 12
+},
+"dialogue_8982": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "........."
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呜...这里是哪里..."
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- ???"
+}, {
+"text": "快起来！"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "怎么了"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- ???"
+}, {
+"text": "不想挨打的话就赶紧跟上"
+}]
+}],
+"next_stage": "root_54",
+"source_sprite_id": 8982,
+"space_target": 6
+},
+"dialogue_9040": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯？那机器人是什么"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这小子好像要带我去机器人那里"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "看来我应该干掉这家伙"
+}]
+}],
+"next_stage": "root_56",
+"source_sprite_id": 9040,
+"space_target": 4
+},
+"dialogue_9139": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯？这里是空房间吗"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这梯子已经旧得不能用了..."
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "那里在发光，快去看看有什么东西"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哇"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "天啊...呵呵"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯...反正这条路被堵住了，去梯子下面看看吧..."
+}]
+}],
+"next_stage": "root_58",
+"source_sprite_id": 9139,
+"space_target": 8
+},
+"dialogue_9148": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "不知为何，我觉得干掉这些家伙就能见到BOSS了！！"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这些破铜烂铁真是浪费我的时间"
+}]
+}],
+"next_stage": "root_60",
+"source_sprite_id": 9148,
+"space_target": 4
+},
+"dialogue_9284": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "居然能来到这里，真是值得赞赏"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这个特别奇怪的是什么东西"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "哈哈，到了最后，BOSS当然得有一个终极兵器[ x 2700 y 600 ]而你，只要死在这里就可以了"
+}, {
+"text": "- R 特工"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你上次也是这么说的"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "总有种不祥的预感..."
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呼...现在是最后一战了"
+}]
+}],
+"next_stage": "root_65",
+"source_sprite_id": 9284,
+"space_target": 8
+},
+"dialogue_9563": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "一切都结束了，波普"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你现在投降的话，我妈还可以做泡菜给你吃"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "啊？投降？[ x -500 y 600 ]哈哈哈！！！"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "无论做什么都只是在浪费时间[ x 1300 y 600 ]我已经做好了一切准备"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你到底为什么要这样做....."
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "为了这个计划我准备得太久了..."
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "难道是为了枪炮师的崛起？"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "事实上这是为了让大家知道，[ x 0 y 600 ]我们大枪虽然下水道，但是我们很努力..."
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "但是因为这个游戏，印象已经变得更糟糕了..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "呜啊啊啊啊！闭嘴！[ x -600 y 600 ]让你见识一下枪炮师真正的力量"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呃啊？"
+}]
+}, {
+"source_frame": 14,
+"texts": [{
+"text": "哈哈哈，就这样把阿拉德大陆给摧毁掉"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 15,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你已经足够强了..."
+}]
+}, {
+"source_frame": 16,
+"texts": [{
+"text": "呃啊啊啊！我就是枪炮师！"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 17,
+"texts": [{
+"text": "呀！！！救命啊！"
+}, {
+"text": "- 凯丽小姐"
+}]
+}, {
+"source_frame": 18,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你和他是一伙的吗？"
+}]
+}],
+"next_stage": "root_71",
+"source_sprite_id": 9563,
+"space_target": 19
+},
+"root_12_clear": {
+"click": "nextFrame",
+"entry_frame": 8.0,
+"finish": "root.gotoAndPlay(13)",
+"frames": [{
+"source_frame": 8.0,
+"texts": [{
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
+}, {
+"source_path": "res/texts/7590.txt",
+"source_text_id": 7590.0,
+"text": "呃啊啊啊，太厉害了\n都是因为凯丽不在没得强化"
+}]
+}, {
+"source_frame": 9.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7591.txt",
+"source_text_id": 7591.0,
+"text": "凯丽不见了？\n请问知道她大概在哪里吗"
+}]
+}, {
+"source_frame": 10.0,
+"texts": [{
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
+}, {
+"source_path": "res/texts/7592.txt",
+"source_text_id": 7592.0,
+"text": "嗯...虽然我是不太清楚，\n不过特丽卡应该知道。"
+}]
+}, {
+"source_frame": 11.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7593.txt",
+"source_text_id": 7593.0,
+"text": "特丽卡？"
+}]
+}, {
+"source_frame": 12.0,
+"texts": [{
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
+}, {
+"source_path": "res/texts/7594.txt",
+"source_text_id": 7594.0,
+"text": "特丽卡是后街的霸王\n我也不清楚，她可能在赫顿玛尔的后街\n但要见她可不是一件简单的事情"
+}]
+}, {
+"source_frame": 13.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7595.txt",
+"source_text_id": 7595.0,
+"text": "谢啦\n这是谢礼，收下吧"
+}]
+}, {
+"source_frame": 14.0,
+"texts": [{
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
+}, {
+"source_path": "res/texts/7597.txt",
+"source_text_id": 7597.0,
+"text": "0.0 你人还怪好嘞"
+}]
+}],
+"next_stage": "root_14",
+"source": "res/scripts/DefineSprite_7598",
+"source_sprite_id": 7598.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 15.0
+},
+"root_12_open": {
 "click": "nextFrame",
 "entry_frame": 1.0,
 "finish": "resume_battle",
@@ -82,20 +813,20 @@ dialogues = {
 "source_text_id": 6988.0,
 "text": "- 雷巴"
 }, {
-"source_path": "res/texts/7441.txt",
-"source_text_id": 7441.0,
-"text": "应该就是这里了"
+"source_path": "res/texts/7579.txt",
+"source_text_id": 7579.0,
+"text": "嗯...这里就是赫顿玛尔了\n问问看有没有人知道大枪的消息吧"
 }]
 }, {
 "source_frame": 2.0,
 "texts": [{
-"source_path": "res/texts/7443.txt",
-"source_text_id": 7443.0,
-"text": "- 巨剑阿修罗"
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
 }, {
-"source_path": "res/texts/7444.txt",
-"source_text_id": 7444.0,
-"text": "库库咔咔咔>???ㄲ?!@$!@%@"
+"source_path": "res/texts/7580.txt",
+"source_text_id": 7580.0,
+"text": "？问一问那边的鬼剑士吧"
 }]
 }, {
 "source_frame": 3.0,
@@ -104,20 +835,20 @@ dialogues = {
 "source_text_id": 6988.0,
 "text": "- 雷巴"
 }, {
-"source_path": "res/texts/7445.txt",
-"source_text_id": 7445.0,
-"text": "所以别人才叫他疯狂的巨剑阿修罗"
+"source_path": "res/texts/7581.txt",
+"source_text_id": 7581.0,
+"text": "打扰一下"
 }]
 }, {
 "source_frame": 4.0,
 "texts": [{
-"source_path": "res/texts/7443.txt",
-"source_text_id": 7443.0,
-"text": "- 巨剑阿修罗"
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
 }, {
-"source_path": "res/texts/7446.txt",
-"source_text_id": 7446.0,
-"text": "此路不通！我不会让任何人通过这里前往赫顿玛尔。"
+"source_path": "res/texts/7587.txt",
+"source_text_id": 7587.0,
+"text": "为什么\n凯丽不见了，这里变得很混乱"
 }]
 }, {
 "source_frame": 5.0,
@@ -126,27 +857,2314 @@ dialogues = {
 "source_text_id": 6988.0,
 "text": "- 雷巴"
 }, {
-"source_path": "res/texts/7447.txt",
-"source_text_id": 7447.0,
-"text": "闭嘴！别说废话了。"
+"source_path": "res/texts/7588.txt",
+"source_text_id": 7588.0,
+"text": "？？？不管怎样\n你们知道枪炮师在哪里吗？"
 }]
 }, {
 "source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/7586.txt",
+"source_text_id": 7586.0,
+"text": "- 常见的阿拉德鬼剑士"
+}, {
+"source_path": "res/texts/7589.txt",
+"source_text_id": 7589.0,
+"text": "你找大枪问我干什么\n关我什么事"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_7598",
+"source_sprite_id": 7598.0,
+"space_target": 7.0
+},
+"root_14_clear": {
+"click": "nextFrame",
+"entry_frame": 5.0,
+"finish": "root.gotoAndPlay(15)",
+"frames": [{
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7607.txt",
+"source_text_id": 7607.0,
+"text": "这些疯子速度真快"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/7611.txt",
+"source_text_id": 7611.0,
+"text": "- 阿基里斯"
+}, {
+"source_path": "res/texts/7612.txt",
+"source_text_id": 7612.0,
+"text": "呜哇！你刚才有看到一把大剑飞过吗？"
+}]
+}, {
+"source_frame": 7.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7613.txt",
+"source_text_id": 7613.0,
+"text": "你也是一伙的么，来吧！！"
+}]
+}],
+"next_stage": "root_16",
+"source": "res/scripts/DefineSprite_7614",
+"source_sprite_id": 7614.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 8.0
+},
+"root_14_open": {
+"click": "nextFrame",
+"entry_frame": 1.0,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7603.txt",
+"source_text_id": 7603.0,
+"text": "嗯，应该还要再往里面走一点"
+}]
+}, {
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7604.txt",
+"source_text_id": 7604.0,
+"text": "我的天...那是什么"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/7605.txt",
+"source_text_id": 7605.0,
+"text": "- 街头的疯癫鬼剑士"
+}, {
+"source_path": "res/texts/7606.txt",
+"source_text_id": 7606.0,
+"text": "呃啊哇啊哇啊哇！"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_7614",
+"source_sprite_id": 7614.0,
+"space_target": 4.0
+},
+"root_16_clear": {
+"click": "nextFrame",
+"entry_frame": 2.0,
+"finish": "root.gotoAndStop(17)",
+"frames": [{
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7658.txt",
+"source_text_id": 7658.0,
+"text": "为什么奇怪的鬼剑士这么多"
+}]
+}, {
+"source_frame": 3.0,
 "texts": [{
 "source_path": "res/texts/7443.txt",
 "source_text_id": 7443.0,
 "text": "- 巨剑阿修罗"
 }, {
+"source_path": "res/texts/7659.txt",
+"source_text_id": 7659.0,
+"text": "恐怕是大枪对他们做了些什么"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7660.txt",
+"source_text_id": 7660.0,
+"text": "... 你也是其中之一好吧"
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443.0,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/7661.txt",
+"source_text_id": 7661.0,
+"text": "只要按下 1键就可以召唤我了\n这会帮上你很大的忙"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7662.txt",
+"source_text_id": 7662.0,
+"text": "嗯\n前面有个小巷子，就是那里了"
+}]
+}],
+"next_stage": "root_17",
+"source": "res/scripts/DefineSprite_7663",
+"source_sprite_id": 7663.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 7.0
+},
+"root_19_clear": {
+"click": "nextFrame",
+"entry_frame": 10.0,
+"finish": "root.gotoAndStop(20)",
+"frames": [{
+"source_frame": 10.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7802.txt",
+"source_text_id": 7802.0,
+"text": "果然如同传闻一般身手不凡"
+}]
+}, {
+"source_frame": 11.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7803.txt",
+"source_text_id": 7803.0,
+"text": "快告诉我大枪在哪里，你这渔民"
+}]
+}, {
+"source_frame": 12.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7804.txt",
+"source_text_id": 7804.0,
+"text": "枪炮师现在把凯莉绑架到了回收站，\n强迫她强化自己的重武器"
+}]
+}, {
+"source_frame": 13.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7805.txt",
+"source_text_id": 7805.0,
+"text": "啊，所以刚才那些鬼剑士才一直说凯丽的事情"
+}]
+}, {
+"source_frame": 14.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7806.txt",
+"source_text_id": 7806.0,
+"text": "他的重武器会大幅度的加强\n如果不赶紧阻止的话还会发生更可怕的事情"
+}]
+}, {
+"source_frame": 15.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7807.txt",
+"source_text_id": 7807.0,
+"text": "嗯...天空之城后面有一个回收站\n去那里看看如何？"
+}]
+}, {
+"source_frame": 16.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7808.txt",
+"source_text_id": 7808.0,
+"text": "嗯，不错，相当有用的情报\n既然得到了这么好的消息，就放你一马吧"
+}]
+}],
+"next_stage": "root_20",
+"source": "res/scripts/DefineSprite_7809",
+"source_sprite_id": 7809.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 17.0
+},
+"root_19_open": {
+"click": "nextFrame",
+"entry_frame": 1.0,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7787.txt",
+"source_text_id": 7787.0,
+"text": "好...他妈黑啊"
+}]
+}, {
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7788.txt",
+"source_text_id": 7788.0,
+"text": "没有人吗？"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7796.txt",
+"source_text_id": 7796.0,
+"text": "我等你很久了。"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7797.txt",
+"source_text_id": 7797.0,
+"text": "晕，你就是特丽卡啊"
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7798.txt",
+"source_text_id": 7798.0,
+"text": "我已经从部下那里听说了\n我确实知道枪炮师的消息"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7799.txt",
+"source_text_id": 7799.0,
+"text": "嗯...那...那么"
+}]
+}, {
+"source_frame": 7.0,
+"texts": [{
+"source_path": "res/texts/7795.txt",
+"source_text_id": 7795.0,
+"text": "- 孩子王 特丽卡"
+}, {
+"source_path": "res/texts/7800.txt",
+"source_text_id": 7800.0,
+"text": "在此之前先陪我钓鱼吧，\n你来当鱼！"
+}]
+}, {
+"source_frame": 8.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7801.txt",
+"source_text_id": 7801.0,
+"text": "天...天罗地网！？"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_7809",
+"source_sprite_id": 7809.0,
+"space_target": 9.0
+},
+"root_22_clear": {
+"click": "nextFrame",
+"entry_frame": 9.0,
+"finish": "root.gotoAndPlay(23)",
+"frames": [{
+"source_frame": 9.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7903.txt",
+"source_text_id": 7903.0,
+"text": "啧，真是奇怪的家伙"
+}]
+}, {
+"source_frame": 10.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/7906.txt",
+"source_text_id": 7906.0,
+"text": "你这该死的家伙，竟然把我的田给...！"
+}]
+}, {
+"source_frame": 11.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7907.txt",
+"source_text_id": 7907.0,
+"text": "不...不是...我没有，是那些家伙"
+}]
+}, {
+"source_frame": 12.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/7908.txt",
+"source_text_id": 7908.0,
+"text": "废话少说！我要用镰刀把你撕成碎片！"
+}]
+}],
+"next_stage": "root_24",
+"source": "res/scripts/DefineSprite_7909",
+"source_sprite_id": 7909.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 13.0
+},
+"root_22_open": {
+"click": "nextFrame",
+"entry_frame": 1.0,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7890.txt",
+"source_text_id": 7890.0,
+"text": "前面就是天空之城了，加快脚步吧"
+}]
+}, {
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/7894.txt",
+"source_text_id": 7894.0,
+"text": "- 女朋友有男"
+}, {
+"source_path": "res/texts/7895.txt",
+"source_text_id": 7895.0,
+"text": "见到你很高兴 吃饭了吗?"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7896.txt",
+"source_text_id": 7896.0,
+"text": "什么情况"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/7894.txt",
+"source_text_id": 7894.0,
+"text": "- 女朋友有男"
+}, {
+"source_path": "res/texts/7897.txt",
+"source_text_id": 7897.0,
+"text": "在我家睡觉一起上班吧."
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7898.txt",
+"source_text_id": 7898.0,
+"text": "我还得去天空之城呢，让开"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/7894.txt",
+"source_text_id": 7894.0,
+"text": "- 女朋友有男"
+}, {
+"source_path": "res/texts/7901.txt",
+"source_text_id": 7901.0,
+"text": "我来教你韩语吧........"
+}]
+}, {
+"source_frame": 7.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7902.txt",
+"source_text_id": 7902.0,
+"text": "噢？看来你们不想让开是嘛"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_7909",
+"source_sprite_id": 7909.0,
+"space_target": 8.0
+},
+"root_24_clear": {
+"click": "nextFrame",
+"entry_frame": 2.0,
+"finish": "root.gotoAndStop(25)",
+"frames": [{
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/8046.txt",
+"source_text_id": 8046.0,
+"text": "我曾经是天空之城的骑士...\n是个相当厉害的家伙"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/8047.txt",
+"source_text_id": 8047.0,
+"text": "你不会是准备去天空之城吧？"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8048.txt",
+"source_text_id": 8048.0,
+"text": "是啊，怎么了"
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/8049.txt",
+"source_text_id": 8049.0,
+"text": "嗯...那你能带上我一起去吗\n我也有点事情需要处理"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8050.txt",
+"source_text_id": 8050.0,
+"text": "好吧，那就跟上来"
+}]
+}],
+"next_stage": "root_25",
+"source": "res/scripts/DefineSprite_8051",
+"source_sprite_id": 8051.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 7.0
+},
+"root_27_clear": {
+"click": "nextFrame",
+"entry_frame": 5.0,
+"finish": "root.gotoAndPlay(28)",
+"frames": [{
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8152.txt",
+"source_text_id": 8152.0,
+"text": "我觉得这些家伙也太多了"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/8153.txt",
+"source_text_id": 8153.0,
+"text": "往前面看看，白痴，那里还有更多"
+}]
+}, {
+"source_frame": 7.0,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443.0,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/8154.txt",
+"source_text_id": 8154.0,
+"text": "就是这样"
+}]
+}],
+"next_stage": "root_29",
+"source": "res/scripts/DefineSprite_8155",
+"source_sprite_id": 8155.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 8.0
+},
+"root_27_open": {
+"click": "nextFrame",
+"entry_frame": 1.0,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8149.txt",
+"source_text_id": 8149.0,
+"text": "这里就是天空之城么，出口在哪里？"
+}]
+}, {
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443.0,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/8150.txt",
+"source_text_id": 8150.0,
+"text": "如果要通过这里恐怕我们得先解决掉他们。"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905.0,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/8151.txt",
+"source_text_id": 8151.0,
+"text": "看起来数量很多，别停下脚步\n按 1可以召唤阿修罗，按 2的话 \n就可以召唤我了，记住了么"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_8155",
+"source_sprite_id": 8155.0,
+"space_target": 4.0
+},
+"root_29_clear": {
+"click": "nextFrame",
+"entry_frame": 2.0,
+"finish": "root.gotoAndPlay(30)",
+"frames": [{
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8162.txt",
+"source_text_id": 8162.0,
+"text": "现在好了，出去吧"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8168.txt",
+"source_text_id": 8168.0,
+"text": "你想去哪里\n进来的可以随便你，但出去的时候可由不得你！"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8169.txt",
+"source_text_id": 8169.0,
+"text": "你是什么人"
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8170.txt",
+"source_text_id": 8170.0,
+"text": "我是天空之城的守护者\n既然玷污了天空之城,就得付出代价！"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8171.txt",
+"source_text_id": 8171.0,
+"text": "成为我短剑上的亡灵吧"
+}]
+}],
+"next_stage": "root_31",
+"source": "res/scripts/DefineSprite_8172",
+"source_sprite_id": 8172.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 7.0
+},
+"root_31_clear": {
+"choice_frame": {
+"options": [{
+"button_id": 8254,
+"set_flag": "asura_skill_variant",
+"source_var": "수라변수=1",
+"text": "让阿修罗使用 波动剑-刺轮 ▶",
+"value": 1
+}, {
+"button_id": 8257,
+"set_flag": "asura_skill_variant",
+"source_var": "수라변수=0",
+"text": "让阿修罗使用 波动剑-天照 ▶",
+"value": 0
+}],
+"source_frame": 7
+},
+"click": "nextFrame",
+"entry_frame": 2.0,
+"finish": "root.gotoAndPlay(32)",
+"frames": [{
+"source_frame": 2.0,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988.0,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8246.txt",
+"source_text_id": 8246.0,
+"text": "你的武器是短剑啊，酷诶"
+}]
+}, {
+"source_frame": 3.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8247.txt",
+"source_text_id": 8247.0,
+"text": "作为天空守护者的我居然被打败了\n你们可以走了"
+}]
+}, {
+"source_frame": 4.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8248.txt",
+"source_text_id": 8248.0,
+"text": "看你的样子，应该是个阿修罗"
+}]
+}, {
+"source_frame": 5.0,
+"texts": [{
+"source_path": "res/texts/8249.txt",
+"source_text_id": 8249.0,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/8250.txt",
+"source_text_id": 8250.0,
+"text": "是的"
+}]
+}, {
+"source_frame": 6.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8251.txt",
+"source_text_id": 8251.0,
+"text": "那就拿上这把短剑，选一个技能吧..."
+}]
+}, {
+"source_frame": 7.0,
+"texts": [{
+"source_path": "res/texts/8249.txt",
+"source_text_id": 8249.0,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/8252.txt",
+"source_text_id": 8252.0,
+"text": "（选择阿修罗技能：波动剑-刺轮 / 波动剑-天照）"
+}]
+}, {
+"source_frame": 8.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8258.txt",
+"source_text_id": 8258.0,
+"text": "也许比那把巨剑更适合你...\n好了，快走吧，冒险家们"
+}]
+}, {
+"source_frame": 9.0,
+"texts": [{
+"source_path": "res/texts/8167.txt",
+"source_text_id": 8167.0,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/8259.txt",
+"source_text_id": 8259.0,
+"text": "但是请你们记住\n阿拉德大陆即将灭亡..."
+}]
+}],
+"next_stage": "root_32",
+"source": "res/scripts/DefineSprite_8260",
+"source_sprite_id": 8260.0,
+"space_requires_item_window_frame": 1.0,
+"space_target": 10.0
+},
+"root_34_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "？！村子发生了什么"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "嗯？怎么还有个漏网之鱼"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "抱歉了，你必须死在这里。"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "哦？真是个不简单的家伙"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "竟然这么傲慢"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "好了，我想知道重武器回收站在哪里 [ x 0 y 600 ]告诉我吧，自以为是的家伙"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- 弗雷德"
+}, {
+"text": "就在我的身后[ x 1050 y 600 ]如果是你的话，应该可以阻止他"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "当然了，只不过..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯...肚子饿了，想吃金枪鱼？"
+}]
+}],
+"next_stage": "root_35",
+"source_sprite_id": 8409,
+"space_target": 11
+},
+"root_37_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "我想大枪应该就在那里"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "真不敢相信有人会来这里！[ x 980 y 600 ]你还是快点回去吧"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈？你是不是傻[ x 0 y 600 ]幸幸苦苦来到这，竟然叫我回去？我还得尽快找到大枪呢"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "如果你不打败我们，是绝对没办法过去的[ x 4800 y 600 ]放马过来！"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "哦呵呵呵呵呵呵呵呵呵呵呵呵"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你们别吵了，我准备带一个人走。"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- 天照的埃斯特 & 火焰的利昂娜"
+}, {
+"text": "哇，带我走，我我我我我我我我"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}]
+}],
+"next_stage": "root_38",
+"source_sprite_id": 8469,
+"space_target": 9
+},
+"root_43_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哇哦，这些都是重武器吗"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- T 特工"
+}, {
+"text": "擅闯回收站者！[ x 1550 y 600 ]立即击毙！"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "像你这样的家伙，我以前见过太多了。"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- T 特工"
+}, {
+"text": "可笑至极...进了重武器回收站[ x 1500 y 600 ]你也会变得像那个僵尸一样"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "把那个重武器永远变成一堆废铁吧"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "回答正确.[ x 1600 y 600 ]第三问. 请问赫顿玛尔后街的涂鸦是什么."
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "答案是"
+}, {
+"text": "没有错!!"
+}, {
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "回答正确.[ x 600 y 600 ]最后. 告诉我重武器回收站里有多少重武器."
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "..... 疯子"
+}]
+}, {
+"source_frame": 12,
+"texts": [{
+"text": "我就知道会这样，入侵者！[ x 2740 y 600 ]立即击毙！"
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 13,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "放马过来!"
+}]
+}, {
+"source_frame": 15,
+"texts": [{
+"text": "T T 我的僵尸们...[ x -200 y 600 ]呜啊啊啊，我生气了"
+}, {
+"text": "- T 特工"
+}]
+}, {
+"source_frame": 18,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这个地方已经搞定了。[ x 0 y 600 ]继续前进吧？"
+}]
+}],
+"next_stage": "root_45",
+"source_sprite_id": 8677,
+"space_target": 19
+},
+"root_45_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哎呀，好像被包围了"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "嗯？那是什么？又有东西要加工了"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "我可不是重武器，你没长眼睛吗"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "在你说废话的时候我会把你给杀掉！"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "起重机启动！"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "哇...这种东西也有"
+}, {
+"text": "- 雷巴"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "真有趣"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你是不是傻？"
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- G 特工"
+}, {
+"text": "当然不是，不用多久[ x 1600 y 600 ]大枪就会用史上最强的重武器将所有地方毁掉..."
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "别再嘴炮了"
+}, {
+"text": "- 雷巴"
+}]
+}],
+"next_stage": "root_47",
+"source_sprite_id": 8775,
+"space_target": 12
+},
+"root_47_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈...真累啊...是车轮战的原因么...[ x 0 y 600 ]顺带一提...越往里走我就越起疹子..."
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "只剩下我一个人了。[ x 2280 y 600 ]其他人这么弱真是值得庆幸。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哈啊哈啊...赶紧...滚开..."
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "以这种状态，你不可能赢我这个队长...[ x 2100 y 600 ]就算坚持也是没有用的"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "很快你就会变得像这些废弃的重武器一样"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这些是什么人？怎么会变成兵器...[ x 0 y 600 ]啊...我已经精疲力尽了...到此为止了吗..."
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "哈哈，这就是你的结局[ x 2660 y 600 ]他们也是没有成功通过这里的人"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "一个人想要通过这里是绝对不可能的。[ x 2520 y 600 ]不管多少人也是一样的..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "嗯，但是，看起来，好像并不是一个人...[ x 3500 y 600 spacingpair \"吧\" \"\" 16 ]...可能是我眼花了吧"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "现在...你会被特别地囚禁于地下监狱。[ x 1800 y 600 spacingpair \"吧\" \"。\" 16 ]我会给你打麻醉的，好好休息吧。"
+}]
+}],
+"next_stage": "root_52",
+"source_sprite_id": 8930,
+"space_target": 12
+},
+"root_50_clear": {
+"click": "nextFrame",
+"entry_frame": 2,
+"finish": "root.gotoAndStop(23); unlock_crt4=1",
+"frames": [{
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8950.txt",
+"source_text_id": 8950,
+"text": "突然来到这种地方"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8951.txt",
+"source_text_id": 8951,
+"text": "但前面那个是什么东西？"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8952.txt",
+"source_text_id": 8952,
+"text": "(握着这把剑的时候感受到一股诡异的力量。)"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/8953.txt",
+"source_text_id": 8953,
+"text": "(一用力就拔出来了，掌握方法的话应该可以使用。)"
+}]
+}],
+"next_stage": "root_23",
+"source": "res/scripts/DefineSprite_8954",
+"source_sprite_id": 8954
+},
+"root_52_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "........."
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呜...这里是哪里..."
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- ???"
+}, {
+"text": "快起来！"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "怎么了"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- ???"
+}, {
+"text": "不想挨打的话就赶紧跟上"
+}]
+}],
+"next_stage": "root_54",
+"source_sprite_id": 8982,
+"space_target": 6
+},
+"root_54_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯？那机器人是什么"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这小子好像要带我去机器人那里"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "看来我应该干掉这家伙"
+}]
+}],
+"next_stage": "root_56",
+"source_sprite_id": 9040,
+"space_target": 4
+},
+"root_56_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯？这里是空房间吗"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这梯子已经旧得不能用了..."
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "那里在发光，快去看看有什么东西"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "哇"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "天啊...呵呵"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "嗯...反正这条路被堵住了，去梯子下面看看吧..."
+}]
+}],
+"next_stage": "root_58",
+"source_sprite_id": 9139,
+"space_target": 8
+},
+"root_58_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "不知为何，我觉得干掉这些家伙就能见到BOSS了！！"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这些破铜烂铁真是浪费我的时间"
+}]
+}],
+"next_stage": "root_60",
+"source_sprite_id": 9148,
+"space_target": 4
+},
+"root_64_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- R 特工"
+}, {
+"text": "居然能来到这里，真是值得赞赏"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "这个特别奇怪的是什么东西"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "哈哈，到了最后，BOSS当然得有一个终极兵器[ x 2700 y 600 ]而你，只要死在这里就可以了"
+}, {
+"text": "- R 特工"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你上次也是这么说的"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "总有种不祥的预感..."
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呼...现在是最后一战了"
+}]
+}],
+"next_stage": "root_65",
+"source_sprite_id": 9284,
+"space_target": 8
+},
+"root_66_clear": {
+"click": "nextFrame",
+"entry_frame": 4,
+"finish": "root.gotoAndStop(3)",
+"frames": [{
+"source_frame": 4,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9343.txt",
+"source_text_id": 9343,
+"text": "哎呀，我这么厉害的么？"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9344.txt",
+"source_text_id": 9344,
+"text": "得小心别再被哥布林干掉了"
+}]
+}],
+"next_stage": "root_3",
+"source": "res/scripts/DefineSprite_9345",
+"source_sprite_id": 9345
+},
+"root_66_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9340.txt",
+"source_text_id": 9340,
+"text": "居然被哥布林干掉了，我为此感到羞愧 T T"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/9341.txt",
+"source_text_id": 9341,
+"text": "- 千人大将 图奥"
+}, {
+"source_path": "res/texts/9342.txt",
+"source_text_id": 9342,
+"text": "嘿嘿嘿嘿嘿 成为哥布林王国的祭品吧"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9345",
+"source_sprite_id": 9345
+},
+"root_68_clear": {
+"click": "nextFrame",
+"entry_frame": 5,
+"finish": "root.gotoAndStop(30); slash_upgrade=1",
+"frames": [{
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/9403.txt",
+"source_text_id": 9403,
+"text": "- 守护神 理查德"
+}, {
+"source_path": "res/texts/9404.txt",
+"source_text_id": 9404,
+"text": "谢谢你..."
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"source_path": "res/texts/9403.txt",
+"source_text_id": 9403,
+"text": "- 守护神 理查德"
+}, {
+"source_path": "res/texts/9405.txt",
+"source_text_id": 9405,
+"text": "这个世界正处于混乱之中"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"source_path": "res/texts/9406.txt",
+"source_text_id": 9406,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/9407.txt",
+"source_text_id": 9407,
+"text": "T T 父亲，呜呜"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"source_path": "res/texts/9403.txt",
+"source_text_id": 9403,
+"text": "- 守护神 理查德"
+}, {
+"source_path": "res/texts/9408.txt",
+"source_text_id": 9408,
+"text": "把我们家族代代相传的技能教给你...试着致力于推动农业发展吧"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"source_path": "res/texts/9409.txt",
+"source_text_id": 9409,
+"text": "哈啊？ = ="
+}, {
+"source_path": "res/texts/9406.txt",
+"source_text_id": 9406,
+"text": "- 加德"
+}]
+}],
+"next_stage": "root_30",
+"source": "res/scripts/DefineSprite_9410",
+"source_sprite_id": 9410
+},
+"root_68_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9400.txt",
+"source_text_id": 9400,
+"text": "这里又是哪里 = ="
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/7905.txt",
+"source_text_id": 7905,
+"text": "- 加德"
+}, {
+"source_path": "res/texts/9401.txt",
+"source_text_id": 9401,
+"text": "看起来像是被掩埋了许久的地下室...那些铠甲残骸是我父亲的遗物"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9402.txt",
+"source_text_id": 9402,
+"text": "别说了，我们得离开这里"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9410",
+"source_sprite_id": 9410
+},
+"root_70_clear": {
+"click": "nextFrame",
+"entry_frame": 1,
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "一切都结束了，波普"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你现在投降的话，我妈还可以做泡菜给你吃"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"text": "啊？投降？[ x -500 y 600 ]哈哈哈！！！"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"text": "无论做什么都只是在浪费时间[ x 1300 y 600 ]我已经做好了一切准备"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你到底为什么要这样做....."
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"text": "为了这个计划我准备得太久了..."
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 7,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "难道是为了枪炮师的崛起？"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"text": "事实上这是为了让大家知道，[ x 0 y 600 ]我们大枪虽然下水道，但是我们很努力..."
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "但是因为这个游戏，印象已经变得更糟糕了..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"text": "呜啊啊啊啊！闭嘴！[ x -600 y 600 ]让你见识一下枪炮师真正的力量"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "呃啊？"
+}]
+}, {
+"source_frame": 14,
+"texts": [{
+"text": "哈哈哈，就这样把阿拉德大陆给摧毁掉"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 15,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你已经足够强了..."
+}]
+}, {
+"source_frame": 16,
+"texts": [{
+"text": "呃啊啊啊！我就是枪炮师！"
+}, {
+"text": "- 大枪 波普"
+}]
+}, {
+"source_frame": 17,
+"texts": [{
+"text": "呀！！！救命啊！"
+}, {
+"text": "- 凯丽小姐"
+}]
+}, {
+"source_frame": 18,
+"texts": [{
+"text": "- 雷巴"
+}, {
+"text": "你和他是一伙的吗？"
+}]
+}],
+"next_stage": "root_71",
+"source_sprite_id": 9563,
+"space_target": 19
+},
+"root_77_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/9691.txt",
+"source_text_id": 9691,
+"text": "- 杜兰"
+}, {
+"source_path": "res/texts/9692.txt",
+"source_text_id": 9692,
+"text": "让你见识一下我的速度吧。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/9691.txt",
+"source_text_id": 9691,
+"text": "- 杜兰"
+}, {
+"source_path": "res/texts/9693.txt",
+"source_text_id": 9693,
+"text": "还挺像样的。"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9694",
+"source_sprite_id": 9694
+},
+"root_80_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/9698.txt",
+"source_text_id": 9698,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/9699.txt",
+"source_text_id": 9699,
+"text": "你好吗？今天我带了朋友过来。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/9698.txt",
+"source_text_id": 9698,
+"text": "- 利维登斯"
+}, {
+"source_path": "res/texts/9700.txt",
+"source_text_id": 9700,
+"text": "弗雷德......."
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9701",
+"source_sprite_id": 9701
+},
+"root_82_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/9754.txt",
+"source_text_id": 9754,
+"text": "- 年轻的加德"
+}, {
+"source_path": "res/texts/9755.txt",
+"source_text_id": 9755,
+"text": "我作为天空骑士守护着这座塔...来吧，毛头小子。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/9754.txt",
+"source_text_id": 9754,
+"text": "- 年轻的加德"
+}, {
+"source_path": "res/texts/9756.txt",
+"source_text_id": 9756,
+"text": "哈哈...看来我的实力不太够用了...回家学耕田吧..."
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9757",
+"source_sprite_id": 9757
+},
+"root_87_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/9634.txt",
+"source_text_id": 9634,
+"text": "- 死神 可可"
+}, {
+"source_path": "res/texts/9635.txt",
+"source_text_id": 9635,
+"text": "开始吧。"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9763",
+"source_sprite_id": 9763
+},
+"root_92_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/9844.txt",
+"source_text_id": 9844,
+"text": "- 泰德 雷"
+}, {
+"source_path": "res/texts/9845.txt",
+"source_text_id": 9845,
+"text": "居然爬上了塔顶，真是了不起。但我和楼下的家伙们不同，可别吓到了。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/9844.txt",
+"source_text_id": 9844,
+"text": "- 泰德 雷"
+}, {
+"source_path": "res/texts/9846.txt",
+"source_text_id": 9846,
+"text": "认同你吧..."
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9847",
+"source_sprite_id": 9847
+},
+"root_94_clear": {
+"click": "nextFrame",
+"entry_frame": 7,
+"finish": "root.gotoAndStop(63)",
+"frames": [{
+"source_frame": 7,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9971.txt",
+"source_text_id": 9971,
+"text": "大叔你没事吧？！"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"source_path": "res/texts/9964.txt",
+"source_text_id": 9964,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/9972.txt",
+"source_text_id": 9972,
+"text": "谢谢你...我被魔剑砍伤了...魔剑也和大枪一样想统治世界..."
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"source_path": "res/texts/8400.txt",
+"source_text_id": 8400,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/9973.txt",
+"source_text_id": 9973,
+"text": "为了消灭魔剑我一直紧追不舍...于是我假装袭击村庄，借此寻找强大的冒险家..."
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9974.txt",
+"source_text_id": 9974,
+"text": "什么鬼话那就帮我解决大枪吧，我也会把魔剑消灭掉的我会帮你的，哈哈"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"source_path": "res/texts/8400.txt",
+"source_text_id": 8400,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/9975.txt",
+"source_text_id": 9975,
+"text": "谢谢你。如果是你的话一定可以打败他们。跟我来吧。我知道出去的路在哪里。"
+}]
+}],
+"next_stage": "root_63",
+"source": "res/scripts/DefineSprite_9976",
+"source_sprite_id": 9976
+},
+"root_94_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9963.txt",
+"source_text_id": 9963,
+"text": "这里又是哪里啊"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/9964.txt",
+"source_text_id": 9964,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/9965.txt",
+"source_text_id": 9965,
+"text": "你这家伙，是刚才在村子里看到的...逃...快逃吧..."
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/9966.txt",
+"source_text_id": 9966,
+"text": "难道是，金枪鱼大叔？见到你真是高兴，哈哈哈"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"source_path": "res/texts/9967.txt",
+"source_text_id": 9967,
+"text": "- 魔剑 亥伯龙神"
+}, {
+"source_path": "res/texts/9968.txt",
+"source_text_id": 9968,
+"text": "库哈哈，来的正好。刚好想试一下这个鬼剑士的身体..."
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/9969.txt",
+"source_text_id": 9969,
+"text": "- 魔剑 亥伯龙神"
+}, {
+"source_path": "res/texts/9970.txt",
+"source_text_id": 9970,
+"text": "让你见识下我的力量，库哈哈哈"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_9976",
+"source_sprite_id": 9976
+},
+"root_96_clear": {
+"click": "nextFrame",
+"entry_frame": 7,
+"finish": "root.gotoAndStop(97); ending_type=2",
+"frames": [{
+"source_frame": 7,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/10040.txt",
+"source_text_id": 10040,
+"text": "呼~ 我赢了"
+}]
+}, {
+"source_frame": 8,
+"texts": [{
+"source_path": "res/texts/9964.txt",
+"source_text_id": 9964,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/10041.txt",
+"source_text_id": 10041,
+"text": "终于消灭了魔剑。你真了不起...你拯救了世界！"
+}]
+}, {
+"source_frame": 9,
+"texts": [{
+"source_path": "res/texts/8400.txt",
+"source_text_id": 8400,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/10042.txt",
+"source_text_id": 10042,
+"text": "在第7关的时候我就觉得你骨骼清奇！"
+}]
+}, {
+"source_frame": 10,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/10043.txt",
+"source_text_id": 10043,
+"text": "现在看来阿拉德变得更和平了。"
+}]
+}, {
+"source_frame": 11,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/10044.txt",
+"source_text_id": 10044,
+"text": "大叔，我们现在去吃金枪鱼吧"
+}]
+}],
+"next_stage": "root_97",
+"source": "res/scripts/DefineSprite_10045",
+"source_sprite_id": 10045
+},
+"root_96_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/10033.txt",
+"source_text_id": 10033,
+"text": "什么情况？"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/9964.txt",
+"source_text_id": 9964,
+"text": "- 弗雷德"
+}, {
+"source_path": "res/texts/10036.txt",
+"source_text_id": 10036,
+"text": "魔剑干的好事。它竟然自己出现了...这次我也帮帮忙吧。按 4就可以召唤我了。"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/9967.txt",
+"source_text_id": 9967,
+"text": "- 魔剑 亥伯龙神"
+}, {
+"source_path": "res/texts/10037.txt",
+"source_text_id": 10037,
+"text": "该死！我所有的计划都被你们毁了..."
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"source_path": "res/texts/9969.txt",
+"source_text_id": 9969,
+"text": "- 魔剑 亥伯龙神"
+}, {
+"source_path": "res/texts/10038.txt",
+"source_text_id": 10038,
+"text": "我要把这里的所有人都变成我的奴隶！！！"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/10039.txt",
+"source_text_id": 10039,
+"text": "不得了，刀子会说话了"
+}]
+}],
+"next_stage": "",
+"source": "res/scripts/DefineSprite_10045",
+"source_sprite_id": 10045
+},
+"root_9_clear": {
+"click": "nextFrame",
+"entry_frame": 17,
+"finish": "root.gotoAndStop(10)",
+"frames": [{
+"source_frame": 17,
+"texts": [{
+"source_path": "res/texts/7464.txt",
+"source_text_id": 7464,
+"text": "哇，这么厉害"
+}, {
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}]
+}, {
+"source_frame": 18,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7465.txt",
+"source_text_id": 7465,
+"text": "告诉我赫顿玛尔怎么走"
+}]
+}, {
+"source_frame": 19,
+"texts": [{
+"source_path": "res/texts/7466.txt",
+"source_text_id": 7466,
+"text": "实际上，这后面就是赫顿玛尔了诶嘿嘿"
+}, {
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}]
+}, {
+"source_frame": 20,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7467.txt",
+"source_text_id": 7467,
+"text": "哈啊？但我不认识路，你还是跟我来吧"
+}]
+}, {
+"source_frame": 21,
+"texts": [{
+"source_path": "res/texts/7468.txt",
+"source_text_id": 7468,
+"text": "不要，我为什么要当你的导游.......也不是不行"
+}, {
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}]
+}],
+"next_stage": "root_10",
+"source": "res/scripts/DefineSprite_7469/frame_17,frame_21,frame_22",
+"source_sprite_id": 7469,
+"space_requires_item_window_frame": 1,
+"space_target": 22
+},
+"root_9_open": {
+"click": "nextFrame",
+"entry_frame": 1,
+"finish": "resume_battle",
+"frames": [{
+"source_frame": 1,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7441.txt",
+"source_text_id": 7441,
+"text": "应该就是这里了"
+}]
+}, {
+"source_frame": 2,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/7444.txt",
+"source_text_id": 7444,
+"text": "库库咔咔咔>???ㄲ?!@$!@%@"
+}]
+}, {
+"source_frame": 3,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7445.txt",
+"source_text_id": 7445,
+"text": "所以别人才叫他疯狂的巨剑阿修罗"
+}]
+}, {
+"source_frame": 4,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}, {
+"source_path": "res/texts/7446.txt",
+"source_text_id": 7446,
+"text": "此路不通！我不会让任何人通过这里前往赫顿玛尔。"
+}]
+}, {
+"source_frame": 5,
+"texts": [{
+"source_path": "res/texts/6988.txt",
+"source_text_id": 6988,
+"text": "- 雷巴"
+}, {
+"source_path": "res/texts/7447.txt",
+"source_text_id": 7447,
+"text": "闭嘴！别说废话了。"
+}]
+}, {
+"source_frame": 6,
+"texts": [{
+"source_path": "res/texts/7443.txt",
+"source_text_id": 7443,
+"text": "- 巨剑阿修罗"
+}, {
 "source_path": "res/texts/7448.txt",
-"source_text_id": 7448.0,
+"source_text_id": 7448,
 "text": "嘤嘤嘤 T T"
 }]
 }],
-"redirect_frame": 16.0,
+"redirect_frame": 16,
 "source": "res/scripts/DefineSprite_7469/frame_1,frame_7,frame_16",
 "source_clock_note": "source pauses player17, not first enemy or timer7440; Godot full pause is an explicit adaptation",
-"source_sprite_id": 7469.0,
-"space_target": 7.0
+"source_sprite_id": 7469,
+"space_target": 7
 }
 }
 intermissions = {
@@ -154,15 +3172,66 @@ intermissions = {
 "allow_inventory": true,
 "allow_retry": true,
 "buttons": [{
-"followup_root": 9.0,
-"root_target": 8.0,
-"source_button_id": 7473.0,
+"followup_root": 9,
+"root_target": 8,
+"source_button_id": 7473,
 "text": "◀ 重新挑战",
 "trigger": "release"
 }, {
+"followup_root": 12,
+"root_target": 11,
+"source_button_id": 7476,
+"text": "进入下一关",
+"trigger": "release or Space"
+}, {
+"inventory_frame": "2+crt",
+"source_button_id": 7345,
+"text": "查看仓库",
+"trigger": "release"
+}],
+"continue_boundary_message": "原作下一段为根11→12，尚未恢复；此处不是全游戏结局。",
+"continue_implemented": true,
+"continue_stage": "root_12",
+"description": "巨剑阿修罗已加入同伴，可继续前往 Stage 3 赫顿玛尔闹市或打开仓库整备。",
+"id": "root_10",
+"inventory_page_expression": "2+crt",
+"labels": {
+"items": {
+"source_text_id": 7342,
+"text": "获得道具"
+},
+"time": {
+"source_text_id": 7330,
+"text": "通关时间"
+}
+},
+"next_stage": "root_12",
+"note": "-  '巨剑阿修罗' 成为了同伴.",
+"retry_stage": "root_9",
+"source_continue_cleanup_frame": 11.0,
+"source_next_stage": "root_12",
+"source_note_text_id": 7472,
+"source_retry_cleanup_frame": 8.0,
+"source_root_frame": 10.0,
+"source_title_text_id": 7475,
+"subtitle": "-  '巨剑阿修罗' 成为了同伴.",
+"supported_characters": ["crt_0", "crt_1", "crt_2", "crt_3", "crt_4", "crt_5"],
+"title": "STAGE2 CLEAR",
+"unlock_companion": "asura"
+},
+"intermission_17": {
+"allow_inventory": true,
+"allow_retry": true,
+"buttons": [{
 "followup_root": 12.0,
 "root_target": 11.0,
-"source_button_id": 7476.0,
+"source_button_id": 7665.0,
+"text": "◀ 重新挑战",
+"trigger": "release"
+}, {
+"followup_root": 19.0,
+"root_target": 18.0,
+"source_button_id": 7668.0,
 "text": "进入下一关",
 "trigger": "release or Space"
 }, {
@@ -171,56 +3240,221 @@ intermissions = {
 "text": "查看仓库",
 "trigger": "release"
 }],
-"continue_boundary_message": "原作下一段为根11→12，尚未恢复；此处不是全游戏结局。",
-"continue_implemented": false,
-"continue_stage": "root_12",
-"description": "原作下一段为根11→12，尚未恢复；此处不是全游戏结局。",
-"id": "root_10",
-"inventory_page_expression": "2+crt",
-"labels": {
-"items": {
-"source_text_id": 7342.0,
-"text": "获得道具"
+"continue_implemented": true,
+"continue_stage": "root_19",
+"id": "root_17",
+"next_stage": "root_19",
+"note": "- HP, MP增加 10",
+"retry_stage": "root_12",
+"reward_hp_bonus": 10,
+"reward_mp_bonus": 10,
+"source_continue_cleanup_frame": 18.0,
+"source_note_text_id": 7664.0,
+"source_retry_cleanup_frame": 11.0,
+"source_root_frame": 17.0,
+"source_title_text_id": 7667.0,
+"subtitle": "- HP, MP增加 10",
+"supported_characters": ["crt_0", "crt_1", "crt_2", "crt_3", "crt_4", "crt_5"],
+"title": "STAGE3 CLEAR"
 },
-"time": {
-"source_text_id": 7330.0,
-"text": "通关时间"
-}
+"intermission_20": {
+"allow_inventory": true,
+"allow_retry": true,
+"buttons": [{
+"followup_root": 19.0,
+"root_target": 18.0,
+"source_button_id": 7812.0,
+"text": "◀ 重新挑战",
+"trigger": "release"
+}, {
+"followup_root": 22.0,
+"root_target": 21.0,
+"source_button_id": 7815.0,
+"text": "进入下一关",
+"trigger": "release or Space"
+}, {
+"inventory_frame": "2+crt",
+"source_button_id": 7345.0,
+"text": "查看仓库",
+"trigger": "release"
+}],
+"continue_implemented": true,
+"continue_stage": "root_22",
+"id": "root_20",
+"next_stage": "root_22",
+"note": "- 移动速度+ 1.",
+"retry_stage": "root_19",
+"reward_speed_bonus": 1.0,
+"source_continue_cleanup_frame": 21.0,
+"source_note_text_id": 7811.0,
+"source_retry_cleanup_frame": 18.0,
+"source_root_frame": 20.0,
+"source_title_text_id": 7814.0,
+"subtitle": "- 移动速度+ 1.",
+"supported_characters": ["crt_0", "crt_1", "crt_2", "crt_3", "crt_4", "crt_5"],
+"title": "STAGE4 CLEAR"
 },
-"next_stage": "",
-"note": "-  '巨剑阿修罗' 成为了同伴.",
-"retry_stage": "root_9",
-"source_continue_cleanup_frame": 11.0,
-"source_next_stage": "root_12",
-"source_note_text_id": 7472.0,
-"source_retry_cleanup_frame": 8.0,
-"source_root_frame": 10.0,
-"source_title_text_id": 7475.0,
-"subtitle": "-  '巨剑阿修罗' 成为了同伴.",
-"supported_characters": ["crt_0", "crt_1"],
-"title": "STAGE2 CLEAR"
+"intermission_25": {
+"allow_inventory": true,
+"allow_retry": true,
+"buttons": [{
+"followup_root": 22.0,
+"root_target": 21.0,
+"source_button_id": 8053.0,
+"text": "◀ 重新挑战",
+"trigger": "release"
+}, {
+"followup_root": 27.0,
+"root_target": 26.0,
+"source_button_id": 8056.0,
+"text": "进入下一关",
+"trigger": "release or Space"
+}, {
+"inventory_frame": "2+crt",
+"source_button_id": 7345.0,
+"text": "查看仓库",
+"trigger": "release"
+}],
+"continue_implemented": true,
+"continue_stage": "root_27",
+"id": "root_25",
+"next_stage": "root_27",
+"note": "- '加德' 成为了同伴.",
+"retry_stage": "root_22",
+"source_continue_cleanup_frame": 26.0,
+"source_note_text_id": 8052.0,
+"source_retry_cleanup_frame": 21.0,
+"source_root_frame": 25.0,
+"source_title_text_id": 8055.0,
+"subtitle": "- '加德' 成为了同伴.",
+"supported_characters": ["crt_0", "crt_1", "crt_2", "crt_3", "crt_4", "crt_5"],
+"title": "STAGE5 CLEAR",
+"unlock_companion": "garder"
+},
+"intermission_32": {
+"allow_inventory": true,
+"allow_retry": true,
+"asura_weapon_upgrade": true,
+"buttons": [{
+"followup_root": 27.0,
+"resets_asura_var": true,
+"root_target": 26.0,
+"source_button_id": 8262.0,
+"text": "◀ 重新挑战",
+"trigger": "release"
+}, {
+"followup_root": 34.0,
+"root_target": 33.0,
+"source_button_id": 8265.0,
+"text": "进入下一关",
+"trigger": "release or Space"
+}, {
+"inventory_frame": "2+crt",
+"source_button_id": 7345.0,
+"text": "查看仓库",
+"trigger": "release"
+}],
+"continue_implemented": true,
+"continue_stage": "root_34",
+"id": "root_32",
+"next_stage": "root_34",
+"note": "- HP, MP增加 20.\n- 巨剑阿修罗更换了武器.",
+"retry_resets_asura_skill_var": true,
+"retry_stage": "root_27",
+"reward_hp_bonus": 20,
+"reward_mp_bonus": 20,
+"source_continue_cleanup_frame": 33.0,
+"source_note_text_id": 8261.0,
+"source_retry_cleanup_frame": 26.0,
+"source_root_frame": 32.0,
+"source_title_text_id": 8264.0,
+"subtitle": "- HP, MP增加 20.\n- 巨剑阿修罗更换了武器.",
+"supported_characters": ["crt_0", "crt_1", "crt_2", "crt_3", "crt_4", "crt_5"],
+"title": "STAGE6 CLEAR"
+},
+"intermission_35": {
+"allow_inventory": true,
+"allow_retry": true,
+"continue_implemented": true,
+"continue_stage": "root_37",
+"description": "废墟关卡完成！移动速度 +1，可继续前往 Stage 8 重武器回收站或打开仓库整备。",
+"id": "root_35",
+"next_stage": "root_37",
+"note": "食用了金枪鱼，移动速度 + 1。",
+"retry_stage": "root_34",
+"reward_speed_bonus": 1.0,
+"source_root_frame": 35.0,
+"stage7_tuna_speed_bonus": 1,
+"subtitle": "食用了金枪鱼，移动速度 + 1。",
+"title": "STAGE7 CLEAR"
+},
+"intermission_38": {
+"allow_inventory": true,
+"allow_retry": true,
+"continue_implemented": true,
+"continue_stage": "root_43",
+"description": "火焰的利昂娜已加入同伴，可继续前往 Stage 9 重武器回收站 1 闸或打开仓库整备。",
+"id": "root_38",
+"mage_companion_choice": 1,
+"next_stage": "root_43",
+"note": "- '火焰的利昂娜' 成为了同伴。",
+"retry_stage": "root_37",
+"source_root_frame": 38.0,
+"subtitle": "- '火焰的利昂娜' 成为了同伴 (法系同伴=1)。",
+"title": "STAGE8 CLEAR - 利昂娜入队",
+"unlock_companion": "mage"
+},
+"intermission_39": {
+"allow_inventory": true,
+"allow_retry": true,
+"continue_implemented": true,
+"continue_stage": "root_43",
+"description": "天照的埃斯特已加入同伴，可继续前往 Stage 9 重武器回收站 1 闸或打开仓库整备。",
+"id": "root_39",
+"mage_companion_choice": 0,
+"next_stage": "root_43",
+"note": "- '天照的埃斯特' 成为了同伴。",
+"retry_stage": "root_37",
+"source_root_frame": 39.0,
+"subtitle": "- '天照的埃斯特' 成为了同伴 (法系同伴=0)。",
+"title": "STAGE8 CLEAR - 埃斯特入队",
+"unlock_companion": "mage"
+},
+"intermission_65": {
+"allow_inventory": true,
+"allow_retry": true,
+"continue_implemented": true,
+"continue_stage": "root_70",
+"description": "即将前往 Stage 10 最终决战，可先打开仓库整备。",
+"id": "root_65",
+"next_stage": "root_70",
+"note": "即将前往 Stage 10 最终决战。",
+"retry_stage": "root_43",
+"source_root_frame": 65.0,
+"subtitle": "重武器回收站全 4 闸与 R 特工终极兵器击破！",
+"title": "STAGE9 CLEAR"
 },
 "intermission_7": {
 "allow_inventory": true,
 "allow_retry": true,
 "buttons": [{
-"root_target": 2.0,
-"source_button_id": 7199.0,
-"source_text_id": 7197.0,
+"root_target": 2,
+"source_button_id": 7199,
+"source_text_id": 7197,
 "text": "◀ 重新挑战",
 "trigger": "release"
 }, {
-"followup_root": 9.0,
-"root_target": 8.0,
-"source_button_id": 7341.0,
-"source_text_id": 7339.0,
+"followup_root": 9,
+"root_target": 8,
+"source_button_id": 7341,
+"source_text_id": 7339,
 "text": "进入下一关",
 "trigger": "release or Space"
 }, {
 "implementation_status": "not implied by this catalog",
 "inventory_frame": "2+crt",
-"source_button_id": 7345.0,
-"source_text_id": 7343.0,
+"source_button_id": 7345,
+"source_text_id": 7343,
 "text": "查看仓库",
 "trigger": "release"
 }],
@@ -230,19 +3464,19 @@ intermissions = {
 "inventory_page_expression": "2+crt",
 "labels": {
 "items": {
-"source_text_id": 7342.0,
+"source_text_id": 7342,
 "text": "获得道具"
 },
 "time": {
-"source_text_id": 7330.0,
+"source_text_id": 7330,
 "text": "通关时间"
 }
 },
 "next_stage": "root_9",
 "retry_stage": "root_2",
-"source_continue_cleanup_frame": 8.0,
-"source_root_frame": 7.0,
-"source_title_text_id": 7336.0,
+"source_continue_cleanup_frame": 8,
+"source_root_frame": 7,
+"source_title_text_id": 7336,
 "subtitle": "十夫长战斗结束",
 "supported_characters": ["crt_0", "crt_1"],
 "title": "STAGE1 CLEAR"
@@ -250,22 +3484,407 @@ intermissions = {
 }
 routes = {
 "root_10": {
-"cleanup_source_frame": 11.0,
+"cleanup_source_frame": 11,
 "continue": "root_12",
+"next_stage": "root_12",
 "retry": "root_9",
-"unimplemented_continue": true
+"unimplemented_continue": false
+},
+"root_12": {
+"cleanup_source_frame": 13,
+"continue": "root_14",
+"next_stage": "root_14"
+},
+"root_14": {
+"cleanup_source_frame": 15,
+"continue": "root_16",
+"next_stage": "root_16"
+},
+"root_16": {
+"cleanup_source_frame": 0,
+"continue": "root_17",
+"next_stage": "root_17"
+},
+"root_17": {
+"cleanup_source_frame": 18,
+"continue": "root_19",
+"next_stage": "root_19",
+"retry": "root_12"
+},
+"root_19": {
+"cleanup_source_frame": 0,
+"continue": "root_20",
+"next_stage": "root_20"
+},
+"root_20": {
+"cleanup_source_frame": 21,
+"continue": "root_22",
+"next_stage": "root_22",
+"retry": "root_19"
+},
+"root_22": {
+"cleanup_source_frame": 23,
+"continue": "root_24",
+"next_stage": "root_24"
+},
+"root_24": {
+"cleanup_source_frame": 0,
+"continue": "root_25",
+"next_stage": "root_25"
+},
+"root_25": {
+"cleanup_source_frame": 26,
+"continue": "root_27",
+"next_stage": "root_27",
+"retry": "root_22"
+},
+"root_27": {
+"cleanup_source_frame": 28,
+"continue": "root_29",
+"next_stage": "root_29"
+},
+"root_29": {
+"cleanup_source_frame": 30,
+"continue": "root_31",
+"next_stage": "root_31"
+},
+"root_31": {
+"cleanup_source_frame": 0,
+"continue": "root_32",
+"next_stage": "root_32"
+},
+"root_32": {
+"cleanup_source_frame": 33,
+"continue": "root_34",
+"next_stage": "root_34",
+"retry": "root_27",
+"retry_resets_asura_var": true
+},
+"root_34": {
+"clear_dialogue": "dialogue_8409",
+"continue": "root_35",
+"next_stage": "root_35",
+"retry_cleanup_source_frame": 33
+},
+"root_35": {
+"continue": "root_37",
+"next_stage": "root_37",
+"reward": "stage7_tuna_speed_bonus"
+},
+"root_37": {
+"clear_dialogue": "dialogue_8469",
+"next_stage": "root_38",
+"retry_cleanup_source_frame": 36,
+"to_branch": {
+"esther": "root_39",
+"leona": "root_38"
+}
+},
+"root_38": {
+"companion": "leona_8444",
+"continue": "root_43",
+"next_stage": "root_43",
+"sets": {
+"mage_companion_choice": 1
+}
+},
+"root_39": {
+"companion": "esther_8435",
+"continue": "root_43",
+"next_stage": "root_43",
+"sets": {
+"mage_companion_choice": 0
+}
+},
+"root_43": {
+"clear_dialogue": "dialogue_8677",
+"continue": "root_45",
+"next_stage": "root_45",
+"retry_cleanup_source_frame": 42
+},
+"root_45": {
+"clear_dialogue": "dialogue_8775",
+"continue": "root_47",
+"next_stage": "root_47",
+"retry_cleanup_source_frame": 44
+},
+"root_47": {
+"clear_dialogue": "dialogue_8930",
+"continue": "root_52",
+"next_stage": "root_52",
+"retry_cleanup_source_frame": 46
+},
+"root_50": {
+"from_frame": 35,
+"from_sprite": 8934,
+"next_stage": "root_23",
+"unlocks": ["unlock_crt4"]
+},
+"root_52": {
+"clear_dialogue": "dialogue_8982",
+"continue": "root_54",
+"next_stage": "root_54",
+"retry_cleanup_source_frame": 51
+},
+"root_54": {
+"clear_dialogue": "dialogue_9040",
+"continue": "root_56",
+"next_stage": "root_56",
+"retry_cleanup_source_frame": 53
+},
+"root_56": {
+"clear_dialogue": "dialogue_9139",
+"continue": "root_58",
+"next_stage": "root_58",
+"retry_cleanup_source_frame": 55
+},
+"root_58": {
+"clear_dialogue": "dialogue_9148",
+"continue": "root_60",
+"next_stage": "root_60",
+"retry_cleanup_source_frame": 57
+},
+"root_60": {
+"continue": "root_62",
+"next_stage": "root_62",
+"retry_cleanup_source_frame": 59
+},
+"root_62": {
+"continue": "root_64",
+"next_stage": "root_64",
+"retry_cleanup_source_frame": 61
+},
+"root_64": {
+"clear_dialogue": "dialogue_9284",
+"continue": "root_65",
+"next_stage": "root_65",
+"retry_cleanup_source_frame": 63
+},
+"root_65": {
+"continue": "root_70",
+"next_stage": "root_70"
+},
+"root_66": {
+"boss_drop": "n_2",
+"from_frame": 72,
+"next_stage": "root_3"
+},
+"root_68": {
+"boss_drop": "b_6",
+"from_frame": 20,
+"from_sprite": 8158,
+"next_stage": "root_30",
+"sets": {
+"slash_upgrade": 1,
+"true_ending_stage": 1
+}
 },
 "root_7": {
-"cleanup_source_frame": 8.0,
+"cleanup_source_frame": 8,
 "continue": "root_9",
 "retry": "root_2"
+},
+"root_70": {
+"clear_dialogue": "dialogue_9563",
+"continue": "root_71",
+"next_stage": "root_71",
+"retry_cleanup_source_frame": 69,
+"to_branch": {
+"magic_sword_true_ending": "root_95",
+"normal_or_tragic": "root_71"
+},
+"true_ending_condition": "true_ending_progress == 2 -> DefineSprite_9457 f201 car() -> root_95 -> root_96 -> root_97"
+},
+"root_71": {
+"continue": "title",
+"endings": {
+"0": "悲剧结局",
+"1": "普通结局",
+"2": "隐藏结局"
+},
+"next_stage": "title"
+},
+"root_73": {
+"allow_retry": false,
+"continue": "root_74",
+"defeat_redirect": "title",
+"next_stage": "root_74",
+"tower_floor": 1
+},
+"root_74": {
+"allow_retry": false,
+"continue": "root_75",
+"defeat_redirect": "title",
+"next_stage": "root_75",
+"tower_floor": 2
+},
+"root_75": {
+"allow_retry": false,
+"continue": "root_76",
+"defeat_redirect": "title",
+"next_stage": "root_76",
+"tower_floor": 3
+},
+"root_76": {
+"allow_retry": false,
+"continue": "root_77",
+"defeat_redirect": "title",
+"next_stage": "root_77",
+"tower_floor": 4
+},
+"root_77": {
+"allow_retry": false,
+"continue": "root_78",
+"defeat_redirect": "title",
+"next_stage": "root_78",
+"tower_floor": 5
+},
+"root_78": {
+"allow_retry": false,
+"continue": "root_79",
+"defeat_redirect": "title",
+"next_stage": "root_79",
+"tower_floor": 6
+},
+"root_79": {
+"allow_retry": false,
+"continue": "root_80",
+"defeat_redirect": "title",
+"next_stage": "root_80",
+"tower_floor": 7
+},
+"root_80": {
+"allow_retry": false,
+"continue": "root_81",
+"defeat_redirect": "title",
+"next_stage": "root_81",
+"tower_floor": 8
+},
+"root_81": {
+"allow_retry": false,
+"continue": "root_82",
+"defeat_redirect": "title",
+"next_stage": "root_82",
+"tower_floor": 9
+},
+"root_82": {
+"allow_retry": false,
+"continue": "root_83",
+"defeat_redirect": "title",
+"next_stage": "root_83",
+"tower_floor": 10
+},
+"root_83": {
+"allow_retry": false,
+"continue": "root_84",
+"defeat_redirect": "title",
+"next_stage": "root_84",
+"tower_floor": 11
+},
+"root_84": {
+"allow_retry": false,
+"continue": "root_85",
+"defeat_redirect": "title",
+"next_stage": "root_85",
+"tower_floor": 12
+},
+"root_85": {
+"allow_retry": false,
+"continue": "root_86",
+"defeat_redirect": "title",
+"next_stage": "root_86",
+"tower_floor": 13
+},
+"root_86": {
+"allow_retry": false,
+"continue": "root_87",
+"defeat_redirect": "title",
+"next_stage": "root_87",
+"tower_floor": 14
+},
+"root_87": {
+"allow_retry": false,
+"continue": "root_88",
+"defeat_redirect": "title",
+"next_stage": "root_88",
+"tower_floor": 15
+},
+"root_88": {
+"allow_retry": false,
+"continue": "root_89",
+"defeat_redirect": "title",
+"next_stage": "root_89",
+"tower_floor": 16
+},
+"root_89": {
+"allow_retry": false,
+"continue": "root_90",
+"defeat_redirect": "title",
+"next_stage": "root_90",
+"tower_floor": 17
 },
 "root_9": {
 "clear_dialogue": "root_9_clear",
 "next_stage": "root_10",
 "open_dialogue": "root_9_open",
 "retry": "root_9",
-"retry_cleanup_source_frame": 8.0
+"retry_cleanup_source_frame": 8
+},
+"root_90": {
+"allow_retry": false,
+"continue": "root_91",
+"defeat_redirect": "title",
+"next_stage": "root_91",
+"tower_floor": 18
+},
+"root_91": {
+"allow_retry": false,
+"continue": "root_92",
+"defeat_redirect": "title",
+"next_stage": "root_92",
+"tower_floor": 19
+},
+"root_92": {
+"allow_retry": false,
+"continue": "root_93",
+"defeat_redirect": "title",
+"next_stage": "root_93",
+"tower_floor": 20
+},
+"root_93": {
+"next_stage": "title",
+"non_combat": true,
+"true_ending_condition": "true_ending_stage > 0",
+"true_ending_redirect": "root_94"
+},
+"root_94": {
+"also_from_root_93_when_true_ending": true,
+"boss_drop": "r_6",
+"condition": "true_ending_stage > 0",
+"from_frame": 56,
+"next_stage": "root_63",
+"sets": {
+"true_ending_stage": 2
+}
+},
+"root_95": {
+"next_stage": "root_96",
+"stage10_branch_condition": "true_ending_stage >= 2",
+"trigger": "_global.car()"
+},
+"root_96": {
+"boss_drop": "w_crt2_5",
+"from_stage": "root_95",
+"next_stage": "root_97",
+"sets": {
+"ending_type": 2,
+"met_magic_sword": 1
+}
+},
+"root_97": {
+"from_stage": "root_96",
+"next_stage": "title",
+"unlocks": ["unlock_crt5", "tower_unlocked", "awaken_1_1..4_1"]
 }
 }
-source = "首次转换自data/act03_flow.json；此后编辑本Resource，普通导入不覆盖。"
+source = "由 tools/merge_swarm_patches.py 汇总 act03_flow + 6 份并行轨补丁生成（完整主线/隐藏关/死亡之塔/真结局全路由）。"

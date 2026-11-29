@@ -88,7 +88,9 @@ func _bind_controllers() -> void:
 		if not is_instance_valid(enemy):
 			continue
 		var ctrl := enemy.get_node_or_null("Controller")
-		if ctrl != null and ctrl.has_method("bind"):
+		if ctrl == null or ctrl is MidEnemyController or ctrl is LateEnemyController:
+			continue
+		if ctrl.has_method("bind"):
 			ctrl.bind(enemy, battle)
 			if ctrl.has_signal("effect_requested") and not ctrl.effect_requested.is_connected(_on_effect_requested):
 				ctrl.effect_requested.connect(_on_effect_requested)

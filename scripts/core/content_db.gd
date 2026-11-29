@@ -123,13 +123,14 @@ func _build_content() -> void:
 	modes = {
 		"story": {"title": "冒险", "enabled": true, "first_stage": "root_2", "source": "角色选择后由难度按钮设置nan → 根帧2"},
 		"training": {"title":"练习模式","enabled":true,"first_stage":"root_41","source":"3016设置crt0→根40→41"},
-		"tower": {"title": "其他模式 · 待还原", "enabled": false, "reason": "入口已定位，玩法和场景尚未接入。"}}
+		"tower": {"title": "死亡之塔", "enabled": true, "first_stage": "root_73", "requires_tower_unlock": true, "source": "DefineButton2_2040 (nan=6 -> root_73)"}}
 	difficulties = {
 		"expert":{"title":"Expert","nan":0,"enabled":true,"source_button":2000,"enemy_hp_multiplier":1.0},
 		"master":{"title":"Master","nan":1,"enabled":true,"source_button":1994,"enemy_hp_multiplier":1.5},
 		"king":{"title":"King","nan":2,"enabled":true,"source_button":1997,"enemy_hp_multiplier":2.0},
-		"slayer":{"title":"Slayer","nan":3,"enabled":true,"source_button":2017,"enemy_hp_multiplier":2.5,"required_level":3},
-		"beast":{"title":"Beast","nan":4,"enabled":true,"source_button":2019,"enemy_hp_multiplier":3.0,"required_level":4}}
+		"slayer":{"title":"Slayer","nan":3,"enabled":true,"source_button":2017,"enemy_hp_multiplier":3.0,"required_level":3},
+		"beast":{"title":"Beast","nan":4,"enabled":true,"source_button":2019,"enemy_hp_multiplier":4.0,"required_level":4},
+		"tower":{"title":"死亡之塔","nan":6,"enabled":true,"source_button":2040,"enemy_hp_multiplier":1.0,"required_level":4}}
 	characters = {"crt_0": {"title": "角色编号 0", "enabled": true, "source_crt": 0,
 		"max_hp": 100.0, "max_mp": 100.0, "move_per_tick": 6.0,
 		"actions": {

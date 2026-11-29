@@ -7,6 +7,12 @@ const Battle = preload("res://scripts/combat/battle.gd")
 const Interface = preload("res://scripts/ui/game_ui.gd")
 const Progression = preload("res://scripts/core/progression.gd")
 const Clock = preload("res://scripts/core/source_clock.gd")
+const TowerManager = preload("res://scripts/combat/enemies/tower_hidden/death_tower_manager.gd")
+const SPECIAL_STAGES := [
+	"root_17", "root_20", "root_25", "root_32",
+	"root_35", "root_38", "root_39", "root_65",
+	"root_71", "root_93", "root_95", "root_97",
+]
 
 @export var content_registry: Resource
 var database := Database.new()
@@ -63,6 +69,13 @@ var wardrobe_jar_modal := false
 var quest_page := 2
 var quest_feedback := ""
 var save_dialog_frame := 2
+var tower_manager := TowerManager.new()
+var active_special_scene: Node = null
+var storage_unified_tab := 2
+var storage_status := ""
+var last_settlement: Dictionary = {}
+var _tower_next_stage := ""
+var _special_return_stage := ""
 
 
 func _ready() -> void:
@@ -106,6 +119,8 @@ func _ready() -> void:
 		screen = "error"
 		ui.show_error([audio.last_error])
 		return
+	if ui.has_method("set_audio_director"):
+		ui.set_audio_director(audio)
 	var loaded: Dictionary = saves.load_profile()
 	session.profile = loaded.profile
 	if action_lab:
@@ -114,7 +129,8 @@ func _ready() -> void:
 	save_message = loaded.message
 	if not database.characters.has(str(session.profile.selection.character_id)) or not database.characters[session.profile.selection.character_id].enabled:
 		session.select_character("crt_0")
-	if not database.modes.has(str(session.profile.selection.mode_id)) or not database.modes[session.profile.selection.mode_id].enabled:
+	var saved_mode := str(session.profile.selection.mode_id)
+	if not database.modes.has(saved_mode) or not database.modes[saved_mode].enabled or (saved_mode == "tower" and not progression.is_tower_unlocked(session.profile)):
 		session.select_mode("story")
 	var difficulty: String = str(session.profile.selection.difficulty_id)
 	if not database.difficulties.has(difficulty) or not database.difficulties[difficulty].enabled:
@@ -124,7 +140,9 @@ func _ready() -> void:
 	if not start_stage_override.is_empty():
 		if database.characters.has(start_character_override):
 			session.select_character(start_character_override)
-		if database.stages.has(start_stage_override):
+		if start_stage_override in SPECIAL_STAGES:
+			_open_special_stage(start_stage_override)
+		elif database.stages.has(start_stage_override):
 			enter_battle(start_stage_override)
 		else:
 			show_title()
@@ -158,6 +176,8 @@ func _bind_inputs() -> void:
 		"skill_a": KEY_A, "skill_w": KEY_W, "load_f": KEY_F, "load_g": KEY_G, "load_h": KEY_H,
 		"skill_q": KEY_Q, "skill_t": KEY_T, "skill_e": KEY_E, "skill_r": KEY_R,
 		"skill_y": KEY_Y, "skill_v": KEY_V, "skill_space": KEY_SPACE, "aim_up": KEY_UP,
+		"skill_b": KEY_B, "skill_ex_shift": KEY_SHIFT, "skill_ex_ctrl": KEY_CTRL,
+		"companion_1": KEY_1, "companion_2": KEY_2, "companion_3": KEY_3, "companion_4": KEY_4,
 	})
 	for id: String in keys:
 		if not InputMap.has_action(id):
@@ -254,14 +274,30 @@ func show_intro(stage_id: String) -> void:
 
 
 func enter_battle(stage_id: String) -> void:
+	if stage_id in SPECIAL_STAGES:
+		_open_special_stage(stage_id)
+		return
 	if not database.stages.has(stage_id):
 		return
+	var tower_floor := TowerManager.floor_for_stage_id(stage_id)
+	if tower_floor > 0:
+		session.select_mode("tower")
+		session.select_difficulty("tower")
+		if not tower_manager.active:
+			tower_manager.begin_tower_run(session.profile, str(session.profile.selection.character_id))
 	_dispose_battle()
 	selected_stage = stage_id
 	battle = Battle.new()
 	battle.name = "Encounter"
 	world.add_child(battle)
 	battle.setup(database, session, audio, stage_id)
+	if tower_floor > 0 and is_instance_valid(battle.player):
+		var floor_entry: Dictionary = tower_manager.apply_floor_entry(tower_floor)
+		battle.player.definition.max_hp = float(floor_entry.max_hp)
+		battle.player.definition.max_mp = float(floor_entry.max_mp)
+		battle.player.hp = float(floor_entry.hp)
+		battle.player.mp = float(floor_entry.mp)
+		battle.session.run["tower_floor"] = tower_floor
 	battle.trace_enabled = action_lab or "--trace-actions" in OS.get_cmdline_user_args()
 	battle.finished.connect(_on_finished)
 	battle.feedback.connect(ui.toast)
@@ -270,14 +306,50 @@ func enter_battle(stage_id: String) -> void:
 	ui.show_hud(database.stages[stage_id], battle)
 
 
+func start_tower_run() -> bool:
+	if not progression.is_tower_unlocked(session.profile):
+		ui.toast("死亡之塔尚未解锁（通关 Stage 10 或使用晓之车解锁）")
+		return false
+	if screen == "battle" and selected_stage == "root_73" and tower_manager.active:
+		return true
+	session.select_mode("tower")
+	session.select_difficulty("tower")
+	tower_manager.begin_tower_run(session.profile, str(session.profile.selection.character_id))
+	_tower_next_stage = ""
+	save_progress()
+	enter_battle("root_73")
+	_start_opening_dialogue()
+	return true
+
+
+func trigger_car_password(command_text := "car") -> bool:
+	var res: Dictionary = TowerManager.car_password_trigger(command_text)
+	if not bool(res.get("accepted", false)):
+		return false
+	_open_special_stage(str(res.get("stage_id", "root_95")))
+	return true
+
+
 func _start_training(character_id := "crt_0") -> void:
 	session.select_mode("training")
 	session.select_character(character_id)
 	enter_battle("root_41")
 
 
+func _dispose_special_scene() -> void:
+	if is_instance_valid(active_special_scene):
+		var parent := active_special_scene.get_parent()
+		if parent != null:
+			parent.remove_child(active_special_scene)
+		active_special_scene.queue_free()
+	active_special_scene = null
+	if is_instance_valid(ui):
+		ui.visible = true
+
+
 func _dispose_battle() -> void:
 	_focus_paused_overlay = false
+	_dispose_special_scene()
 	if is_instance_valid(battle):
 		_export_native_trace()
 		battle.set_paused(true)
@@ -413,10 +485,46 @@ func _on_intent(action: String, value: Variant) -> void:
 				var result: Dictionary = progression.transact(session.profile, str(value.operation), str(value.character_id))
 				if result.ok:
 					save_progress()
+					if is_instance_valid(battle):
+						battle.refresh_combat_bonuses(true)
 				else:
 					ui.toast(str(result.message))
 				ring_popup = false
 				_refresh_storage()
+		"storage_unified_tab":
+			if screen in ["training_storage", "intermission_storage"]:
+				storage_unified_tab = clampi(int(value), 2, 8)
+				storage_status = ""
+				_refresh_storage()
+		"storage_equip_item":
+			if value is Dictionary:
+				var cat := str(value.get("category", ""))
+				var fam := str(value.get("family", str(session.profile.selection.character_id)))
+				var slot_id := int(value.get("slot", 0))
+				var res: Dictionary = progression.equip_weapon(session.profile, fam, slot_id) if cat == "weapons" else progression.equip_ornament(session.profile, cat, slot_id, fam)
+				storage_status = str(res.get("message", ""))
+				if bool(res.get("ok", false)):
+					save_progress()
+					if is_instance_valid(battle):
+						battle.refresh_combat_bonuses(true)
+				else:
+					ui.toast(storage_status)
+				if screen in ["training_storage", "intermission_storage"]:
+					_refresh_storage()
+		"storage_unequip_item":
+			if value is Dictionary:
+				var cat := str(value.get("category", ""))
+				var fam := str(value.get("family", str(session.profile.selection.character_id)))
+				var res: Dictionary = progression.unequip_weapon(session.profile, fam) if cat == "weapons" else progression.unequip_ornament(session.profile, cat, fam)
+				storage_status = str(res.get("message", ""))
+				if bool(res.get("ok", false)):
+					save_progress()
+					if is_instance_valid(battle):
+						battle.refresh_combat_bonuses(true)
+				else:
+					ui.toast(storage_status)
+				if screen in ["training_storage", "intermission_storage"]:
+					_refresh_storage()
 		"game_menu":
 			if screen == "battle":
 				screen = "game_menu"
@@ -437,8 +545,11 @@ func _on_intent(action: String, value: Variant) -> void:
 		"modes":
 			show_modes()
 		"select_mode":
-			if database.modes.has(str(value)) and database.modes[value].enabled:
-				session.select_mode(str(value))
+			var mid := str(value)
+			if mid == "tower" and not progression.is_tower_unlocked(session.profile):
+				return
+			if database.modes.has(mid) and database.modes[mid].enabled:
+				session.select_mode(mid)
 				save_progress()
 				show_characters()
 		"characters":
@@ -460,12 +571,19 @@ func _on_intent(action: String, value: Variant) -> void:
 			_start_training(str(session.profile.selection.character_id))
 		"select_difficulty":
 			var did := str(value)
+			if did == "tower":
+				start_tower_run()
+				return
 			if database.difficulties.has(did) and database.difficulties[did].enabled:
 				var req := int(database.difficulties[did].get("required_level", 0))
 				if req <= progression.max_unlocked_difficulty_level(session.profile):
 					session.select_difficulty(did)
 					save_progress()
 					show_intro("root_2")
+		"start_tower":
+			start_tower_run()
+		"car_password":
+			trigger_car_password(str(value) if value != null else "car")
 		"enter":
 			enter_battle(selected_stage)
 			_start_opening_dialogue()
@@ -561,6 +679,10 @@ func _on_intent(action: String, value: Variant) -> void:
 			cheat_feedback = str(res.get("message", ""))
 			if res.ok:
 				save_progress()
+			var jump_stage := str(res.get("jump_stage", ""))
+			if not jump_stage.is_empty():
+				_open_special_stage(jump_stage)
+				return
 			_show_cheat_pad()
 		"cheat_close":
 			if cheat_return_screen == "shop":
@@ -590,6 +712,8 @@ func _on_intent(action: String, value: Variant) -> void:
 					full_warehouse_status = str(res.message)
 					if res.ok:
 						save_progress()
+						if is_instance_valid(battle):
+							battle.refresh_combat_bonuses(true)
 					_show_full_warehouse()
 			else:
 				var orn_kind: String = ["necklaces", "bracelets", "rings"][full_warehouse_page - 6]
@@ -605,6 +729,8 @@ func _on_intent(action: String, value: Variant) -> void:
 				pending_ornament = {}
 				if res.ok:
 					save_progress()
+					if is_instance_valid(battle):
+						battle.refresh_combat_bonuses(true)
 				_show_full_warehouse()
 		"wh_choose_cancel":
 			pending_ornament = {}
@@ -620,11 +746,27 @@ func _on_intent(action: String, value: Variant) -> void:
 			full_warehouse_status = str(res.message)
 			if res.ok:
 				save_progress()
+				if is_instance_valid(battle):
+					battle.refresh_combat_bonuses(true)
 			_show_full_warehouse()
 		"wh_close":
 			pending_ornament = {}
 			if full_warehouse_return == "shop":
 				_show_shop()
+			elif full_warehouse_return == "intermission":
+				if not _special_return_stage.is_empty():
+					var back_stage := _special_return_stage
+					_special_return_stage = ""
+					_open_special_stage(back_stage)
+				elif database.intermissions.has(intermission_id):
+					screen = "intermission"
+					ui.show_intermission(database.intermissions[intermission_id], session.run)
+				else:
+					show_characters()
+			elif full_warehouse_return == "battle" and is_instance_valid(battle):
+				battle.refresh_combat_bonuses(true)
+				screen = "battle"
+				ui.show_hud(database.stages[selected_stage], battle)
 			else:
 				show_characters()
 		"open_wardrobe":
@@ -782,7 +924,15 @@ func _on_intent(action: String, value: Variant) -> void:
 				enter_battle(selected_stage)
 		"continue":
 			if screen == "result" and session.run.get("outcome") == "victory":
-				_start_dialogue(selected_stage + "_clear")
+				var tower_floor := TowerManager.floor_for_stage_id(selected_stage)
+				if tower_floor > 0 and not _tower_next_stage.is_empty():
+					var nxt := _tower_next_stage
+					_tower_next_stage = ""
+					_next_stage(nxt)
+				elif database.dialogues.has(selected_stage + "_clear"):
+					_start_dialogue(selected_stage + "_clear")
+				else:
+					_next_stage(_resolve_next_stage_id())
 		"volume":
 			session.profile.settings.volume = clampf(float(value), 0, 1)
 			audio.set_volume(session.profile.settings.volume)
@@ -791,7 +941,16 @@ func _on_intent(action: String, value: Variant) -> void:
 
 
 func _menu_snapshot() -> Dictionary:
-	return {"profile": session.profile, "settings": session.profile.settings, "storage_page": storage_page, "ring_popup": ring_popup}
+	var cid := str(session.run.get("character_id", session.profile.selection.character_id))
+	return {
+		"profile": session.profile,
+		"settings": session.profile.settings,
+		"storage_page": storage_page,
+		"ring_popup": ring_popup,
+		"character_id": cid,
+		"unified_tab": storage_unified_tab,
+		"status": storage_status,
+	}
 
 
 func _refresh_storage() -> void:
@@ -843,6 +1002,31 @@ func resume_battle() -> void:
 
 
 func _on_finished(outcome: String) -> void:
+	var tower_floor := TowerManager.floor_for_stage_id(selected_stage)
+	if tower_floor > 0:
+		if outcome == "defeat":
+			var def_res: Dictionary = tower_manager.on_tower_defeat()
+			_tower_next_stage = ""
+			save_progress()
+			show_title()
+			ui.toast(str(def_res.get("message", "死亡之塔挑战失败，已返回主界面。")))
+			return
+		var cid := str(session.run.get("character_id", session.profile.selection.character_id))
+		var rem_hp: float = float(battle.player.hp) if is_instance_valid(battle) and is_instance_valid(battle.player) else 1.0
+		var rem_mp: float = float(battle.player.mp) if is_instance_valid(battle) and is_instance_valid(battle.player) else 0.0
+		var floor_res: Dictionary = tower_manager.record_floor_clear(session.profile, tower_floor, rem_hp, rem_mp, cid)
+		session.profile.progress["tower_max_floor"] = int(session.profile.progress.get("tower_highest_floor", tower_floor))
+		_tower_next_stage = str(floor_res.get("next_stage", ""))
+		save_progress()
+	elif outcome == "victory" and not (is_instance_valid(battle) and battle.is_training()):
+		var settle_ctx := {
+			"character_id": str(session.run.get("character_id", session.profile.selection.character_id)),
+			"difficulty": str(session.run.get("difficulty_id", session.profile.selection.difficulty_id)),
+		}
+		if is_instance_valid(battle) and battle.get("late_coordinator") != null and selected_stage == "root_70":
+			settle_ctx["ending_type"] = battle.late_coordinator.resolve_ending_type()
+		last_settlement = progression.settle_stage_victory(session.profile, selected_stage, settle_ctx)
+		save_progress()
 	screen = "result"
 	if outcome == "defeat":
 		ui.show_source_overlay("failure", _menu_snapshot(), selected_stage)
@@ -881,11 +1065,51 @@ func _dialogue_next(skip := false) -> void:
 		flow_clock.reset()
 		ui.show_transition(transition_ticks)
 	else:
-		_next_stage(str(database.stages[selected_stage].next_stage))
+		_next_stage(_resolve_next_stage_id())
+
+
+func _resolve_next_stage_id() -> String:
+	if selected_stage == "root_70":
+		return tower_manager.resolve_stage10_branch(session.profile)
+	var stage_def: Dictionary = database.stages.get(selected_stage, {})
+	return str(stage_def.get("next_stage", ""))
 
 
 func _next_stage(id: String) -> void:
-	var key := "intermission_" + id.trim_prefix("root_")
+	var target := id
+	# Original SWF hidden-stage cleanup frame aliases
+	match target:
+		"root_1":
+			show_title()
+			return
+		"root_3":
+			target = "root_4"
+		"root_23":
+			target = "root_24"
+		"root_30":
+			target = "root_31"
+		"root_63":
+			target = "root_64"
+	if target.is_empty():
+		show_title()
+		return
+	if target == "root_93":
+		target = tower_manager.resolve_f93_entry(session.profile)
+	if target in SPECIAL_STAGES:
+		_open_special_stage(target)
+		return
+	var key := "intermission_" + target.trim_prefix("root_")
+	if database.intermissions.has(key) and target in ["root_7", "root_10"]:
+		_dispose_battle()
+		intermission_id = key
+		screen = "intermission"
+		flow_events.append({"source_root_frame": int(database.intermissions[key].get("source_root_frame", 7)), "kind": "intermission"})
+		ui.show_intermission(database.intermissions[key], session.run)
+		return
+	if TowerManager.floor_for_stage_id(target) > 0:
+		enter_battle(target)
+		_start_opening_dialogue()
+		return
 	if database.intermissions.has(key):
 		_dispose_battle()
 		intermission_id = key
@@ -893,7 +1117,146 @@ func _next_stage(id: String) -> void:
 		flow_events.append({"source_root_frame": int(database.intermissions[key].get("source_root_frame", 7)), "kind": "intermission"})
 		ui.show_intermission(database.intermissions[key], session.run)
 	else:
-		show_intro(id)
+		show_intro(target)
+
+
+func _open_special_stage(stage_id: String) -> void:
+	var target := stage_id
+	if target == "root_93":
+		target = tower_manager.resolve_f93_entry(session.profile)
+		if target != "root_93":
+			enter_battle(target)
+			return
+	if not database.stage_scenes.has(target):
+		show_title()
+		return
+	_dispose_battle()
+	selected_stage = target
+	screen = "special_stage"
+	ui.visible = false
+	var packed: PackedScene = database.stage_scenes[target]
+	var inst: Node = packed.instantiate()
+	world.add_child(inst)
+	active_special_scene = inst
+	var stage_def: Dictionary = database.stages.get(target, {})
+	var bgm_key := str(stage_def.get("music", ""))
+	if not bgm_key.is_empty() and database.assets.audio.music.has(bgm_key):
+		audio.play_music(bgm_key)
+	var cid := str(session.run.get("character_id", session.profile.selection.character_id))
+	var did := str(session.run.get("difficulty_id", session.profile.selection.difficulty_id))
+	# 1. Mid-mainline CLEAR screens (root_17, root_20, root_25, root_32)
+	if inst is StageClearScreen:
+		var clr := inst as StageClearScreen
+		var prog: Dictionary = session.profile.progress
+		if clr.reward_hp_bonus > 0:
+			prog["stage_hp_bonus"] = maxi(int(prog.get("stage_hp_bonus", 0)), clr.reward_hp_bonus)
+		if clr.reward_mp_bonus > 0:
+			prog["stage_mp_bonus"] = maxi(int(prog.get("stage_mp_bonus", 0)), clr.reward_mp_bonus)
+		if clr.reward_speed_bonus > 0.0:
+			prog["stage_speed_bonus"] = maxf(float(prog.get("stage_speed_bonus", 0.0)), clr.reward_speed_bonus)
+		if clr.asura_weapon_upgrade:
+			prog["asura_weapon_choice"] = 1
+			prog.companion_modes["sura_mode"] = 1
+		if not clr.unlock_companion_id.is_empty():
+			prog.companions[clr.unlock_companion_id] = true
+			if clr.unlock_companion_id not in prog.companions_unlocked:
+				prog.companions_unlocked.append(clr.unlock_companion_id)
+		save_progress()
+		clr.retry_requested.connect(func(retry_id: String, reset_asura: bool) -> void:
+			if reset_asura:
+				session.profile.progress["asura_weapon_choice"] = 0
+				session.profile.progress.companion_modes["sura_mode"] = 0
+			ui.visible = true
+			enter_battle(retry_id)
+			_start_opening_dialogue()
+		)
+		clr.continue_requested.connect(func(next_id: String) -> void:
+			ui.visible = true
+			enter_battle(next_id)
+			_start_opening_dialogue()
+		)
+		clr.warehouse_requested.connect(func() -> void:
+			_special_return_stage = target
+			_dispose_special_scene()
+			ui.visible = true
+			_on_intent("open_full_warehouse", "intermission")
+		)
+	# 2. Late CLEAR screens (root_35, root_38, root_39, root_65)
+	elif inst is LateClearScreenController:
+		var lclr := inst as LateClearScreenController
+		var payload := lclr.get_clear_payload()
+		if payload.has("stage7_tuna_speed_bonus"):
+			session.profile.progress["stage7_tuna_speed_bonus"] = maxi(int(session.profile.progress.get("stage7_tuna_speed_bonus", 0)), int(payload.stage7_tuna_speed_bonus))
+		if payload.has("mage_companion_choice"):
+			var mc := clampi(int(payload.mage_companion_choice), 0, 1)
+			session.profile.progress["mage_companion_choice"] = mc
+			session.profile.progress.companion_modes["mage_mode"] = mc
+			session.profile.progress.companions["mage"] = true
+			if "mage" not in session.profile.progress.companions_unlocked:
+				session.profile.progress.companions_unlocked.append("mage")
+		save_progress()
+		lclr.continue_requested.connect(func(next_id: String, _p: Dictionary) -> void:
+			ui.visible = true
+			enter_battle(next_id)
+			_start_opening_dialogue()
+		)
+		lclr.retry_requested.connect(func(retry_id: String) -> void:
+			ui.visible = true
+			enter_battle(retry_id)
+			_start_opening_dialogue()
+		)
+	# 3. Stage 10 Three Endings (root_71)
+	elif inst is Root71EndingController:
+		var end71 := inst as Root71EndingController
+		var bonuses := progression.combat_bonuses(session.profile, cid)
+		var end_profile := {
+			"ending_type": int(session.profile.progress.get("ending_type", 1)),
+			"difficulty_nan": TowerManager.nan_from_difficulty(did),
+			"crt": int(database.characters.get(cid, {}).get("source_crt", 0)),
+			"avatar_id": int(bonuses.get("avatar_id", 1)),
+			"weapon_id": int(bonuses.get("weapon_id", 0)),
+			"necklace_id": int(bonuses.get("necklace_id", 0)),
+			"bracelet_id": int(bonuses.get("bracelet_id", 0)),
+			"ring_id": int(bonuses.get("ring_id", 0)),
+			"difficulty_level": int(session.profile.progress.get("difficulty_level", 2)),
+			"tower_unlocked": 2 if progression.is_tower_unlocked(session.profile) else 0,
+		}
+		end71.configure_ending(end_profile, "clear_settlement")
+		end71.ending_finished.connect(func(_settlement: Dictionary) -> void:
+			save_progress()
+			ui.visible = true
+			show_title()
+		)
+	# 4. Death Tower CLEAR & Conqueror's Pot (root_93)
+	elif target == "root_93" and inst.has_method("configure"):
+		inst.configure(session.profile, cid, tower_manager.elapsed_msec)
+		if inst.has_signal("settled"):
+			inst.settled.connect(func(_res: Dictionary) -> void:
+				session.profile.progress["tower_highest_floor"] = maxi(int(session.profile.progress.get("tower_highest_floor", 0)), 20)
+				session.profile.progress["tower_max_floor"] = int(session.profile.progress.tower_highest_floor)
+				progression.refresh_quests(session.profile)
+				save_progress()
+				ui.visible = true
+				show_title()
+			)
+	# 5. Airship Crash Cutscene (root_95 -> root_96)
+	elif target == "root_95" and inst.has_signal("cutscene_finished"):
+		inst.cutscene_finished.connect(func(next_id: String) -> void:
+			ui.visible = true
+			enter_battle(next_id)
+			_start_opening_dialogue()
+		)
+	# 6. True Ending Showcase & Settlement (root_97)
+	elif target == "root_97" and inst.has_method("configure"):
+		inst.configure(session.profile, cid, did, int(session.profile.progress.get("ending_type", 2)), 1)
+		if inst.has_signal("ending_finished"):
+			inst.ending_finished.connect(func(_res: Dictionary) -> void:
+				progression.normalize(session.profile)
+				progression.refresh_quests(session.profile)
+				save_progress()
+				ui.visible = true
+				show_title()
+			)
 
 
 func _process(delta: float) -> void:
@@ -966,11 +1329,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_close_original_overlay()
 		elif screen in ["dialogue", "transition"]:
 			show_characters()
+		elif screen == "special_stage":
+			show_title()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("debug_overlay") and is_instance_valid(battle):
 		battle.toggle_debug()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("continue_flow") and screen in ["result", "dialogue", "intro", "intermission"]:
+	elif event.is_action_pressed("continue_flow") and screen in ["result", "dialogue", "intro", "intermission", "special_stage"]:
 		if screen == "result":
 			_on_intent("continue", null)
 		elif screen == "dialogue":
@@ -979,6 +1344,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_intent("enter", null)
 		elif screen == "intermission":
 			_on_intent("intermission_continue", null)
+		elif screen == "special_stage" and is_instance_valid(active_special_scene):
+			if active_special_scene is StageClearScreen:
+				active_special_scene.continue_requested.emit(active_special_scene.continue_stage)
+			elif active_special_scene is LateClearScreenController:
+				active_special_scene.trigger_continue()
+			elif active_special_scene is Root71EndingController:
+				active_special_scene.skip_to_clear_settlement()
+			elif active_special_scene.has_method("finish_cutscene"):
+				active_special_scene.finish_cutscene()
+			elif active_special_scene.has_method("confirm_settlement"):
+				active_special_scene.confirm_settlement()
+			elif active_special_scene.has_method("_on_next_pressed"):
+				active_special_scene._on_next_pressed()
 		get_viewport().set_input_as_handled()
 
 

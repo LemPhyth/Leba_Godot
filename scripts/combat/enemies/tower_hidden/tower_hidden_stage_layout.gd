@@ -42,8 +42,8 @@ func _run_standalone() -> void:
 		RuntimePatcher.apply_to_database(main.database, main.audio, true)
 		if main.has_method("enter_battle"):
 			main.enter_battle(stage_id)
-	# Attach the TowerHiddenEncounterDriver so mixed waves, boss AIs, and effects run live.
-	if is_instance_valid(main.battle):
+	# Attach the TowerHiddenEncounterDriver only if Battle did not already attach one.
+	if is_instance_valid(main.battle) and main.battle.get("tower_driver") == null:
 		var driver := EncounterDriver.new()
 		driver.attach(main.battle)
 	queue_free()

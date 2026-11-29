@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/fx_crane_8695.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+
+[sub_resource type="Resource" id="Resource_death_settled"]
+script = ExtResource("3_ae")
+frame = 32
+kind = "death_settled"
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "dead"
+title = "dead"
+animation = ExtResource("1_anim")
+animation_key = "fx_crane_8695"
+source_parent = 1
+sequence = PackedInt32Array(25, 27, 29, 31, 32)
+loop = false
+hold = true
+next_action = "dead"
+events = Array[Resource]([SubResource("Resource_death_settled")])
+windows = Array[Resource]([])
+source = "DefineSprite_8698 crane dead"

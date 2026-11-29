@@ -4,9 +4,11 @@
 [ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_ss"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/map_8419.tres" id="3_bd"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8435_idle.tres" id="4_pt"]
+[ext_resource type="Resource" path="res://content/stages/root_39.tres" id="5_rules"]
 
 [node name="root_39" type="Node2D"]
 script = ExtResource("1_cs")
+rules = ExtResource("5_rules")
 stage_id = "root_39"
 title_text = "Stage 8 CLEAR - 天照的埃斯特入队"
 reward_text = "选择了天照的埃斯特成为同伴！\n(법사변수 / mage_companion_choice = 0，后续关卡可按 3 键召唤埃斯特援助)"

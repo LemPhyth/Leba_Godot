@@ -9,9 +9,11 @@
 [ext_resource type="Resource" path="res://generated/animations/stages_late/ending_credits_9598.tres" id="7_cred"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/ending_pama_9607.tres" id="8_pama"]
 [ext_resource type="Resource" path="res://generated/animations/stages_late/ending_unlock_9613.tres" id="9_unlk"]
+[ext_resource type="Resource" path="res://content/stages/root_71.tres" id="10_rules"]
 
 [node name="root_71" type="Node2D"]
 script = ExtResource("1_r71")
+rules = ExtResource("10_rules")
 
 [node name="BlackBackdrop" type="ColorRect" parent="."]
 offset_right = 550.0

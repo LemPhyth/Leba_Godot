@@ -158,9 +158,22 @@ func _read_profile(file_path: String) -> Dictionary:
 		profile["progress"]["clears"][key] = int(profile["progress"]["clears"][key])
 	# JSON numbers are floats. Restore only fields already validated as integers;
 	# unknown profile fields retain their original JSON meaning.
-	for int_key: String in ["clear_cubes", "pama_stones", "difficulty_level", "tower_clears"]:
-		if profile.progress.has(int_key):
+	for int_key: String in [
+		"clear_cubes", "pama_stones", "difficulty_level", "tower_clears",
+		"tower_highest_floor", "tower_max_floor", "true_ending_stage", "true_ending_progress",
+		"ending_type", "mage_companion_choice", "asura_weapon_choice", "stage7_tuna_speed_bonus",
+		"met_magic_sword", "slash_upgrade", "patap", "stage_hp_bonus", "stage_mp_bonus",
+	]:
+		if profile.progress.has(int_key) and _integer(profile.progress[int_key]):
 			profile.progress[int_key] = int(profile.progress[int_key])
+	if profile.progress.get("companion_modes") is Dictionary:
+		for cm_key: String in profile.progress.companion_modes:
+			if _integer(profile.progress.companion_modes[cm_key]):
+				profile.progress.companion_modes[cm_key] = int(profile.progress.companion_modes[cm_key])
+	if profile.progress.get("ending_seen_flags") is Array:
+		for idx in range(profile.progress.ending_seen_flags.size()):
+			if _integer(profile.progress.ending_seen_flags[idx]):
+				profile.progress.ending_seen_flags[idx] = int(profile.progress.ending_seen_flags[idx])
 	if profile.get("inventory") is Dictionary:
 		for inv_key: String in profile.inventory:
 			if _integer(profile.inventory[inv_key]):
@@ -211,9 +224,28 @@ func _validate_profile(profile: Dictionary) -> String:
 					return "装备槽 %s 必须是非负整数。" % eq_group
 	var clears: Variant = profile["progress"].get("clears")
 	var gold: Variant = profile["progress"].get("gold")
-	for int_key: String in ["clear_cubes", "pama_stones", "difficulty_level", "tower_clears"]:
+	for int_key: String in [
+		"clear_cubes", "pama_stones", "difficulty_level", "tower_clears",
+		"tower_highest_floor", "tower_max_floor", "true_ending_stage", "true_ending_progress",
+		"ending_type", "mage_companion_choice", "asura_weapon_choice", "stage7_tuna_speed_bonus",
+		"met_magic_sword", "slash_upgrade", "patap", "stage_hp_bonus", "stage_mp_bonus",
+	]:
 		if profile.progress.has(int_key) and (not _integer(profile.progress[int_key]) or float(profile.progress[int_key]) < 0):
 			return "progress.%s 必须是非负整数。" % int_key
+	if profile.progress.has("tower_unlocked"):
+		var tu: Variant = profile.progress.tower_unlocked
+		if not (tu is bool) and (not _integer(tu) or float(tu) < 0):
+			return "progress.tower_unlocked 必须是布尔值或非负整数。"
+	if profile.progress.has("companions") and not (profile.progress.companions is Dictionary):
+		return "progress.companions 必须是对象。"
+	if profile.progress.has("companion_modes") and not (profile.progress.companion_modes is Dictionary):
+		return "progress.companion_modes 必须是对象。"
+	if profile.progress.has("cleared_characters") and not (profile.progress.cleared_characters is Array):
+		return "progress.cleared_characters 必须是数组。"
+	if profile.progress.has("companions_unlocked") and not (profile.progress.companions_unlocked is Array):
+		return "progress.companions_unlocked 必须是数组。"
+	if profile.progress.has("ending_seen_flags") and not (profile.progress.ending_seen_flags is Array):
+		return "progress.ending_seen_flags 必须是数组。"
 	if profile.has("quests"):
 		if not profile.quests is Dictionary:
 			return "quests 必须是对象。"

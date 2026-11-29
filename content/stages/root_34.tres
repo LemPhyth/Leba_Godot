@@ -12,11 +12,11 @@ enemy_hp = 1100.0
 player_max_hp = 130.0
 player_max_mp = 130.0
 next_stage = "root_35"
-music = "battle"
+music = "stage4_alley"
 reward = 600
 player_hurt_observers = PackedFloat32Array(2)
 extra = {
-"bgm_alias": "battle",
+"bgm_alias": "stage4_alley",
 "coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
 "cross_track_spawns": [{
 "depth": 173,
