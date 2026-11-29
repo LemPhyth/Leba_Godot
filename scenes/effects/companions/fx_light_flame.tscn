@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_light_flame.tres" id="3_anim"]
+
+[node name="FxLightFlame" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_light_flame"
+source_id = 1236
+start_frame = 1
+duration_frames = 10
+flip_with_facing = true
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 4.5,
+"from": 2,
+"gravity": -5.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-50.0, -65.0, 100.0, 80.0)]),
+"until": 6
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

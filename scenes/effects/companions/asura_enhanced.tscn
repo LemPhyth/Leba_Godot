@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_asura_enhanced.tres" id="3_anim"]
+
+[node name="AsuraEnhanced" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_asura_enhanced"
+source_id = 8391
+start_frame = 110
+duration_frames = 53
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+darken_frames = PackedInt32Array(114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136)
+hit_windows = Array[Dictionary]([{
+"damage": 20.0,
+"from": 115,
+"gravity": -5.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(55.3, -122.5, 164.1, 159.1)]),
+"until": 116
+}, {
+"damage": 20.0,
+"from": 120,
+"gravity": -5.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(47.1, -97.6, 193.9, 119.2)]),
+"until": 121
+}, {
+"damage": 20.0,
+"from": 125,
+"gravity": -10.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(47.1, -97.6, 193.9, 119.2)]),
+"until": 126
+}, {
+"damage": 20.0,
+"from": 129,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(84.5, -102.4, 164.1, 138.1)]),
+"until": 136
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

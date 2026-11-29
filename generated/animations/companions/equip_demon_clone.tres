@@ -1,0 +1,132 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/companions/equip_demon_clone.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "equip_demon_clone"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [5.55, -63.9, 66.0, 112.0],
+"pivot": [-5.55, 63.9],
+"region": [2269.0, 2.0, 66.0, 112.0],
+"source_crop": [151.0, 54.0, 217.0, 166.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 133.0],
+"pivot": [69.45, 76.9],
+"region": [906.0, 2.0, 231.0, 133.0],
+"source_crop": [76.0, 41.0, 307.0, 174.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 149.0],
+"pivot": [69.45, 76.9],
+"region": [2.0, 2.0, 231.0, 149.0],
+"source_crop": [76.0, 41.0, 307.0, 190.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 132.0],
+"pivot": [69.45, 76.9],
+"region": [1141.0, 2.0, 231.0, 132.0],
+"source_crop": [76.0, 41.0, 307.0, 173.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-59.45, -80.9, 219.0, 142.0],
+"pivot": [59.45, 80.9],
+"region": [237.0, 2.0, 219.0, 142.0],
+"source_crop": [86.0, 37.0, 305.0, 179.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-59.45, -80.9, 219.0, 142.0],
+"pivot": [59.45, 80.9],
+"region": [460.0, 2.0, 219.0, 142.0],
+"source_crop": [86.0, 37.0, 305.0, 179.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-58.45, -61.9, 216.0, 125.0],
+"pivot": [58.45, 61.9],
+"region": [1611.0, 2.0, 216.0, 125.0],
+"source_crop": [87.0, 56.0, 303.0, 181.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-58.45, -61.9, 216.0, 125.0],
+"pivot": [58.45, 61.9],
+"region": [1831.0, 2.0, 216.0, 125.0],
+"source_crop": [87.0, 56.0, 303.0, 181.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-68.45, -36.9, 228.0, 100.0],
+"pivot": [68.45, 36.9],
+"region": [2339.0, 2.0, 228.0, 100.0],
+"source_crop": [77.0, 81.0, 305.0, 181.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-68.45, -36.9, 228.0, 100.0],
+"pivot": [68.45, 36.9],
+"region": [2571.0, 2.0, 228.0, 100.0],
+"source_crop": [77.0, 81.0, 305.0, 181.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-58.45, -35.9, 120.0, 83.0],
+"pivot": [58.45, 35.9],
+"region": [2803.0, 2.0, 120.0, 83.0],
+"source_crop": [87.0, 82.0, 207.0, 165.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [145.45, 117.9],
+"region": [2927.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [145.45, 117.9],
+"region": [2927.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 132.0],
+"pivot": [69.45, 76.9],
+"region": [1376.0, 2.0, 231.0, 132.0],
+"source_crop": [76.0, 41.0, 307.0, 173.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 132.0],
+"pivot": [69.45, 76.9],
+"region": [1376.0, 2.0, 231.0, 132.0],
+"source_crop": [76.0, 41.0, 307.0, 173.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-69.45, -76.9, 231.0, 132.0],
+"pivot": [69.45, 76.9],
+"region": [1376.0, 2.0, 231.0, 132.0],
+"source_crop": [76.0, 41.0, 307.0, 173.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-59.45, -80.9, 219.0, 142.0],
+"pivot": [59.45, 80.9],
+"region": [683.0, 2.0, 219.0, 142.0],
+"source_crop": [86.0, 37.0, 305.0, 179.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-59.45, -80.9, 219.0, 142.0],
+"pivot": [59.45, 80.9],
+"region": [683.0, 2.0, 219.0, 142.0],
+"source_crop": [86.0, 37.0, 305.0, 179.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-56.45, -61.9, 214.0, 125.0],
+"pivot": [56.45, 61.9],
+"region": [2051.0, 2.0, 214.0, 125.0],
+"source_crop": [89.0, 56.0, 303.0, 181.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [145.45, 117.9],
+"region": [2927.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 20.0
+}])
+loop = false
+source = "patch_companions_equip.animations.equip_demon_clone; crt_3 w8 Demon Clone (1013)"

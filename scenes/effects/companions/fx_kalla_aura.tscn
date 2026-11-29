@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_kalla_aura.tres" id="3_ring"]
+[ext_resource type="Resource" path="res://generated/animations/crt4_kalla.tres" id="4_kalla"]
+
+[node name="FxKallaAura" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_kalla_aura"
+source_id = 4523
+start_frame = 1
+duration_frames = 9
+loop_visual = true
+flip_with_facing = false
+direct_animation = ExtResource("3_ring")
+hit_windows = Array[Dictionary]([{
+"damage": 6.0,
+"from": 1,
+"gravity": 0.0,
+"once_per_window": false,
+"rects": Array[Rect2]([Rect2(-45.0, -35.0, 90.0, 50.0)]),
+"tick_interval": 5,
+"until": 9
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_ring")
+
+[node name="KallaFlame" type="Node2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.65, 0.65)
+script = ExtResource("2_spr")
+source_animation = ExtResource("4_kalla")

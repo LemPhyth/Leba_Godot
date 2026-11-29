@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_explosion.tres" id="3_anim"]
+
+[node name="FxExplosion" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_explosion"
+source_id = 731
+start_frame = 2
+duration_frames = 65
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 3.0,
+"from": 7,
+"gravity": -2.0,
+"once_per_window": false,
+"rects": Array[Rect2]([Rect2(-90.0, -110.0, 180.0, 140.0)]),
+"tick_interval": 4,
+"until": 63
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

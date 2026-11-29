@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_leona.tres" id="3_anim"]
+
+[node name="Leona" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_leona"
+source_id = 8391
+start_frame = 238
+duration_frames = 114
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+heal_player_frame = 340
+heal_player_amount = 10.0
+heal_requires_grounded = true
+hit_windows = Array[Dictionary]([{
+"damage": 15.0,
+"from": 262,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(54.4, -68.2, 216.0, 111.9)]),
+"until": 267
+}, {
+"damage": 15.0,
+"from": 271,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(54.4, -68.2, 216.0, 111.9)]),
+"until": 274
+}, {
+"damage": 15.0,
+"from": 282,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(79.3, -70.2, 250.2, 111.9)]),
+"until": 287
+}, {
+"damage": 15.0,
+"from": 294,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(79.3, -70.2, 250.2, 111.9)]),
+"until": 300
+}, {
+"damage": 15.0,
+"from": 306,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(79.3, -70.2, 250.2, 111.9)]),
+"until": 310
+}, {
+"damage": 15.0,
+"from": 316,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(79.3, -70.2, 250.2, 111.9)]),
+"until": 320
+}, {
+"damage": 15.0,
+"from": 325,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(79.3, -70.2, 250.2, 111.9)]),
+"until": 329
+}, {
+"damage": 50.0,
+"from": 336,
+"gravity": -12.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-8.6, -126.5, 316.5, 208.5)]),
+"until": 340
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")
