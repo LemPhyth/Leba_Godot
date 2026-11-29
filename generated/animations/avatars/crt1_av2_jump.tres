@@ -1,0 +1,186 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/avatars/crt1_av2_jump.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "crt1_av2_jump"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 1.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 2.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 3.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [108.0, 2.0, 90.0, 158.0],
+"pivot": [46.2, 78.2],
+"source_frame": 4.0,
+"alpha_bounds": [-46.2, -78.2, 90.0, 158.0]
+}, {
+"region": [202.0, 2.0, 89.0, 158.0],
+"pivot": [45.2, 107.2],
+"source_frame": 5.0,
+"alpha_bounds": [-45.2, -107.2, 89.0, 158.0]
+}, {
+"region": [295.0, 2.0, 89.0, 158.0],
+"pivot": [45.2, 132.2],
+"source_frame": 6.0,
+"alpha_bounds": [-45.2, -132.2, 89.0, 158.0]
+}, {
+"region": [388.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 155.2],
+"source_frame": 7.0,
+"alpha_bounds": [-45.2, -155.2, 90.0, 158.0]
+}, {
+"region": [482.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 174.2],
+"source_frame": 8.0,
+"alpha_bounds": [-45.2, -174.2, 90.0, 158.0]
+}, {
+"region": [576.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 191.2],
+"source_frame": 9.0,
+"alpha_bounds": [-45.2, -191.2, 90.0, 158.0]
+}, {
+"region": [670.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 204.2],
+"source_frame": 10.0,
+"alpha_bounds": [-45.2, -204.2, 90.0, 158.0]
+}, {
+"region": [576.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 215.2],
+"source_frame": 11.0,
+"alpha_bounds": [-45.2, -215.2, 90.0, 158.0]
+}, {
+"region": [764.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 222.2],
+"source_frame": 12.0,
+"alpha_bounds": [-45.2, -222.2, 90.0, 158.0]
+}, {
+"region": [858.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 227.2],
+"source_frame": 13.0,
+"alpha_bounds": [-45.2, -227.2, 90.0, 158.0]
+}, {
+"region": [764.0, 2.0, 90.0, 158.0],
+"pivot": [45.2, 228.2],
+"source_frame": 14.0,
+"alpha_bounds": [-45.2, -228.2, 90.0, 158.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 15.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 16.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 17.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 18.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 19.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 20.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 21.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 22.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 23.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 24.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 25.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 26.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 27.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 28.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 29.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [952.0, 2.0, 1.0, 1.0],
+"pivot": [58.2, 296.2],
+"source_frame": 30.0,
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 31.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 32.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 33.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 34.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}, {
+"region": [2.0, 2.0, 102.0, 146.0],
+"pivot": [46.2, 69.2],
+"source_frame": 35.0,
+"alpha_bounds": [-46.2, -69.2, 102.0, 146.0]
+}])
+source = "Derived from SWF DefineSprite_5636 (crt_1 av2); exact Flash pivot preserved, pixel-deduplicated atlas (11 unique/35 frames)."

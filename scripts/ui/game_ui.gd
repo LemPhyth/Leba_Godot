@@ -6,6 +6,41 @@ const HUD_SCENE = preload("res://scenes/ui/source_hud.tscn")
 const Progression = preload("res://scripts/core/progression.gd")
 const ACT08_DIR := "res://assets/ui/act08/"
 const SRC_UI_DIR := "res://assets/ui/"
+const UI_SFX_PATHS := {
+	"ui_craft_hammer": "res://assets/audio/ui_extra/ui_3063.mp3",
+	"ui_result_fanfare": "res://assets/audio/ui_extra/ui_3277.mp3",
+	"ui_pot_reveal": "res://assets/audio/ui_extra/ui_3282.mp3",
+}
+const UI_SFX_SOUND_INFO := {
+	"ui_craft_hammer": {
+		"hasInPoint": false,
+		"hasOutPoint": false,
+		"hasLoops": false,
+		"hasEnvelope": false,
+		"syncNoMultiple": false,
+		"syncStop": false,
+	},
+	"ui_result_fanfare": {
+		"hasInPoint": false,
+		"hasOutPoint": true,
+		"outPoint": 79488,
+		"hasLoops": false,
+		"hasEnvelope": true,
+		"envelopeRecords": [
+			{"pos44": 0, "leftLevel": 17122, "rightLevel": 17417},
+		],
+	},
+	"ui_pot_reveal": {
+		"hasInPoint": false,
+		"hasOutPoint": true,
+		"outPoint": 79488,
+		"hasLoops": false,
+		"hasEnvelope": true,
+		"envelopeRecords": [
+			{"pos44": 0, "leftLevel": 17076, "rightLevel": 17384},
+		],
+	},
+}
 
 var _progression := Progression.new()
 var source_hud: Node2D
@@ -24,6 +59,13 @@ var _lab_hint: Label
 var _toast_time := 0.0
 var _lab_enabled := false
 var _tex_cache: Dictionary = {}
+var _sfx_cache: Dictionary = {}
+var _audio_director: Node
+var last_ui_sfx_played := ""
+var ui_sfx_history: Array[String] = []
+var _last_pot_result_seen := ""
+var _last_shop_msg_seen := ""
+var _last_quest_feedback_seen := ""
 
 
 func configure(assets: Dictionary) -> void:
@@ -42,6 +84,49 @@ func configure(assets: Dictionary) -> void:
 	for page: Control in _pages.get_children():
 		_bind(page, page.name)
 	clear()
+
+
+func set_audio_director(audio: Node) -> void:
+	_audio_director = audio
+
+
+func _resolve_audio_director() -> Node:
+	if is_instance_valid(_audio_director):
+		return _audio_director
+	var parent_node := get_parent()
+	if parent_node != null:
+		var candidate: Variant = parent_node.get("audio")
+		if candidate is Node and is_instance_valid(candidate):
+			return candidate as Node
+	return null
+
+
+func _load_ui_sfx(alias: String) -> AudioStream:
+	if _sfx_cache.has(alias):
+		return _sfx_cache[alias] as AudioStream
+	var path: String = str(catalog.get("audio", {}).get("sfx", {}).get(alias, UI_SFX_PATHS.get(alias, "")))
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var stream := load(path) as AudioStream
+	if stream != null:
+		_sfx_cache[alias] = stream
+	return stream
+
+
+func play_ui_sfx(alias: String, sound_info_override: Dictionary = {}) -> bool:
+	var stream := _load_ui_sfx(alias)
+	if stream == null:
+		return false
+	var info: Dictionary = sound_info_override if not sound_info_override.is_empty() else UI_SFX_SOUND_INFO.get(alias, {})
+	last_ui_sfx_played = alias
+	ui_sfx_history.append(alias)
+	var audio := _resolve_audio_director()
+	if audio != null:
+		if audio.has_method("play_stream_with_sound_info"):
+			audio.call("play_stream_with_sound_info", stream, info, alias)
+		elif audio.has_method("play_stream"):
+			audio.call("play_stream", stream)
+	return true
 
 
 func _load_tex(path: String) -> Texture2D:
@@ -206,6 +291,10 @@ func _pressed(page: String, id: String) -> void:
 			"TrainingMode":
 				intent.emit("difficulty_training", null)
 				return
+			"TowerMode":
+				intent.emit("select_difficulty", "tower")
+				intent.emit("start_tower", true)
+				return
 	if page == "shop":
 		if id in ["Buy", "Equip", "Unequip", "Sell"]:
 			intent.emit("shop_action", id.to_lower())
@@ -226,10 +315,12 @@ func _pressed(page: String, id: String) -> void:
 			intent.emit("shop_craft_open", id.trim_prefix("ShopCraft__"))
 			return
 		if id.begins_with("ShopPot__"):
+			play_ui_sfx("ui_craft_hammer")
 			intent.emit("shop_pot", id.trim_prefix("ShopPot__"))
 			return
 		match id:
 			"CraftConfirm":
+				play_ui_sfx("ui_craft_hammer")
 				intent.emit("shop_craft_confirm", null)
 				return
 			"CraftCancel":
@@ -415,7 +506,9 @@ func show_title(profile: Dictionary, save_message: String, music_muted: bool = f
 	page.get_node("SaveMessage").text = save_message
 	var music_btn := page.get_node_or_null("MusicToggle") as Button
 	if music_btn != null:
-		_apply_single_tex_button(music_btn, _act08_tex("act08_music_off" if music_muted else "act08_music_on"))
+		music_btn.text = "♪ 静音" if music_muted else "♪ 音乐"
+		music_btn.tooltip_text = "点击开启标题音乐" if music_muted else "点击关闭标题音乐"
+		music_btn.add_theme_color_override("font_color", Color(0.65, 0.66, 0.72, 0.92) if music_muted else Color(1.0, 0.94, 0.72, 1.0))
 
 
 func show_modes(modes: Dictionary, profile: Dictionary) -> void:
@@ -428,6 +521,38 @@ func show_modes(modes: Dictionary, profile: Dictionary) -> void:
 		button.disabled = not bool(modes[id].enabled)
 		button.tooltip_text = str(modes[id].get("reason", modes[id].get("source", "")))
 	page.get_node("Volume").set_value_no_signal(float(profile.settings.volume))
+
+
+func is_character_unlocked_for_story(profile: Dictionary, character_id: String) -> bool:
+	if profile.is_empty():
+		return true
+	if _progression.is_character_unlocked_for_story(profile, character_id):
+		return true
+	if bool(profile.get("cheats", {}).get("xiaozhiche_active", false)):
+		return true
+	if character_id == "crt_4" and bool(profile.get("unlock_crt4", false)):
+		return true
+	if character_id == "crt_5" and bool(profile.get("unlock_crt5", false)):
+		return true
+	return false
+
+
+func is_tower_unlocked(profile: Dictionary, difficulties: Dictionary = {}) -> bool:
+	var progress: Dictionary = profile.get("progress", {})
+	var inventory: Dictionary = profile.get("inventory", {})
+	var cheats: Dictionary = profile.get("cheats", {})
+	if bool(profile.get("tower_unlocked", false)) or bool(progress.get("tower_unlocked", false)):
+		return true
+	if int(progress.get("patap", 0)) > 1 or int(inventory.get("tower_unlocked", 0)) >= 1:
+		return true
+	if bool(cheats.get("tower_unlocked", false)):
+		return true
+	var tower_cfg: Dictionary = difficulties.get("tower", {})
+	if bool(tower_cfg.get("enabled", false)):
+		var req := int(tower_cfg.get("required_level", 0))
+		if req <= _progression.max_unlocked_difficulty_level(profile) or bool(cheats.get("xiaozhiche_active", false)):
+			return true
+	return false
 
 
 func _characters(id: String, characters: Dictionary, selected: String, profile: Dictionary = {}) -> void:
@@ -448,9 +573,8 @@ func _characters(id: String, characters: Dictionary, selected: String, profile: 
 			_bind(button, id)
 			extra_index += 1
 		var data: Dictionary = characters[key]
-		var unlocked := true
-		if is_story and not profile.is_empty():
-			unlocked = _progression.is_character_unlocked_for_story(profile, key)
+		var story_unlocked := is_character_unlocked_for_story(profile, key)
+		var unlocked := story_unlocked if is_story else true
 		button.text = str(data.title) + ("  ✓" if key == selected else "")
 		button.disabled = not (bool(data.enabled) and unlocked)
 		if is_story and key in ["crt_4", "crt_5"]:
@@ -462,7 +586,9 @@ func _characters(id: String, characters: Dictionary, selected: String, profile: 
 				_apply_art_button_style(button, "act08_btn_card_crt5" if unlocked else "act08_btn_card_crt5_lock")
 				button.position = Vector2(504.15 - 53.2, 353.90 - 54.0) if unlocked else Vector2(504.15 - 47.5, 353.90 - 46.2)
 				button.size = Vector2(97, 87) if unlocked else Vector2(94, 83)
-			button.tooltip_text = str(data.title) if unlocked else (str(data.title) + "（未解锁；可在标题点击「汉化破解By 晓之车」或完成解锁条件）")
+			button.tooltip_text = str(data.title) if unlocked else (str(data.title) + "（未解锁；可在标题点击「汉化破解By 晓之车」或输入秘籍解锁）")
+		elif not is_story and key in ["crt_4", "crt_5"] and not profile.is_empty():
+			button.tooltip_text = str(data.title) + ("（练习立即可选 · 故事已解锁）" if story_unlocked else "（练习立即可选 · 故事模式未解锁）")
 		else:
 			button.tooltip_text = str(data.get("reason", "选择后进入练习。" if id == "training_characters" else "选择此角色，继续选择难度。"))
 	if is_story:
@@ -485,8 +611,8 @@ func show_characters(characters: Dictionary, selected: String, profile: Dictiona
 	_characters("characters", characters, selected, profile)
 
 
-func show_training_characters(characters: Dictionary, selected: String) -> void:
-	_characters("training_characters", characters, selected)
+func show_training_characters(characters: Dictionary, selected: String, profile: Dictionary = {}) -> void:
+	_characters("training_characters", characters, selected, profile)
 
 
 func show_difficulty(difficulties: Dictionary, profile: Dictionary, special_page: bool = false) -> void:
@@ -521,6 +647,11 @@ func show_difficulty(difficulties: Dictionary, profile: Dictionary, special_page
 		button.visible = unlocked or id in ["expert", "master", "king"]
 		button.disabled = not (bool(data.get("enabled", false)) and unlocked)
 		button.tooltip_text = str(data.get("reason", "选择后进入冒险。")) if unlocked else "尚未解锁此难度（通关高难度或输入秘籍 blacksheepwall 解锁）"
+	var tower_btn := page.find_child("TowerMode", true, false) as Button
+	if tower_btn != null:
+		var tower_open := is_tower_unlocked(profile, difficulties)
+		tower_btn.disabled = not tower_open
+		tower_btn.tooltip_text = "进入死亡之塔（20 层挑战 · nan=6）" if tower_open else "死亡之塔尚未解锁（解锁塔权限后开放）"
 	var vol := page.get_node_or_null("Volume") as HSlider
 	if vol != null:
 		vol.set_value_no_signal(float(profile.get("settings", {}).get("volume", 0.8)))
@@ -580,6 +711,9 @@ func show_shop(profile: Dictionary, character_id: String, message: String = "", 
 			var plbl := pot_modal.get_node_or_null("PotBox/PotResult") as Label
 			if plbl != null:
 				plbl.text = pot_result
+			if pot_result != _last_pot_result_seen:
+				play_ui_sfx("ui_pot_reveal")
+	_last_pot_result_seen = pot_result
 
 	# Shop Popup (3098 f2..f7)
 	var popup := page.get_node_or_null("ShopPopup") as Control
@@ -592,6 +726,9 @@ func show_shop(profile: Dictionary, character_id: String, message: String = "", 
 			var pmsg := popup.get_node_or_null("PopupMessage") as Label
 			if pmsg != null:
 				pmsg.text = message
+			if popup_frame == 5 and (message.contains("合成") or message.contains("锻造")) and message != _last_shop_msg_seen:
+				play_ui_sfx("ui_result_fanfare")
+	_last_shop_msg_seen = message if popup_frame == 5 else ""
 
 	# Keep legacy compatibility hidden controls updated for any prior test lookups
 	var gold := int(profile.get("progress", {}).get("gold", 0))
@@ -842,6 +979,9 @@ func show_quests(profile: Dictionary, page_num: int = 2, feedback: String = "") 
 		ret_top.visible = true
 		ret_bot.visible = false
 	page.get_node("FeedbackLabel").text = feedback
+	if not feedback.is_empty() and feedback != _last_quest_feedback_seen and (feedback.contains("领取") or feedback.contains("完成") or feedback.contains("觉醒") or feedback.contains("解锁")):
+		play_ui_sfx("ui_result_fanfare")
+	_last_quest_feedback_seen = feedback
 
 
 func show_save_dialog(mode_frame: int) -> void:
@@ -891,6 +1031,7 @@ func show_dialogue(dialogue: Dictionary, page_index: int) -> void:
 
 func show_intermission(data: Dictionary, run: Dictionary) -> void:
 	var page := _show("intermission")
+	play_ui_sfx("ui_result_fanfare")
 	page.get_node("Title").text = str(data.get("title", "阶段中转"))
 	page.get_node("Subtitle").text = str(data.get("subtitle", "本阶段结束"))
 	page.get_node("Stats").text = "本场金币 +%d  ·  本场用时 %.2f 秒" % [int(run.get("earned_gold", 0)), float(run.get("source_ticks", 0)) / 25.0]
@@ -1002,6 +1143,8 @@ func show_pause() -> void:
 
 func show_result(outcome: String, run: Dictionary, stage: Dictionary) -> void:
 	var page := _show("result")
+	if outcome == "victory":
+		play_ui_sfx("ui_result_fanfare")
 	page.get_node("Title").text = "本场完成" if outcome == "victory" else "角色倒下了"
 	page.get_node("Stats").text = "%s\n本场获得金币：%d\n用时 %.2f 秒（源时间轴）" % [stage.title, int(run.earned_gold), float(run.source_ticks) / 25.0]
 	page.get_node("Retry").visible = outcome != "victory"

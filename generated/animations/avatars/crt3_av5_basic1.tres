@@ -1,0 +1,101 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/avatars/crt3_av5_basic1.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "crt3_av5_basic1"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"region": [2.0, 2.0, 118.0, 169.0],
+"pivot": [85.1, 78.05],
+"source_frame": 1.0,
+"alpha_bounds": [-85.1, -78.05, 118.0, 169.0]
+}, {
+"region": [2.0, 2.0, 118.0, 169.0],
+"pivot": [85.1, 78.05],
+"source_frame": 2.0,
+"alpha_bounds": [-85.1, -78.05, 118.0, 169.0]
+}, {
+"region": [2.0, 2.0, 118.0, 169.0],
+"pivot": [85.1, 78.05],
+"source_frame": 3.0,
+"alpha_bounds": [-85.1, -78.05, 118.0, 169.0]
+}, {
+"region": [2.0, 2.0, 118.0, 169.0],
+"pivot": [85.1, 78.05],
+"source_frame": 4.0,
+"alpha_bounds": [-85.1, -78.05, 118.0, 169.0]
+}, {
+"region": [124.0, 2.0, 107.0, 185.0],
+"pivot": [31.1, 111.05],
+"source_frame": 5.0,
+"alpha_bounds": [-31.1, -111.05, 107.0, 185.0]
+}, {
+"region": [235.0, 2.0, 154.0, 149.0],
+"pivot": [31.1, 75.05],
+"source_frame": 6.0,
+"alpha_bounds": [-31.1, -75.05, 154.0, 149.0]
+}, {
+"region": [393.0, 2.0, 96.0, 191.0],
+"pivot": [43.1, 74.05],
+"source_frame": 7.0,
+"alpha_bounds": [-43.1, -74.05, 96.0, 191.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 8.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 9.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 10.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 11.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 12.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 13.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 14.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 15.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 16.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 17.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}, {
+"region": [493.0, 2.0, 177.0, 152.0],
+"pivot": [120.1, 71.05],
+"source_frame": 18.0,
+"alpha_bounds": [-120.1, -71.05, 177.0, 152.0]
+}])
+source = "Derived from SWF DefineSprite_5820 (crt_3 av5); exact Flash pivot preserved, pixel-deduplicated atlas (5 unique/18 frames)."

@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/source_ring_equip_crt3_up.png" id="28_3v0p0"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_ring_equip_crt3_over.png" id="29_th5v8"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_ring_equip_crt3_down.png" id="30_08fyr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/warehouse_unified_panel.tscn" id="99_unified"]
 
 [node name="Warehouse8" type="Control" unique_id=1831147307]
 layout_mode = 3
@@ -2451,3 +2452,5 @@ disabled = true
 text = "未接入"
 tooltip_text = "此装备编号尚未接入，原记录保留。"
 metadata/button_key = "ring_unknown_crt_3"
+
+[node name="UnifiedWarehousePanel" parent="." instance=ExtResource("99_unified")]

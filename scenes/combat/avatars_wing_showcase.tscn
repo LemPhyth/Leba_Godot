@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/visuals/avatars_wing_showcase.gd" id="1_script"]
+[ext_resource type="Theme" path="res://scenes/ui/default_theme.tres" id="2_theme"]
+
+[node name="AvatarsWingShowcase" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Bg" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.09, 0.11, 0.16, 1)
+
+[node name="TopFloor" type="ColorRect" parent="."]
+offset_left = 10.0
+offset_top = 180.0
+offset_right = 540.0
+offset_bottom = 183.0
+color = Color(0.32, 0.36, 0.48, 0.85)
+
+[node name="BottomFloor" type="ColorRect" parent="."]
+offset_left = 10.0
+offset_top = 348.0
+offset_right = 540.0
+offset_bottom = 351.0
+color = Color(0.32, 0.36, 0.48, 0.85)
+
+[node name="Actors" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Overlay" type="Control" parent="."]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 400.0
+theme = ExtResource("2_theme")
+
+[node name="TitleLabel" type="Label" parent="Overlay"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 540.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.9, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "crt_0 ~ crt_4 全量时装 (av6 天空套 + 罐子头) & 3 帧翅膀实机展示"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Overlay"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 26.0
+offset_right = 540.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.7, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "翅膀 3 帧 25Hz 循环：act08_wing_f1.png (1/3)"
+horizontal_alignment = 1

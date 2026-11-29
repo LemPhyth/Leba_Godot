@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_title_start_up.png" id="12_bd6g4"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_title_start_down.png" id="13_p8na0"]
 [ext_resource type="Texture2D" path="res://assets/ui/act08/act08_btn_title_start_over.png" id="14_u8gfi"]
-[ext_resource type="Texture2D" path="res://assets/ui/act08/act08_music_on.png" id="15_wr6yv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a3jix"]
 texture = ExtResource("3_857rl")
@@ -76,16 +75,41 @@ modulate_color = Color(0.55, 0.55, 0.55, 0.85)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0nfh"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_acfah"]
-texture = ExtResource("15_wr6yv")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_music_normal"]
+bg_color = Color(0.16, 0.17, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.56, 0.65, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aeo1g"]
-texture = ExtResource("15_wr6yv")
-modulate_color = Color(0.8, 0.8, 0.8, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_music_pressed"]
+bg_color = Color(0.1, 0.11, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o1iih"]
-texture = ExtResource("15_wr6yv")
-modulate_color = Color(1.15, 1.15, 1.15, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_music_hover"]
+bg_color = Color(0.25, 0.27, 0.34, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vy1ws"]
 
@@ -235,16 +259,19 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_m0nfh")
 
 [node name="MusicToggle" type="Button" parent="." unique_id=510842224]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 368.0
-offset_right = 34.0
-offset_bottom = 390.0
+offset_left = 10.0
+offset_top = 366.0
+offset_right = 66.0
+offset_bottom = 392.0
 tooltip_text = "切换标题音乐"
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_acfah")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_aeo1g")
-theme_override_styles/hover = SubResource("StyleBoxTexture_o1iih")
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_music_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_music_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_music_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_vy1ws")
+text = "♪ 音乐"
 
 [node name="Training" type="Button" parent="." unique_id=192255468]
 layout_mode = 0
@@ -265,21 +292,26 @@ text = "练习模式"
 
 [node name="Gold" type="Label" parent="." unique_id=996932668]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 370.0
-offset_right = 157.0
-offset_bottom = 393.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.78, 0.9)
+offset_left = 74.0
+offset_top = 369.0
+offset_right = 162.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.78, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.12, 0.85)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 11
 text = "金币 0"
 vertical_alignment = 1
 
 [node name="SaveMessage" type="Label" parent="." unique_id=1254183291]
 layout_mode = 0
-offset_left = 158.0
-offset_top = 370.0
-offset_right = 438.0
-offset_bottom = 393.0
-theme_override_colors/font_color = Color(0.82, 0.82, 0.86, 0.85)
+offset_left = 135.0
+offset_top = 330.0
+offset_right = 415.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.95, 0.93, 0.85, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.12, 0.9)
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
 vertical_alignment = 1

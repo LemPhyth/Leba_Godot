@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/source_warehouse_crt5_rings_down.png" id="12_jdeos"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_warehouse_crt1_rings_up.png" id="13_iy8ie"]
 [ext_resource type="FontFile" path="res://assets/fonts/inventory.ttf" id="14_r1edf"]
+[ext_resource type="PackedScene" path="res://scenes/ui/warehouse_unified_panel.tscn" id="99_unified"]
 
 [node name="Warehouse6" type="Control" unique_id=2089430266]
 layout_mode = 3
@@ -1261,3 +1262,5 @@ shortcut_feedback = true
 shortcut_in_tooltip = true
 script = ExtResource("3_q0cmu")
 metadata/button_key = "unsupported_9"
+
+[node name="UnifiedWarehousePanel" parent="." instance=ExtResource("99_unified")]

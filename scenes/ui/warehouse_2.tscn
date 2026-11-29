@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/source_warehouse_rings_over.png" id="8_23qmx"]
 [ext_resource type="Texture2D" path="res://assets/ui/source_warehouse_rings_down.png" id="9_fkv57"]
 [ext_resource type="FontFile" path="res://assets/fonts/inventory.ttf" id="10_thtva"]
+[ext_resource type="PackedScene" path="res://scenes/ui/warehouse_unified_panel.tscn" id="99_unified"]
 
 [node name="Warehouse2" type="Control" unique_id=1717239726]
 layout_mode = 3
@@ -1320,3 +1321,5 @@ metadata/button_key = "unsupported_10"
 [node name="Artwork" type="Sprite2D" parent="WarehouseRoot/InventoryRoot/Unsupported10/unsupported_10/ArtworkLayout" unique_id=1025741541]
 visible = false
 centered = false
+
+[node name="UnifiedWarehousePanel" parent="." instance=ExtResource("99_unified")]
