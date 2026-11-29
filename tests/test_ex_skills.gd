@@ -158,20 +158,27 @@ func _test_crt0() -> void:
 	battle.session.profile.equipment.weapons["crt_0"] = 3
 	battle.refresh_combat_bonuses(false)
 
-	# --- 1) Flying C4: stack 2 throws + hold-B detonate ---
+	# --- 1) Flying C4: exact AS2 MP rule (check >=7, spend 0 MP on throw, spend 7 MP + 2 cubes ONLY on detonate) ---
+	battle.player.mp = 6.9
+	_check(not _subsystem.try_handle_input(battle, battle.player, {"skill_b": true}), "crt0 Flying C4 throw should reject when MP < 7")
+	battle.player.mp = 100.0
 	var hp0: float = float(e.hp)
 	var mp0: float = float(battle.player.mp)
 	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_b": true}), "crt0 Flying C4 throw 1 should cast")
 	_check(not _subsystem.is_actor_invincible(), "crt0 Flying C4 throw should be interruptible")
-	_check(is_equal_approx(float(battle.player.mp), mp0 - 7.0), "crt0 Flying C4 throw should cost 7 MP")
+	_check(is_equal_approx(float(battle.player.mp), mp0), "crt0 Flying C4 throw 1 must NOT spend MP (AS2 4092/frame_2)")
 	_step_n(battle, 12, {})
 	_check(_subsystem.flying_c4_throw_count == 1, "crt0 Flying C4 should record 1 throw charge")
 	_check(float(e.hp) < hp0, "crt0 Flying C4 throw should deal hit damage")
-	# Throw 2 holding skill_b -> auto-transitions to invincible detonation (4779) + starts 620f CD
+	# Throw 2 holding skill_b -> throw spends 0 MP, then f27 hold-B detonate spends exact 7 MP + 2 cubes once
+	battle.player.mp = 100.0
 	var cubes_before := int(battle.session.profile.progress.clear_cubes)
 	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_b": true}), "crt0 Flying C4 throw 2 should cast")
+	_check(is_equal_approx(float(battle.player.mp), 100.0), "crt0 Flying C4 throw 2 must NOT spend MP before detonate")
 	_step_n(battle, 12, {"held_skill_b": true})
 	_check(_subsystem.is_actor_invincible(), "crt0 Flying C4 detonate phase (4779) should be invincible")
+	# Exact 7 MP deducted once at f27 (+ tiny passive regen <= 1.0 over 12 ticks, so MP in [92.9, 94.5], never ~86!)
+	_check(float(battle.player.mp) >= 92.5 and float(battle.player.mp) <= 95.0, "crt0 Flying C4 detonate should deduct 7 MP only once (got %.2f)" % float(battle.player.mp))
 	var hp_pre_det: float = float(e.hp)
 	_step_n(battle, 25, {})
 	_check(float(e.hp) < hp_pre_det, "crt0 Flying C4 detonate should deal explosion damage")
@@ -179,10 +186,14 @@ func _test_crt0() -> void:
 	_check(int(battle.session.profile.progress.clear_cubes) == cubes_before - 2, "crt0 Flying C4 detonate should spend 2 cubes")
 	_check(_subsystem.get_cooldown("crt0_flying_c4") > 550, "crt0 Flying C4 should enter 620f cooldown")
 
-	# --- 2) M-61 Mine Liberation (w3) ---
+	# --- 2) M-61 Mine Liberation: unlocked by warehouse ownership (w_crt0_3==1) even when unequipped! ---
+	battle.session.profile.equipment.weapons["crt_0"] = 1  # Equip different weapon
+	battle.session.profile.inventory["w_crt0_3"] = 1       # Owned in warehouse (AS2 4088: 소닉 == 1)
+	battle.refresh_combat_bonuses(false)
+	_check(ExSkillCatalog.is_unlocked(ExSkillCatalog.SKILLS["crt0_m61_mine"], battle.session.profile), "crt0 M-61 Mine should unlock from warehouse w_crt0_3 even when unequipped")
 	e = _reset_actor_and_enemy(battle, 248.0)
 	var hp_m: float = float(e.hp)
-	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt0 M-61 Mine should cast with w3")
+	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt0 M-61 Mine should cast via warehouse w_crt0_3")
 	_step_n(battle, 85, {})
 	_check(float(e.hp) <= hp_m - 150.0, "crt0 M-61 Mine 2-stage blast should deal >=150 total damage")
 	_check(_subsystem.get_cooldown("crt0_m61_mine") > 200, "crt0 M-61 Mine should start 301f cooldown")
@@ -228,10 +239,18 @@ func _test_crt1() -> void:
 	_step_n(battle, 86, {})
 	_check(float(e.hp) <= hp0 - 200.0, "crt1 Ultimate Multi HS should deal multi-volley + 110 finisher damage")
 
-	# --- 2) EX Air Raid (w3) ---
+	# --- 2) EX Air Raid (w3): strict skill_d / d_follow cancel rule (AS2 4155: _currentframe == 46) + warehouse w_crt1_3 unlock ---
+	battle.session.profile.equipment.weapons["crt_1"] = 0
+	battle.session.profile.inventory["w_crt1_3"] = 1
+	battle.refresh_combat_bonuses(false)
 	e = _reset_actor_and_enemy(battle, 240.0)
+	_check(not _subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt1 EX Air Raid MUST reject from ground idle (AS2 4155)")
+	battle.player.set_action("move")
+	_check(not _subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt1 EX Air Raid MUST reject from ground move (AS2 4155)")
+	_check(battle.player.set_action("skill"), "crt1 D Air Raid action ('skill', source_parent=46) should activate")
+	_check(int(battle.player.parent_frame) == 46, "crt1 D Air Raid action must correspond to original frame 46")
 	var hp_ar: float = float(e.hp)
-	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt1 EX Air Raid should cast with w3")
+	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt1 EX Air Raid should cast from skill (f46) via warehouse w_crt1_3")
 	_step_n(battle, 45, {})
 	_check(float(e.hp) <= hp_ar - 150.0, "crt1 EX Air Raid should deal rising kick + blast damage")
 
@@ -271,11 +290,14 @@ func _test_crt2() -> void:
 	_step_n(battle, 35, {"held_skill_b": false})
 	_check(float(e.hp) <= hp0 - 150.0, "crt2 Burst Fury + 1078 end blast should deal multi-hit damage")
 
-	# --- 2) EX Soul Capture (w3) ---
+	# --- 2) EX Soul Capture (w3): unlocked by warehouse w_crt2_3 even when unequipped ---
+	battle.session.profile.equipment.weapons["crt_2"] = 0
+	battle.session.profile.inventory["w_crt2_3"] = 1
+	battle.refresh_combat_bonuses(false)
 	e = _reset_actor_and_enemy(battle, 250.0)
 	battle.player.hp = 60.0
 	var hp_sc: float = float(e.hp)
-	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt2 EX Soul Capture should cast")
+	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt2 EX Soul Capture should cast via warehouse w_crt2_3")
 	_step_n(battle, 56, {})
 	_check(float(battle.player.hp) >= 71.0, "crt2 EX Soul Capture should heal +12 HP total (4x3)")
 	_check(float(e.hp) <= hp_sc - 120.0, "crt2 EX Soul Capture should deal grab + slam damage")
@@ -336,15 +358,18 @@ func _test_crt3() -> void:
 	var dmg_ed3: float = hp_ed3 - float(e.hp)
 	_check(dmg_ed3 > dmg_ed1 + 80.0, "crt3 Extreme Draw Lv3 (%.1f) should outscale Lv1 (%.1f)" % [dmg_ed3, dmg_ed1])
 
-	# --- 2) Charge Burst (w5) ---
-	battle.session.profile.equipment.weapons["crt_3"] = 5
+	# --- 2) Charge Burst (w5): warehouse w_crt3_5 unlocks & takes priority even while w3 is equipped! ---
+	battle.session.profile.equipment.weapons["crt_3"] = 3
+	battle.session.profile.inventory["w_crt3_5"] = 1
+	_check(ExSkillCatalog.find_skill_for_input(3, "skill_ex_shift", battle.session.profile).id == "crt3_charge_burst", "crt3 warehouse w_crt3_5 must prioritize Charge Burst")
 	e = _reset_actor_and_enemy(battle, 260.0)
 	var hp_cb: float = float(e.hp)
-	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt3 Charge Burst should cast with w5")
+	_check(_subsystem.try_handle_input(battle, battle.player, {"skill_ex_shift": true}), "crt3 Charge Burst should cast via warehouse w_crt3_5")
 	_step_n(battle, 60, {})
 	_check(float(e.hp) <= hp_cb - 80.0, "crt3 Charge Burst should deal multi-dash damage")
 
 	# --- 3) w3 Sword Wave Draw (6124 f59..89 + 1267 wave) ---
+	battle.session.profile.inventory["w_crt3_5"] = 0
 	battle.session.profile.equipment.weapons["crt_3"] = 3
 	e = _reset_actor_and_enemy(battle, 260.0)
 	var hp_sw: float = float(e.hp)

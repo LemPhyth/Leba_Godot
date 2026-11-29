@@ -275,6 +275,10 @@ func _try_cast_skill(spec: Dictionary, _cmd: Dictionary) -> bool:
 
 
 func _try_cast_flying_c4(spec: Dictionary) -> bool:
+	# Original AS2 (DefineSprite_4092/frame_2 keyDown):
+	# - Both throw (c42 < 5) and detonate (c42 == 5) require actor.mp >= 7.
+	# - Throw phase spends 0 MP and 0 cubes.
+	# - Detonate phase spends 7 MP + 2 cubes and starts 620f cooldown.
 	var sid := "crt0_flying_c4"
 	var max_charges := int(spec.get("max_charges", 5))
 	var mode := "detonate" if flying_c4_throw_count >= max_charges else "throw"
@@ -286,10 +290,15 @@ func _try_cast_flying_c4(spec: Dictionary) -> bool:
 	if not _can_afford_cubes(cube_cost):
 		skill_rejected.emit(sid, "insufficient_cubes")
 		return false
-	actor.mp = maxf(0.0, actor.mp - mp_cost)
-	_spend_cubes(cube_cost)
 	if mode == "detonate":
+		actor.mp = maxf(0.0, actor.mp - mp_cost)
+		_spend_cubes(cube_cost)
 		start_cooldown(sid)
+		if not has_attached_flying_c4():
+			flying_c4_throw_count = 0
+			battle.record_event("ex_skill_cast", {"skill_id": sid, "mode": "detonate_empty", "charges": 0})
+			skill_cast.emit(sid, 0)
+			return true
 
 	var scene := ResourceLoader.load(str(spec.prefab)) as PackedScene
 	if scene == null:
@@ -305,6 +314,14 @@ func _try_cast_flying_c4(spec: Dictionary) -> bool:
 	skill_cast.emit(sid, 0)
 	effect_spawned.emit(fx)
 	return true
+
+
+func has_attached_flying_c4() -> bool:
+	for entry: Dictionary in flying_c4_attached.values():
+		var target: Node2D = entry.get("target") as Node2D
+		if is_instance_valid(target) and target.hp > 0 and int(entry.get("count", 0)) > 0:
+			return true
+	return false
 
 
 func try_spend_flying_c4_detonate_cost() -> bool:

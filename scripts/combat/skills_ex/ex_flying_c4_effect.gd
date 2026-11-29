@@ -65,7 +65,7 @@ func _on_pre_frame(frame_num: int) -> void:
 
 func _on_post_frame(frame_num: int) -> void:
 	if mode == "throw" and frame_num == 27:
-		if bool(current_cmd.get("held_skill_b", false)) and subsystem != null:
+		if bool(current_cmd.get("held_skill_b", false)) and subsystem != null and subsystem.has_attached_flying_c4():
 			if subsystem.try_spend_flying_c4_detonate_cost():
 				subsystem.start_cooldown("crt0_flying_c4")
 				_enter_detonate_mode()

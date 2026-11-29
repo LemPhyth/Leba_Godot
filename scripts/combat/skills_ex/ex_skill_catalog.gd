@@ -67,7 +67,7 @@ const SKILLS := {
 		"inventory_flag": "sk_ultimate_multi_hs", "weapon_slot": 0, "master_flag": "",
 		"mp_cost": 7.0, "hp_cost": 0.0, "cube_cost": 2,
 		"cooldown_frames": 701,
-		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill_d"],
+		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill", "skill_a", "skill_d"],
 		"invincible_all": true,
 		"prefab": "res://scenes/effects/ex_skills/crt1_ultimate_multi_hs.tscn",
 	},
@@ -78,7 +78,7 @@ const SKILLS := {
 		"inventory_flag": "sk_awaken2_crt1", "weapon_slot": 0, "master_flag": "",
 		"mp_cost": 30.0, "hp_cost": 0.0, "cube_cost": 10,
 		"cooldown_frames": 402, "awaken2_hold_cd": true,
-		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill_d"],
+		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill", "skill_a", "skill_d"],
 		"invincible_all": true,
 		"prefab": "res://scenes/effects/ex_skills/crt1_seventh_flow.tscn",
 	},
@@ -89,8 +89,8 @@ const SKILLS := {
 		"inventory_flag": "", "weapon_slot": 3, "master_flag": "",
 		"mp_cost": 4.0, "hp_cost": 0.0, "cube_cost": 0,
 		"cooldown_frames": 188,
-		"allowed_states": ["skill_d", "d_follow", "idle", "move"],
-		"requires_d_state_strict": false,
+		"allowed_states": ["skill", "skill_d", "d_follow"],
+		"requires_d_state_strict": true,
 		"invincible_all": true,
 		"prefab": "res://scenes/effects/ex_skills/crt1_ex_air_raid.tscn",
 	},
@@ -101,7 +101,7 @@ const SKILLS := {
 		"inventory_flag": "", "weapon_slot": 0, "master_flag": "master_crt1",
 		"mp_cost": 7.0, "hp_cost": 0.0, "cube_cost": 3,
 		"cooldown_frames": 800,
-		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill_d"],
+		"allowed_states": ["idle", "move", "basic", "basic2", "basic3", "basic4", "basic5", "skill", "skill_a", "skill_d"],
 		"invincible_all": true,
 		"prefab": "res://scenes/effects/ex_skills/crt1_fast_draw.tscn",
 	},
@@ -233,14 +233,15 @@ static func get_skills_for_crt(crt: int) -> Array[Dictionary]:
 
 static func find_skill_for_input(crt: int, input_key: String, profile: Dictionary) -> Dictionary:
 	# Special dual-weapon handling for crt_3 skill_ex_shift:
-	# w5 (终极强袭) -> Charge Burst (4272); w3 (剑气拔刀) -> Sword Wave Draw (6124 f59..89).
-	# When weaponmaster cheat is active, Shift prefers Charge Burst (w5) unless explicit skill_w3_wave is requested.
+	# w5 (终极强袭, equipped OR warehouse w_crt3_5==1 OR weaponmaster) -> Charge Burst (4272);
+	# w3 (剑气拔刀, equipped OR warehouse w_crt3_3==1) -> Sword Wave Draw (6124 f59..89).
 	if crt == 3 and input_key == "skill_ex_shift":
+		var inv: Dictionary = profile.get("inventory", {})
 		var wid := int(profile.get("equipment", {}).get("weapons", {}).get("crt_3", 0))
 		var wm := bool(profile.get("cheats", {}).get("weaponmaster", false))
-		if wid == 5 or wm:
+		if wid == 5 or int(inv.get("w_crt3_5", 0)) >= 1 or wm:
 			return SKILLS["crt3_charge_burst"]
-		if wid == 3:
+		if wid == 3 or int(inv.get("w_crt3_3", 0)) >= 1:
 			return SKILLS["crt3_w3_sword_wave"]
 		return SKILLS["crt3_charge_burst"]
 	if crt == 3 and input_key == "skill_w3_wave":
@@ -266,7 +267,12 @@ static func is_unlocked(spec: Dictionary, profile: Dictionary) -> bool:
 	if req_weapon > 0:
 		if bool(profile.get("cheats", {}).get("weaponmaster", false)):
 			return true
-		var fam := "crt_%d" % int(spec.crt)
+		var crt_idx := int(spec.crt)
+		var fam := "crt_%d" % crt_idx
 		var equipped := int(profile.get("equipment", {}).get("weapons", {}).get(fam, 0))
-		return equipped == req_weapon
+		if equipped == req_weapon:
+			return true
+		# Original AS2 (4088/4155/4213/4272 frame_1): unlocked when equipped OR owned in warehouse
+		var inv_weapon_flag := "w_crt%d_%d" % [crt_idx, req_weapon]
+		return int(inv.get(inv_weapon_flag, 0)) >= 1
 	return true
