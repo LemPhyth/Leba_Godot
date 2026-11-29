@@ -1,0 +1,129 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7782_mount_pummel.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7754.mp3" id="5_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7745.mp3" id="6_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7719.mp3" id="7_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7765.mp3" id="8_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 142
+kind = "sound"
+sound = "enemy7782_mount"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7754
+}
+
+[sub_resource type="Resource" id="SubEv_1"]
+script = ExtResource("3_ev")
+frame = 158
+kind = "sound"
+sound = "enemy7782_pound"
+audio_stream = ExtResource("6_sfx")
+parameters = {
+"source_sound_id": 7745
+}
+
+[sub_resource type="Resource" id="SubEv_2"]
+script = ExtResource("3_ev")
+frame = 164
+kind = "sound"
+sound = "enemy7782_hit"
+audio_stream = ExtResource("7_sfx")
+parameters = {
+"source_sound_id": 7719
+}
+
+[sub_resource type="Resource" id="SubEv_3"]
+script = ExtResource("3_ev")
+frame = 170
+kind = "sound"
+sound = "enemy7782_combo"
+audio_stream = ExtResource("8_sfx")
+parameters = {
+"source_sound_id": 7765
+}
+
+[sub_resource type="Resource" id="SubEv_4"]
+script = ExtResource("3_ev")
+frame = 176
+kind = "sound"
+sound = "enemy7782_hit"
+audio_stream = ExtResource("7_sfx")
+parameters = {
+"source_sound_id": 7719
+}
+
+[sub_resource type="Resource" id="SubEv_5"]
+script = ExtResource("3_ev")
+frame = 182
+kind = "sound"
+sound = "enemy7782_hit"
+audio_stream = ExtResource("7_sfx")
+parameters = {
+"source_sound_id": 7719
+}
+
+[sub_resource type="Resource" id="SubEv_6"]
+script = ExtResource("3_ev")
+frame = 188
+kind = "sound"
+sound = "enemy7782_combo"
+audio_stream = ExtResource("8_sfx")
+parameters = {
+"source_sound_id": 7765
+}
+
+[sub_resource type="Resource" id="SubEv_7"]
+script = ExtResource("3_ev")
+frame = 194
+kind = "sound"
+sound = "enemy7782_combo"
+audio_stream = ExtResource("8_sfx")
+parameters = {
+"source_sound_id": 7765
+}
+
+[sub_resource type="Resource" id="SubEv_8"]
+script = ExtResource("3_ev")
+frame = 206
+kind = "sound"
+sound = "enemy7782_pound"
+audio_stream = ExtResource("6_sfx")
+parameters = {
+"source_sound_id": 7745
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 206
+until_frame = 207
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-54.3, -112.15, 127.35, 116.5)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "mount_pummel"
+title = "mount_pummel"
+animation = ExtResource("1_anim")
+animation_key = "enemy7782_mount_pummel"
+source_parent = 142
+sequence = PackedInt32Array(142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218)
+input_id = "mount_pummel"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0"), SubResource("SubEv_1"), SubResource("SubEv_2"), SubResource("SubEv_3"), SubResource("SubEv_4"), SubResource("SubEv_5"), SubResource("SubEv_6"), SubResource("SubEv_7"), SubResource("SubEv_8")])
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_7772 F142..218; 8x -3hp ground pound + 7754/7745/7719/7765 SFX"
+extra = {
+"parent_from_source_frame": true
+}

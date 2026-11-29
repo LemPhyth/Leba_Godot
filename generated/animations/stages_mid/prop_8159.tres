@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/prop_8159.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "prop_8159"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-69.8, -24.35, 140.0, 49.0],
+"pivot": [69.8, 24.35],
+"region": [2.0, 2.0, 140.0, 49.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-71.8, -61.35, 151.0, 86.0],
+"pivot": [71.8, 61.35],
+"region": [146.0, 2.0, 151.0, 86.0],
+"source_frame": 2.0
+}])
+source = "stages_mid FFDec sprite 8159; exact outer-space registration baked."

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7599.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_22"
+title = "STAGE5 - 农田 · 第一场"
+source_root_frame = 22
+enemy_type = "enemy_7887"
+enemy_hp = 550.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_24"
+music = "stage3_5_town"
+reward = 150
+player_hurt_observers = PackedFloat32Array(1.0, 1.0, 1.0)
+extra = {
+"clear_counter_frame": 4,
+"clear_dialogue": "root_22_clear",
+"drops": [{
+"base_rate": 0.02,
+"flag": "w_crt2_6",
+"item_window_frame": 22,
+"nan_step": 0.01,
+"source_var": "노움"
+}, {
+"base_rate": 0.02,
+"flag": "w_crt3_7",
+"item_window_frame": 31,
+"nan_step": 0.01,
+"source_var": "웨데"
+}],
+"enemy_hps": [550.0, 550.0, 550.0],
+"enemy_move_speeds": [3.0, 3.0, 3.0],
+"enemy_types": ["enemy_7887", "enemy_7887", "enemy_7887"],
+"knockdown_hurt_observers": [2.0, 2.0, 2.0],
+"open_dialogue": "root_22_open",
+"retry_source_root_frame": 21,
+"reward_by_difficulty": {
+"beast": 300,
+"expert": 150,
+"king": 200,
+"master": 170,
+"slayer": 230
+},
+"source_depths": {
+"enemies": [246, 551, 856],
+"ground": 1394,
+"hp": 1404,
+"hud": 2832,
+"mp": 1402,
+"player": 1902,
+"skills": 595,
+"sniper": 2734,
+"y": 1409
+},
+"source_map_id": 1442,
+"source_map_key": "map_1442",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_22; Map 1442; 3x 7887; 8x foreground grass 1441"

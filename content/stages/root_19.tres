@@ -1,0 +1,70 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7810.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_19"
+title = "STAGE4 - 赫顿玛尔 后街 · Boss 特丽卡"
+source_root_frame = 19
+enemy_type = "enemy_7782"
+enemy_hp = 700.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_20"
+music = "stage4_alley"
+reward = 300
+player_hurt_observers = PackedFloat32Array(5.0)
+extra = {
+"clear_counter_frame": 2,
+"clear_dialogue": "root_19_clear",
+"drops": [{
+"base_rate": 0.06,
+"flag": "w_crt0_2",
+"item_window_frame": 3,
+"nan_step": 0.01,
+"source_var": "강확"
+}, {
+"base_rate": 0.07,
+"flag": "n_1",
+"item_window_frame": 14,
+"nan_step": 0.01,
+"source_var": "하네"
+}, {
+"base_rate": 0.03,
+"flag": "w_crt3_6",
+"item_window_frame": 30,
+"nan_step": 0.01,
+"source_var": "마부"
+}],
+"enemy_hps": [700.0],
+"enemy_move_speeds": [4.5],
+"enemy_types": ["enemy_7782"],
+"is_boss_stage": true,
+"knockdown_hurt_observers": [4.0],
+"open_dialogue": "root_19_open",
+"retry_source_root_frame": 18,
+"reward_by_difficulty": {
+"beast": 550,
+"expert": 300,
+"king": 400,
+"master": 350,
+"slayer": 450
+},
+"source_depths": {
+"enemies": [403],
+"ground": 388,
+"hp": 398,
+"hud": 2832,
+"mp": 396,
+"player": 1355,
+"skills": 595,
+"sniper": 2734,
+"y": 403
+},
+"source_map_id": 7679,
+"source_map_key": "map_7679",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_19; Map 7679; Graffiti 7684; Boss 7782 Terica; BGM 7810.mp3"

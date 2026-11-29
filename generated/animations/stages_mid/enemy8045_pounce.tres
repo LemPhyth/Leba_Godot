@@ -1,0 +1,152 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8045_pounce.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8045_pounce"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-66.05, -93.85, 126.0, 115.0],
+"pivot": [66.05, 93.85],
+"region": [2.0, 2.0, 126.0, 115.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-64.05, -94.85, 124.0, 116.0],
+"pivot": [64.05, 94.85],
+"region": [132.0, 2.0, 124.0, 116.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-64.05, -94.85, 124.0, 116.0],
+"pivot": [64.05, 94.85],
+"region": [260.0, 2.0, 124.0, 116.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-65.05, -93.85, 125.0, 115.0],
+"pivot": [65.05, 93.85],
+"region": [388.0, 2.0, 125.0, 115.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-65.05, -93.85, 125.0, 115.0],
+"pivot": [65.05, 93.85],
+"region": [517.0, 2.0, 125.0, 115.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-67.05, -91.85, 127.0, 113.0],
+"pivot": [67.05, 91.85],
+"region": [646.0, 2.0, 127.0, 113.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-67.05, -91.85, 127.0, 113.0],
+"pivot": [67.05, 91.85],
+"region": [777.0, 2.0, 127.0, 113.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-66.05, -93.85, 126.0, 115.0],
+"pivot": [66.05, 93.85],
+"region": [908.0, 2.0, 126.0, 115.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-66.05, -93.85, 126.0, 115.0],
+"pivot": [66.05, 93.85],
+"region": [1038.0, 2.0, 126.0, 115.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-64.05, -94.85, 124.0, 116.0],
+"pivot": [64.05, 94.85],
+"region": [1168.0, 2.0, 124.0, 116.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-64.05, -94.85, 124.0, 116.0],
+"pivot": [64.05, 94.85],
+"region": [1296.0, 2.0, 124.0, 116.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-65.05, -93.85, 125.0, 115.0],
+"pivot": [65.05, 93.85],
+"region": [1424.0, 2.0, 125.0, 115.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-65.05, -93.85, 125.0, 115.0],
+"pivot": [65.05, 93.85],
+"region": [1553.0, 2.0, 125.0, 115.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-67.05, -91.85, 127.0, 113.0],
+"pivot": [67.05, 91.85],
+"region": [1682.0, 2.0, 127.0, 113.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-67.05, -91.85, 127.0, 113.0],
+"pivot": [67.05, 91.85],
+"region": [1813.0, 2.0, 127.0, 113.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-66.05, -93.85, 126.0, 115.0],
+"pivot": [66.05, 93.85],
+"region": [1944.0, 2.0, 126.0, 115.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-97.05, -84.85, 150.0, 87.0],
+"pivot": [97.05, 84.85],
+"region": [2074.0, 2.0, 150.0, 87.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-98.05, -84.85, 151.0, 86.0],
+"pivot": [98.05, 84.85],
+"region": [2228.0, 2.0, 151.0, 86.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-98.05, -84.85, 151.0, 86.0],
+"pivot": [98.05, 84.85],
+"region": [2383.0, 2.0, 151.0, 86.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [-104.05, -85.85, 166.0, 73.0],
+"pivot": [104.05, 85.85],
+"region": [2538.0, 2.0, 166.0, 73.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-104.05, -85.85, 166.0, 73.0],
+"pivot": [104.05, 85.85],
+"region": [2708.0, 2.0, 166.0, 73.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-104.05, -85.85, 166.0, 73.0],
+"pivot": [104.05, 85.85],
+"region": [2878.0, 2.0, 166.0, 73.0],
+"source_frame": 27.0
+}, {
+"alpha_bounds": [-87.05, -92.85, 139.0, 105.0],
+"pivot": [87.05, 92.85],
+"region": [3048.0, 2.0, 139.0, 105.0],
+"source_frame": 28.0
+}, {
+"alpha_bounds": [-87.05, -92.85, 139.0, 105.0],
+"pivot": [87.05, 92.85],
+"region": [3191.0, 2.0, 139.0, 105.0],
+"source_frame": 29.0
+}, {
+"alpha_bounds": [-87.05, -92.85, 139.0, 105.0],
+"pivot": [87.05, 92.85],
+"region": [3334.0, 2.0, 139.0, 105.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-57.05, -119.85, 125.0, 131.0],
+"pivot": [57.05, 119.85],
+"region": [3477.0, 2.0, 125.0, 131.0],
+"source_frame": 31.0
+}, {
+"alpha_bounds": [-57.05, -119.85, 125.0, 131.0],
+"pivot": [57.05, 119.85],
+"region": [3606.0, 2.0, 125.0, 131.0],
+"source_frame": 32.0
+}, {
+"alpha_bounds": [-56.05, -121.85, 124.0, 133.0],
+"pivot": [56.05, 121.85],
+"region": [3735.0, 2.0, 124.0, 133.0],
+"source_frame": 33.0
+}])
+source = "stages_mid FFDec sprite 8045; exact outer-space registration baked."

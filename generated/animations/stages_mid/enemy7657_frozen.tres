@@ -1,0 +1,47 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7657_frozen.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7657_frozen"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [2.0, 2.0, 121.0, 169.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [127.0, 2.0, 121.0, 169.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [252.0, 2.0, 121.0, 169.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [377.0, 2.0, 121.0, 169.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 120.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [502.0, 2.0, 120.0, 169.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [626.0, 2.0, 121.0, 169.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-59.25, -133.1, 121.0, 169.0],
+"pivot": [59.25, 133.1],
+"region": [751.0, 2.0, 121.0, 169.0],
+"source_frame": 7.0
+}])
+source = "stages_mid FFDec sprite 7642; exact outer-space registration baked."

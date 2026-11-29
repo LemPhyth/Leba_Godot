@@ -1,0 +1,52 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7960_move.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7960_move"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [2.0, 2.0, 136.0, 133.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [142.0, 2.0, 136.0, 133.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [282.0, 2.0, 136.0, 133.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [422.0, 2.0, 136.0, 133.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [562.0, 2.0, 136.0, 133.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [702.0, 2.0, 136.0, 133.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [842.0, 2.0, 136.0, 133.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-68.95, -99.1, 136.0, 133.0],
+"pivot": [68.95, 99.1],
+"region": [982.0, 2.0, 136.0, 133.0],
+"source_frame": 8.0
+}])
+source = "stages_mid FFDec sprite 7631; exact outer-space registration baked."

@@ -1,0 +1,212 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8132_evade.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8132_evade"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2.0, 2.0, 107.0, 129.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [113.0, 2.0, 107.0, 129.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [224.0, 2.0, 114.0, 129.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [342.0, 2.0, 114.0, 129.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [460.0, 2.0, 116.0, 129.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [580.0, 2.0, 116.0, 129.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [700.0, 2.0, 116.0, 129.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [820.0, 2.0, 116.0, 129.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [940.0, 2.0, 116.0, 129.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1060.0, 2.0, 116.0, 129.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1180.0, 2.0, 116.0, 129.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 109.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1300.0, 2.0, 109.0, 129.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 109.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1413.0, 2.0, 109.0, 129.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 100.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1526.0, 2.0, 100.0, 129.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 100.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [1630.0, 2.0, 100.0, 129.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [1734.0, 2.0, 86.0, 129.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [1824.0, 2.0, 86.0, 129.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [1914.0, 2.0, 86.0, 129.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2004.0, 2.0, 107.0, 129.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2115.0, 2.0, 107.0, 129.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2226.0, 2.0, 114.0, 129.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2344.0, 2.0, 114.0, 129.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [2462.0, 2.0, 116.0, 129.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [2582.0, 2.0, 116.0, 129.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [2702.0, 2.0, 116.0, 129.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [2822.0, 2.0, 116.0, 129.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [2942.0, 2.0, 116.0, 129.0],
+"source_frame": 27.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3062.0, 2.0, 116.0, 129.0],
+"source_frame": 28.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 116.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3182.0, 2.0, 116.0, 129.0],
+"source_frame": 29.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 109.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3302.0, 2.0, 109.0, 129.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 109.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3415.0, 2.0, 109.0, 129.0],
+"source_frame": 31.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 100.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3528.0, 2.0, 100.0, 129.0],
+"source_frame": 32.0
+}, {
+"alpha_bounds": [-38.4, -125.45, 100.0, 129.0],
+"pivot": [38.4, 125.45],
+"region": [3632.0, 2.0, 100.0, 129.0],
+"source_frame": 33.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [3736.0, 2.0, 86.0, 129.0],
+"source_frame": 34.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [3826.0, 2.0, 86.0, 129.0],
+"source_frame": 35.0
+}, {
+"alpha_bounds": [-39.4, -125.45, 86.0, 129.0],
+"pivot": [39.4, 125.45],
+"region": [3916.0, 2.0, 86.0, 129.0],
+"source_frame": 36.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [2.0, 135.0, 107.0, 129.0],
+"source_frame": 37.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 107.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [113.0, 135.0, 107.0, 129.0],
+"source_frame": 38.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [224.0, 135.0, 114.0, 129.0],
+"source_frame": 39.0
+}, {
+"alpha_bounds": [-37.4, -125.45, 114.0, 129.0],
+"pivot": [37.4, 125.45],
+"region": [342.0, 135.0, 114.0, 129.0],
+"source_frame": 40.0
+}])
+source = "stages_mid FFDec sprite 8129; exact outer-space registration baked."

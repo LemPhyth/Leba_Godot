@@ -1,0 +1,52 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8243_aura.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8243_aura"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [118.4, 83.1],
+"region": [2.0, 2.0, 1.0, 1.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-57.4, -67.1, 120.0, 49.0],
+"pivot": [57.4, 67.1],
+"region": [7.0, 2.0, 120.0, 49.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-66.4, -71.1, 138.0, 58.0],
+"pivot": [66.4, 71.1],
+"region": [131.0, 2.0, 138.0, 58.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-80.4, -74.1, 168.0, 69.0],
+"pivot": [80.4, 74.1],
+"region": [273.0, 2.0, 168.0, 69.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-102.4, -82.1, 212.0, 83.0],
+"pivot": [102.4, 82.1],
+"region": [445.0, 2.0, 212.0, 83.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-118.4, -83.1, 242.0, 90.0],
+"pivot": [118.4, 83.1],
+"region": [661.0, 2.0, 242.0, 90.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-90.4, -71.1, 185.0, 63.0],
+"pivot": [90.4, 71.1],
+"region": [907.0, 2.0, 185.0, 63.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [118.4, 83.1],
+"region": [1096.0, 2.0, 1.0, 1.0],
+"source_frame": 8.0
+}])
+source = "stages_mid FFDec sprite 8233; exact outer-space registration baked."

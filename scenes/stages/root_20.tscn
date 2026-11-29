@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/mid/stage_clear_screen.gd" id="1_clr"]
+[ext_resource type="Resource" path="res://content/stages/root_20.tres" id="2_rules"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/clear_icon_7817.png" id="3_icon"]
+
+[node name="root_20" type="Node2D"]
+script = ExtResource("1_clr")
+rules = ExtResource("2_rules")
+stage_clear_title = "STAGE4 CLEAR"
+reward_note = "- 移动速度+ 1."
+retry_stage = "root_19"
+continue_stage = "root_22"
+reset_asura_skill_on_retry = false
+unlock_companion_id = ""
+reward_hp_bonus = 0
+reward_mp_bonus = 0
+reward_speed_bonus = 1.0
+asura_weapon_upgrade = false
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.11, 0.13, 0.19, 1)
+
+[node name="Panel" type="ColorRect" parent="."]
+offset_left = 40.0
+offset_top = 60.0
+offset_right = 510.0
+offset_bottom = 350.0
+color = Color(0.92, 0.92, 0.95, 0.95)
+
+[node name="Badge0" type="Sprite2D" parent="."]
+position = Vector2(398.05, 209.55)
+scale = Vector2(0.7299, 0.7633)
+texture = ExtResource("3_icon")
+
+[node name="Canvas" type="Control" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+
+[node name="TitleLabel" type="Label" parent="Canvas"]
+offset_left = 140.0
+offset_top = 14.0
+offset_right = 420.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_font_sizes/font_size = 24
+text = "STAGE4 CLEAR"
+horizontal_alignment = 1
+
+[node name="ClearTimeLabel" type="Label" parent="Canvas"]
+offset_left = 150.0
+offset_top = 86.0
+offset_right = 340.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.12, 0.14, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "00分 00秒 00"
+
+[node name="RewardNoteLabel" type="Label" parent="Canvas"]
+offset_left = 70.0
+offset_top = 156.0
+offset_right = 330.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.1, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 16
+text = "- 移动速度+ 1."
+
+[node name="RetryButton" type="Button" parent="Canvas"]
+offset_left = 130.0
+offset_top = 250.0
+offset_right = 240.0
+offset_bottom = 282.0
+text = "◀ 重新挑战"
+
+[node name="WarehouseButton" type="Button" parent="Canvas"]
+offset_left = 260.0
+offset_top = 250.0
+offset_right = 370.0
+offset_bottom = 282.0
+text = "查看仓库"
+
+[node name="ContinueButton" type="Button" parent="Canvas"]
+offset_left = 180.0
+offset_top = 296.0
+offset_right = 360.0
+offset_bottom = 332.0
+text = "进入下一关 (Space)"

@@ -1,0 +1,71 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7599.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_24"
+title = "STAGE5 - 农田 · Boss 农夫加德"
+source_root_frame = 24
+enemy_type = "enemy_7960"
+enemy_hp = 900.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_25"
+music = "stage3_5_town"
+reward = 400
+player_hurt_observers = PackedFloat32Array(3.0)
+extra = {
+"boss_kill_clears_stage": true,
+"clear_counter_frame": 2,
+"clear_dialogue": "root_24_clear",
+"drops": [{
+"base_rate": 0.03,
+"flag": "w_crt2_2",
+"item_window_frame": 8,
+"nan_step": 0.01,
+"source_var": "강맹"
+}, {
+"base_rate": 0.03,
+"flag": "w_crt3_1",
+"item_window_frame": 23,
+"nan_step": 0.01,
+"source_var": "용안"
+}, {
+"base_rate": 0.01,
+"flag": "w_crt1_9",
+"item_window_frame": 28,
+"nan_step": 0.005,
+"source_var": "후아"
+}],
+"enemy_hps": [900.0, 150.0],
+"enemy_move_speeds": [4.5, 2.0],
+"enemy_types": ["enemy_7960", "enemy_8045"],
+"hyunmoo_starts_dormant": true,
+"is_boss_stage": true,
+"knockdown_hurt_observers": [5.0],
+"retry_source_root_frame": 21,
+"reward_by_difficulty": {
+"beast": 700,
+"expert": 400,
+"king": 500,
+"master": 450,
+"slayer": 550
+},
+"source_depths": {
+"enemies": [248, 2972],
+"ground": 1401,
+"hp": 1411,
+"hud": 2832,
+"mp": 1409,
+"player": 1909,
+"skills": 595,
+"sniper": 2734,
+"y": 1416
+},
+"source_map_id": 1442,
+"source_map_key": "map_1442",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_24; Boss 7960 Garder + 8045 Hyunmoo + 7913 Hyunmoo circle"

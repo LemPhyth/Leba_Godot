@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_32"
+title = "STAGE6 CLEAR"
+source_root_frame = 32
+enemy_type = "enemy_7497"
+enemy_hp = 0.0
+next_stage = "root_34"
+music = "title"
+reward = 0
+player_hurt_observers = PackedFloat32Array()
+extra = {
+"asura_weapon_upgrade": true,
+"clear_screen": true,
+"continue_stage": "root_34",
+"intermission_id": "intermission_32",
+"reset_asura_skill_on_retry": true,
+"retry_stage": "root_27",
+"reward_hp_bonus": 20,
+"reward_mp_bonus": 20,
+"reward_note": "- HP, MP增加 20.\n- 巨剑阿修罗更换了武器.",
+"reward_speed_bonus": 0.0,
+"stage_clear_title": "STAGE6 CLEAR",
+"unlock_companion_id": ""
+}
+source = "res/scripts/frame_32; STAGE6 CLEAR; retry resets 수라변수=0"

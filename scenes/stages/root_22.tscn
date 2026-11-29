@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://content/stages/root_22.tres" id="2_rules"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/map_1442.png" id="3_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/training_ground.png" id="4_ground"]
+[ext_resource type="PackedScene" path="res://scenes/actors/combatant.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/source_hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_7887.tscn" id="7_en"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/prop_1441.png" id="8_pr"]
+
+[sub_resource type="RectangleShape2D" id="Rect_floor"]
+size = Vector2(761.05, 39)
+
+[node name="root_22" type="Node2D"]
+script = ExtResource("1_layout")
+rules = ExtResource("2_rules")
+metadata/act04_crt2_hud = true
+metadata/act05_crt3_hud = true
+metadata/act06_crt4_hud = true
+metadata/act07_crt5_hud = true
+
+[node name="Map" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-68.7, -12.95)
+texture = ExtResource("3_map")
+centered = false
+
+[node name="SourceGround" type="Sprite2D" parent="."]
+z_index = 1394
+position = Vector2(-74.65, 359.65)
+texture = ExtResource("4_ground")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Grass0" type="Node2D" parent="Props"]
+z_index = 3760
+position = Vector2(77.65, 380.15)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass0"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass1" type="Node2D" parent="Props"]
+z_index = 3762
+position = Vector2(144.85, 380.15)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass1"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass2" type="Node2D" parent="Props"]
+z_index = 3764
+position = Vector2(214.3, 380.15)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass2"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass3" type="Node2D" parent="Props"]
+z_index = 3766
+position = Vector2(279.4, 380.15)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass3"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass4" type="Node2D" parent="Props"]
+z_index = 3768
+position = Vector2(343.6, 381.75)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass4"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass5" type="Node2D" parent="Props"]
+z_index = 3770
+position = Vector2(398.25, 381.75)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass5"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass6" type="Node2D" parent="Props"]
+z_index = 3772
+position = Vector2(461.4, 382.3)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass6"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Grass7" type="Node2D" parent="Props"]
+z_index = 3774
+position = Vector2(521.65, 382.3)
+scale = Vector2(-0.8476, 0.7121)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Grass7"]
+position = Vector2(-52.5, -46.4)
+texture = ExtResource("8_pr")
+centered = false
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="Left" type="Marker2D" parent="Bounds"]
+
+[node name="Right" type="Marker2D" parent="Bounds"]
+position = Vector2(550, 0)
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 360.15)
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+position = Vector2(305.875, 19)
+shape = SubResource("Rect_floor")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+z_index = 1902
+position = Vector2(61.55, 316.9)
+scale = Vector2(0.6369171, 0.65245056)
+
+[node name="Actor" parent="PlayerSpawn" instance=ExtResource("5_player")]
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Enemy0" type="Marker2D" parent="EnemySpawns"]
+z_index = 246
+position = Vector2(463.5, 356.2)
+metadata/enemy_type = "enemy_7887"
+metadata/enemy_hp = 550.0
+
+[node name="Actor" parent="EnemySpawns/Enemy0" instance=ExtResource("7_en")]
+
+[node name="Enemy1" type="Marker2D" parent="EnemySpawns"]
+z_index = 551
+position = Vector2(399.5, 356.2)
+metadata/enemy_type = "enemy_7887"
+metadata/enemy_hp = 550.0
+
+[node name="Actor" parent="EnemySpawns/Enemy1" instance=ExtResource("7_en")]
+
+[node name="Enemy2" type="Marker2D" parent="EnemySpawns"]
+z_index = 856
+position = Vector2(331.35, 356.2)
+metadata/enemy_type = "enemy_7887"
+metadata/enemy_hp = 550.0
+
+[node name="Actor" parent="EnemySpawns/Enemy2" instance=ExtResource("7_en")]
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+z_index = 595

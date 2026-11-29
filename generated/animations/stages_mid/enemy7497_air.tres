@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7497_air.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7497_air"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-51.0, -78.15, 96.0, 76.0],
+"pivot": [51.0, 78.15],
+"region": [2.0, 2.0, 96.0, 76.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-43.0, -95.15, 83.0, 95.0],
+"pivot": [43.0, 95.15],
+"region": [102.0, 2.0, 83.0, 95.0],
+"source_frame": 2.0
+}])
+source = "stages_mid FFDec sprite 7496; exact outer-space registration baked."

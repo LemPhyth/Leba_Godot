@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8132_idle.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8132_idle"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-42.45, -124.7, 82.0, 129.0],
+"pivot": [42.45, 124.7],
+"region": [2.0, 2.0, 82.0, 129.0],
+"source_frame": 1.0
+}])
+source = "stages_mid FFDec sprite 8130; exact outer-space registration baked."

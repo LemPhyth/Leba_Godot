@@ -1,0 +1,103 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/8156.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_29"
+title = "STAGE6 - 天空之城 · 第二场"
+source_root_frame = 29
+enemy_type = "enemy_8132"
+enemy_hp = 500.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_31"
+music = "stage6_sky"
+reward = 150
+player_hurt_observers = PackedFloat32Array(2.0, 2.0, 2.0, 2.0)
+extra = {
+"clear_counter_frame": 5,
+"clear_dialogue": "root_29_clear",
+"drops": [{
+"base_rate": 0.02,
+"flag": "w_crt1_6",
+"item_window_frame": 21,
+"nan_step": 0.01,
+"source_var": "미트"
+}, {
+"base_rate": 0.02,
+"flag": "w_crt1_3",
+"item_window_frame": 7,
+"nan_step": 0.01,
+"source_var": "알피"
+}, {
+"base_rate": 0.02,
+"flag": "w_crt3_5",
+"item_window_frame": 26,
+"nan_step": 0.01,
+"source_var": "울티"
+}, {
+"base_rate": 0.02,
+"flag": "b_5",
+"item_window_frame": 37,
+"nan_step": 0.01,
+"source_var": "창공"
+}],
+"enemy_hps": [500.0, 500.0, 500.0, 800.0],
+"enemy_move_speeds": [3.0, 3.0, 3.0, 1.8],
+"enemy_timers": [{
+"cycle_ticks": 121,
+"events": [{
+"action": "evade",
+"tick": 70
+}],
+"source_id": 8140
+}, {
+"cycle_ticks": 150,
+"events": [{
+"action": "evade",
+"tick": 105
+}],
+"source_id": 8141
+}, {
+"cycle_ticks": 150,
+"events": [{
+"action": "evade",
+"tick": 150
+}],
+"source_id": 8142
+}, {
+"cycle_ticks": 115,
+"events": [{
+"action": "melee",
+"tick": 115
+}],
+"source_id": 8161
+}],
+"enemy_types": ["enemy_8132", "enemy_8132", "enemy_8132", "enemy_8160"],
+"knockdown_hurt_observers": [3.0, 3.0, 3.0, 3.0],
+"retry_source_root_frame": 26,
+"reward_by_difficulty": {
+"beast": 330,
+"expert": 150,
+"king": 200,
+"master": 170,
+"slayer": 230
+},
+"source_depths": {
+"enemies": [243, 339, 435, 43],
+"ground": 764,
+"hp": 774,
+"hud": 2832,
+"mp": 772,
+"player": 1272,
+"skills": 595,
+"sniper": 2734,
+"y": 779
+},
+"source_map_id": 8086,
+"source_map_key": "map_8086",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_29; 3x 8132 + 1x 8160 (scale 1.1941x1.1681) + HiddenDoor 8159"

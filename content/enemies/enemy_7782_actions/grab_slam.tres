@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7782_grab_slam.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7729.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 65
+kind = "sound"
+sound = "enemy7782_slam"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7729
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 66
+until_frame = 68
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-147.55, -107.51, 95.2, 91.32)])
+damage = 5.0
+knockback = 8.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "grab_slam"
+title = "grab_slam"
+animation = ExtResource("1_anim")
+animation_key = "enemy7782_grab_slam"
+source_parent = 50
+sequence = PackedInt32Array(50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89)
+input_id = "grab_slam"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_7772 F50..89; StartSound 7729 F65"
+extra = {
+"parent_from_source_frame": true
+}

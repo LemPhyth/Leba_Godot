@@ -1,0 +1,72 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/recover.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/combo.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/slash_grab.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/ranged.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/burst.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/hazard_cast.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/hit.tres" id="9_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/evade.tres" id="10_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/frozen.tres" id="11_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7657_actions/dead.tres" id="12_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_7657.tscn" id="13_scn"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="14_scr"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7657_air.tres" id="15_air"]
+
+[resource]
+script = ExtResource("14_scr")
+identifier = "enemy_7657"
+title = "阿基里斯（Stage3 Boss · 7657）"
+source_crt = -1
+max_hp = 600.0
+max_mp = 0.0
+move_per_tick = 5.0
+actor_scene = ExtResource("13_scn")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act"), ExtResource("10_act"), ExtResource("11_act"), ExtResource("12_act")])
+extra = {
+"air_animation": "enemy7657_air",
+"air_hit_animation": "enemy7437_air_hit_marker",
+"air_hurt_rect": [-22.85, -79.47, 44.04, 81.01],
+"airborne_drift_per_tick": 0.8,
+"drops": [{
+"base_rate": 0.02,
+"flag": "w_crt2_3",
+"item_window_frame": 10,
+"nan_step": 0.01,
+"source_var": "멜티"
+}, {
+"base_rate": 0.04,
+"flag": "w_crt2_7",
+"item_window_frame": 32,
+"nan_step": 0.01,
+"source_var": "엘레"
+}, {
+"base_rate": 0.04,
+"flag": "r_3",
+"item_window_frame": 39,
+"nan_step": 0.01,
+"source_var": "킥앤"
+}],
+"freeze_duration": 145,
+"frozen_animation": "enemy7657_frozen",
+"gravity_rect": [-24.47, -91.1, 62.19, 89.24],
+"hurt_rect": [-22.85, -79.47, 44.04, 81.01],
+"is_boss": true,
+"move_rect": [-428.83, -145.64, 434.7, 178.54],
+"proximity_rect": [-58.0, -62.7, 95.67, 46.07],
+"ranged_rect": [-134.07, -69.57, 122.99, 59.81],
+"reward_by_difficulty": {
+"beast": 550,
+"expert": 300,
+"king": 400,
+"master": 350,
+"slayer": 450
+},
+"source_facing": -1,
+"source_id": 7657,
+"air_animation_resource": ExtResource("15_air")
+}
+source = "res/scripts/frame_16 PlaceObject3_7657_467; DefineSprite_7646"

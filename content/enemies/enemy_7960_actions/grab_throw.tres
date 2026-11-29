@@ -1,0 +1,57 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7960_grab_throw.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7923.mp3" id="5_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7926.mp3" id="6_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 82
+kind = "sound"
+sound = "enemy7960_throw_a"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7923
+}
+
+[sub_resource type="Resource" id="SubEv_1"]
+script = ExtResource("3_ev")
+frame = 83
+kind = "sound"
+sound = "enemy7960_throw_b"
+audio_stream = ExtResource("6_sfx")
+parameters = {
+"source_sound_id": 7926
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 82
+until_frame = 84
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-240.51, -140.63, 247.67, 147.96)])
+damage = 8.0
+knockback = 8.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "grab_throw"
+title = "grab_throw"
+animation = ExtResource("1_anim")
+animation_key = "enemy7960_grab_throw"
+source_parent = 50
+sequence = PackedInt32Array(50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115)
+input_id = "grab_throw"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0"), SubResource("SubEv_1")])
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_7948 F50..115; StartSound 7923 F82, 7926 F83"
+extra = {
+"parent_from_source_frame": true
+}

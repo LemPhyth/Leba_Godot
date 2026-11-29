@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7960_summon.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7943.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 304
+kind = "sound"
+sound = "enemy7960_summon"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7943
+}
+
+[resource]
+script = ExtResource("2_act")
+identifier = "summon"
+title = "summon"
+animation = ExtResource("1_anim")
+animation_key = "enemy7960_summon"
+source_parent = 303
+sequence = PackedInt32Array(303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330)
+input_id = "summon"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+source = "DefineSprite_7948 F303..330; StartSound 7943 F304; F316 summons Hyunmoo 8045 + 7913"
+extra = {
+"parent_from_source_frame": true
+}

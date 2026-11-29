@@ -1,0 +1,63 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7657_burst.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 96
+until_frame = 97
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-91.09, -90.33, 199.63, 116.26)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 118
+until_frame = 120
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-91.09, -90.33, 199.63, 116.26)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 123
+until_frame = 124
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-91.09, -90.33, 199.63, 116.26)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_3"]
+script = ExtResource("4_win")
+from_frame = 127
+until_frame = 130
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-91.09, -90.33, 199.63, 116.26)])
+damage = 5.0
+knockback = 6.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "burst"
+title = "burst"
+animation = ExtResource("1_anim")
+animation_key = "enemy7657_burst"
+source_parent = 96
+sequence = PackedInt32Array(96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135)
+input_id = "burst"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2"), SubResource("SubWin_3")])
+source = "DefineSprite_7646 F96..135"
+extra = {
+"parent_from_source_frame": true
+}

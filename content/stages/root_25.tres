@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_25"
+title = "STAGE5 CLEAR"
+source_root_frame = 25
+enemy_type = "enemy_7497"
+enemy_hp = 0.0
+next_stage = "root_27"
+music = "title"
+reward = 0
+player_hurt_observers = PackedFloat32Array()
+extra = {
+"asura_weapon_upgrade": false,
+"clear_screen": true,
+"continue_stage": "root_27",
+"intermission_id": "intermission_25",
+"reset_asura_skill_on_retry": false,
+"retry_stage": "root_22",
+"reward_hp_bonus": 0,
+"reward_mp_bonus": 0,
+"reward_note": "- '加德' 成为了同伴.",
+"reward_speed_bonus": 0.0,
+"stage_clear_title": "STAGE5 CLEAR",
+"unlock_companion_id": "garder"
+}
+source = "res/scripts/frame_25; STAGE5 CLEAR; Garder joins party"
