@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/move.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/totem.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/combo.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/hurricane.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/slam.tres" id="6_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/rush.tres" id="7_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/pull.tres" id="8_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/hit.tres" id="9_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/frozen.tres" id="10_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/dead.tres" id="11_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8890_actions/air.tres" id="12_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8890.tscn" id="13_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="14_cd"]
+
+[resource]
+script = ExtResource("14_cd")
+identifier = "enemy_8890"
+title = "特工 R 分身（8890）"
+source_crt = -1
+max_hp = 900.0
+max_mp = 0.0
+move_per_tick = 2.8
+actor_scene = ExtResource("13_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a"), ExtResource("7_a"), ExtResource("8_a"), ExtResource("9_a"), ExtResource("10_a"), ExtResource("11_a"), ExtResource("12_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/enemy_8890_monk_clone.gd",
+"hurt_rect": [-32.0, -92.0, 64.0, 92.0],
+"reward_by_nan": {
+"0": 350,
+"1": 400,
+"2": 450,
+"3": 500,
+"4": 600
+},
+"source_facing": -1,
+"source_id": 8890,
+"track": "stages_late"
+}
+source = "DefineSprite_8890 via tools/build_stages_late_content.py"

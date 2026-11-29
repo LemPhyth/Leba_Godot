@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_layout.gd" id="1_sl"]
+[ext_resource type="Resource" path="res://content/stages/root_37.tres" id="2_rules"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_ss"]
+[ext_resource type="Resource" path="res://generated/animations/stages_late/map_8419.tres" id="4_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/training_ground.png" id="5_gnd"]
+[ext_resource type="PackedScene" path="res://scenes/actors/combatant.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/source_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/late/late_stage_coordinator.gd" id="8_coord"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8435.tscn" id="9_en"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8444.tscn" id="10_en"]
+[ext_resource type="PackedScene" path="res://scenes/effects/stages_late/fx_pumpkin_1395.tscn" id="11_fx"]
+
+[sub_resource type="RectangleShape2D" id="Rect_floor"]
+size = Vector2(761.05, 39)
+
+[node name="root_37" type="Node2D"]
+script = ExtResource("1_sl")
+rules = ExtResource("2_rules")
+metadata/stages_late = true
+
+[node name="Map" type="Node2D" parent="."]
+z_index = 2
+position = Vector2(266.2, 297.45)
+scale = Vector2(1.0, 1.0)
+script = ExtResource("3_ss")
+source_animation = ExtResource("4_map")
+
+[node name="SourceGround" type="Sprite2D" parent="."]
+z_index = 400
+position = Vector2(-74.65, 359.65)
+texture = ExtResource("5_gnd")
+centered = false
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="Left" type="Marker2D" parent="Bounds"]
+
+[node name="Right" type="Marker2D" parent="Bounds"]
+position = Vector2(550, 0)
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 360.15)
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+position = Vector2(275, 19)
+shape = SubResource("Rect_floor")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+z_index = 1449
+position = Vector2(272.5, 317.45)
+scale = Vector2(0.6369, 0.6525)
+
+[node name="Actor" parent="PlayerSpawn" instance=ExtResource("6_player")]
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Enemy0" type="Marker2D" parent="EnemySpawns"]
+z_index = 461
+position = Vector2(506.15, 366.6)
+scale = Vector2(1.0001, 1.0)
+metadata/enemy_id = "enemy_8435"
+metadata/instance_name = "적"
+
+[node name="Actor" parent="EnemySpawns/Enemy0" instance=ExtResource("9_en")]
+
+[node name="Enemy1" type="Marker2D" parent="EnemySpawns"]
+z_index = 745
+position = Vector2(16.8, 363.55)
+scale = Vector2(1.0, 1.0)
+metadata/enemy_id = "enemy_8444"
+metadata/instance_name = "적2"
+
+[node name="Actor" parent="EnemySpawns/Enemy1" instance=ExtResource("10_en")]
+
+[node name="FxPumpkin1" parent="." instance=ExtResource("11_fx")]
+z_index = 350
+position = Vector2(56.7, 351.1)
+scale = Vector2(0.9017, 0.8742)
+visible = true
+
+[node name="FxPumpkin2" parent="." instance=ExtResource("11_fx")]
+z_index = 351
+position = Vector2(258.0, 351.1)
+scale = Vector2(0.9017, 0.8742)
+visible = true
+
+[node name="FxPumpkin3" parent="." instance=ExtResource("11_fx")]
+z_index = 352
+position = Vector2(445.45, 351.05)
+scale = Vector2(0.9017, 0.8751)
+visible = true
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+z_index = 600
+
+[node name="LateCoordinator" type="Node" parent="."]
+script = ExtResource("8_coord")

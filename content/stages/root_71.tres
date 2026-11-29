@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_71"
+title = "Stage 10 - 三大结局与通关结算"
+source_root_frame = 71
+next_stage = "root_1"
+music = "stage10_ending"
+extra = {
+"ending_screen": true,
+"endings": {
+"0": "悲剧结局：没能杀死奸商",
+"1": "普通结局：奸商和BOSS都死了",
+"2": "隐藏结局：发现了魔剑的秘密"
+},
+"track": "stages_late"
+}
+source = "res/scripts/DefineSprite_9614; res/scripts/DefineSprite_9588; res/scripts/DefineSprite_9613"

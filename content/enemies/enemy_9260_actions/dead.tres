@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9260_dead.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/9175.mp3" id="4_snd"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 684
+sound = "agent_r_heavy"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "dead"
+title = "dead"
+animation = ExtResource("1_anim")
+animation_key = "enemy9260_dead"
+source_parent = 641
+sequence = PackedInt32Array(641, 645, 649, 653, 657, 661, 665, 669, 673, 677, 681, 684, 685, 689, 693, 697, 701, 705, 706, 709, 713, 717, 721, 724)
+loop = false
+hold = true
+next_action = "dead"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([])
+source = "DefineSprite_9260 action dead"

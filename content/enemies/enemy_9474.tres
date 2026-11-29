@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9474_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9474_actions/rubble.tres" id="2_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9474.tscn" id="3_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="4_cd"]
+
+[resource]
+script = ExtResource("4_cd")
+identifier = "enemy_9474"
+title = "凯丽（奸商 9474）"
+source_crt = -1
+max_hp = 500.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("3_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/enemy_9474_kiri.gd",
+"hurt_rect": [-32.0, -120.0, 64.0, 120.0],
+"reward_by_nan": {
+"0": 0,
+"1": 0,
+"2": 0,
+"3": 0,
+"4": 0
+},
+"source_facing": -1,
+"source_id": 9474,
+"track": "stages_late"
+}
+source = "DefineSprite_9474 via tools/build_stages_late_content.py"

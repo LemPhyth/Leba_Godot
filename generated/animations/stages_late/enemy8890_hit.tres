@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8890_hit.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8890_hit"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-47.1, -104.95, 119.0, 113.0],
+"pivot": [47.1, 104.95],
+"region": [125.0, 2.0, 119.0, 113.0],
+"source_frame": 155.0
+}, {
+"alpha_bounds": [-34.1, -93.95, 67.0, 95.0],
+"pivot": [34.1, 93.95],
+"region": [708.0, 2.0, 67.0, 95.0],
+"source_frame": 156.0
+}, {
+"alpha_bounds": [-43.1, -102.95, 105.0, 104.0],
+"pivot": [43.1, 102.95],
+"region": [599.0, 2.0, 105.0, 104.0],
+"source_frame": 157.0
+}, {
+"alpha_bounds": [-47.1, -117.95, 119.0, 126.0],
+"pivot": [47.1, 117.95],
+"region": [2.0, 2.0, 119.0, 126.0],
+"source_frame": 158.0
+}, {
+"alpha_bounds": [-47.1, -97.95, 115.0, 106.0],
+"pivot": [47.1, 97.95],
+"region": [371.0, 2.0, 115.0, 106.0],
+"source_frame": 159.0
+}, {
+"alpha_bounds": [-43.1, -104.95, 105.0, 106.0],
+"pivot": [43.1, 104.95],
+"region": [490.0, 2.0, 105.0, 106.0],
+"source_frame": 160.0
+}, {
+"alpha_bounds": [-47.1, -104.95, 119.0, 113.0],
+"pivot": [47.1, 104.95],
+"region": [248.0, 2.0, 119.0, 113.0],
+"source_frame": 161.0
+}])
+source = "DefineSprite_8888 via tools/import_stages_late.py; lossless pivot-preserving atlas."

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8624_slam.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 58
+until_frame = 66
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 6.0
+knockback = 20.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "slam"
+title = "slam"
+animation = ExtResource("1_anim")
+animation_key = "enemy8624_slam"
+source_parent = 41
+sequence = PackedInt32Array(41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8624 action slam"

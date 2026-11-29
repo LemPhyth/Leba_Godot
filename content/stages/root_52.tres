@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_52"
+title = "Stage 9 4闸-1 - 监狱护送"
+source_root_frame = 52
+enemy_type = "enemy_8624"
+enemy_hp = 700.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_54"
+music = "stage9_gates13"
+reward = 250
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gates13",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 8982,
+"enemy_instances": ["적", "enemy_8967"],
+"enemy_roster": ["enemy_8624", "enemy_8967"],
+"retry_source_root_frame": 51,
+"source_map_id": 8967,
+"track": "stages_late"
+}
+source = "res/scripts/frame_52; res/structure/game.xml root52"

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_pull.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8805.mp3" id="4_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8802.mp3" id="5_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="6_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 171
+sound = "monk_hook"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.01
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("3_ae")
+frame = 176
+sound = "monk_jab"
+audio_stream = ExtResource("5_snd")
+audio_offset = 0.03
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("6_hw")
+from_frame = 176
+until_frame = 230
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 9.0
+knockback = 22.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "pull"
+title = "pull"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_pull"
+source_parent = 166
+sequence = PackedInt32Array(166, 168, 170, 171, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 195, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 245)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0"), SubResource("Event_1")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8890 action pull"

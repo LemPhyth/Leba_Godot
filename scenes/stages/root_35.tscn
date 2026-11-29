@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/late_clear_screen.gd" id="1_cs"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_ss"]
+[ext_resource type="Resource" path="res://generated/animations/stages_late/map_8278.tres" id="3_bd"]
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8326_idle.tres" id="4_pt"]
+
+[node name="root_35" type="Node2D"]
+script = ExtResource("1_cs")
+stage_id = "root_35"
+title_text = "Stage 7 CLEAR - 废墟通关"
+reward_text = "废墟关卡完成！\n食用了金枪鱼，移动速度 + 1。"
+next_stage = "root_37"
+retry_stage = "root_34"
+companion_choice = -1
+speed_bonus = 1
+backdrop_animation = ExtResource("3_bd")
+portrait_animation = ExtResource("4_pt")
+
+[node name="Backdrop" type="Node2D" parent="."]
+position = Vector2(275, 220)
+script = ExtResource("2_ss")
+source_animation = ExtResource("3_bd")
+
+[node name="Dim" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.05, 0.06, 0.1, 0.58)
+
+[node name="Portrait" type="Node2D" parent="."]
+position = Vector2(430, 320)
+script = ExtResource("2_ss")
+source_animation = ExtResource("4_pt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 340.0
+offset_bottom = 240.0
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Panel"]
+
+[node name="Title" type="Label" parent="CanvasLayer/Panel/VBox"]
+text = "Stage 7 CLEAR - 废墟通关"
+
+[node name="Body" type="Label" parent="CanvasLayer/Panel/VBox"]
+autowrap_mode = 3
+text = "废墟关卡完成！\n食用了金枪鱼，移动速度 + 1。"

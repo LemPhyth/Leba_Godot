@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9158_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9158_actions/fall.tres" id="2_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9158.tscn" id="3_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="4_cd"]
+
+[resource]
+script = ExtResource("4_cd")
+identifier = "enemy_9158"
+title = "坠落残骸机关（9158）"
+source_crt = -1
+max_hp = 9999.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("3_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/hazard_9158_debris.gd",
+"hurt_rect": [-60.0, -60.0, 120.0, 120.0],
+"reward_by_nan": {
+"0": 0,
+"1": 0,
+"2": 0,
+"3": 0,
+"4": 0
+},
+"source_facing": -1,
+"source_id": 9158,
+"track": "stages_late"
+}
+source = "DefineSprite_9158 via tools/build_stages_late_content.py"

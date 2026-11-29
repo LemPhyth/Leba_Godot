@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_gatling.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 74
+until_frame = 118
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 2.0
+knockback = 10.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "gatling"
+title = "gatling"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_gatling"
+source_parent = 51
+sequence = PackedInt32Array(51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 74, 75, 77, 79, 81, 82, 83, 85, 87, 89, 91, 93, 94, 95, 97, 99, 101, 103, 105, 107, 109, 111, 113, 115, 117, 118, 119, 121, 122)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9526 action gatling"

@@ -1,0 +1,216 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8565_attack.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8565_attack"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-59.0, -96.25, 139.0, 113.0],
+"pivot": [59.0, 96.25],
+"region": [2097.0, 2.0, 139.0, 113.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-59.0, -96.25, 139.0, 111.0],
+"pivot": [59.0, 96.25],
+"region": [3295.0, 2.0, 139.0, 111.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-59.0, -96.25, 139.0, 113.0],
+"pivot": [59.0, 96.25],
+"region": [2240.0, 2.0, 139.0, 113.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-59.0, -96.25, 139.0, 113.0],
+"pivot": [59.0, 96.25],
+"region": [2383.0, 2.0, 139.0, 113.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-59.0, -96.25, 139.0, 113.0],
+"pivot": [59.0, 96.25],
+"region": [2526.0, 2.0, 139.0, 113.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-44.0, -110.25, 127.0, 136.0],
+"pivot": [44.0, 110.25],
+"region": [2.0, 2.0, 127.0, 136.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-28.0, -110.25, 111.0, 136.0],
+"pivot": [28.0, 110.25],
+"region": [133.0, 2.0, 111.0, 136.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 134.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [702.0, 2.0, 134.0, 129.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 151.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [248.0, 2.0, 151.0, 129.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 131.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [978.0, 2.0, 131.0, 129.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 140.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [558.0, 2.0, 140.0, 129.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 127.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [1247.0, 2.0, 127.0, 129.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 130.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [1113.0, 2.0, 130.0, 129.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 134.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [840.0, 2.0, 134.0, 129.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-61.0, -112.25, 151.0, 129.0],
+"pivot": [61.0, 112.25],
+"region": [403.0, 2.0, 151.0, 129.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-46.0, -102.25, 113.0, 112.0],
+"pivot": [46.0, 102.25],
+"region": [3069.0, 2.0, 113.0, 112.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-29.0, -106.25, 67.0, 109.0],
+"pivot": [29.0, 106.25],
+"region": [3438.0, 2.0, 67.0, 109.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-58.0, -99.25, 116.0, 102.0],
+"pivot": [58.0, 99.25],
+"region": [682.0, 142.0, 116.0, 102.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-50.0, -98.25, 122.0, 105.0],
+"pivot": [50.0, 98.25],
+"region": [2.0, 142.0, 122.0, 105.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-50.0, -92.25, 117.0, 99.0],
+"pivot": [50.0, 92.25],
+"region": [905.0, 142.0, 117.0, 99.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [-50.0, -118.25, 112.0, 121.0],
+"pivot": [50.0, 118.25],
+"region": [1981.0, 2.0, 112.0, 121.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-66.0, -90.25, 127.0, 97.0],
+"pivot": [66.0, 90.25],
+"region": [2175.0, 142.0, 127.0, 97.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-55.0, -96.25, 103.0, 103.0],
+"pivot": [55.0, 96.25],
+"region": [366.0, 142.0, 103.0, 103.0],
+"source_frame": 27.0
+}, {
+"alpha_bounds": [-60.0, -94.25, 114.0, 98.0],
+"pivot": [60.0, 94.25],
+"region": [1466.0, 142.0, 114.0, 98.0],
+"source_frame": 28.0
+}, {
+"alpha_bounds": [-66.0, -121.25, 127.0, 126.0],
+"pivot": [66.0, 121.25],
+"region": [1850.0, 2.0, 127.0, 126.0],
+"source_frame": 29.0
+}, {
+"alpha_bounds": [-60.0, -102.25, 121.0, 107.0],
+"pivot": [60.0, 102.25],
+"region": [3509.0, 2.0, 121.0, 107.0],
+"source_frame": 30.0
+}, {
+"alpha_bounds": [-112.0, -108.25, 166.0, 112.0],
+"pivot": [112.0, 108.25],
+"region": [2899.0, 2.0, 166.0, 112.0],
+"source_frame": 31.0
+}, {
+"alpha_bounds": [-112.0, -92.25, 173.0, 97.0],
+"pivot": [112.0, 92.25],
+"region": [1821.0, 142.0, 173.0, 97.0],
+"source_frame": 32.0
+}, {
+"alpha_bounds": [-151.0, -98.25, 205.0, 102.0],
+"pivot": [151.0, 98.25],
+"region": [473.0, 142.0, 205.0, 102.0],
+"source_frame": 33.0
+}, {
+"alpha_bounds": [-151.0, -94.25, 205.0, 98.0],
+"pivot": [151.0, 94.25],
+"region": [1257.0, 142.0, 205.0, 98.0],
+"source_frame": 34.0
+}, {
+"alpha_bounds": [-170.0, -121.25, 231.0, 126.0],
+"pivot": [170.0, 121.25],
+"region": [1615.0, 2.0, 231.0, 126.0],
+"source_frame": 35.0
+}, {
+"alpha_bounds": [-170.0, -102.25, 224.0, 106.0],
+"pivot": [170.0, 102.25],
+"region": [3864.0, 2.0, 224.0, 106.0],
+"source_frame": 36.0
+}, {
+"alpha_bounds": [-172.0, -108.25, 226.0, 112.0],
+"pivot": [172.0, 108.25],
+"region": [2669.0, 2.0, 226.0, 112.0],
+"source_frame": 37.0
+}, {
+"alpha_bounds": [-172.0, -92.25, 233.0, 97.0],
+"pivot": [172.0, 92.25],
+"region": [1584.0, 142.0, 233.0, 97.0],
+"source_frame": 38.0
+}, {
+"alpha_bounds": [-173.0, -98.25, 234.0, 103.0],
+"pivot": [173.0, 98.25],
+"region": [128.0, 142.0, 234.0, 103.0],
+"source_frame": 39.0
+}, {
+"alpha_bounds": [-173.0, -94.25, 227.0, 98.0],
+"pivot": [173.0, 94.25],
+"region": [1026.0, 142.0, 227.0, 98.0],
+"source_frame": 40.0
+}, {
+"alpha_bounds": [-172.0, -121.25, 233.0, 126.0],
+"pivot": [172.0, 121.25],
+"region": [1378.0, 2.0, 233.0, 126.0],
+"source_frame": 41.0
+}, {
+"alpha_bounds": [-172.0, -102.25, 226.0, 106.0],
+"pivot": [172.0, 102.25],
+"region": [3634.0, 2.0, 226.0, 106.0],
+"source_frame": 42.0
+}, {
+"alpha_bounds": [-51.0, -108.25, 105.0, 112.0],
+"pivot": [51.0, 108.25],
+"region": [3186.0, 2.0, 105.0, 112.0],
+"source_frame": 43.0
+}, {
+"alpha_bounds": [-112.0, -92.25, 173.0, 97.0],
+"pivot": [112.0, 92.25],
+"region": [1998.0, 142.0, 173.0, 97.0],
+"source_frame": 44.0
+}, {
+"alpha_bounds": [-45.0, -98.25, 99.0, 102.0],
+"pivot": [45.0, 98.25],
+"region": [802.0, 142.0, 99.0, 102.0],
+"source_frame": 45.0
+}])
+source = "DefineSprite_8556 via tools/import_stages_late.py; lossless pivot-preserving atlas."

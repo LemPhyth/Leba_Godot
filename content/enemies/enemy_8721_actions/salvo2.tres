@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8721_salvo2.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 83
+until_frame = 125
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 4.0
+knockback = 14.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "salvo2"
+title = "salvo2"
+animation = ExtResource("1_anim")
+animation_key = "enemy8721_salvo2"
+source_parent = 76
+sequence = PackedInt32Array(76, 80, 83, 84, 88, 92, 96, 100, 102, 104, 108, 112, 116, 120, 121, 124, 128, 132, 136, 140, 144, 148, 152, 156, 159)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8721 action salvo2"

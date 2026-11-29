@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_38"
+title = "Stage 8 CLEAR - 天照的埃斯特入队"
+source_root_frame = 38
+next_stage = "root_43"
+music = "battle"
+extra = {
+"clear_screen": true,
+"companion_choice": 1,
+"retry_stage": "root_37",
+"speed_bonus": 0,
+"track": "stages_late"
+}
+source = "res/scripts/frame_38"

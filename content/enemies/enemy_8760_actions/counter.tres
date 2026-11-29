@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8760_counter.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 24
+until_frame = 38
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 8.0
+knockback = 22.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "counter"
+title = "counter"
+animation = ExtResource("1_anim")
+animation_key = "enemy8760_counter"
+source_parent = 21
+sequence = PackedInt32Array(21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8760 action counter"

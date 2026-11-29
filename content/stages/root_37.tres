@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_37"
+title = "Stage 8 - 重武器回收站（双 Boss）"
+source_root_frame = 37
+enemy_type = "enemy_8435"
+enemy_hp = 850.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_38"
+music = "battle"
+reward = 400
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "battle",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 8469,
+"enemy_instances": ["적", "적2"],
+"enemy_roster": ["enemy_8435", "enemy_8444"],
+"retry_source_root_frame": 36,
+"source_map_id": 8419,
+"track": "stages_late"
+}
+source = "res/scripts/frame_37; res/structure/game.xml root37"

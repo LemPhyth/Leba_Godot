@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_hit.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "hit"
+title = "hit"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_hit"
+source_parent = 155
+sequence = PackedInt32Array(155, 156, 157, 158, 159, 160, 161)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_8890 action hit"

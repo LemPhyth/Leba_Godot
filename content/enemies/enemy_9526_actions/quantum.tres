@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_quantum.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "quantum"
+title = "quantum"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_quantum"
+source_parent = 164
+sequence = PackedInt32Array(164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([])
+source = "DefineSprite_9526 action quantum"

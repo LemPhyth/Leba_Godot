@@ -1,0 +1,86 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9260_p3_shift.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9260_p3_shift"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-193.1, -215.75, 355.0, 280.0],
+"pivot": [193.1, 215.75],
+"region": [1826.0, 2.0, 355.0, 280.0],
+"source_frame": 511.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 302.0],
+"pivot": [193.1, 215.75],
+"region": [1114.0, 2.0, 355.0, 302.0],
+"source_frame": 514.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 309.0],
+"pivot": [193.1, 215.75],
+"region": [755.0, 2.0, 355.0, 309.0],
+"source_frame": 517.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 243.0],
+"pivot": [193.1, 215.75],
+"region": [2497.0, 2.0, 355.0, 243.0],
+"source_frame": 520.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 243.0],
+"pivot": [193.1, 215.75],
+"region": [2856.0, 2.0, 355.0, 243.0],
+"source_frame": 523.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 243.0],
+"pivot": [193.1, 215.75],
+"region": [3215.0, 2.0, 355.0, 243.0],
+"source_frame": 526.0
+}, {
+"alpha_bounds": [-193.1, -215.75, 355.0, 243.0],
+"pivot": [193.1, 215.75],
+"region": [3574.0, 2.0, 355.0, 243.0],
+"source_frame": 529.0
+}, {
+"alpha_bounds": [-145.1, -215.75, 318.0, 225.0],
+"pivot": [145.1, 215.75],
+"region": [2.0, 427.0, 318.0, 225.0],
+"source_frame": 532.0
+}, {
+"alpha_bounds": [-164.1, -271.75, 349.0, 296.0],
+"pivot": [164.1, 271.75],
+"region": [1473.0, 2.0, 349.0, 296.0],
+"source_frame": 535.0
+}, {
+"alpha_bounds": [-173.1, -396.75, 382.0, 421.0],
+"pivot": [173.1, 396.75],
+"region": [2.0, 2.0, 382.0, 421.0],
+"source_frame": 538.0
+}, {
+"alpha_bounds": [-193.1, -235.75, 308.0, 254.0],
+"pivot": [193.1, 235.75],
+"region": [2185.0, 2.0, 308.0, 254.0],
+"source_frame": 541.0
+}, {
+"alpha_bounds": [-216.1, -356.75, 363.0, 355.0],
+"pivot": [216.1, 356.75],
+"region": [388.0, 2.0, 363.0, 355.0],
+"source_frame": 544.0
+}, {
+"alpha_bounds": [-61.1, -215.75, 176.0, 214.0],
+"pivot": [61.1, 215.75],
+"region": [831.0, 427.0, 176.0, 214.0],
+"source_frame": 547.0
+}, {
+"alpha_bounds": [-128.1, -215.75, 243.0, 225.0],
+"pivot": [128.1, 215.75],
+"region": [324.0, 427.0, 243.0, 225.0],
+"source_frame": 550.0
+}, {
+"alpha_bounds": [-58.1, -215.75, 256.0, 214.0],
+"pivot": [58.1, 215.75],
+"region": [571.0, 427.0, 256.0, 214.0],
+"source_frame": 551.0
+}])
+source = "DefineSprite_9252 via tools/import_stages_late.py; lossless pivot-preserving atlas."

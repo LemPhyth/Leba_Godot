@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_58"
+title = "Stage 9 4闸-4 - 双重型机械警卫"
+source_root_frame = 58
+enemy_type = "enemy_9036"
+enemy_hp = 900.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_60"
+music = "stage9_gate4"
+reward = 450
+player_hurt_observers = PackedFloat32Array(2)
+extra = {
+"bgm_alias": "stage9_gate4",
+"coordinator_script": "res://scripts/combat/enemies/late/late_stage_coordinator.gd",
+"dialogue_id": 9148,
+"enemy_instances": ["적", "적2"],
+"enemy_roster": ["enemy_9036", "enemy_9036"],
+"retry_source_root_frame": 57,
+"source_map_id": 9141,
+"track": "stages_late"
+}
+source = "res/scripts/frame_58; res/structure/game.xml root58"

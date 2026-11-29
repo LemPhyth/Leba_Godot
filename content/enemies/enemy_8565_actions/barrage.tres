@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8565_barrage.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 164
+until_frame = 232
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 10.0
+knockback = 22.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "barrage"
+title = "barrage"
+animation = ExtResource("1_anim")
+animation_key = "enemy8565_barrage"
+source_parent = 164
+sequence = PackedInt32Array(164, 166, 168, 170, 172, 174, 175, 176, 178, 180, 182, 183, 184, 186, 188, 190, 192, 194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 213, 214, 216, 218, 220, 221, 222, 224, 226, 228, 230, 232, 234, 236, 238, 239)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8565 action barrage"

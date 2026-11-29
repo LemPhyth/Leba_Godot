@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/move.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/attack.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/combo.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/barrage.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/revive.tres" id="6_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/hit.tres" id="7_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/frozen.tres" id="8_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/dead.tres" id="9_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8565_actions/air.tres" id="10_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8565.tscn" id="11_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="12_cd"]
+
+[resource]
+script = ExtResource("12_cd")
+identifier = "enemy_8565"
+title = "特工 T（8565）"
+source_crt = -1
+max_hp = 1600.0
+max_mp = 0.0
+move_per_tick = 2.4
+actor_scene = ExtResource("11_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a"), ExtResource("7_a"), ExtResource("8_a"), ExtResource("9_a"), ExtResource("10_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/boss_8565_agent_t.gd",
+"hurt_rect": [-38.0, -96.0, 76.0, 96.0],
+"reward_by_nan": {
+"0": 600,
+"1": 700,
+"2": 800,
+"3": 900,
+"4": 1100
+},
+"source_facing": -1,
+"source_id": 8565,
+"track": "stages_late"
+}
+source = "DefineSprite_8565 via tools/build_stages_late_content.py"

@@ -1,0 +1,136 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy8721_salvo2.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8721_salvo2"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-190.45, -59.25, 380.0, 124.0],
+"pivot": [190.45, 59.25],
+"region": [2306.0, 721.0, 380.0, 124.0],
+"source_frame": 76.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 124.0],
+"pivot": [190.45, 59.25],
+"region": [2690.0, 721.0, 380.0, 124.0],
+"source_frame": 80.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 202.0],
+"pivot": [190.45, 59.25],
+"region": [1538.0, 721.0, 380.0, 202.0],
+"source_frame": 83.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 203.0],
+"pivot": [190.45, 59.25],
+"region": [1154.0, 721.0, 380.0, 203.0],
+"source_frame": 84.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 211.0],
+"pivot": [190.45, 59.25],
+"region": [770.0, 721.0, 380.0, 211.0],
+"source_frame": 88.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 231.0],
+"pivot": [190.45, 59.25],
+"region": [386.0, 721.0, 380.0, 231.0],
+"source_frame": 92.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 262.0],
+"pivot": [190.45, 59.25],
+"region": [2.0, 721.0, 380.0, 262.0],
+"source_frame": 96.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 305.0],
+"pivot": [190.45, 59.25],
+"region": [3338.0, 363.0, 380.0, 305.0],
+"source_frame": 100.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 330.0],
+"pivot": [190.45, 59.25],
+"region": [1802.0, 363.0, 380.0, 330.0],
+"source_frame": 102.0
+}, {
+"alpha_bounds": [-269.45, -59.25, 459.0, 339.0],
+"pivot": [269.45, 59.25],
+"region": [955.0, 363.0, 459.0, 339.0],
+"source_frame": 104.0
+}, {
+"alpha_bounds": [-286.45, -59.25, 476.0, 354.0],
+"pivot": [286.45, 59.25],
+"region": [3105.0, 2.0, 476.0, 354.0],
+"source_frame": 108.0
+}, {
+"alpha_bounds": [-307.45, -59.25, 497.0, 357.0],
+"pivot": [307.45, 59.25],
+"region": [1221.0, 2.0, 497.0, 357.0],
+"source_frame": 112.0
+}, {
+"alpha_bounds": [-307.45, -59.25, 497.0, 357.0],
+"pivot": [307.45, 59.25],
+"region": [1722.0, 2.0, 497.0, 357.0],
+"source_frame": 116.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 317.0],
+"pivot": [190.45, 59.25],
+"region": [2954.0, 363.0, 380.0, 317.0],
+"source_frame": 120.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 330.0],
+"pivot": [190.45, 59.25],
+"region": [2186.0, 363.0, 380.0, 330.0],
+"source_frame": 121.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 339.0],
+"pivot": [190.45, 59.25],
+"region": [1418.0, 363.0, 380.0, 339.0],
+"source_frame": 124.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 354.0],
+"pivot": [190.45, 59.25],
+"region": [3585.0, 2.0, 380.0, 354.0],
+"source_frame": 128.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 354.0],
+"pivot": [190.45, 59.25],
+"region": [2.0, 363.0, 380.0, 354.0],
+"source_frame": 132.0
+}, {
+"alpha_bounds": [-191.45, -59.25, 381.0, 357.0],
+"pivot": [191.45, 59.25],
+"region": [2223.0, 2.0, 381.0, 357.0],
+"source_frame": 136.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 330.0],
+"pivot": [190.45, 59.25],
+"region": [2570.0, 363.0, 380.0, 330.0],
+"source_frame": 140.0
+}, {
+"alpha_bounds": [-269.45, -59.25, 565.0, 347.0],
+"pivot": [269.45, 59.25],
+"region": [386.0, 363.0, 565.0, 347.0],
+"source_frame": 144.0
+}, {
+"alpha_bounds": [-307.45, -59.25, 611.0, 357.0],
+"pivot": [307.45, 59.25],
+"region": [2.0, 2.0, 611.0, 357.0],
+"source_frame": 148.0
+}, {
+"alpha_bounds": [-246.45, -59.25, 493.0, 354.0],
+"pivot": [246.45, 59.25],
+"region": [2608.0, 2.0, 493.0, 354.0],
+"source_frame": 152.0
+}, {
+"alpha_bounds": [-288.45, -59.25, 600.0, 357.0],
+"pivot": [288.45, 59.25],
+"region": [617.0, 2.0, 600.0, 357.0],
+"source_frame": 156.0
+}, {
+"alpha_bounds": [-190.45, -59.25, 380.0, 202.0],
+"pivot": [190.45, 59.25],
+"region": [1922.0, 721.0, 380.0, 202.0],
+"source_frame": 159.0
+}])
+source = "DefineSprite_8719 via tools/import_stages_late.py; lossless pivot-preserving atlas."

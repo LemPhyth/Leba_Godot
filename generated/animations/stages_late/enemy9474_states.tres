@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9474_states.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9474_states"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-36.55, -221.2, 85.0, 116.0],
+"pivot": [36.55, 221.2],
+"region": [2.0, 2.0, 85.0, 116.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [57.55, 227.2],
+"region": [91.0, 2.0, 1.0, 1.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-36.55, -221.2, 85.0, 116.0],
+"pivot": [36.55, 221.2],
+"region": [2.0, 2.0, 85.0, 116.0],
+"source_frame": 3.0
+}])
+source = "DefineSprite_9473 via tools/import_stages_late.py; lossless pivot-preserving atlas."

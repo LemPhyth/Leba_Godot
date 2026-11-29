@@ -1,0 +1,62 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_combo.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8802.mp3" id="4_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8805.mp3" id="5_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8806.mp3" id="6_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8808.mp3" id="7_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="8_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 21
+sound = "monk_jab"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.03
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("3_ae")
+frame = 30
+sound = "monk_hook"
+audio_stream = ExtResource("5_snd")
+audio_offset = 0.01
+
+[sub_resource type="Resource" id="Event_2"]
+script = ExtResource("3_ae")
+frame = 36
+sound = "monk_upper"
+audio_stream = ExtResource("6_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Event_3"]
+script = ExtResource("3_ae")
+frame = 49
+sound = "monk_combo"
+audio_stream = ExtResource("7_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("8_hw")
+from_frame = 23
+until_frame = 64
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 3.5
+knockback = 16.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "combo"
+title = "combo"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_combo"
+source_parent = 21
+sequence = PackedInt32Array(21, 23, 25, 27, 29, 30, 31, 33, 35, 36, 37, 39, 41, 43, 45, 47, 48, 49, 51, 53, 55, 57, 58, 59, 61, 63, 64, 65, 67, 69, 71, 73, 75, 77, 79, 80)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0"), SubResource("Event_1"), SubResource("Event_2"), SubResource("Event_3")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8890 action combo"

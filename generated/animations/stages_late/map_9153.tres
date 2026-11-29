@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/map_9153.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "map_9153"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-599.9, -241.25, 1199.0, 730.0],
+"pivot": [599.9, 241.25],
+"region": [2.0, 2.0, 1199.0, 730.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-599.9, -215.25, 1199.0, 710.0],
+"pivot": [599.9, 215.25],
+"region": [2408.0, 2.0, 1199.0, 710.0],
+"source_frame": 72.0
+}, {
+"alpha_bounds": [-599.9, -235.25, 1199.0, 730.0],
+"pivot": [599.9, 235.25],
+"region": [1205.0, 2.0, 1199.0, 730.0],
+"source_frame": 86.0
+}, {
+"alpha_bounds": [-599.9, -160.25, 1199.0, 655.0],
+"pivot": [599.9, 160.25],
+"region": [2.0, 736.0, 1199.0, 655.0],
+"source_frame": 304.0
+}])
+source = "DefineSprite_9153 via tools/import_stages_late.py; lossless pivot-preserving atlas."

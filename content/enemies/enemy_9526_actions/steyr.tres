@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_steyr.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 345
+until_frame = 355
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 6.0
+knockback = 14.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "steyr"
+title = "steyr"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_steyr"
+source_parent = 341
+sequence = PackedInt32Array(341, 343, 345, 347, 349, 350, 351, 353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 378)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9526 action steyr"

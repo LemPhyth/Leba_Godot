@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy9526_laser.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_hw"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_hw")
+from_frame = 237
+until_frame = 311
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 15.0
+knockback = 26.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "laser"
+title = "laser"
+animation = ExtResource("1_anim")
+animation_key = "enemy9526_laser"
+source_parent = 231
+sequence = PackedInt32Array(231, 234, 237, 240, 243, 246, 249, 252, 255, 258, 261, 264, 267, 270, 272, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 311, 312, 315, 318, 321, 324, 327, 330, 333, 336, 339, 340)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_9526 action laser"

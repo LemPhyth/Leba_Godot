@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8721_salvo1.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8708.mp3" id="4_snd"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 2
+sound = "missile_launch"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.05
+
+[sub_resource type="Resource" id="Event_1"]
+script = ExtResource("3_ae")
+frame = 18
+sound = "missile_launch"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.05
+
+[sub_resource type="Resource" id="Event_2"]
+script = ExtResource("3_ae")
+frame = 36
+sound = "missile_launch"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.05
+
+[sub_resource type="Resource" id="Event_3"]
+script = ExtResource("3_ae")
+frame = 51
+sound = "missile_launch"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.05
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "salvo1"
+title = "salvo1"
+animation = ExtResource("1_anim")
+animation_key = "enemy8721_salvo1"
+source_parent = 2
+sequence = PackedInt32Array(2, 5, 8, 11, 14, 17, 18, 20, 23, 26, 29, 32, 35, 36, 38, 41, 44, 47, 50, 51, 53, 56, 59, 62, 65, 68, 71, 74)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0"), SubResource("Event_1"), SubResource("Event_2"), SubResource("Event_3")])
+windows = Array[Resource]([])
+source = "DefineSprite_8721 action salvo1"

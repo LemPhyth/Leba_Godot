@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9036_air.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9036_air"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-66.25, -133.65, 137.0, 142.0],
+"pivot": [66.25, 133.65],
+"region": [2.0, 2.0, 137.0, 142.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-66.25, -133.65, 137.0, 142.0],
+"pivot": [66.25, 133.65],
+"region": [143.0, 2.0, 137.0, 142.0],
+"source_frame": 2.0
+}])
+source = "DefineSprite_9035 via tools/import_stages_late.py; lossless pivot-preserving atlas."

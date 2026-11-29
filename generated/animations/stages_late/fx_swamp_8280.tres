@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/fx_swamp_8280.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "fx_swamp_8280"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [2305.9, 1258.4],
+"region": [3791.0, 2643.0, 1.0, 1.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-881.9, -1120.4, 1003.0, 1368.0],
+"pivot": [881.9, 1120.4],
+"region": [2.0, 2.0, 1003.0, 1368.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-2250.9, -734.4, 3785.0, 990.0],
+"pivot": [2250.9, 734.4],
+"region": [2.0, 2643.0, 3785.0, 990.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-2266.9, -1011.4, 3816.0, 1265.0],
+"pivot": [2266.9, 1011.4],
+"region": [2.0, 1374.0, 3816.0, 1265.0],
+"source_frame": 36.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [2305.9, 1258.4],
+"region": [3791.0, 2643.0, 1.0, 1.0],
+"source_frame": 72.0
+}])
+source = "DefineSprite_8280 via tools/import_stages_late.py; lossless pivot-preserving atlas."

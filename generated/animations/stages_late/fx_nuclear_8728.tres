@@ -1,0 +1,126 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/fx_nuclear_8728.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "fx_nuclear_8728"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [513.8, 341.6],
+"region": [1856.0, 498.0, 1.0, 1.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [106.2, -33.6, 60.0, 54.0],
+"pivot": [-106.2, 33.6],
+"region": [1792.0, 498.0, 60.0, 54.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [95.2, -23.6, 60.0, 54.0],
+"pivot": [-95.2, 23.6],
+"region": [1792.0, 498.0, 60.0, 54.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [73.2, -87.6, 162.0, 127.0],
+"pivot": [-73.2, 87.6],
+"region": [1146.0, 498.0, 162.0, 127.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [52.2, -65.6, 151.0, 119.0],
+"pivot": [-52.2, 65.6],
+"region": [1482.0, 498.0, 151.0, 119.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [22.2, -48.6, 151.0, 119.0],
+"pivot": [-22.2, 48.6],
+"region": [1637.0, 498.0, 151.0, 119.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-22.8, -28.6, 167.0, 129.0],
+"pivot": [22.8, 28.6],
+"region": [975.0, 498.0, 167.0, 129.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-22.8, -28.6, 167.0, 129.0],
+"pivot": [22.8, 28.6],
+"region": [975.0, 498.0, 167.0, 129.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-22.8, -25.6, 196.0, 144.0],
+"pivot": [22.8, 25.6],
+"region": [775.0, 498.0, 196.0, 144.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-22.8, -25.6, 166.0, 126.0],
+"pivot": [22.8, 25.6],
+"region": [1312.0, 498.0, 166.0, 126.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-22.8, -25.6, 166.0, 126.0],
+"pivot": [22.8, 25.6],
+"region": [1312.0, 498.0, 166.0, 126.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-22.8, -50.6, 182.0, 151.0],
+"pivot": [22.8, 50.6],
+"region": [589.0, 498.0, 182.0, 151.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-68.8, -50.6, 221.0, 179.0],
+"pivot": [68.8, 50.6],
+"region": [364.0, 498.0, 221.0, 179.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-205.8, -50.6, 358.0, 264.0],
+"pivot": [205.8, 50.6],
+"region": [2.0, 498.0, 358.0, 264.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-388.8, -50.6, 541.0, 383.0],
+"pivot": [388.8, 50.6],
+"region": [2188.0, 2.0, 541.0, 383.0],
+"source_frame": 27.0
+}, {
+"alpha_bounds": [-418.8, -50.6, 571.0, 383.0],
+"pivot": [418.8, 50.6],
+"region": [1613.0, 2.0, 571.0, 383.0],
+"source_frame": 29.0
+}, {
+"alpha_bounds": [-433.8, -50.6, 719.0, 389.0],
+"pivot": [433.8, 50.6],
+"region": [890.0, 2.0, 719.0, 389.0],
+"source_frame": 31.0
+}, {
+"alpha_bounds": [-85.8, -154.6, 350.0, 331.0],
+"pivot": [85.8, 154.6],
+"region": [3086.0, 2.0, 350.0, 331.0],
+"source_frame": 32.0
+}, {
+"alpha_bounds": [-109.8, -167.6, 383.0, 291.0],
+"pivot": [109.8, 167.6],
+"region": [3440.0, 2.0, 383.0, 291.0],
+"source_frame": 33.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [513.8, 341.6],
+"region": [1856.0, 498.0, 1.0, 1.0],
+"source_frame": 35.0
+}, {
+"alpha_bounds": [-55.8, -192.6, 349.0, 376.0],
+"pivot": [55.8, 192.6],
+"region": [2733.0, 2.0, 349.0, 376.0],
+"source_frame": 37.0
+}, {
+"alpha_bounds": [-95.8, -308.6, 424.0, 492.0],
+"pivot": [95.8, 308.6],
+"region": [2.0, 2.0, 424.0, 492.0],
+"source_frame": 39.0
+}, {
+"alpha_bounds": [-112.8, -276.6, 456.0, 463.0],
+"pivot": [112.8, 276.6],
+"region": [430.0, 2.0, 456.0, 463.0],
+"source_frame": 40.0
+}])
+source = "DefineSprite_8728 via tools/import_stages_late.py; lossless pivot-preserving atlas."

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_late/enemy8890_slam.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_ad"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ae"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_late/8842.mp3" id="4_snd"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_hw"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_ae")
+frame = 125
+sound = "monk_slam"
+audio_stream = ExtResource("4_snd")
+audio_offset = 0.0
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("5_hw")
+from_frame = 128
+until_frame = 134
+kind = "knockdown"
+rectangles = Array[Rect2]([Rect2(-120, -110, 150, 110)])
+damage = 9.0
+knockback = 22.0
+
+[resource]
+script = ExtResource("2_ad")
+identifier = "slam"
+title = "slam"
+animation = ExtResource("1_anim")
+animation_key = "enemy8890_slam"
+source_parent = 111
+sequence = PackedInt32Array(111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138)
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "DefineSprite_8890 action slam"

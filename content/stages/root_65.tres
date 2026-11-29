@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_65"
+title = "Stage 9 CLEAR - R 特工终极兵器击破"
+source_root_frame = 65
+next_stage = "root_70"
+music = "battle"
+extra = {
+"clear_screen": true,
+"companion_choice": -1,
+"retry_stage": "root_43",
+"speed_bonus": 0,
+"track": "stages_late"
+}
+source = "res/scripts/frame_65"

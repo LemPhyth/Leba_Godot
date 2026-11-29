@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/idle.tres" id="1_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/move.tres" id="2_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/kick.tres" id="3_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/gatling.tres" id="4_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/dash.tres" id="5_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/quantum.tres" id="6_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/stinger.tres" id="7_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/laser.tres" id="8_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/steyr.tres" id="9_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/satellite.tres" id="10_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/hit.tres" id="11_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/frozen.tres" id="12_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/dead.tres" id="13_a"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9526_actions/air.tres" id="14_a"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9526.tscn" id="15_sc"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="16_cd"]
+
+[resource]
+script = ExtResource("16_cd")
+identifier = "enemy_9526"
+title = "终极枪炮师大枪（9526）"
+source_crt = -1
+max_hp = 3000.0
+max_mp = 0.0
+move_per_tick = 2.6
+actor_scene = ExtResource("15_sc")
+actions = Array[Resource]([ExtResource("1_a"), ExtResource("2_a"), ExtResource("3_a"), ExtResource("4_a"), ExtResource("5_a"), ExtResource("6_a"), ExtResource("7_a"), ExtResource("8_a"), ExtResource("9_a"), ExtResource("10_a"), ExtResource("11_a"), ExtResource("12_a"), ExtResource("13_a"), ExtResource("14_a")])
+extra = {
+"controller_script": "res://scripts/combat/enemies/late/boss_9526_launcher.gd",
+"hurt_rect": [-40.0, -110.0, 80.0, 110.0],
+"reward_by_nan": {
+"0": 1000,
+"1": 1100,
+"2": 1300,
+"3": 1500,
+"4": 1800
+},
+"source_facing": -1,
+"source_id": 9526,
+"track": "stages_late"
+}
+source = "DefineSprite_9526 via tools/build_stages_late_content.py"

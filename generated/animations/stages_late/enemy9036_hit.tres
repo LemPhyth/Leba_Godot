@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9036_hit.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9036_hit"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [2.0, 2.0, 129.0, 143.0],
+"source_frame": 250.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [135.0, 2.0, 129.0, 143.0],
+"source_frame": 251.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [268.0, 2.0, 129.0, 143.0],
+"source_frame": 252.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [401.0, 2.0, 129.0, 143.0],
+"source_frame": 253.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [534.0, 2.0, 129.0, 143.0],
+"source_frame": 254.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [667.0, 2.0, 129.0, 143.0],
+"source_frame": 255.0
+}, {
+"alpha_bounds": [-58.7, -131.3, 129.0, 143.0],
+"pivot": [58.7, 131.3],
+"region": [800.0, 2.0, 129.0, 143.0],
+"source_frame": 256.0
+}])
+source = "DefineSprite_9031 via tools/import_stages_late.py; lossless pivot-preserving atlas."

@@ -1,0 +1,66 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_late/enemy9526_hit.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy9526_hit"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-57.65, -111.2, 129.0, 114.0],
+"pivot": [57.65, 111.2],
+"region": [386.0, 2.0, 129.0, 114.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-40.65, -111.2, 100.0, 113.0],
+"pivot": [40.65, 111.2],
+"region": [1011.0, 2.0, 100.0, 113.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-50.65, -111.2, 114.0, 113.0],
+"pivot": [50.65, 111.2],
+"region": [779.0, 2.0, 114.0, 113.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-57.65, -129.2, 129.0, 132.0],
+"pivot": [57.65, 129.2],
+"region": [2.0, 2.0, 129.0, 132.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-57.65, -111.2, 123.0, 114.0],
+"pivot": [57.65, 111.2],
+"region": [652.0, 2.0, 123.0, 114.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-50.65, -114.2, 114.0, 116.0],
+"pivot": [50.65, 114.2],
+"region": [268.0, 2.0, 114.0, 116.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-57.65, -111.2, 129.0, 114.0],
+"pivot": [57.65, 111.2],
+"region": [519.0, 2.0, 129.0, 114.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-40.65, -111.2, 100.0, 113.0],
+"pivot": [40.65, 111.2],
+"region": [1115.0, 2.0, 100.0, 113.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-50.65, -111.2, 110.0, 113.0],
+"pivot": [50.65, 111.2],
+"region": [897.0, 2.0, 110.0, 113.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-57.65, -129.2, 129.0, 132.0],
+"pivot": [57.65, 129.2],
+"region": [135.0, 2.0, 129.0, 132.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-40.65, -111.2, 100.0, 113.0],
+"pivot": [40.65, 111.2],
+"region": [1219.0, 2.0, 100.0, 113.0],
+"source_frame": 16.0
+}])
+source = "DefineSprite_9509 via tools/import_stages_late.py; lossless pivot-preserving atlas."
