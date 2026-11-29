@@ -236,6 +236,18 @@ static func _is_item_equipped(profile: Dictionary, group: String, family: String
 	return int(gdict.get(family, 0)) == slot
 
 
+static func _is_jarhead_equipped(profile: Dictionary) -> bool:
+	# Original DefineSprite_9884/frame_22:
+	# if(!(_root.스핏압 == 3 || _root.렌저압 == 5 || _root.버석압 == 5 || _root.웨펀압 == 5)) { _root.항모 = 1; }
+	var avatars: Dictionary = profile.get("equipment", {}).get("avatars", {})
+	return (
+		int(avatars.get("crt_0", 1)) == 3
+		or int(avatars.get("crt_1", 1)) == 5
+		or int(avatars.get("crt_2", 1)) == 5
+		or int(avatars.get("crt_3", 1)) == 5
+	)
+
+
 static func _next_roll(context: Dictionary, roll_cursor: Array[int]) -> float:
 	if context.has("rolls") and context.rolls is Array:
 		var arr: Array = context.rolls
@@ -556,7 +568,14 @@ static func _resolve_tower_reward(profile: Dictionary, char_id: String, scaled_r
 		19: _grant_tower_item(profile, res, "w_crt0_8", "weapons", "crt_0", 8)
 		20: _grant_tower_item(profile, res, "w_crt1_8", "weapons", "crt_1", 8)
 		21: _grant_tower_item(profile, res, "w_crt2_9", "weapons", "crt_2", 9)
-		22: _grant_tower_item(profile, res, "av_jarhead", "avatars", "all", 5)
+		22:
+			res.kind = "item"
+			res.flag = "av_jarhead"
+			if not _is_jarhead_equipped(profile):
+				profile.inventory["av_jarhead"] = 1
+				res["granted"] = true
+			else:
+				res["granted"] = false
 		23: _grant_tower_item(profile, res, "b_8", "bracelets", "all", 8)
 		24: _grant_tower_item(profile, res, "r_8", "rings", "all", 8)
 		25: _grant_tower_item(profile, res, "w_crt0_5", "weapons", "crt_0", 5)

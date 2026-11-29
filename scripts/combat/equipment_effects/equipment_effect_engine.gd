@@ -94,14 +94,15 @@ func set_weapon_id(new_weapon_id: int) -> void:
 
 
 func is_secret_weapon_active() -> bool:
-	return secretweapon
+	return bool(get_secret_weapon_override().get("active", false))
 
 
 func get_secret_weapon_override() -> Dictionary:
 	if not secretweapon:
 		return {"active": false}
-	# Original AS2: DefineSprite_152 f11 (crt_3), DefineSprite_3800 f11 & 5191/5201 f3 (crt_2)
-	if family == "crt_2":
+	# Original AS2: ONLY crt_2 (DefineSprite_3800 f11, 5191/5201 f3) and crt_3 (DefineSprite_152 f11).
+	# Gunners (crt_0, crt_1) and crt_4/crt_5 have no secretweapon override.
+	if character_id == "crt_2":
 		return {
 			"active": true,
 			"family": family,
@@ -112,15 +113,17 @@ func get_secret_weapon_override() -> Dictionary:
 			"prefab": EFFECT_PREFABS["secret_weapon_overlay"],
 			"damage_bonus": 0.0,
 		}
-	return {
-		"active": true,
-		"family": family,
-		"sprite_id": 152,
-		"source_frame": 11,
-		"visual_key": "equip_secret_weapon_crt3",
-		"prefab": EFFECT_PREFABS["secret_weapon_overlay"],
-		"damage_bonus": 0.0,
-	}
+	if character_id == "crt_3":
+		return {
+			"active": true,
+			"family": family,
+			"sprite_id": 152,
+			"source_frame": 11,
+			"visual_key": "equip_secret_weapon_crt3",
+			"prefab": EFFECT_PREFABS["secret_weapon_overlay"],
+			"damage_bonus": 0.0,
+		}
+	return {"active": false}
 
 
 func get_passive_stats() -> Dictionary:
@@ -221,7 +224,10 @@ func get_passive_stats() -> Dictionary:
 	if _has_w("crt_3", 2):
 		shock_duration = 150
 		slash_sfx_override = "greatsword"
-	if _has_w("crt_3", 3) or avatar_id == 4:
+	if _has_w("crt_3", 3):
+		slash_sfx_override = "lightsaber"
+	if character_id == "crt_3" and avatar_id == 4:
+		# Original DefineSprite_1481/1489/1496: if (_root.crt == 3 && _root.웨펀압 == 4) attachSound("구구")
 		slash_sfx_override = "sfx_crt3_gugu"
 	if _has_w("crt_3", 5):
 		move_speed += 3.0
@@ -429,28 +435,28 @@ func on_attack(context: Dictionary = {}) -> Dictionary:
 	if _has_w("crt_1", 9):
 		flags["fast_shot_frames"] = true
 
-	# crt_3 w3: Real-time weapon_id == 3 sword wave + 3_gugu.mp3!
-	if _has_w("crt_3", 3):
-		flags["sword_wave_enabled"] = true
+	# Original DefineSprite_1481/1489/1496: 3_구구.mp3 plays ONLY when crt_3 wears Pigeon avatar (웨펀압 == 4)
+	var play_gugu := (character_id == "crt_3" and avatar_id == 4)
+	if play_gugu:
 		audio_cues.append({
 			"sound": "sfx_crt3_gugu",
 			"stream": SFX_CRT3_GUGU,
 			"stream_path": SFX_CRT3_GUGU.resource_path,
 		})
+
+	# crt_3 w3: Real-time weapon_id == 3 spawns sword wave (lightsaber slash cue unless Pigeon avatar overrides)
+	if _has_w("crt_3", 3):
+		flags["sword_wave_enabled"] = true
+		if not play_gugu:
+			audio_cues.append({"sound": "lightsaber"})
 		if attack_id in ["draw_sword", "backstep_cutter", "illusion_sword_dance", "slash_wave"]:
 			spawns.append({
 				"effect_id": "sword_wave_gugu",
 				"prefab": EFFECT_PREFABS["sword_wave_gugu"],
 				"position": pos + Vector2(36.0 * float(facing), -16.0),
 				"facing": facing,
+				"extra": {"play_gugu": play_gugu},
 			})
-	elif family == "crt_3" and avatar_id == 4:
-		# Pigeon avatar (웨펀압 == 4) also triggers 3_구구.mp3 on sword slashes
-		audio_cues.append({
-			"sound": "sfx_crt3_gugu",
-			"stream": SFX_CRT3_GUGU,
-			"stream_path": SFX_CRT3_GUGU.resource_path,
-		})
 
 	# crt_3 w4: Light Flame on basic attacks & backstep cutter
 	if _has_w("crt_3", 4) and attack_id in ["basic", "backstep_cutter"]:
@@ -470,9 +476,10 @@ func on_attack(context: Dictionary = {}) -> Dictionary:
 			"facing": facing,
 		})
 
-	# secretweapon visual consumption
-	if secretweapon:
-		flags["secret_weapon"] = get_secret_weapon_override()
+	# secretweapon visual consumption (crt_2 & crt_3 only)
+	var sw_override := get_secret_weapon_override()
+	if bool(sw_override.get("active", false)):
+		flags["secret_weapon"] = sw_override
 
 	return {"spawns": spawns, "audio_cues": audio_cues, "flags": flags}
 
@@ -562,21 +569,27 @@ func on_skill_cast(context: Dictionary = {}) -> Dictionary:
 			"position": pos + Vector2(50.0 * float(facing), 0.0),
 			"facing": facing,
 		})
-	# crt_3 w3: Real-time sword wave on Draw Sword / Backstep Cutter / Illusion Sword Dance + 3_gugu.mp3
+	# crt_3 w3: Real-time sword wave on Draw Sword / Backstep Cutter / Illusion Sword Dance
+	# (3_구구.mp3 plays ONLY when avatar_id == 4 Pigeon avatar; otherwise lightsaber sound)
 	if _has_w("crt_3", 3) and skill_id in ["draw_sword", "backstep_cutter", "illusion_sword_dance"]:
 		var wave_count := 4 if skill_id == "illusion_sword_dance" else 1
+		var play_gugu := (character_id == "crt_3" and avatar_id == 4)
 		mods["sword_wave_count"] = wave_count
-		audio_cues.append({
-			"sound": "sfx_crt3_gugu",
-			"stream": SFX_CRT3_GUGU,
-			"stream_path": SFX_CRT3_GUGU.resource_path,
-		})
+		if play_gugu:
+			audio_cues.append({
+				"sound": "sfx_crt3_gugu",
+				"stream": SFX_CRT3_GUGU,
+				"stream_path": SFX_CRT3_GUGU.resource_path,
+			})
+		else:
+			audio_cues.append({"sound": "lightsaber"})
 		for i in range(wave_count):
 			spawns.append({
 				"effect_id": "sword_wave_gugu",
 				"prefab": EFFECT_PREFABS["sword_wave_gugu"],
 				"position": pos + Vector2((40.0 + 25.0 * float(i)) * float(facing), -16.0),
 				"facing": facing,
+				"extra": {"play_gugu": play_gugu},
 			})
 	# crt_3 w5: Charge Crash drag & Triple Slash/RDS enhanced
 	if _has_w("crt_3", 5) and skill_id in ["charge_crash", "triple_slash", "raging_dragon"]:

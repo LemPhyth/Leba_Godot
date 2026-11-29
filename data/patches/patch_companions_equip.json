@@ -16,7 +16,7 @@
         "sound_id": 3,
         "source_path": "res/sounds/3_구구.mp3",
         "source_sha256": "e932143505884ad7bfdda64cfd5939fe66f681b3c767ef4855fc96c4e494ac6d",
-        "description": "crt_3 w3 sword wave / pigeon slash cue",
+        "description": "crt_3 Pigeon avatar (웨펀압==4) slash cue (DefineSprite_1481/1489/1496)",
         "output": {
           "path": "assets/audio/companions/3_gugu.mp3",
           "sha256": "e932143505884ad7bfdda64cfd5939fe66f681b3c767ef4855fc96c4e494ac6d",

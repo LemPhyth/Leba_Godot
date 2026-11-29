@@ -90,12 +90,37 @@ func _test_companions_system() -> void:
 	var fred_inst: CompanionEffectNode = fred_zero_mp.instance
 	_assert_approx(fred_inst.position.x, 380.0, 0.1, "Hidden Fred spawns at player.x + 200 * facing")
 
-	# Step Fred through entry -> 148f storm -> exit and verify multi-hit blade storm damage
-	var fred_enemy := {"id": "e_fred", "hp": 500.0, "x": 380.0, "y": 326.0, "rect": Rect2(340, 240, 80, 100)}
+	# Step Fred through entry -> 148f storm -> exit and verify exact DefineSprite_10025 frame table:
+	# f23(130) + f48(27) + f57..116 (23*10=230) + f128(70) = 457 dmg, plus 10028 f18 hitstun-f2 (+3 only when hit_marker_frame==2)
+	var fred_enemy := {"id": "e_fred", "hp": 1000.0, "x": 380.0, "y": 326.0, "hit_marker_frame": 0, "rect": Rect2(340, 240, 80, 100)}
+	var fred_hit_frames: Dictionary = {}
+	fred_inst.enemy_hit_applied.connect(func(_eid: String, dmg: float, _g: float, _p: float, _tag: String) -> void:
+		fred_hit_frames[fred_inst._storm_frame] = float(fred_hit_frames.get(fred_inst._storm_frame, 0.0)) + dmg
+	)
 	for _i in range(180):
 		mgr.step_tick([fred_enemy], {"grounded": true})
-	_assert(float(fred_enemy.hp) < 350.0, "Hidden Fred storm must deal multi-hit damage (hp=%s)" % str(fred_enemy.hp))
+	_assert_approx(float(fred_hit_frames.get(23, 0.0)), 130.0, 0.01, "Fred 10025 f23 deals 30+100=130 dmg")
+	_assert_approx(float(fred_hit_frames.get(48, 0.0)), 27.0, 0.01, "Fred 10025 f48 deals 10+17=27 dmg")
+	_assert_approx(float(fred_hit_frames.get(57, 0.0)), 10.0, 0.01, "Fred 10025 f57 accelerating slash deals 10 dmg")
+	_assert_approx(float(fred_hit_frames.get(116, 0.0)), 10.0, 0.01, "Fred 10025 f116 final rapid slash deals 10 dmg")
+	_assert_approx(float(fred_hit_frames.get(128, 0.0)), 70.0, 0.01, "Fred 10025 f128 finisher deals 40+30=70 dmg")
+	_assert(fred_hit_frames.size() == 26, "Fred 10025 triggers exact 26 hit frames (got %d)" % fred_hit_frames.size())
+	_assert_approx(float(fred_enemy.hp), 1000.0 - 457.0, 0.01, "Fred 10025 total exact damage without hitstun-f2 is 457 (got hp=%s)" % str(fred_enemy.hp))
 	_assert(not bool(mgr.snapshot().hidden_busy), "Hidden Fred finishes and clears hidden_busy")
+
+	# Verify 10028 f18 hp-=3 triggers ONLY when enemy hit_marker_frame == 2
+	var fred_probe := (ResourceLoader.load("res://scenes/effects/companions/hidden_fred.tscn") as PackedScene).instantiate() as CompanionEffectNode
+	root.add_child(fred_probe)
+	fred_probe.configure_standalone(1)
+	var e_f2 := {"id": "e_f2", "hp": 100.0, "x": 9999.0, "y": 9999.0, "hit_marker_frame": 2, "rect": Rect2(9900, 9900, 50, 50)}
+	var e_f1 := {"id": "e_f1", "hp": 100.0, "x": 9999.0, "y": 9999.0, "hit_marker_frame": 1, "rect": Rect2(9900, 9900, 50, 50)}
+	fred_probe.current_frame = 18
+	fred_probe.step_tick_standalone([e_f2, e_f1]) # enters storm
+	fred_probe.step_tick_standalone([e_f2, e_f1]) # storm f1 (non-hit frame, checks hit_marker_frame==2 only)
+	_assert_approx(float(e_f2.hp), 97.0, 0.01, "10028 f18 deals -3 dmg when enemy hit_marker_frame==2")
+	_assert_approx(float(e_f1.hp), 100.0, 0.01, "10028 f18 deals 0 dmg when enemy hit_marker_frame!=2")
+	fred_probe.queue_free()
+
 	# Once per stage unless thereisnospoon
 	var fred_again := mgr.try_summon(4, {"position": Vector2(180, 334), "facing": 1}, 50.0)
 	_assert(not bool(fred_again.ok) and str(fred_again.reason) == "already_used_this_stage", "Fred is once per stage without cheat")
@@ -350,13 +375,24 @@ func _test_all_36_weapons() -> void:
 	e.step_tick({"player_position": Vector2(100, 300), "enemies": [pull_e]})
 	_assert_approx(float(pull_e.x), 298.0, 0.01, "crt_3 w2 pulls shocked enemy -2px/tick")
 
-	# crt_3 w3: real-time set_weapon_id(3) sword wave + 3_gugu.mp3
+	# crt_3 w3: real-time set_weapon_id(3) sword wave WITHOUT Pigeon avatar plays lightsaber (NOT 3_gugu.mp3!)
 	e = _eng("crt_3", 0)
 	_assert(not _has_spawn(e.on_skill_cast({"skill_id": "draw_sword"}), "sword_wave_gugu"), "crt_3 w0 does not emit sword wave")
 	e.set_weapon_id(3)
 	var w3_cast := e.on_skill_cast({"skill_id": "draw_sword"})
 	_assert(_has_spawn(w3_cast, "sword_wave_gugu"), "crt_3 w3 real-time weapon_id=3 spawns sword_wave_gugu")
-	_assert(w3_cast.audio_cues.size() == 1 and str(w3_cast.audio_cues[0].sound) == "sfx_crt3_gugu", "crt_3 w3 triggers 3_gugu.mp3")
+	_assert(w3_cast.audio_cues.size() == 1 and str(w3_cast.audio_cues[0].sound) == "lightsaber", "crt_3 w3 with default avatar uses lightsaber cue, NOT 3_gugu.mp3")
+	var w3_atk := e.on_attack({"attack_id": "basic"})
+	_assert(w3_atk.audio_cues.size() == 1 and str(w3_atk.audio_cues[0].sound) == "lightsaber", "crt_3 w3 default avatar basic does NOT play 3_gugu.mp3")
+
+	# 3_gugu.mp3 triggers ONLY when crt_3 wears Pigeon avatar (avatar_id == 4), regardless of weapon!
+	var e_pigeon := EquipmentEffectEngine.new()
+	e_pigeon.configure({"family": "crt_3", "character_id": "crt_3", "weapon_id": 0, "avatar_id": 4}, _make_profile())
+	var pig_atk := e_pigeon.on_attack({"attack_id": "basic"})
+	_assert(pig_atk.audio_cues.size() == 1 and str(pig_atk.audio_cues[0].sound) == "sfx_crt3_gugu", "crt_3 avatar_id==4 (Pigeon) triggers 3_gugu.mp3 even without w3")
+	var e_other_av4 := EquipmentEffectEngine.new()
+	e_other_av4.configure({"family": "crt_0", "character_id": "crt_0", "weapon_id": 0, "avatar_id": 4}, _make_profile())
+	_assert(e_other_av4.on_attack({"attack_id": "basic"}).audio_cues.is_empty(), "Non-crt_3 with avatar_id==4 does NOT trigger 3_gugu.mp3")
 
 	e = _eng("crt_3", 4); e.set_rng(roll_hit)
 	_assert_approx(e.modify_damage(10.0, {}), 18.0, 0.01, "crt_3 w4 +8 flat dmg")
@@ -449,27 +485,52 @@ func _test_all_24_ornaments() -> void:
 
 
 func _test_secret_weapon_and_prefabs() -> void:
+	# secretweapon applies ONLY to crt_2 (3800 f11) and crt_3 (152 f11); Gunners (crt_0, crt_1) and crt_4/5 stay inactive!
 	var sw3 := _eng("crt_3", 0, 0, 0, 0, {"secretweapon": true})
 	var ov3 := sw3.get_secret_weapon_override()
 	_assert(bool(ov3.active) and int(ov3.sprite_id) == 152 and int(ov3.source_frame) == 11, "secretweapon crt_3 uses 152 f11")
+	_assert(sw3.is_secret_weapon_active(), "is_secret_weapon_active true for crt_3")
+
 	var sw2 := _eng("crt_2", 0, 0, 0, 0, {"secretweapon": true})
 	var ov2 := sw2.get_secret_weapon_override()
 	_assert(bool(ov2.active) and int(ov2.sprite_id) == 3800 and int(ov2.source_frame) == 11, "secretweapon crt_2 uses 3800 f11")
+	_assert(sw2.is_secret_weapon_active(), "is_secret_weapon_active true for crt_2")
 
-	# Instantiate & step every single equipment effect prefab + verify fx_sword_wave_gugu plays 3_gugu.mp3
-	var gugu_played := [false]
+	for excluded_cid: String in ["crt_0", "crt_1", "crt_4", "crt_5"]:
+		var sw_ex := EquipmentEffectEngine.new()
+		var fam := "crt_3" if excluded_cid in ["crt_4", "crt_5"] else excluded_cid
+		var p_ex := _make_profile()
+		p_ex.cheats.secretweapon = true
+		sw_ex.configure({"family": fam, "character_id": excluded_cid}, p_ex)
+		_assert(not bool(sw_ex.get_secret_weapon_override().get("active", false)), "secretweapon must NOT apply to %s" % excluded_cid)
+		_assert(not sw_ex.is_secret_weapon_active(), "is_secret_weapon_active false for %s" % excluded_cid)
+		_assert(not sw_ex.on_attack({}).flags.has("secret_weapon"), "on_attack omits secret_weapon flag for %s" % excluded_cid)
+
+	# Instantiate & step every single equipment effect prefab + verify fx_sword_wave_gugu plays 3_gugu.mp3 ONLY when play_gugu==true
+	var gugu_played_on := [false]
+	var gugu_played_off := [false]
 	for effect_id: String in EquipmentEffectEngine.EFFECT_PREFABS:
-		var inst := sw3.spawn_effect_prefab(effect_id, root, Vector2(100, 200), 1)
+		var extra := {"play_gugu": true} if effect_id == "sword_wave_gugu" else {}
+		var inst := sw3.spawn_effect_prefab(effect_id, root, Vector2(100, 200), 1, extra)
 		_assert(inst != null, "Prefab %s instantiates cleanly" % effect_id)
 		if effect_id == "sword_wave_gugu" and inst is CompanionEffectNode:
 			(inst as CompanionEffectNode).audio_triggered.connect(func(a: String, sp: String, _off: float) -> void:
 				if a == "sfx_crt3_gugu" and sp.ends_with("3_gugu.mp3"):
-					gugu_played[0] = true
+					gugu_played_on[0] = true
 			)
 		if inst is CompanionEffectNode:
 			(inst as CompanionEffectNode).step_tick_standalone()
 		inst.queue_free()
-	_assert(gugu_played[0], "fx_sword_wave_gugu triggers real 3_gugu.mp3 AudioStream")
+	_assert(gugu_played_on[0], "fx_sword_wave_gugu triggers real 3_gugu.mp3 AudioStream when play_gugu==true (crt_3 Pigeon avatar)")
+
+	var inst_no_gugu := sw3.spawn_effect_prefab("sword_wave_gugu", root, Vector2(100, 200), 1, {"play_gugu": false}) as CompanionEffectNode
+	inst_no_gugu.audio_triggered.connect(func(a: String, _sp: String, _off: float) -> void:
+		if a == "sfx_crt3_gugu":
+			gugu_played_off[0] = true
+	)
+	inst_no_gugu.step_tick_standalone()
+	inst_no_gugu.queue_free()
+	_assert(not gugu_played_off[0], "fx_sword_wave_gugu does NOT trigger 3_gugu.mp3 when play_gugu==false (non-Pigeon crt_3 w3)")
 
 
 func _test_settlement_rules() -> void:
@@ -536,3 +597,22 @@ func _test_settlement_rules() -> void:
 	var t30 := SettlementRules.apply_tower_clear(p2, {"character_id": "crt_4", "rolls": [0.5, 0.2]}) # frame 5 -> +5 pama => 200
 	_assert(int(t30.tower_clears) == 30 and int(p2.quests.daily_2) == 1, "30th tower clear triggers daily_2")
 	_assert(int(p2.quests.daily_1) == 1, "Reaching 200 pama triggers daily_1")
+
+	# Jar Head (av_jarhead, frame 22) per-family dedup: crt_0 slot 3 vs crt_1..3 slot 5!
+	# Case A: crt_0 wearing MJ (slot 5) MUST still receive av_jarhead
+	var pj_mj := _make_profile()
+	pj_mj.equipment.avatars.crt_0 = 5
+	var r_mj := SettlementRules.apply_tower_clear(pj_mj, {"character_id": "crt_0", "rolls": [0.015]})
+	_assert(int(r_mj.reward.frame) == 22 and bool(r_mj.reward.granted) and int(pj_mj.inventory.get("av_jarhead", 0)) == 1, "crt_0 wearing MJ (slot 5) still receives av_jarhead")
+
+	# Case B: crt_0 wearing Jar Head (slot 3) MUST NOT duplicate av_jarhead
+	var pj_c0 := _make_profile()
+	pj_c0.equipment.avatars.crt_0 = 3
+	var r_c0 := SettlementRules.apply_tower_clear(pj_c0, {"character_id": "crt_0", "rolls": [0.015]})
+	_assert(int(r_c0.reward.frame) == 22 and not bool(r_c0.reward.granted) and int(pj_c0.inventory.get("av_jarhead", 0)) == 0, "crt_0 wearing Jar Head (slot 3) skips duplicate av_jarhead")
+
+	# Case C: crt_1 wearing Jar Head (slot 5) MUST NOT duplicate av_jarhead
+	var pj_c1 := _make_profile()
+	pj_c1.equipment.avatars.crt_1 = 5
+	var r_c1 := SettlementRules.apply_tower_clear(pj_c1, {"character_id": "crt_1", "rolls": [0.015]})
+	_assert(int(r_c1.reward.frame) == 22 and not bool(r_c1.reward.granted) and int(pj_c1.inventory.get("av_jarhead", 0)) == 0, "crt_1 wearing Jar Head (slot 5) skips duplicate av_jarhead")

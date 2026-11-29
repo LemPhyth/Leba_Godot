@@ -15,6 +15,7 @@ direct_animation = ExtResource("3_wave")
 audio_cues = Array[Dictionary]([{
 "frame": 1,
 "offset": 0.0,
+"require_extra_flag": "play_gugu",
 "sound": "sfx_crt3_gugu"
 }])
 hit_windows = Array[Dictionary]([{

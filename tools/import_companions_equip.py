@@ -62,7 +62,7 @@ class CompBounds {
 
 # Audio assets assigned exclusively to worker-companions-equip (5 original SFX)
 AUDIO_SPECS = {
-    "sfx_crt3_gugu": ("sounds/3_구구.mp3", "3_gugu.mp3", 3, "crt_3 w3 sword wave / pigeon slash cue"),
+    "sfx_crt3_gugu": ("sounds/3_구구.mp3", "3_gugu.mp3", 3, "crt_3 Pigeon avatar (웨펀압==4) slash cue (DefineSprite_1481/1489/1496)"),
     "sfx_comp_garder_7514": ("sounds/7514.mp3", "7514.mp3", 7514, "Companion 2 Garder normal slash entry (8391 f58)"),
     "sfx_comp_garder_7523": ("sounds/7523.mp3", "7523.mp3", 7523, "Companion 2 Garder finisher impact (8391 f94 inPoint=0.08617s, f400)"),
     "sfx_comp_garder_7548": ("sounds/7548.mp3", "7548.mp3", 7548, "Companion 2 Garder enhanced slash hit (8391 f358..386)"),

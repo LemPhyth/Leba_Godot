@@ -142,35 +142,91 @@ func _step_common(enemies: Array, player_state: Dictionary, audio_node: Node) ->
 		finished = true
 
 
-func _step_fred_storm(enemies: Array, audio_node: Node) -> void:
+const FRED_STORM_HIT_TABLE := {
+	# Original DefineSprite_10025 exact AS2 hit frames, damage sums, and gravity:
+	23: {"damage": 130.0, "gravity": -15.0, "gacc_delta": 0.1}, # 30 + 100
+	48: {"damage": 27.0, "gravity": -5.0, "gacc_delta": 0.1}, # 10 + 17
+	57: {"damage": 10.0, "gravity": -5.0, "gacc_delta": 0.1},
+	64: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	70: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	75: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	79: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	82: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	84: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	86: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	88: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	90: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	92: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	94: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	96: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	98: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	100: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	102: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	104: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	106: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	108: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	110: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	112: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	114: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1},
+	116: {"damage": 10.0, "gravity": -4.0, "gacc_delta": 0.1, "darken": true},
+	128: {"damage": 70.0, "gravity": -12.0, "gacc_delta": 0.1}, # 40 + 30
+}
+
+func _step_fred_storm(enemies: Array, _audio_node: Node) -> void:
 	_sync_fred_storm_visual(_storm_frame)
-	# Original 10028 f18 contact tick: 3 dmg while enemy is in hitstun; 10025 f100..136 every 2f: baofeng slash 10 dmg, gravity -4
-	var storm_rect := Rect2(-240.0, -240.0, 480.0, 280.0)
-	var boxes := _world_rects([storm_rect])
-	if _storm_frame >= 100 and _storm_frame <= 136 and (_storm_frame - 100) % 2 == 0:
+	# Original DefineSprite_10028/frame_18: if (_root.적.공중.타격._currentframe == 2) _root.적.hp -= 3;
+	_apply_fred_hitstun_f2_bonus(enemies)
+
+	# Original DefineSprite_10025 exact 26-frame blade storm damage table (total 457 dmg)
+	if FRED_STORM_HIT_TABLE.has(_storm_frame):
+		var spec: Dictionary = FRED_STORM_HIT_TABLE[_storm_frame]
+		if bool(spec.get("darken", false)) and not _last_darken:
+			_last_darken = true
+			screen_darken_requested.emit(true)
+		var storm_rect := Rect2(-240.0, -240.0, 480.0, 280.0)
+		var boxes := _world_rects([storm_rect])
 		var win := {
-			"damage": 10.0,
-			"gravity": -4.0,
-			"gacc_delta": 0.1,
+			"damage": float(spec.damage),
+			"gravity": float(spec.gravity),
+			"gacc_delta": float(spec.get("gacc_delta", 0.1)),
 			"push_px": 0.0,
 			"shatter_freeze": true,
 		}
 		_apply_boxes_to_enemies(boxes, enemies, win, "fred_storm_%d" % _storm_frame, true)
-	elif _storm_frame % 4 == 0:
-		var contact_win := {
-			"damage": 3.0,
-			"gravity": 0.0,
-			"gacc_delta": 0.0,
-			"push_px": 0.0,
-		}
-		_apply_boxes_to_enemies(boxes, enemies, contact_win, "fred_contact_%d" % _storm_frame, true)
 
 	_storm_frame += 1
 	if _storm_frame > fred_storm_duration:
 		_storm_active = false
+		if _last_darken:
+			_last_darken = false
+			screen_darken_requested.emit(false)
 		if _storm_visual != null:
 			_storm_visual.visible = false
 		current_frame = fred_hold_frame + 1
+
+
+func _apply_fred_hitstun_f2_bonus(enemies: Array) -> void:
+	for target: Variant in enemies:
+		if target is Dictionary:
+			var ed := target as Dictionary
+			if float(ed.get("hp", 0.0)) <= 0.0:
+				continue
+			if int(ed.get("hit_marker_frame", 0)) == 2:
+				ed["hp"] = maxf(0.0, float(ed.hp) - 3.0)
+				_hit_events_log.append({
+					"frame": _storm_frame,
+					"enemy_id": str(ed.get("id", ed.get("identifier", ""))),
+					"damage": 3.0,
+					"gravity": 0.0,
+					"push_dx": 0.0,
+					"tag": "fred_hitstun_f2",
+				})
+		elif battle != null and target is Node2D:
+			var en := target as Node2D
+			if float(en.get("hp")) <= 0.0:
+				continue
+			if int(en.get("hit_marker_frame")) == 2 and battle.has_method("deal_damage"):
+				battle.deal_damage(owner_actor, en, 3.0, "fred_hitstun_f2", false)
 
 
 func _sync_fred_storm_visual(frame_num: int) -> void:
@@ -223,6 +279,9 @@ func _check_heal_player(frame_num: int, player_state: Dictionary) -> void:
 func _play_audio_direct(frame_num: int, audio_node: Node) -> void:
 	for cue: Dictionary in audio_cues:
 		if int(cue.get("frame", -1)) != frame_num:
+			continue
+		var req_flag := str(cue.get("require_extra_flag", ""))
+		if not req_flag.is_empty() and not bool(extra_state.get(req_flag, false)):
 			continue
 		var alias := str(cue.get("sound", ""))
 		var offset := float(cue.get("offset", 0.0))
