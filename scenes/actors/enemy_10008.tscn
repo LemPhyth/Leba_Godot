@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant.gd" id="1_comb"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_vis"]
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_10008_base.tres" id="3_idle_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_preview.gd" id="4_prev"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/idle.tres" id="5_idle_act"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/enemy_10008_boss.gd" id="6_ai"]
+
+[node name="Actor_10008" type="Node2D"]
+script = ExtResource("1_comb")
+
+[node name="AuthorOffset" type="Node2D" parent="."]
+
+[node name="Visual" type="Node2D" parent="AuthorOffset"]
+script = ExtResource("2_vis")
+source_animation = ExtResource("3_idle_anim")
+
+[node name="ActionPreview" type="Node2D" parent="AuthorOffset"]
+script = ExtResource("4_prev")
+action = ExtResource("5_idle_act")
+
+[node name="Controller" type="Node" parent="."]
+script = ExtResource("6_ai")
+source_enemy_id = 10008
+boss_name = "魔剑 亥伯龙神（10008）"

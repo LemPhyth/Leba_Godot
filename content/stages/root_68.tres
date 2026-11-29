@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9411.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_68"
+title = "天空之城下方"
+source_root_frame = 68
+enemy_type = "enemy_9398"
+enemy_hp = 2800.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_30"
+music = "bgm_9411"
+reward = 500
+difficulty_observer = true
+extra = {"source_map_key": "map_9361", "source_bgm_file": "9411.mp3", "clear_counter_frame": 2, "enemy_types": ["enemy_9398"], "enemy_hps": [2800.0], "enemy_names": ["적"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [158], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 959, "skills": 595, "sniper": 2734, "y": 809}, "open_dialogue": "root_68_open", "clear_dialogue": "root_68_clear", "hidden_stage": true, "true_ending_stage_reward": 1, "grants_slash_upgrade": true, "boss_drop_flag": "b_6", "bgm_stream": ExtResource("2_bgm")}
+source = "res/scripts/frame_68; res/structure/game.xml root68"

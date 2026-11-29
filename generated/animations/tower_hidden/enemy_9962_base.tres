@@ -1,0 +1,56 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9962_base.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9962_base"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(0.908, 0.942)
+frames = Array[Dictionary]([{
+"pivot": [70.480396, 104.06465],
+"region": [642.0, 2.0, 126.0, 141.0],
+"source_frame": 1.0
+}, {
+"pivot": [68.480396, 95.06465],
+"region": [1124.0, 2.0, 185.0, 111.0],
+"source_frame": 2.0
+}, {
+"pivot": [68.480396, 95.06465],
+"region": [1311.0, 2.0, 185.0, 111.0],
+"source_frame": 3.0
+}, {
+"pivot": [75.480396, 109.06465],
+"region": [136.0, 2.0, 150.0, 145.0],
+"source_frame": 4.0
+}, {
+"pivot": [65.480396, 84.06465],
+"region": [770.0, 2.0, 116.0, 119.0],
+"source_frame": 151.0
+}, {
+"pivot": [65.480396, 110.06465],
+"region": [288.0, 2.0, 116.0, 145.0],
+"source_frame": 152.0
+}, {
+"pivot": [65.480396, 84.06465],
+"region": [888.0, 2.0, 116.0, 119.0],
+"source_frame": 153.0
+}, {
+"pivot": [65.480396, 109.06465],
+"region": [406.0, 2.0, 116.0, 144.0],
+"source_frame": 154.0
+}, {
+"pivot": [65.480396, 84.06465],
+"region": [1006.0, 2.0, 116.0, 119.0],
+"source_frame": 155.0
+}, {
+"pivot": [65.480396, 109.06465],
+"region": [524.0, 2.0, 116.0, 144.0],
+"source_frame": 156.0
+}, {
+"pivot": [64.480396, 141.06465],
+"region": [2.0, 2.0, 132.0, 196.0],
+"source_frame": 157.0
+}])
+source = "DefineSprite_9955 (exported); 11 frames (11 unique tiles); parent_off=[-0.3, -48.15], parent_scale=[0.908, 0.942]"

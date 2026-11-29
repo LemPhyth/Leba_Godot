@@ -1,0 +1,235 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/fx_9529_steyr.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "fx_9529_steyr"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [0.0, 0.0],
+"region": [200.0, 881.0, 2.0, 2.0],
+"source_frame": 1.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 2.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 3.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 4.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 5.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 6.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 7.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 8.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 9.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 10.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 11.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 12.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 13.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 14.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 15.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 16.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 17.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 18.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 19.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 20.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 21.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 22.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 23.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 24.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 25.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 26.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 27.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 28.0
+}, {
+"pivot": [10.85, 3.95],
+"region": [176.0, 881.0, 22.0, 5.0],
+"source_frame": 29.0
+}, {
+"pivot": [48.85, 40.95],
+"region": [2.0, 881.0, 172.0, 160.0],
+"source_frame": 30.0
+}, {
+"pivot": [48.85, 40.95],
+"region": [2.0, 881.0, 172.0, 160.0],
+"source_frame": 31.0
+}, {
+"pivot": [72.85, 53.95],
+"region": [1813.0, 599.0, 226.0, 193.0],
+"source_frame": 32.0
+}, {
+"pivot": [88.85, 121.95],
+"region": [1235.0, 599.0, 245.0, 276.0],
+"source_frame": 33.0
+}, {
+"pivot": [88.85, 121.95],
+"region": [985.0, 599.0, 248.0, 276.0],
+"source_frame": 34.0
+}, {
+"pivot": [112.85, 134.95],
+"region": [980.0, 303.0, 277.0, 289.0],
+"source_frame": 35.0
+}, {
+"pivot": [116.85, 138.95],
+"region": [350.0, 303.0, 283.0, 294.0],
+"source_frame": 36.0
+}, {
+"pivot": [128.85, 139.95],
+"region": [1655.0, 2.0, 297.0, 296.0],
+"source_frame": 37.0
+}, {
+"pivot": [128.85, 139.95],
+"region": [1352.0, 2.0, 301.0, 296.0],
+"source_frame": 38.0
+}, {
+"pivot": [152.85, 140.95],
+"region": [677.0, 2.0, 328.0, 298.0],
+"source_frame": 39.0
+}, {
+"pivot": [156.85, 141.95],
+"region": [2.0, 2.0, 334.0, 299.0],
+"source_frame": 40.0
+}, {
+"pivot": [158.85, 141.95],
+"region": [338.0, 2.0, 337.0, 298.0],
+"source_frame": 41.0
+}, {
+"pivot": [163.85, 141.95],
+"region": [1007.0, 2.0, 343.0, 296.0],
+"source_frame": 42.0
+}, {
+"pivot": [165.85, 140.95],
+"region": [1259.0, 303.0, 346.0, 280.0],
+"source_frame": 43.0
+}, {
+"pivot": [168.85, 140.95],
+"region": [2.0, 599.0, 307.0, 280.0],
+"source_frame": 44.0
+}, {
+"pivot": [172.85, 139.95],
+"region": [1607.0, 303.0, 312.0, 280.0],
+"source_frame": 45.0
+}, {
+"pivot": [175.85, 76.95],
+"region": [1482.0, 599.0, 329.0, 218.0],
+"source_frame": 46.0
+}, {
+"pivot": [176.85, 121.95],
+"region": [650.0, 599.0, 333.0, 276.0],
+"source_frame": 47.0
+}, {
+"pivot": [177.85, 121.95],
+"region": [311.0, 599.0, 337.0, 276.0],
+"source_frame": 48.0
+}, {
+"pivot": [178.85, 134.95],
+"region": [635.0, 303.0, 343.0, 289.0],
+"source_frame": 49.0
+}, {
+"pivot": [179.85, 138.95],
+"region": [2.0, 303.0, 346.0, 294.0],
+"source_frame": 50.0
+}, {
+"pivot": [128.85, 139.95],
+"region": [1655.0, 2.0, 297.0, 296.0],
+"source_frame": 51.0
+}, {
+"pivot": [128.85, 139.95],
+"region": [1352.0, 2.0, 301.0, 296.0],
+"source_frame": 52.0
+}, {
+"pivot": [152.85, 140.95],
+"region": [677.0, 2.0, 328.0, 298.0],
+"source_frame": 53.0
+}, {
+"pivot": [156.85, 141.95],
+"region": [2.0, 2.0, 334.0, 299.0],
+"source_frame": 54.0
+}, {
+"pivot": [158.85, 141.95],
+"region": [338.0, 2.0, 337.0, 298.0],
+"source_frame": 55.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [200.0, 881.0, 2.0, 2.0],
+"source_frame": 56.0
+}])
+source = "DefineSprite_9529 (exported); 56 frames (22 unique tiles); parent_off=[0.0, 0.0], parent_scale=[1.0, 1.0]"

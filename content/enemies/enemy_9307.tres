@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9307_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9307_actions/hit.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9307_actions/dead.tres" id="3_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9307.tscn" id="4_scene"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="5_char"]
+
+[resource]
+script = ExtResource("5_char")
+identifier = "enemy_9307"
+title = "哥布林之树（9307）"
+source_crt = -1
+max_hp = 500.0
+max_mp = 0.0
+move_per_tick = 0.0
+actor_scene = ExtResource("4_scene")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act")])
+extra = {"source_id": 9307, "source_facing": 1, "hurt_rect": [-45.0, -140.0, 90.0, 140.0], "gravity_rect": [-45.0, -140.0, 90.0, 140.0], "reward_by_difficulty": {"expert": 0, "master": 0, "king": 0, "slayer": 0, "beast": 0}, "ai_controller_script": "res://scripts/combat/enemies/tower_hidden/enemy_9307_tree.gd", "freeze_duration": 145, "knockdown_hurt_observer": 15.0, "knockdown_push_per_tick": 3.0, "airborne_drift_per_tick": 0.8}
+source = "res/scripts/frame_66/PlaceObject3_9307; DefineSprite_9306 (35f fall, f12 crush 9336)"

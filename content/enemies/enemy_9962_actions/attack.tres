@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9962_skills_a.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 12
+until_frame = 38
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-125.0, -110.0, 145.0, 110.0)])
+damage = 10.0
+knockback = 12.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "attack"
+title = "enemy_9962_attack"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9962_skills_a"
+source_parent = 5
+sequence = PackedInt32Array(5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47)
+input_id = "attack"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_94/PlaceObject3_9962; DefineSprite_9955 (374f), 9927 (death -> 진엔딩=2, drops r_6)"

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/source_effect_player.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/fx_9329_wave.tres" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_vis"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9328.mp3" id="4_sfx"]
+
+[node name="fx_9329_wave" type="Node2D"]
+script = ExtResource("1_ctrl")
+animation_resource = ExtResource("2_anim")
+loop = false
+auto_free = true
+sfx_stream = ExtResource("4_sfx")
+sfx_trigger_frame = 2
+sfx_alias = "sfx_9328"
+active_hit_from = 1
+active_hit_until = 5
+damage = 15.0
+hazard_note = "千人大将 图奥 冲击波 (DefineSprite_9329)"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_vis")
+source_animation = ExtResource("2_anim")

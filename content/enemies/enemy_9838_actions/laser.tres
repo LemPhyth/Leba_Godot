@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9838_skills_b.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 152
+until_frame = 186
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-420.0, -115.0, 420.0, 115.0)])
+damage = 22.0
+knockback = 20.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "laser"
+title = "enemy_9838_laser"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9838_skills_b"
+source_parent = 147
+sequence = PackedInt32Array(147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191)
+input_id = "laser"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_92/PlaceObject3_9838; DefineSprite_9830 (279f, HP 8000, <5000 Satellite), 9783 (death), 1381/9843/9529"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/fx_9329_wave.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "fx_9329_wave"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [65.65, 19.1],
+"region": [431.0, 2.0, 139.0, 54.0],
+"source_frame": 1.0
+}, {
+"pivot": [107.65, 21.1],
+"region": [294.0, 2.0, 135.0, 73.0],
+"source_frame": 2.0
+}, {
+"pivot": [147.65, 20.1],
+"region": [172.0, 2.0, 120.0, 92.0],
+"source_frame": 3.0
+}, {
+"pivot": [178.65, 2.1],
+"region": [72.0, 2.0, 98.0, 106.0],
+"source_frame": 4.0
+}, {
+"pivot": [209.65, -56.9],
+"region": [2.0, 2.0, 68.0, 123.0],
+"source_frame": 5.0
+}])
+source = "DefineSprite_9329 (exported); 5 frames (5 unique tiles); parent_off=[0.0, 0.0], parent_scale=[1.0, 1.0]"

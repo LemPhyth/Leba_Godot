@@ -1,0 +1,80 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9962_dead.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9962_dead"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(0.908, 0.942)
+frames = Array[Dictionary]([{
+"pivot": [88.980396, 147.96465],
+"region": [1318.0, 857.0, 162.0, 136.0],
+"source_frame": 1.0
+}, {
+"pivot": [88.980396, 147.96465],
+"region": [1154.0, 857.0, 162.0, 137.0],
+"source_frame": 2.0
+}, {
+"pivot": [119.980396, 174.96465],
+"region": [959.0, 857.0, 193.0, 163.0],
+"source_frame": 3.0
+}, {
+"pivot": [119.980396, 174.96465],
+"region": [764.0, 857.0, 193.0, 164.0],
+"source_frame": 4.0
+}, {
+"pivot": [162.980396, 209.96465],
+"region": [526.0, 857.0, 236.0, 198.0],
+"source_frame": 5.0
+}, {
+"pivot": [162.980396, 209.96465],
+"region": [288.0, 857.0, 236.0, 199.0],
+"source_frame": 6.0
+}, {
+"pivot": [210.980396, 259.96465],
+"region": [2.0, 857.0, 284.0, 248.0],
+"source_frame": 7.0
+}, {
+"pivot": [210.980396, 259.96465],
+"region": [1582.0, 463.0, 284.0, 249.0],
+"source_frame": 8.0
+}, {
+"pivot": [294.980396, 348.96465],
+"region": [1212.0, 463.0, 368.0, 337.0],
+"source_frame": 9.0
+}, {
+"pivot": [294.980396, 348.96465],
+"region": [842.0, 463.0, 368.0, 338.0],
+"source_frame": 10.0
+}, {
+"pivot": [344.980396, 402.96465],
+"region": [422.0, 463.0, 418.0, 391.0],
+"source_frame": 11.0
+}, {
+"pivot": [344.980396, 402.96465],
+"region": [2.0, 463.0, 418.0, 392.0],
+"source_frame": 12.0
+}, {
+"pivot": [397.980396, 445.96465],
+"region": [1467.0, 2.0, 471.0, 434.0],
+"source_frame": 13.0
+}, {
+"pivot": [397.980396, 445.96465],
+"region": [994.0, 2.0, 471.0, 435.0],
+"source_frame": 14.0
+}, {
+"pivot": [420.980396, 469.96465],
+"region": [498.0, 2.0, 494.0, 458.0],
+"source_frame": 15.0
+}, {
+"pivot": [420.980396, 469.96465],
+"region": [2.0, 2.0, 494.0, 459.0],
+"source_frame": 16.0
+}, {
+"pivot": [37.980396, 108.96465],
+"region": [1482.0, 857.0, 111.0, 97.0],
+"source_frame": 17.0
+}])
+source = "DefineSprite_9927 (exported); 17 frames (17 unique tiles); parent_off=[-0.3, -48.15], parent_scale=[0.908, 0.942]"

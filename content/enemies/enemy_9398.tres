@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/wake.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/hit.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/frozen.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/evade.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/attack.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/skill1.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/special.tres" id="9_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/ranged.tres" id="10_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/dont_move.tres" id="11_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/punish.tres" id="12_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/dead.tres" id="13_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_9398_actions/air_pose.tres" id="14_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_9398.tscn" id="15_scene"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="16_char"]
+
+[resource]
+script = ExtResource("16_char")
+identifier = "enemy_9398"
+title = "天空下方守卫（9398）"
+source_crt = -1
+max_hp = 2800.0
+max_mp = 0.0
+move_per_tick = 3.0
+actor_scene = ExtResource("15_scene")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act"), ExtResource("10_act"), ExtResource("11_act"), ExtResource("12_act"), ExtResource("13_act"), ExtResource("14_act")])
+extra = {"source_id": 9398, "source_facing": -1, "hurt_rect": [-48.0, -120.0, 96.0, 120.0], "gravity_rect": [-48.0, -125.0, 96.0, 125.0], "reward_by_difficulty": {"expert": 600, "master": 700, "king": 800, "slayer": 900, "beast": 1000}, "ai_controller_script": "res://scripts/combat/enemies/tower_hidden/enemy_9398_boss.gd", "freeze_duration": 145, "knockdown_hurt_observer": 15.0, "knockdown_push_per_tick": 3.0, "airborne_drift_per_tick": 0.8, "air_animation": "enemy_9398_air", "air_hit_animation": "enemy7437_air_hit_marker", "air_hurt_rect": [-40.0, -98.0, 80.0, 98.0]}
+source = "res/scripts/frame_68/PlaceObject3_9398; DefineSprite_9392 (345f, f265..330 dont-press-key), 9391 (death -> 진엔딩=1)"

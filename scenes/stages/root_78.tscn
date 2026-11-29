@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/tower_hidden_stage_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://content/stages/root_78.tres" id="2_rules"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/map_9631.png" id="3_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/training_ground.png" id="4_ground"]
+[ext_resource type="PackedScene" path="res://scenes/actors/combatant.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/source_hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy.tscn" id="7_enemy_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(761.05, 39)
+
+[node name="root_78" type="Node2D"]
+script = ExtResource("1_layout")
+rules = ExtResource("2_rules")
+metadata/act04_crt2_hud = true
+metadata/act05_crt3_hud = true
+metadata/act06_crt4_hud = true
+metadata/act07_crt5_hud = true
+
+[node name="Map" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(-19.2, -4.6)
+texture = ExtResource("3_map")
+centered = false
+
+[node name="SourceGround" type="Sprite2D" parent="."]
+z_index = 999
+position = Vector2(-74.65, 361.6)
+texture = ExtResource("4_ground")
+centered = false
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="Left" type="Marker2D" parent="Bounds"]
+
+[node name="Right" type="Marker2D" parent="Bounds"]
+position = Vector2(550, 0)
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 362.1)
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+position = Vector2(305.875, 19)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+z_index = 1276
+position = Vector2(85.35, 316.9)
+scale = Vector2(0.636917, 0.652802)
+
+[node name="Actor" parent="PlayerSpawn" instance=ExtResource("5_player")]
+
+[node name="EnemySpawns" type="Node2D" parent="."]
+
+[node name="Enemy0" type="Marker2D" parent="EnemySpawns"]
+z_index = 994
+position = Vector2(469.2, 360.4)
+scale = Vector2(1.19412, 1.16812)
+metadata/enemy_type = "enemy_8160"
+metadata/enemy_hp = 2500.0
+metadata/enemy_name = "적"
+
+[node name="Actor" parent="EnemySpawns/Enemy0" instance=ExtResource("7_enemy_base")]
+
+[node name="Enemy1" type="Marker2D" parent="EnemySpawns"]
+z_index = 1088
+position = Vector2(302.2, 360.4)
+scale = Vector2(1.19412, 1.16812)
+metadata/enemy_type = "enemy_8160"
+metadata/enemy_hp = 2500.0
+metadata/enemy_name = "적2"
+
+[node name="Actor" parent="EnemySpawns/Enemy1" instance=ExtResource("7_enemy_base")]
+
+[node name="Enemy2" type="Marker2D" parent="EnemySpawns"]
+z_index = 1182
+position = Vector2(163.25, 360.4)
+scale = Vector2(1.19412, 1.16812)
+metadata/enemy_type = "enemy_8160"
+metadata/enemy_hp = 2000.0
+metadata/enemy_name = "적3"
+
+[node name="Actor" parent="EnemySpawns/Enemy2" instance=ExtResource("7_enemy_base")]
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+z_index = 595

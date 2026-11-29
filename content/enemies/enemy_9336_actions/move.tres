@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9336_base.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "move"
+title = "enemy_9336_move"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9336_base"
+source_parent = 2
+sequence = PackedInt32Array(2, 3, 4)
+input_id = "move"
+loop = true
+hold = false
+next_action = "idle"
+source = "res/scripts/frame_66/PlaceObject3_9336; DefineSprite_9330 (215f), 9321 (death), 9329 (wave); SFX 9320/9327/9328"

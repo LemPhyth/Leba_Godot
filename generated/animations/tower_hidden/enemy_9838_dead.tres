@@ -1,0 +1,211 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9838_dead.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9838_dead"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [116.8, 221.5],
+"region": [1568.0, 280.0, 217.0, 204.0],
+"source_frame": 1.0
+}, {
+"pivot": [116.8, 221.5],
+"region": [1787.0, 280.0, 217.0, 204.0],
+"source_frame": 2.0
+}, {
+"pivot": [147.8, 238.5],
+"region": [1278.0, 280.0, 288.0, 246.0],
+"source_frame": 3.0
+}, {
+"pivot": [151.8, 243.5],
+"region": [980.0, 280.0, 296.0, 269.0],
+"source_frame": 4.0
+}, {
+"pivot": [154.8, 244.5],
+"region": [676.0, 280.0, 302.0, 270.0],
+"source_frame": 5.0
+}, {
+"pivot": [161.8, 244.5],
+"region": [358.0, 280.0, 316.0, 271.0],
+"source_frame": 6.0
+}, {
+"pivot": [164.8, 245.5],
+"region": [1368.0, 2.0, 322.0, 273.0],
+"source_frame": 7.0
+}, {
+"pivot": [167.8, 246.5],
+"region": [689.0, 2.0, 327.0, 274.0],
+"source_frame": 8.0
+}, {
+"pivot": [172.8, 246.5],
+"region": [350.0, 2.0, 337.0, 275.0],
+"source_frame": 9.0
+}, {
+"pivot": [176.8, 246.5],
+"region": [2.0, 2.0, 346.0, 276.0],
+"source_frame": 10.0
+}, {
+"pivot": [177.8, 244.5],
+"region": [1018.0, 2.0, 348.0, 273.0],
+"source_frame": 11.0
+}, {
+"pivot": [179.8, 244.5],
+"region": [1692.0, 2.0, 352.0, 272.0],
+"source_frame": 12.0
+}, {
+"pivot": [180.8, 244.5],
+"region": [2.0, 280.0, 354.0, 271.0],
+"source_frame": 13.0
+}, {
+"pivot": [181.8, 131.5],
+"region": [2.0, 553.0, 356.0, 130.0],
+"source_frame": 14.0
+}, {
+"pivot": [60.8, 91.5],
+"region": [447.0, 553.0, 77.0, 103.0],
+"source_frame": 15.0
+}, {
+"pivot": [60.8, 91.5],
+"region": [526.0, 553.0, 77.0, 103.0],
+"source_frame": 16.0
+}, {
+"pivot": [68.8, 74.5],
+"region": [360.0, 553.0, 85.0, 103.0],
+"source_frame": 17.0
+}, {
+"pivot": [60.8, 74.5],
+"region": [605.0, 553.0, 77.0, 103.0],
+"source_frame": 18.0
+}, {
+"pivot": [65.8, 57.5],
+"region": [684.0, 553.0, 77.0, 103.0],
+"source_frame": 19.0
+}, {
+"pivot": [65.8, 57.5],
+"region": [763.0, 553.0, 77.0, 103.0],
+"source_frame": 20.0
+}, {
+"pivot": [69.8, 37.5],
+"region": [842.0, 553.0, 77.0, 102.0],
+"source_frame": 21.0
+}, {
+"pivot": [69.8, 37.5],
+"region": [921.0, 553.0, 77.0, 102.0],
+"source_frame": 22.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 23.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 24.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 25.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 26.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 27.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 28.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 29.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 30.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 31.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 32.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 33.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 34.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 35.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 36.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 37.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 38.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 39.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 40.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 41.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 42.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 43.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 44.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 45.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 46.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 47.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 48.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 49.0
+}, {
+"pivot": [0.0, 0.0],
+"region": [1000.0, 553.0, 2.0, 2.0],
+"source_frame": 50.0
+}])
+source = "DefineSprite_9783 (exported); 50 frames (23 unique tiles); parent_off=[1.0, -55.7], parent_scale=[1.0, 1.0]"

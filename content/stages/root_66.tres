@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9638.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_66"
+title = "哥布林王国"
+source_root_frame = 66
+enemy_type = "enemy_9336"
+enemy_hp = 1900.0
+player_max_hp = 100.0
+player_max_mp = 100.0
+next_stage = "root_3"
+music = "bgm_9638"
+reward = 500
+difficulty_observer = true
+extra = {"source_map_key": "map_9295", "source_bgm_file": "9638.mp3", "clear_counter_frame": 3, "enemy_types": ["enemy_9307", "goblin_7176", "enemy_9336"], "enemy_hps": [500.0, 400.0, 1900.0], "enemy_names": ["적2", "적3", "적"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [57, 177, 446], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 727, "skills": 595, "sniper": 2734, "y": 809}, "open_dialogue": "root_66_open", "clear_dialogue": "root_66_clear", "hidden_stage": true, "has_goblin_tree_gimmick": true, "boss_drop_flag": "n_2", "bgm_stream": ExtResource("2_bgm")}
+source = "res/scripts/frame_66; res/structure/game.xml root66"

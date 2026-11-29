@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9336_melee.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_evscript"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9327.mp3" id="4_snd_0"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_winscript"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_evscript")
+frame = 86
+sound = "sfx_9327"
+audio_stream = ExtResource("4_snd_0")
+audio_offset = 0.0
+parameters = {"source_sound_id": 9327}
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("5_winscript")
+from_frame = 112
+until_frame = 130
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-150.0, -110.0, 180.0, 110.0)])
+damage = 15.0
+knockback = 18.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "melee"
+title = "enemy_9336_melee"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9336_melee"
+source_parent = 85
+sequence = PackedInt32Array(85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140)
+input_id = "melee"
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_66/PlaceObject3_9336; DefineSprite_9330 (215f), 9321 (death), 9329 (wave); SFX 9320/9327/9328"

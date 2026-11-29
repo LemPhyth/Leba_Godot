@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_96"
+title = "坠落的飞船"
+source_root_frame = 96
+enemy_type = "enemy_10008"
+enemy_hp = 5500.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_97"
+music = "battle"
+reward = 500
+difficulty_observer = true
+extra = {"source_map_key": "map_9982", "source_bgm_file": "9285.mp3", "clear_counter_frame": 2, "enemy_types": ["enemy_10008"], "enemy_hps": [5500.0], "enemy_names": ["적"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [262], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 2000, "skills": 595, "sniper": 2734, "y": 809}, "open_dialogue": "root_96_open", "clear_dialogue": "root_96_clear", "hidden_stage": true, "ending_type_reward": 2, "sets_met_magic_sword": true, "has_hidden_companion_fred": true, "boss_drop_flag": "w_crt2_5"}
+source = "res/scripts/frame_96; res/structure/game.xml root96"

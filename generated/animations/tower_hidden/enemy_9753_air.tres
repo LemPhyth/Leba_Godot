@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9753_air.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9753_air"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [42.9, 108.8],
+"region": [2.0, 2.0, 96.0, 149.0],
+"source_frame": 1.0
+}, {
+"pivot": [86.9, 100.8],
+"region": [100.0, 2.0, 147.0, 104.0],
+"source_frame": 2.0
+}])
+source = "DefineSprite_9752 (air); 2 frames (2 unique tiles); parent_off=[0.0, -48.0], parent_scale=[1.0, 1.0]"

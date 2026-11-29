@@ -1,0 +1,151 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9307_fall.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9307_fall"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [150.45, 221.8],
+"region": [2.0, 2.0, 292.0, 444.0],
+"source_frame": 1.0
+}, {
+"pivot": [146.45, 221.8],
+"region": [296.0, 2.0, 292.0, 444.0],
+"source_frame": 2.0
+}, {
+"pivot": [149.45, 221.8],
+"region": [590.0, 2.0, 292.0, 444.0],
+"source_frame": 3.0
+}, {
+"pivot": [146.45, 221.8],
+"region": [296.0, 2.0, 292.0, 444.0],
+"source_frame": 4.0
+}, {
+"pivot": [149.45, 221.8],
+"region": [590.0, 2.0, 292.0, 444.0],
+"source_frame": 5.0
+}, {
+"pivot": [213.45, 225.8],
+"region": [884.0, 2.0, 327.0, 434.0],
+"source_frame": 6.0
+}, {
+"pivot": [279.45, 202.8],
+"region": [2.0, 448.0, 390.0, 418.0],
+"source_frame": 7.0
+}, {
+"pivot": [318.45, 178.8],
+"region": [2.0, 868.0, 425.0, 400.0],
+"source_frame": 8.0
+}, {
+"pivot": [385.45, 125.8],
+"region": [1191.0, 1270.0, 476.0, 359.0],
+"source_frame": 9.0
+}, {
+"pivot": [400.45, 32.8],
+"region": [2.0, 2001.0, 466.0, 300.0],
+"source_frame": 10.0
+}, {
+"pivot": [390.45, -15.2],
+"region": [1385.0, 2001.0, 452.0, 297.0],
+"source_frame": 11.0
+}, {
+"pivot": [392.45, -7.2],
+"region": [929.0, 2001.0, 454.0, 298.0],
+"source_frame": 12.0
+}, {
+"pivot": [394.45, -0.2],
+"region": [470.0, 2001.0, 457.0, 298.0],
+"source_frame": 13.0
+}, {
+"pivot": [391.45, -18.2],
+"region": [2.0, 2303.0, 453.0, 296.0],
+"source_frame": 14.0
+}, {
+"pivot": [493.45, 19.8],
+"region": [1143.0, 1645.0, 555.0, 334.0],
+"source_frame": 15.0
+}, {
+"pivot": [502.45, 29.8],
+"region": [577.0, 1645.0, 564.0, 344.0],
+"source_frame": 16.0
+}, {
+"pivot": [511.45, 39.8],
+"region": [2.0, 1645.0, 573.0, 354.0],
+"source_frame": 17.0
+}, {
+"pivot": [522.45, 49.8],
+"region": [605.0, 1270.0, 584.0, 364.0],
+"source_frame": 18.0
+}, {
+"pivot": [532.45, 58.8],
+"region": [2.0, 1270.0, 601.0, 373.0],
+"source_frame": 19.0
+}, {
+"pivot": [542.45, 68.8],
+"region": [1071.0, 868.0, 618.0, 383.0],
+"source_frame": 20.0
+}, {
+"pivot": [555.45, 78.8],
+"region": [429.0, 868.0, 640.0, 393.0],
+"source_frame": 21.0
+}, {
+"pivot": [569.45, 88.8],
+"region": [1082.0, 448.0, 663.0, 403.0],
+"source_frame": 22.0
+}, {
+"pivot": [583.45, 98.8],
+"region": [394.0, 448.0, 686.0, 413.0],
+"source_frame": 23.0
+}, {
+"pivot": [596.45, 107.8],
+"region": [1213.0, 2.0, 707.0, 422.0],
+"source_frame": 24.0
+}, {
+"pivot": [389.45, -18.2],
+"region": [457.0, 2303.0, 451.0, 296.0],
+"source_frame": 25.0
+}, {
+"pivot": [389.45, -18.2],
+"region": [457.0, 2303.0, 451.0, 296.0],
+"source_frame": 26.0
+}, {
+"pivot": [389.45, -18.2],
+"region": [457.0, 2303.0, 451.0, 296.0],
+"source_frame": 27.0
+}, {
+"pivot": [391.45, -18.2],
+"region": [2.0, 2303.0, 453.0, 296.0],
+"source_frame": 28.0
+}, {
+"pivot": [391.45, -18.2],
+"region": [2.0, 2303.0, 453.0, 296.0],
+"source_frame": 29.0
+}, {
+"pivot": [391.45, -18.2],
+"region": [2.0, 2303.0, 453.0, 296.0],
+"source_frame": 30.0
+}, {
+"pivot": [493.45, 19.8],
+"region": [1143.0, 1645.0, 555.0, 334.0],
+"source_frame": 31.0
+}, {
+"pivot": [502.45, 29.8],
+"region": [577.0, 1645.0, 564.0, 344.0],
+"source_frame": 32.0
+}, {
+"pivot": [511.45, 39.8],
+"region": [2.0, 1645.0, 573.0, 354.0],
+"source_frame": 33.0
+}, {
+"pivot": [389.45, -18.2],
+"region": [457.0, 2303.0, 451.0, 296.0],
+"source_frame": 34.0
+}, {
+"pivot": [389.45, -18.2],
+"region": [457.0, 2303.0, 451.0, 296.0],
+"source_frame": 35.0
+}])
+source = "DefineSprite_9306 (exported); 35 frames (23 unique tiles); parent_off=[0.0, 0.0], parent_scale=[1.0, 1.0]"

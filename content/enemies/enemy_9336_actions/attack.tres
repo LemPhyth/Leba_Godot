@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9336_attack.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_evscript"]
+[ext_resource type="AudioStream" path="res://assets/audio/tower_hidden/9320.mp3" id="4_snd_0"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="5_winscript"]
+
+[sub_resource type="Resource" id="Event_0"]
+script = ExtResource("3_evscript")
+frame = 19
+sound = "sfx_9320"
+audio_stream = ExtResource("4_snd_0")
+audio_offset = 0.0
+parameters = {"source_sound_id": 9320}
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("5_winscript")
+from_frame = 29
+until_frame = 75
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-120.0, -100.0, 140.0, 100.0)])
+damage = 8.0
+knockback = 12.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "attack"
+title = "enemy_9336_attack"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9336_attack"
+source_parent = 19
+sequence = PackedInt32Array(19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83)
+input_id = "attack"
+loop = false
+hold = false
+next_action = "idle"
+events = Array[Resource]([SubResource("Event_0")])
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_66/PlaceObject3_9336; DefineSprite_9330 (215f), 9321 (death), 9329 (wave); SFX 9320/9327/9328"

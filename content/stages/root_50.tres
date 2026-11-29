@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_50"
+title = "奇怪的房子"
+source_root_frame = 50
+enemy_type = "enemy_7887"
+enemy_hp = 1200.0
+player_max_hp = 130.0
+player_max_mp = 130.0
+next_stage = "root_23"
+music = "battle"
+reward = 500
+difficulty_observer = true
+extra = {"source_map_key": "map_8946", "source_bgm_file": "7810.mp3", "clear_counter_frame": 2, "enemy_types": ["enemy_7887", "enemy_8045"], "enemy_hps": [1200.0, 999.0], "enemy_names": ["적3", "적2"], "y_initial_matrix": [1.0, 0.0, 0.0, 1.0, -6.3, 320.55], "source_depths": {"enemies": [382, 1180], "ground": 999, "hp": 1009, "hud": 2832, "mp": 1007, "player": 1227, "skills": 595, "sniper": 2734, "y": 809}, "clear_dialogue": "root_50_clear", "hidden_stage": true, "unlocks": ["unlock_crt4"]}
+source = "res/scripts/frame_50; res/structure/game.xml root50"

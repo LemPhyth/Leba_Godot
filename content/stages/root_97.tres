@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_97"
+title = "真结局 - 发现了魔剑的秘密"
+source_root_frame = 97
+enemy_type = ""
+enemy_hp = 0.0
+next_stage = "title"
+music = "bgm_9411"
+reward = 0
+difficulty_observer = false
+extra = {"non_combat": true, "scene_kind": "true_ending", "unlocks": ["unlock_crt5", "tower_unlocked", "awaken_1_1..4_1"]}
+source = "res/scripts/frame_97; DefineSprite_9614 (f50/f140/f272/f273), DefineSprite_9588, DefineSprite_9587"

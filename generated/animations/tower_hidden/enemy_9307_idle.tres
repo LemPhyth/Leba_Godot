@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/enemy_9307_idle.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "enemy_9307_idle"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [171.0, 375.5],
+"region": [2.0, 2.0, 291.0, 444.0],
+"source_frame": 1.0
+}])
+source = "DefineSprite_9307 (exported); 1 frames (1 unique tiles); parent_off=[0.0, 0.0], parent_scale=[1.0, 1.0]"

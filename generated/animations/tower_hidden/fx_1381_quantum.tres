@@ -1,0 +1,55 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/atlases/tower_hidden/fx_1381_quantum.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+identifier = "fx_1381_quantum"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"pivot": [-105.1, 32.15],
+"region": [1019.0, 789.0, 66.0, 79.0],
+"source_frame": 1.0
+}, {
+"pivot": [482.9, 475.15],
+"region": [2.0, 2.0, 534.0, 785.0],
+"source_frame": 5.0
+}, {
+"pivot": [462.9, 456.15],
+"region": [538.0, 2.0, 514.0, 766.0],
+"source_frame": 10.0
+}, {
+"pivot": [423.9, 420.15],
+"region": [1054.0, 2.0, 475.0, 730.0],
+"source_frame": 15.0
+}, {
+"pivot": [367.9, 366.15],
+"region": [881.0, 789.0, 136.0, 346.0],
+"source_frame": 20.0
+}, {
+"pivot": [291.9, 296.15],
+"region": [745.0, 789.0, 134.0, 348.0],
+"source_frame": 25.0
+}, {
+"pivot": [198.9, 207.15],
+"region": [610.0, 789.0, 133.0, 349.0],
+"source_frame": 30.0
+}, {
+"pivot": [121.9, 149.15],
+"region": [197.0, 789.0, 163.0, 477.0],
+"source_frame": 35.0
+}, {
+"pivot": [130.9, 149.15],
+"region": [2.0, 789.0, 193.0, 496.0],
+"source_frame": 40.0
+}, {
+"pivot": [197.9, 112.15],
+"region": [362.0, 789.0, 246.0, 436.0],
+"source_frame": 45.0
+}, {
+"pivot": [332.9, 186.15],
+"region": [1531.0, 2.0, 384.0, 565.0],
+"source_frame": 50.0
+}])
+source = "DefineSprite_1381 (render); 11 frames (11 unique tiles); parent_off=[0.0, 0.0], parent_scale=[1.0, 1.0]"

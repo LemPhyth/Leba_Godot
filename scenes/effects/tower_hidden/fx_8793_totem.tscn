@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/tower_hidden/source_effect_player.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/fx_8793_totem.tres" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="3_vis"]
+
+[node name="fx_8793_totem" type="Node2D"]
+script = ExtResource("1_ctrl")
+animation_resource = ExtResource("2_anim")
+loop = true
+auto_free = false
+active_hit_from = 10
+active_hit_until = 30
+damage = 12.0
+hazard_note = "死亡之塔13层 图腾陷阱 (DefineSprite_8793)"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_vis")
+source_animation = ExtResource("2_anim")

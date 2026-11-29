@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+identifier = "root_95"
+title = "飞船坠毁（晓之车联动）"
+source_root_frame = 95
+enemy_type = ""
+enemy_hp = 0.0
+next_stage = "root_96"
+music = "battle"
+reward = 0
+difficulty_observer = false
+extra = {"non_combat": true, "scene_kind": "cutscene", "trigger": "_global.car()", "advance_frame": 53}
+source = "res/scripts/frame_95; DefineSprite_9977 (73f, f53 -> root_96); _global.car()"

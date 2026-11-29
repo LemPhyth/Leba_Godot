@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_9398_special.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 188
+until_frame = 212
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-260.0, -120.0, 260.0, 120.0)])
+damage = 16.0
+knockback = 16.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "ranged"
+title = "enemy_9398_ranged"
+animation = ExtResource("1_anim")
+animation_key = "enemy_9398_special"
+source_parent = 167
+sequence = PackedInt32Array(167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220)
+input_id = "ranged"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_68/PlaceObject3_9398; DefineSprite_9392 (345f, f265..330 dont-press-key), 9391 (death -> 진엔딩=1)"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/hit.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/frozen.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/attack.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/skill1.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/skill2.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/skill3.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/counter_aura.tres" id="9_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/dead.tres" id="10_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_10008_actions/air_pose.tres" id="11_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_10008.tscn" id="12_scene"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="13_char"]
+
+[resource]
+script = ExtResource("13_char")
+identifier = "enemy_10008"
+title = "魔剑 亥伯龙神（10008）"
+source_crt = -1
+max_hp = 5500.0
+max_mp = 0.0
+move_per_tick = 5.5
+actor_scene = ExtResource("12_scene")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act"), ExtResource("10_act"), ExtResource("11_act")])
+extra = {"source_id": 10008, "source_facing": -1, "hurt_rect": [-46.0, -118.0, 92.0, 118.0], "gravity_rect": [-48.0, -122.0, 96.0, 122.0], "reward_by_difficulty": {"expert": 1500, "master": 1800, "king": 2000, "slayer": 2500, "beast": 3000}, "ai_controller_script": "res://scripts/combat/enemies/tower_hidden/enemy_10008_boss.gd", "freeze_duration": 145, "knockdown_hurt_observer": 15.0, "knockdown_push_per_tick": 3.0, "airborne_drift_per_tick": 0.8, "air_animation": "enemy_10008_air", "air_hit_animation": "enemy7437_air_hit_marker", "air_hurt_rect": [-40.0, -98.0, 80.0, 98.0]}
+source = "res/scripts/frame_96/PlaceObject3_10008; DefineSprite_9999 (f1..213, counter_aura rea=1 reflect -1000), 9998 (death), 9989 (wave)"

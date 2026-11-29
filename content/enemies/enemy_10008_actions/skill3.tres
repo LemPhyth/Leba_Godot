@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/tower_hidden/enemy_10008_skills_a.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="3_winscript"]
+
+[sub_resource type="Resource" id="Window_0"]
+script = ExtResource("3_winscript")
+from_frame = 115
+until_frame = 144
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-320.0, -135.0, 360.0, 135.0)])
+damage = 28.0
+knockback = 24.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "skill3"
+title = "enemy_10008_skill3"
+animation = ExtResource("1_anim")
+animation_key = "enemy_10008_skills_a"
+source_parent = 97
+sequence = PackedInt32Array(97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149)
+input_id = "skill3"
+loop = false
+hold = false
+next_action = "idle"
+windows = Array[Resource]([SubResource("Window_0")])
+source = "res/scripts/frame_96/PlaceObject3_10008; DefineSprite_9999 (f1..213, counter_aura rea=1 reflect -1000), 9998 (death), 9989 (wave)"
