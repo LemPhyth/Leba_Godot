@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companions_showcase.gd" id="1_show"]
+[ext_resource type="PackedScene" path="res://scenes/ui/companion_hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/asura_normal.tscn" id="3_asura"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/garder_slash.tscn" id="4_garder"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/esther.tscn" id="5_esther"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/hidden_fred.tscn" id="6_fred"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crt5/gaebolg_punch.tscn" id="7_gaebolg"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_tombstone.tscn" id="8_tomb"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_lightning.tscn" id="9_light"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_kalla_aura.tscn" id="10_kalla"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_sword_wave_gugu.tscn" id="11_wave"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_lava.tscn" id="12_lava"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_ice_needle.tscn" id="13_ice"]
+[ext_resource type="PackedScene" path="res://scenes/effects/companions/fx_secret_weapon_overlay.tscn" id="14_secret"]
+
+[node name="CompanionsShowcase" type="Node2D"]
+script = ExtResource("1_show")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.11, 0.12, 0.17, 1)
+
+[node name="TopBand" type="ColorRect" parent="."]
+offset_right = 550.0
+offset_bottom = 72.0
+color = Color(0.06, 0.07, 0.11, 0.92)
+
+[node name="FloorBandCompanions" type="ColorRect" parent="."]
+offset_top = 212.0
+offset_right = 550.0
+offset_bottom = 228.0
+color = Color(0.19, 0.22, 0.3, 1)
+
+[node name="FloorBandEffects" type="ColorRect" parent="."]
+offset_top = 365.0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.16, 0.17, 0.24, 1)
+
+[node name="TitleLabel" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 540.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "COMPANIONS (1-4) & EQUIPMENT EFFECTS SHOWCASE"
+
+[node name="HudTag" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 38.0
+offset_right = 112.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.75, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "Companion HUD:"
+
+[node name="CompanionHud" parent="." instance=ExtResource("2_hud")]
+
+[node name="Companions" type="Node2D" parent="."]
+
+[node name="AsuraNormal" parent="Companions" instance=ExtResource("3_asura")]
+position = Vector2(36, 198)
+scale_multiplier = Vector2(0.45, 0.45)
+
+[node name="GarderSlash" parent="Companions" instance=ExtResource("4_garder")]
+position = Vector2(180, 200)
+scale_multiplier = Vector2(0.55, 0.55)
+
+[node name="Esther" parent="Companions" instance=ExtResource("5_esther")]
+position = Vector2(305, 205)
+scale_multiplier = Vector2(0.55, 0.55)
+
+[node name="HiddenFred" parent="Companions" instance=ExtResource("6_fred")]
+position = Vector2(490, 198)
+scale_multiplier = Vector2(0.28, 0.28)
+
+[node name="CompanionLabels" type="Node2D" parent="."]
+
+[node name="L1" type="Label" parent="CompanionLabels"]
+offset_left = 18.0
+offset_top = 213.0
+offset_right = 140.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(1, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 10
+text = "1. Asura (8391)"
+
+[node name="L2" type="Label" parent="CompanionLabels"]
+offset_left = 158.0
+offset_top = 213.0
+offset_right = 278.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 10
+text = "2. Garder (8391)"
+
+[node name="L3" type="Label" parent="CompanionLabels"]
+offset_left = 290.0
+offset_top = 213.0
+offset_right = 412.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(0.82, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "3. Esther/Leona"
+
+[node name="L4" type="Label" parent="CompanionLabels"]
+offset_left = 420.0
+offset_top = 213.0
+offset_right = 544.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(1, 0.76, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "4. Hidden Fred (10028)"
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="GaebolgPunch" parent="Effects" instance=ExtResource("7_gaebolg")]
+position = Vector2(-22, 248)
+scale = Vector2(0.20, 0.20)
+
+[node name="FxTombstone" parent="Effects" instance=ExtResource("8_tomb")]
+position = Vector2(124, 258)
+scale_multiplier = Vector2(0.42, 0.42)
+
+[node name="FxLightning" parent="Effects" instance=ExtResource("9_light")]
+position = Vector2(194, 344)
+scale_multiplier = Vector2(0.36, 0.36)
+
+[node name="FxKallaAura" parent="Effects" instance=ExtResource("10_kalla")]
+position = Vector2(256, 342)
+scale_multiplier = Vector2(0.95, 0.95)
+
+[node name="FxSwordWaveGugu" parent="Effects" instance=ExtResource("11_wave")]
+position = Vector2(316, 330)
+scale_multiplier = Vector2(0.42, 0.42)
+
+[node name="FxLava" parent="Effects" instance=ExtResource("12_lava")]
+position = Vector2(394, 332)
+scale_multiplier = Vector2(0.45, 0.45)
+
+[node name="FxIceNeedle" parent="Effects" instance=ExtResource("13_ice")]
+position = Vector2(448, 336)
+scale_multiplier = Vector2(0.88, 0.88)
+
+[node name="FxSecretWeaponOverlay" parent="Effects" instance=ExtResource("14_secret")]
+position = Vector2(494, 326)
+scale_multiplier = Vector2(0.65, 0.65)
+
+[node name="EffectLabels" type="Node2D" parent="."]
+
+[node name="E1" type="Label" parent="EffectLabels"]
+offset_left = 10.0
+offset_top = 372.0
+offset_right = 540.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.85, 0.92, 0.98, 1)
+theme_override_font_sizes/font_size = 10
+text = "Gaebolg   |  Tombstone  | Lightning |  Kalla  | SwordWave | Lava | Ice | SecretWeapon"

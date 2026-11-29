@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_esther.tres" id="3_anim"]
+
+[node name="Esther" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_esther"
+source_id = 8391
+start_frame = 163
+duration_frames = 75
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 50.0,
+"from": 220,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(119.9, -183.6, 265.6, 215.2)]),
+"until": 222
+}, {
+"damage": 150.0,
+"from": 224,
+"gravity": -12.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(157.7, -107.1, 232.1, 140.0)]),
+"until": 229
+}, {
+"damage": 200.0,
+"from": 230,
+"gravity": -30.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(157.7, -107.1, 232.1, 140.0)]),
+"until": 231
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

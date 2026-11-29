@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_demon_clone.tres" id="3_anim"]
+
+[node name="FxDemonClone" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_demon_clone"
+source_id = 1013
+start_frame = 1
+duration_frames = 20
+flip_with_facing = true
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 10.0,
+"from": 3,
+"gravity": -3.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-100.0, -110.0, 220.0, 130.0)]),
+"until": 10
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

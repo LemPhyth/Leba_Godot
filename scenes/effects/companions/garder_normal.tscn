@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_garder_normal.tres" id="3_anim"]
+
+[node name="GarderNormal" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_garder_normal"
+source_id = 8391
+start_frame = 55
+duration_frames = 55
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+audio_cues = Array[Dictionary]([{
+"frame": 58,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7514"
+}, {
+"frame": 94,
+"offset": 0.08617,
+"sound": "sfx_comp_garder_7523"
+}])
+hit_windows = Array[Dictionary]([{
+"damage": 20.0,
+"from": 58,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(-54.0, -143.6, 265.6, 215.2)]),
+"until": 61
+}, {
+"damage": 20.0,
+"from": 65,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(-54.0, -143.6, 265.6, 215.2)]),
+"until": 67
+}, {
+"damage": 20.0,
+"from": 70,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(-22.0, -143.6, 265.6, 215.2)]),
+"until": 72
+}, {
+"damage": 20.0,
+"from": 78,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(-54.0, -143.6, 265.6, 215.2)]),
+"until": 79
+}, {
+"damage": 20.0,
+"from": 84,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(18.0, -143.6, 265.6, 215.2)]),
+"until": 85
+}, {
+"damage": 20.0,
+"from": 91,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(-54.0, -143.6, 265.6, 215.2)]),
+"until": 92
+}, {
+"damage": 20.0,
+"from": 96,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 30.0,
+"rects": Array[Rect2]([Rect2(38.0, -143.6, 265.6, 215.2)]),
+"until": 98
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

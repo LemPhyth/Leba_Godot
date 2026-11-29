@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_fred_body.tres" id="3_body"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_fred_storm_1.tres" id="4_s1"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_fred_storm_2.tres" id="5_s2"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_fred_storm_3.tres" id="6_s3"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_fred_storm_4.tres" id="7_s4"]
+
+[node name="HiddenFred" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_hidden_fred"
+source_id = 10028
+start_frame = 2
+duration_frames = 25
+flip_with_facing = true
+direct_animation = ExtResource("3_body")
+chained_animations = Array[Resource]([ExtResource("4_s1"), ExtResource("5_s2"), ExtResource("6_s3"), ExtResource("7_s4")])
+fred_storm_mode = true
+fred_hold_frame = 18
+fred_storm_duration = 148
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_body")
+
+[node name="StormVisual" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_spr")
+source_animation = ExtResource("4_s1")

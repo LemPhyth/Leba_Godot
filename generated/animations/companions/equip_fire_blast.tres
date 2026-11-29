@@ -1,0 +1,60 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/companions/equip_fire_blast.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "equip_fire_blast"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-58.7, -56.0, 112.0, 113.0],
+"pivot": [58.7, 56.0],
+"region": [770.0, 2.0, 112.0, 113.0],
+"source_crop": [57.0, 45.0, 169.0, 158.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-61.7, -56.0, 112.0, 113.0],
+"pivot": [61.7, 56.0],
+"region": [886.0, 2.0, 112.0, 113.0],
+"source_crop": [54.0, 45.0, 166.0, 158.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-61.7, -67.0, 145.0, 137.0],
+"pivot": [61.7, 67.0],
+"region": [473.0, 2.0, 145.0, 137.0],
+"source_crop": [54.0, 34.0, 199.0, 171.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-62.7, -91.0, 147.0, 162.0],
+"pivot": [62.7, 91.0],
+"region": [2.0, 2.0, 147.0, 162.0],
+"source_crop": [53.0, 10.0, 200.0, 172.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-62.7, -91.0, 144.0, 159.0],
+"pivot": [62.7, 91.0],
+"region": [153.0, 2.0, 144.0, 159.0],
+"source_crop": [53.0, 10.0, 197.0, 169.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-104.7, -87.0, 168.0, 152.0],
+"pivot": [104.7, 87.0],
+"region": [301.0, 2.0, 168.0, 152.0],
+"source_crop": [11.0, 14.0, 179.0, 166.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-95.7, -74.0, 144.0, 137.0],
+"pivot": [95.7, 74.0],
+"region": [622.0, 2.0, 144.0, 137.0],
+"source_crop": [20.0, 27.0, 164.0, 164.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [115.7, 101.0],
+"region": [1002.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 8.0
+}])
+loop = false
+source = "patch_companions_equip.animations.equip_fire_blast; crt_3 w9 10% Fire Blast (1443)"

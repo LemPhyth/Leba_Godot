@@ -1,0 +1,162 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/companions/comp_fred_body.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "comp_fred_body"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [471.45, 517.3],
+"region": [2029.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-165.45, -294.3, 90.0, 114.0],
+"pivot": [165.45, 294.3],
+"region": [995.0, 2.0, 90.0, 114.0],
+"source_crop": [306.0, 223.0, 396.0, 337.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-165.45, -274.3, 90.0, 114.0],
+"pivot": [165.45, 274.3],
+"region": [1089.0, 2.0, 90.0, 114.0],
+"source_crop": [306.0, 243.0, 396.0, 357.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-166.45, -242.3, 90.0, 114.0],
+"pivot": [166.45, 242.3],
+"region": [1183.0, 2.0, 90.0, 114.0],
+"source_crop": [305.0, 275.0, 395.0, 389.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-166.45, -197.3, 90.0, 114.0],
+"pivot": [166.45, 197.3],
+"region": [1277.0, 2.0, 90.0, 114.0],
+"source_crop": [305.0, 320.0, 395.0, 434.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-167.45, -140.3, 90.0, 115.0],
+"pivot": [167.45, 140.3],
+"region": [901.0, 2.0, 90.0, 115.0],
+"source_crop": [304.0, 377.0, 394.0, 492.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1371.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1465.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1559.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1653.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1747.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1841.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1935.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1465.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1371.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-168.45, -69.3, 90.0, 114.0],
+"pivot": [168.45, 69.3],
+"region": [1653.0, 2.0, 90.0, 114.0],
+"source_crop": [303.0, 448.0, 393.0, 562.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-167.45, -229.3, 316.0, 275.0],
+"pivot": [167.45, 229.3],
+"region": [2.0, 2.0, 316.0, 275.0],
+"source_crop": [304.0, 288.0, 620.0, 563.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-164.45, -90.3, 92.0, 125.0],
+"pivot": [164.45, 90.3],
+"region": [322.0, 2.0, 92.0, 125.0],
+"source_crop": [307.0, 427.0, 399.0, 552.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-164.45, -95.3, 92.0, 124.0],
+"pivot": [164.45, 95.3],
+"region": [709.0, 2.0, 92.0, 124.0],
+"source_crop": [307.0, 422.0, 399.0, 546.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-164.45, -111.3, 93.0, 124.0],
+"pivot": [164.45, 111.3],
+"region": [418.0, 2.0, 93.0, 124.0],
+"source_crop": [307.0, 406.0, 400.0, 530.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-163.45, -137.3, 93.0, 124.0],
+"pivot": [163.45, 137.3],
+"region": [515.0, 2.0, 93.0, 124.0],
+"source_crop": [308.0, 380.0, 401.0, 504.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-162.45, -173.3, 93.0, 124.0],
+"pivot": [162.45, 173.3],
+"region": [612.0, 2.0, 93.0, 124.0],
+"source_crop": [309.0, 344.0, 402.0, 468.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-160.45, -220.3, 92.0, 124.0],
+"pivot": [160.45, 220.3],
+"region": [805.0, 2.0, 92.0, 124.0],
+"source_crop": [311.0, 297.0, 403.0, 421.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [471.45, 517.3],
+"region": [2029.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [471.45, 517.3],
+"region": [2029.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 26.0
+}])
+loop = false
+source = "patch_companions_equip.animations.comp_fred_body; Companion 4 Hidden Fred entry/stance/exit (10028 f2..26)"

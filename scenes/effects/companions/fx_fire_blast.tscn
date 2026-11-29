@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_fire_blast.tres" id="3_anim"]
+
+[node name="FxFireBlast" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_fire_blast"
+source_id = 1443
+start_frame = 1
+duration_frames = 8
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 5.0,
+"from": 1,
+"gravity": -2.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-75.0, -90.0, 150.0, 120.0)]),
+"until": 4
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

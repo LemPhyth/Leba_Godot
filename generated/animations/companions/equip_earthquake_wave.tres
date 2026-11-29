@@ -1,0 +1,156 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/companions/equip_earthquake_wave.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "equip_earthquake_wave"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [24.85, -4.05, 243.0, 111.0],
+"pivot": [-24.85, 4.05],
+"region": [1412.0, 2.0, 243.0, 111.0],
+"source_crop": [772.0, 105.0, 1015.0, 216.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [24.85, -4.05, 243.0, 111.0],
+"pivot": [-24.85, 4.05],
+"region": [1412.0, 2.0, 243.0, 111.0],
+"source_crop": [772.0, 105.0, 1015.0, 216.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [24.85, -4.05, 243.0, 111.0],
+"pivot": [-24.85, 4.05],
+"region": [1412.0, 2.0, 243.0, 111.0],
+"source_crop": [772.0, 105.0, 1015.0, 216.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [17.85, -8.05, 255.0, 117.0],
+"pivot": [-17.85, 8.05],
+"region": [1153.0, 2.0, 255.0, 117.0],
+"source_crop": [765.0, 101.0, 1020.0, 218.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [17.85, -8.05, 255.0, 117.0],
+"pivot": [-17.85, 8.05],
+"region": [1153.0, 2.0, 255.0, 117.0],
+"source_crop": [765.0, 101.0, 1020.0, 218.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [7.85, -12.05, 277.0, 126.0],
+"pivot": [-7.85, 12.05],
+"region": [872.0, 2.0, 277.0, 126.0],
+"source_crop": [755.0, 97.0, 1032.0, 223.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [7.85, -12.05, 277.0, 126.0],
+"pivot": [-7.85, 12.05],
+"region": [872.0, 2.0, 277.0, 126.0],
+"source_crop": [755.0, 97.0, 1032.0, 223.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [2.85, -14.05, 286.0, 130.0],
+"pivot": [-2.85, 14.05],
+"region": [2.0, 2.0, 286.0, 130.0],
+"source_crop": [750.0, 95.0, 1036.0, 225.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [2.85, -14.05, 286.0, 130.0],
+"pivot": [-2.85, 14.05],
+"region": [292.0, 2.0, 286.0, 130.0],
+"source_crop": [750.0, 95.0, 1036.0, 225.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [2.85, -14.05, 286.0, 130.0],
+"pivot": [-2.85, 14.05],
+"region": [582.0, 2.0, 286.0, 130.0],
+"source_crop": [750.0, 95.0, 1036.0, 225.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [747.15, 109.05],
+"region": [1659.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 24.0
+}])
+loop = false
+source = "patch_companions_equip.animations.equip_earthquake_wave; crt_2 w6 & crt_3 w2 Earthquake Shockwave (617)"

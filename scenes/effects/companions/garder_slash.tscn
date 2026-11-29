@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_garder_slash.tres" id="3_anim"]
+
+[node name="GarderSlash" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_garder_slash"
+source_id = 8391
+start_frame = 352
+duration_frames = 63
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+audio_cues = Array[Dictionary]([{
+"frame": 358,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 363,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 368,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 373,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 377,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 381,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 386,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7548"
+}, {
+"frame": 391,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7553"
+}, {
+"frame": 400,
+"offset": 0.0,
+"sound": "sfx_comp_garder_7523"
+}])
+hit_windows = Array[Dictionary]([{
+"damage": 30.0,
+"from": 358,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 359
+}, {
+"damage": 30.0,
+"from": 363,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 364
+}, {
+"damage": 30.0,
+"from": 368,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 369
+}, {
+"damage": 30.0,
+"from": 373,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 374
+}, {
+"damage": 30.0,
+"from": 377,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 378
+}, {
+"damage": 30.0,
+"from": 381,
+"gravity": -6.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 382
+}, {
+"damage": 35.0,
+"from": 386,
+"gravity": -8.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(52.9, -113.5, 182.7, 155.4)]),
+"until": 387
+}, {
+"damage": 90.0,
+"from": 402,
+"gravity": -10.0,
+"once_per_window": true,
+"push_px": 10.0,
+"rects": Array[Rect2]([Rect2(-60.4, -129.2, 264.3, 186.6)]),
+"until": 404
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

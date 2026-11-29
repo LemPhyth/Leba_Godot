@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/comp_asura_normal.tres" id="3_anim"]
+
+[node name="AsuraNormal" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "companion_asura_normal"
+source_id = 8391
+start_frame = 2
+duration_frames = 53
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+darken_frames = PackedInt32Array(5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30)
+hit_windows = Array[Dictionary]([{
+"damage": 25.0,
+"freeze_seek": 5,
+"from": 18,
+"gacc_delta": 0.1,
+"gravity": -3.0,
+"once_per_window": true,
+"push_px": 0.0,
+"rects": Array[Rect2]([Rect2(40.0, -145.0, 320.0, 185.0)]),
+"shatter_freeze": true,
+"until": 22
+}, {
+"damage": 35.0,
+"freeze_seek": 5,
+"from": 27,
+"gacc_delta": 0.1,
+"gravity": -12.0,
+"once_per_window": true,
+"push_px": 0.0,
+"rects": Array[Rect2]([Rect2(30.0, -160.0, 340.0, 200.0)]),
+"shatter_freeze": true,
+"until": 32
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

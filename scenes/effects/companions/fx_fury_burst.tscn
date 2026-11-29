@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/companions/equip_fury_burst.tres" id="3_anim"]
+
+[node name="FxFuryBurst" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_fury_burst"
+source_id = 654
+start_frame = 1
+duration_frames = 35
+flip_with_facing = false
+direct_animation = ExtResource("3_anim")
+hit_windows = Array[Dictionary]([{
+"damage": 12.0,
+"from": 2,
+"gravity": -10.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-110.0, -160.0, 220.0, 175.0)]),
+"until": 5
+}, {
+"damage": 12.0,
+"from": 18,
+"gravity": -7.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-110.0, -160.0, 220.0, 175.0)]),
+"until": 20
+}, {
+"damage": 12.0,
+"from": 22,
+"gravity": -10.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-110.0, -160.0, 220.0, 175.0)]),
+"until": 24
+}, {
+"damage": 12.0,
+"from": 26,
+"gravity": -13.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-110.0, -160.0, 220.0, 175.0)]),
+"until": 28
+}, {
+"damage": 12.0,
+"from": 29,
+"gravity": -10.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-110.0, -160.0, 220.0, 175.0)]),
+"until": 32
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_anim")

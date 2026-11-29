@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/companions/companion_effect_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_spr"]
+[ext_resource type="Resource" path="res://generated/animations/crt3_sword_wave_right.tres" id="3_wave"]
+
+[node name="FxSwordWaveGugu" type="Node2D"]
+script = ExtResource("1_node")
+effect_kind = "equip_sword_wave_gugu"
+source_id = 1267
+start_frame = 1
+duration_frames = 12
+flip_with_facing = true
+direct_animation = ExtResource("3_wave")
+audio_cues = Array[Dictionary]([{
+"frame": 1,
+"offset": 0.0,
+"sound": "sfx_crt3_gugu"
+}])
+hit_windows = Array[Dictionary]([{
+"damage": 19.0,
+"from": 1,
+"gravity": -5.0,
+"once_per_window": true,
+"rects": Array[Rect2]([Rect2(-40.0, -90.0, 180.0, 110.0)]),
+"until": 8
+}])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_spr")
+source_animation = ExtResource("3_wave")
