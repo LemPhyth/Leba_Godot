@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_air_raid_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt1_ex_air_raid.tres" id="3_an"]
+
+[node name="Crt1ExAirRaid" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt1_ex_air_raid"
+skill_id = "crt1_ex_air_raid"
+source_id = 4954
+start_frame = 32
+duration_frames = 39
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")

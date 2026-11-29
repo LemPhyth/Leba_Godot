@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_supernova_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt0_supernova_p1.tres" id="3_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt0_supernova_p2.tres" id="4_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt0_supernova_p3.tres" id="5_an"]
+
+[node name="Crt0SupernovaWorld" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt0_supernova"
+skill_id = "crt0_supernova"
+source_id = 1305
+start_frame = 1
+duration_frames = 144
+phase_animations = Array[Resource]([ExtResource("3_an"), ExtResource("4_an"), ExtResource("5_an")])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")

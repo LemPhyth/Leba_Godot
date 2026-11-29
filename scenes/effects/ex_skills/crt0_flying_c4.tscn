@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_flying_c4_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt0_flying_c4.tres" id="3_an"]
+
+[node name="Crt0FlyingC4" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt0_flying_c4"
+skill_id = "crt0_flying_c4"
+source_id = 4777
+start_frame = 17
+duration_frames = 11
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")

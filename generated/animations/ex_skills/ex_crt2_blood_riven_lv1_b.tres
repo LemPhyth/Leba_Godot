@@ -1,0 +1,101 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv1_b.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt2_blood_riven_lv1_b"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-644.2, -360.1, 1328.0, 534.0],
+"pivot": [644.2, 360.1],
+"region": [2.0, 559.0, 1328.0, 534.0],
+"source_crop": [566.0, 600.0, 1894.0, 1134.0],
+"source_frame": 146.0
+}, {
+"alpha_bounds": [-643.2, -359.1, 1327.0, 533.0],
+"pivot": [643.2, 359.1],
+"region": [1334.0, 559.0, 1327.0, 533.0],
+"source_crop": [567.0, 601.0, 1894.0, 1134.0],
+"source_frame": 147.0
+}, {
+"alpha_bounds": [-643.2, -358.1, 1326.0, 532.0],
+"pivot": [643.2, 358.1],
+"region": [2665.0, 559.0, 1326.0, 532.0],
+"source_crop": [567.0, 602.0, 1893.0, 1134.0],
+"source_frame": 148.0
+}, {
+"alpha_bounds": [-642.2, -357.1, 1324.0, 531.0],
+"pivot": [642.2, 357.1],
+"region": [802.0, 1097.0, 1324.0, 531.0],
+"source_crop": [568.0, 603.0, 1892.0, 1134.0],
+"source_frame": 149.0
+}, {
+"alpha_bounds": [-452.2, -355.1, 1032.0, 529.0],
+"pivot": [452.2, 355.1],
+"region": [2130.0, 1097.0, 1032.0, 529.0],
+"source_crop": [758.0, 605.0, 1790.0, 1134.0],
+"source_frame": 150.0
+}, {
+"alpha_bounds": [-644.2, -379.1, 1328.0, 553.0],
+"pivot": [644.2, 379.1],
+"region": [2.0, 2.0, 1328.0, 553.0],
+"source_crop": [566.0, 581.0, 1894.0, 1134.0],
+"source_frame": 151.0
+}, {
+"alpha_bounds": [-476.2, -379.1, 1120.0, 553.0],
+"pivot": [476.2, 379.1],
+"region": [1334.0, 2.0, 1120.0, 553.0],
+"source_crop": [734.0, 581.0, 1854.0, 1134.0],
+"source_frame": 152.0
+}, {
+"alpha_bounds": [-322.2, -358.1, 796.0, 532.0],
+"pivot": [322.2, 358.1],
+"region": [2.0, 1097.0, 796.0, 532.0],
+"source_crop": [888.0, 602.0, 1684.0, 1134.0],
+"source_frame": 153.0
+}, {
+"alpha_bounds": [-323.2, -364.1, 797.0, 538.0],
+"pivot": [323.2, 364.1],
+"region": [3259.0, 2.0, 797.0, 538.0],
+"source_crop": [887.0, 596.0, 1684.0, 1134.0],
+"source_frame": 154.0
+}, {
+"alpha_bounds": [-323.2, -369.1, 797.0, 543.0],
+"pivot": [323.2, 369.1],
+"region": [2458.0, 2.0, 797.0, 543.0],
+"source_crop": [887.0, 591.0, 1684.0, 1134.0],
+"source_frame": 155.0
+}, {
+"alpha_bounds": [-323.2, -321.1, 797.0, 495.0],
+"pivot": [323.2, 321.1],
+"region": [2.0, 1633.0, 797.0, 495.0],
+"source_crop": [887.0, 639.0, 1684.0, 1134.0],
+"source_frame": 156.0
+}, {
+"alpha_bounds": [-323.2, -321.1, 797.0, 495.0],
+"pivot": [323.2, 321.1],
+"region": [803.0, 1633.0, 797.0, 495.0],
+"source_crop": [887.0, 639.0, 1684.0, 1134.0],
+"source_frame": 157.0
+}, {
+"alpha_bounds": [-323.2, -323.1, 797.0, 497.0],
+"pivot": [323.2, 323.1],
+"region": [3166.0, 1097.0, 797.0, 497.0],
+"source_crop": [887.0, 637.0, 1684.0, 1134.0],
+"source_frame": 158.0
+}, {
+"alpha_bounds": [-217.2, -323.1, 459.0, 464.0],
+"pivot": [217.2, 323.1],
+"region": [1604.0, 1633.0, 459.0, 464.0],
+"source_crop": [993.0, 637.0, 1452.0, 1101.0],
+"source_frame": 159.0
+}, {
+"alpha_bounds": [-34.2, -32.1, 97.0, 173.0],
+"pivot": [34.2, 32.1],
+"region": [2067.0, 1633.0, 97.0, 173.0],
+"source_crop": [1176.0, 928.0, 1273.0, 1101.0],
+"source_frame": 160.0
+}])
+source = "DefineSprite_6007 f146..160 (profile=crt2)"

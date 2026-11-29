@@ -1,0 +1,131 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt2_burst_fury_end.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt2_burst_fury_end"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-115.7, -230.55, 234.0, 320.0],
+"pivot": [115.7, 230.55],
+"region": [2.0, 2.0, 234.0, 320.0],
+"source_crop": [42.0, 26.0, 276.0, 346.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-115.7, -230.55, 234.0, 320.0],
+"pivot": [115.7, 230.55],
+"region": [2.0, 2.0, 234.0, 320.0],
+"source_crop": [42.0, 26.0, 276.0, 346.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-93.7, -212.55, 190.0, 297.0],
+"pivot": [93.7, 212.55],
+"region": [240.0, 2.0, 190.0, 297.0],
+"source_crop": [64.0, 44.0, 254.0, 341.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-93.7, -212.55, 190.0, 297.0],
+"pivot": [93.7, 212.55],
+"region": [240.0, 2.0, 190.0, 297.0],
+"source_crop": [64.0, 44.0, 254.0, 341.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-102.7, -173.55, 202.0, 256.0],
+"pivot": [102.7, 173.55],
+"region": [434.0, 2.0, 202.0, 256.0],
+"source_crop": [55.0, 83.0, 257.0, 339.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-102.7, -173.55, 202.0, 256.0],
+"pivot": [102.7, 173.55],
+"region": [434.0, 2.0, 202.0, 256.0],
+"source_crop": [55.0, 83.0, 257.0, 339.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-108.7, -140.55, 215.0, 226.0],
+"pivot": [108.7, 140.55],
+"region": [640.0, 2.0, 215.0, 226.0],
+"source_crop": [49.0, 116.0, 264.0, 342.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-108.7, -140.55, 215.0, 226.0],
+"pivot": [108.7, 140.55],
+"region": [640.0, 2.0, 215.0, 226.0],
+"source_crop": [49.0, 116.0, 264.0, 342.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-115.7, -63.55, 230.0, 153.0],
+"pivot": [115.7, 63.55],
+"region": [859.0, 2.0, 230.0, 153.0],
+"source_crop": [42.0, 193.0, 272.0, 346.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-115.7, -63.55, 230.0, 153.0],
+"pivot": [115.7, 63.55],
+"region": [859.0, 2.0, 230.0, 153.0],
+"source_crop": [42.0, 193.0, 272.0, 346.0],
+"source_frame": 10.0
+}, {
+"alpha_bounds": [-122.7, 3.45, 248.0, 86.0],
+"pivot": [122.7, -3.45],
+"region": [1842.0, 2.0, 248.0, 86.0],
+"source_crop": [35.0, 260.0, 283.0, 346.0],
+"source_frame": 11.0
+}, {
+"alpha_bounds": [-122.7, 3.45, 248.0, 86.0],
+"pivot": [122.7, -3.45],
+"region": [1842.0, 2.0, 248.0, 86.0],
+"source_crop": [35.0, 260.0, 283.0, 346.0],
+"source_frame": 12.0
+}, {
+"alpha_bounds": [-132.7, 3.45, 258.0, 89.0],
+"pivot": [132.7, -3.45],
+"region": [1321.0, 2.0, 258.0, 89.0],
+"source_crop": [25.0, 260.0, 283.0, 349.0],
+"source_frame": 13.0
+}, {
+"alpha_bounds": [-132.7, 3.45, 258.0, 89.0],
+"pivot": [132.7, -3.45],
+"region": [1321.0, 2.0, 258.0, 89.0],
+"source_crop": [25.0, 260.0, 283.0, 349.0],
+"source_frame": 14.0
+}, {
+"alpha_bounds": [-128.7, 2.45, 255.0, 88.0],
+"pivot": [128.7, -2.45],
+"region": [1583.0, 2.0, 255.0, 88.0],
+"source_crop": [29.0, 259.0, 284.0, 347.0],
+"source_frame": 15.0
+}, {
+"alpha_bounds": [-128.7, 2.45, 255.0, 88.0],
+"pivot": [128.7, -2.45],
+"region": [1583.0, 2.0, 255.0, 88.0],
+"source_crop": [29.0, 259.0, 284.0, 347.0],
+"source_frame": 16.0
+}, {
+"alpha_bounds": [-112.7, -2.55, 224.0, 93.0],
+"pivot": [112.7, 2.55],
+"region": [1093.0, 2.0, 224.0, 93.0],
+"source_crop": [45.0, 254.0, 269.0, 347.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-112.7, -2.55, 224.0, 93.0],
+"pivot": [112.7, 2.55],
+"region": [1093.0, 2.0, 224.0, 93.0],
+"source_crop": [45.0, 254.0, 269.0, 347.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-72.7, 3.45, 173.0, 84.0],
+"pivot": [72.7, -3.45],
+"region": [2094.0, 2.0, 173.0, 84.0],
+"source_crop": [85.0, 260.0, 258.0, 344.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [157.7, 256.55],
+"region": [2271.0, 2.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 20.0
+}])
+source = "DefineSprite_1078 f1..20 (profile=fx_ext)"

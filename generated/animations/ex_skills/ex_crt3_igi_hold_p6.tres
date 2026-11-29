@@ -1,0 +1,143 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt3_igi_hold_p6.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt3_igi_hold_p6"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-303.1, -328.75, 572.0, 411.0],
+"pivot": [303.1, 328.75],
+"region": [1334.0, 1658.0, 572.0, 411.0],
+"source_crop": [562.0, 494.0, 1134.0, 905.0],
+"source_frame": 197.0
+}, {
+"alpha_bounds": [-320.1, -330.75, 630.0, 456.0],
+"pivot": [320.1, 330.75],
+"region": [700.0, 1658.0, 630.0, 456.0],
+"source_crop": [545.0, 492.0, 1175.0, 948.0],
+"source_frame": 198.0
+}, {
+"alpha_bounds": [-367.1, -456.75, 726.0, 876.0],
+"pivot": [367.1, 456.75],
+"region": [1398.0, 2.0, 726.0, 876.0],
+"source_crop": [498.0, 366.0, 1224.0, 1242.0],
+"source_frame": 199.0
+}, {
+"alpha_bounds": [-367.1, -456.75, 726.0, 876.0],
+"pivot": [367.1, 456.75],
+"region": [2128.0, 2.0, 726.0, 876.0],
+"source_crop": [498.0, 366.0, 1224.0, 1242.0],
+"source_frame": 200.0
+}, {
+"alpha_bounds": [-389.1, -452.75, 771.0, 766.0],
+"pivot": [389.1, 452.75],
+"region": [728.0, 884.0, 771.0, 766.0],
+"source_crop": [476.0, 370.0, 1247.0, 1136.0],
+"source_frame": 201.0
+}, {
+"alpha_bounds": [-315.1, -452.75, 619.0, 766.0],
+"pivot": [315.1, 452.75],
+"region": [2234.0, 884.0, 619.0, 766.0],
+"source_crop": [550.0, 370.0, 1169.0, 1136.0],
+"source_frame": 202.0
+}, {
+"alpha_bounds": [-368.1, -452.75, 727.0, 766.0],
+"pivot": [368.1, 452.75],
+"region": [1503.0, 884.0, 727.0, 766.0],
+"source_crop": [497.0, 370.0, 1224.0, 1136.0],
+"source_frame": 203.0
+}, {
+"alpha_bounds": [-363.1, -461.75, 722.0, 770.0],
+"pivot": [363.1, 461.75],
+"region": [2.0, 884.0, 722.0, 770.0],
+"source_crop": [502.0, 361.0, 1224.0, 1131.0],
+"source_frame": 204.0
+}, {
+"alpha_bounds": [-363.1, -470.75, 722.0, 799.0],
+"pivot": [363.1, 470.75],
+"region": [2858.0, 2.0, 722.0, 799.0],
+"source_crop": [502.0, 352.0, 1224.0, 1151.0],
+"source_frame": 205.0
+}, {
+"alpha_bounds": [-362.1, -356.75, 707.0, 482.0],
+"pivot": [362.1, 356.75],
+"region": [2857.0, 884.0, 707.0, 482.0],
+"source_crop": [503.0, 466.0, 1210.0, 948.0],
+"source_frame": 206.0
+}, {
+"alpha_bounds": [-349.1, -457.75, 694.0, 878.0],
+"pivot": [349.1, 457.75],
+"region": [2.0, 2.0, 694.0, 878.0],
+"source_crop": [516.0, 365.0, 1210.0, 1243.0],
+"source_frame": 207.0
+}, {
+"alpha_bounds": [-349.1, -457.75, 694.0, 878.0],
+"pivot": [349.1, 457.75],
+"region": [700.0, 2.0, 694.0, 878.0],
+"source_crop": [516.0, 365.0, 1210.0, 1243.0],
+"source_frame": 208.0
+}, {
+"alpha_bounds": [-349.1, -356.75, 694.0, 480.0],
+"pivot": [349.1, 356.75],
+"region": [2.0, 1658.0, 694.0, 480.0],
+"source_crop": [516.0, 466.0, 1210.0, 946.0],
+"source_frame": 209.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 210.0
+}, {
+"alpha_bounds": [-368.1, -378.75, 727.0, 400.0],
+"pivot": [368.1, 378.75],
+"region": [1910.0, 1658.0, 727.0, 400.0],
+"source_crop": [497.0, 444.0, 1224.0, 844.0],
+"source_frame": 211.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 212.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 213.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 214.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 215.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 216.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 217.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [865.1, 822.75],
+"region": [2641.0, 1658.0, 1.0, 1.0],
+"source_crop": [0.0, 0.0, 1.0, 1.0],
+"source_frame": 218.0
+}])
+source = "DefineSprite_534 f197..218 (profile=fx)"

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_blood_riven_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_charge.tres" id="3_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv1_a.tres" id="4_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv1_b.tres" id="5_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_a.tres" id="6_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_b.tres" id="7_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_c.tres" id="8_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_a.tres" id="9_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_b.tres" id="10_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_c.tres" id="11_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_d.tres" id="12_an"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_e.tres" id="13_an"]
+
+[node name="Crt2BloodRiven" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt2_blood_riven"
+skill_id = "crt2_blood_riven"
+source_id = 6007
+start_frame = 56
+duration_frames = 205
+phase_animations = Array[Resource]([ExtResource("3_an"), ExtResource("4_an"), ExtResource("5_an"), ExtResource("6_an"), ExtResource("7_an"), ExtResource("8_an"), ExtResource("9_an"), ExtResource("10_an"), ExtResource("11_an"), ExtResource("12_an"), ExtResource("13_an")])
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")
