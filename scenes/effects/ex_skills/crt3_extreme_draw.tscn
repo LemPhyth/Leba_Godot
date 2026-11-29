@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_extreme_draw_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt3_extreme_draw.tres" id="3_an"]
+
+[node name="Crt3ExtremeDraw" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt3_extreme_draw"
+skill_id = "crt3_extreme_draw"
+source_id = 6333
+start_frame = 1
+duration_frames = 79
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")

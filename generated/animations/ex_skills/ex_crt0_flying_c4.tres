@@ -1,0 +1,77 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt0_flying_c4.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt0_flying_c4"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-44.95, -71.6, 80.0, 147.0],
+"pivot": [44.95, 71.6],
+"region": [2.0, 2.0, 80.0, 147.0],
+"source_crop": [17.0, 105.0, 97.0, 252.0],
+"source_frame": 17.0
+}, {
+"alpha_bounds": [-44.95, -71.6, 80.0, 147.0],
+"pivot": [44.95, 71.6],
+"region": [2.0, 2.0, 80.0, 147.0],
+"source_crop": [17.0, 105.0, 97.0, 252.0],
+"source_frame": 18.0
+}, {
+"alpha_bounds": [-44.95, -71.6, 80.0, 147.0],
+"pivot": [44.95, 71.6],
+"region": [2.0, 2.0, 80.0, 147.0],
+"source_crop": [17.0, 105.0, 97.0, 252.0],
+"source_frame": 19.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 157.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [1801.0, 2.0, 157.0, 116.0],
+"source_crop": [14.0, 131.0, 171.0, 247.0],
+"source_frame": 20.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 181.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [1616.0, 2.0, 181.0, 116.0],
+"source_crop": [14.0, 131.0, 195.0, 247.0],
+"source_frame": 21.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 212.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [1400.0, 2.0, 212.0, 116.0],
+"source_crop": [14.0, 131.0, 226.0, 247.0],
+"source_frame": 22.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 250.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [1146.0, 2.0, 250.0, 116.0],
+"source_crop": [14.0, 131.0, 264.0, 247.0],
+"source_frame": 23.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 295.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [847.0, 2.0, 295.0, 116.0],
+"source_crop": [14.0, 131.0, 309.0, 247.0],
+"source_frame": 24.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 347.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [496.0, 2.0, 347.0, 116.0],
+"source_crop": [14.0, 131.0, 361.0, 247.0],
+"source_frame": 25.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 406.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [86.0, 2.0, 406.0, 116.0],
+"source_crop": [14.0, 131.0, 420.0, 247.0],
+"source_frame": 26.0
+}, {
+"alpha_bounds": [-47.95, -45.6, 123.0, 116.0],
+"pivot": [47.95, 45.6],
+"region": [1962.0, 2.0, 123.0, 116.0],
+"source_crop": [14.0, 131.0, 137.0, 247.0],
+"source_frame": 27.0
+}])
+source = "DefineSprite_4777 f17..27 (profile=crt0)"

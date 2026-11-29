@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_c.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt2_blood_riven_lv3_c"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-1023.2, -814.1, 2142.0, 1206.0],
+"pivot": [1023.2, 814.1],
+"region": [2.0, 2440.0, 2142.0, 1206.0],
+"source_crop": [187.0, 146.0, 2329.0, 1352.0],
+"source_frame": 243.0
+}, {
+"alpha_bounds": [-1024.2, -832.1, 2169.0, 1222.0],
+"pivot": [1024.2, 832.1],
+"region": [2.0, 2.0, 2169.0, 1222.0],
+"source_crop": [186.0, 128.0, 2355.0, 1350.0],
+"source_frame": 244.0
+}, {
+"alpha_bounds": [-1036.2, -844.1, 2200.0, 1208.0],
+"pivot": [1036.2, 844.1],
+"region": [2.0, 1228.0, 2200.0, 1208.0],
+"source_crop": [174.0, 116.0, 2374.0, 1324.0],
+"source_frame": 245.0
+}, {
+"alpha_bounds": [-1024.2, -630.1, 2104.0, 873.0],
+"pivot": [1024.2, 630.1],
+"region": [2.0, 3650.0, 2104.0, 873.0],
+"source_crop": [186.0, 330.0, 2290.0, 1203.0],
+"source_frame": 246.0
+}])
+source = "DefineSprite_6007 f243..246 (profile=crt2)"

@@ -1,0 +1,4227 @@
+{
+  "schema_version": 1,
+  "module": "ex_skills",
+  "branch": "swarm/ex-skills",
+  "owner": "@worker-ex-skills",
+  "protected_files_untouched": [
+    "project.godot",
+    "content/index.tres",
+    "content/flow.tres",
+    "data/asset_catalog.json",
+    "scripts/main.gd",
+    "scripts/combat/battle.gd"
+  ],
+  "integration_wiring_guide": {
+    "subsystem_script": "res://scripts/combat/skills_ex/ex_skill_subsystem.gd",
+    "sfx_router_script": "res://scripts/combat/skills_ex/combat_sfx_router.gd",
+    "catalog_script": "res://scripts/combat/skills_ex/ex_skill_catalog.gd",
+    "battle_gd_hooks": [
+      "1. Member var in battle.gd: var ex_skills: ExSkillSubsystem = null",
+      "2. In battle.setup(): if ex_skills == null: ex_skills = ExSkillSubsystem.new(); add_child(ex_skills); ex_skills.bind(self, player)",
+      "3. In battle.step(cmd): before base skill handling call if ex_skills.try_handle_input(self, player, cmd): pass; every tick call ex_skills.step_tick(cmd)",
+      "4. Before applying enemy hit to player: if ex_skills.is_actor_invincible(): return",
+      "5. In battle.deal_damage(attacker, target, ...): if attacker == player: ex_skills.on_player_hit_enemy(target)",
+      "6. In battle._on_action_event(actor, ev): ex_skills.on_action_event(actor, ev)",
+      "7. On player death: ex_skills.on_player_death(); on zero-CD cheat: ex_skills.apply_zero_cooldown()"
+    ],
+    "hud_gd_hooks": [
+      "Call battle.ex_skills.get_hud_slots() to render the 4 unlocked/cooldown/ready EX/2nd-Awakening/Weapon-EX/Master-EX slots with ex_hud_icons.tres."
+    ]
+  },
+  "skills_implemented": {
+    "ex_skill_b_4": [
+      {
+        "id": "crt0_flying_c4",
+        "crt": 0,
+        "hud_sprite": 4092,
+        "source_sprite": 4777,
+        "flag": "sk_flying_c4",
+        "cd": 620,
+        "mp": 7,
+        "detonate_cubes": 2,
+        "prefab": "res://scenes/effects/ex_skills/crt0_flying_c4.tscn"
+      },
+      {
+        "id": "crt1_ultimate_multi_hs",
+        "crt": 1,
+        "hud_sprite": 4151,
+        "source_sprite": 5114,
+        "flag": "sk_ultimate_multi_hs",
+        "cd": 701,
+        "mp": 7,
+        "cubes": 2,
+        "prefab": "res://scenes/effects/ex_skills/crt1_ultimate_multi_hs.tscn"
+      },
+      {
+        "id": "crt2_burst_fury",
+        "crt": 2,
+        "hud_sprite": 4209,
+        "source_sprite": 5361,
+        "flag": "sk_burst_fury",
+        "cd": 550,
+        "mp": 7,
+        "cubes": 2,
+        "prefab": "res://scenes/effects/ex_skills/crt2_burst_fury.tscn"
+      },
+      {
+        "id": "crt3_extreme_draw",
+        "crt": 3,
+        "hud_sprite": 4276,
+        "source_sprite": 6333,
+        "flag": "sk_extreme_draw",
+        "cd": 559,
+        "mp": 6,
+        "cubes": 2,
+        "prefab": "res://scenes/effects/ex_skills/crt3_extreme_draw.tscn"
+      }
+    ],
+    "awaken2_skill_space_4": [
+      {
+        "id": "crt0_supernova",
+        "crt": 0,
+        "hud_sprite": 4110,
+        "source_sprite": 4668,
+        "world_sprite": 1305,
+        "flag": "sk_awaken2_crt0",
+        "cd": 402,
+        "mp": 30,
+        "cubes": 10,
+        "prefab": "res://scenes/effects/ex_skills/crt0_supernova.tscn"
+      },
+      {
+        "id": "crt1_seventh_flow",
+        "crt": 1,
+        "hud_sprite": 4172,
+        "source_sprite": 5073,
+        "flag": "sk_awaken2_crt1",
+        "cd": 402,
+        "mp": 30,
+        "cubes": 10,
+        "prefab": "res://scenes/effects/ex_skills/crt1_seventh_flow.tscn"
+      },
+      {
+        "id": "crt2_blood_riven",
+        "crt": 2,
+        "hud_sprite": 4227,
+        "source_sprite": 6007,
+        "flag": "sk_awaken2_crt2",
+        "cd": 405,
+        "mp": 30,
+        "cubes": 10,
+        "prefab": "res://scenes/effects/ex_skills/crt2_blood_riven.tscn"
+      },
+      {
+        "id": "crt3_igi",
+        "crt": 3,
+        "hud_sprite": 4288,
+        "source_sprite": 6155,
+        "world_sprites": [
+          5789,
+          1131,
+          3988,
+          534
+        ],
+        "flag": "sk_awaken2_crt3",
+        "cd": 402,
+        "mp": 20,
+        "phase2_mp": 20,
+        "cubes": 10,
+        "prefab": "res://scenes/effects/ex_skills/crt3_igi.tscn"
+      }
+    ],
+    "weapon_ex_shift_5": [
+      {
+        "id": "crt0_m61_mine",
+        "crt": 0,
+        "hud_sprite": 4088,
+        "weapon_slot": 3,
+        "source_sprite": 6010,
+        "world_sprites": [
+          283,
+          268
+        ],
+        "cd": 301,
+        "mp": 7,
+        "prefab": "res://scenes/effects/ex_skills/crt0_m61_mine.tscn"
+      },
+      {
+        "id": "crt1_ex_air_raid",
+        "crt": 1,
+        "hud_sprite": 4155,
+        "weapon_slot": 3,
+        "source_sprite": 4954,
+        "cd": 188,
+        "mp": 4,
+        "prefab": "res://scenes/effects/ex_skills/crt1_ex_air_raid.tscn"
+      },
+      {
+        "id": "crt2_ex_soul_capture",
+        "crt": 2,
+        "hud_sprite": 4213,
+        "weapon_slot": 3,
+        "source_sprite": 5313,
+        "cd": 375,
+        "mp": 4,
+        "cubes": 1,
+        "prefab": "res://scenes/effects/ex_skills/crt2_ex_soul_capture.tscn"
+      },
+      {
+        "id": "crt3_charge_burst",
+        "crt": 3,
+        "hud_sprite": 4272,
+        "weapon_slot": 5,
+        "source_sprite": 6328,
+        "cd": 405,
+        "mp": 5,
+        "prefab": "res://scenes/effects/ex_skills/crt3_charge_burst.tscn"
+      },
+      {
+        "id": "crt3_w3_sword_wave",
+        "crt": 3,
+        "hud_sprite": 4272,
+        "weapon_slot": 3,
+        "source_sprite": 6124,
+        "world_sprites": [
+          1267,
+          1311
+        ],
+        "cd": 180,
+        "mp": 5,
+        "prefab": "res://scenes/effects/ex_skills/crt3_w3_sword_wave.tscn"
+      }
+    ],
+    "master_ex_ctrl_4": [
+      {
+        "id": "crt0_danger_close",
+        "crt": 0,
+        "hud_sprite": 4103,
+        "master_flag": "master_crt0",
+        "source_sprite": 6010,
+        "world_sprites": [
+          4556,
+          1142
+        ],
+        "cd": 800,
+        "mp": 7,
+        "cubes": 3,
+        "prefab": "res://scenes/effects/ex_skills/crt0_danger_close.tscn"
+      },
+      {
+        "id": "crt1_fast_draw",
+        "crt": 1,
+        "hud_sprite": 4165,
+        "master_flag": "master_crt1",
+        "source_sprite": 4917,
+        "world_sprites": [
+          589
+        ],
+        "cd": 800,
+        "mp": 7,
+        "cubes": 3,
+        "prefab": "res://scenes/effects/ex_skills/crt1_fast_draw.tscn"
+      },
+      {
+        "id": "crt2_blood_boom",
+        "crt": 2,
+        "hud_sprite": 4221,
+        "master_flag": "master_crt2",
+        "source_sprite": 5361,
+        "world_sprites": [
+          860
+        ],
+        "cd": 800,
+        "hp": 8,
+        "cubes": 3,
+        "prefab": "res://scenes/effects/ex_skills/crt2_blood_boom.tscn"
+      },
+      {
+        "id": "crt3_heart_slayer",
+        "crt": 3,
+        "hud_sprite": 4283,
+        "master_flag": "master_crt3",
+        "source_sprite": 6124,
+        "world_sprites": [
+          3984
+        ],
+        "cd": 800,
+        "mp": 7,
+        "cubes": 3,
+        "prefab": "res://scenes/effects/ex_skills/crt3_heart_slayer.tscn"
+      }
+    ]
+  },
+  "crt0_3_base_sfx_map": {
+    "crt0_w5_frost": {
+      "sound_id": 688,
+      "sprite": 691,
+      "frame": 1,
+      "in_point": 3300,
+      "alt_triggers": [
+        "4648@f27",
+        "4797@f2"
+      ]
+    },
+    "enemy_freeze_shatter": {
+      "sound_id": 765,
+      "sprite": 766,
+      "frame": 2,
+      "in_point": 0
+    },
+    "miss_stuck": {
+      "sound_id": 1309,
+      "sprite": 1310,
+      "frame": 2,
+      "in_point": 0
+    },
+    "hud_item_acquire": {
+      "sound_id": 4116,
+      "sprite": 4118,
+      "frame": 2,
+      "in_point": 0
+    },
+    "crt1_h_voice": {
+      "sound_id": 4132,
+      "sprite": 4133,
+      "frame": 5,
+      "in_point": 0
+    },
+    "crt1_w_voice": {
+      "sound_id": 4135,
+      "sprite": 4136,
+      "frame": 4,
+      "in_point": 0
+    },
+    "crt0_black_rose_summon": {
+      "sound_id": 4481,
+      "sprite": 4491,
+      "frame": 2,
+      "in_point": 0
+    },
+    "crt0_black_rose_focus": {
+      "sound_id": 4488,
+      "sprite": 4491,
+      "frame": 3,
+      "in_point": 0
+    },
+    "crt0_fire_bullet_buff": {
+      "sound_id": 4548,
+      "sprite": 4549,
+      "frame": 2,
+      "in_point": 0
+    },
+    "crt0_silver_bullet_buff": {
+      "sound_id": 4559,
+      "sprite": 4560,
+      "frame": 2,
+      "in_point": 0
+    },
+    "crt2_w5_air_slash": {
+      "sound_id": 5399,
+      "sprite": 5418,
+      "frame": 77,
+      "in_point": 2100,
+      "out_point": 18432
+    }
+  },
+  "crt0_3_hurt_interrupt_audit": {
+    "crt_0": {
+      "allowed_cancel_frames_6732": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        16
+      ],
+      "interruptible": [
+        "crt0_flying_c4_throw (4777 f17..27, body 4547)",
+        "crt0_m61_cast (6010 f11..20, body 4547)"
+      ],
+      "invincible": [
+        "crt0_flying_c4_detonate (4779 f1..21)",
+        "crt0_supernova (4668 f18..54)",
+        "crt0_danger_close (6010 f31..49)"
+      ]
+    },
+    "crt_1": {
+      "allowed_cancel_frames_6732": [
+        30,
+        31,
+        32,
+        33,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        46
+      ],
+      "interruptible": [],
+      "invincible": [
+        "crt1_ultimate_multi_hs (5114 f24..105)",
+        "crt1_seventh_flow (5073 f28..109)",
+        "crt1_ex_air_raid (4954 f32..70)",
+        "crt1_fast_draw (4917 f18..65)"
+      ]
+    },
+    "crt_2": {
+      "allowed_cancel_frames_6732": [
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        84,
+        85,
+        86,
+        87
+      ],
+      "interruptible": [],
+      "invincible": [
+        "crt2_burst_fury (5361 f82..213)",
+        "crt2_blood_riven (6007 f56..260)",
+        "crt2_ex_soul_capture (5313 f41..92)",
+        "crt2_blood_boom (5361 f215..257)"
+      ]
+    },
+    "crt_3": {
+      "allowed_cancel_frames_6732": [
+        101,
+        102,
+        103,
+        106,
+        107,
+        108,
+        117,
+        118,
+        119
+      ],
+      "interruptible": [
+        "crt3_extreme_draw (6333 f1..15 & f25..79 vulnerable; ONLY f16..24 invincible per body 6334)",
+        "crt3_w3_sword_wave (6124 f59..89)"
+      ],
+      "invincible": [
+        "crt3_igi (6155 f20..67)",
+        "crt3_charge_burst (6328 f1..54)",
+        "crt3_heart_slayer (6124 f148..228)"
+      ]
+    }
+  },
+  "audio_66_manifest": {
+    "438": {
+      "sound_id": 438,
+      "alias": "ex_sfx_438",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_438.mp3",
+      "sha256": "38d88fe92b578fb84751dd3dda29b448c43c238d40733902c829ccf1d9e372b5",
+      "usages": [
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 33,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 80,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "489": {
+      "sound_id": 489,
+      "alias": "ex_sfx_489",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_489.mp3",
+      "sha256": "ca622f1a4719e658b63ea5ac99466137d088ee66cffd521784991a70063e59e3",
+      "usages": [
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 137,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 141,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 146,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "500": {
+      "sound_id": 500,
+      "alias": "ex_sfx_500",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_500.mp3",
+      "sha256": "02bddd7b20cc992073f95582b591f184111f52c3bff7fbd1ac77d2ae8e7ad0ab",
+      "usages": [
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 162,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "522": {
+      "sound_id": 522,
+      "alias": "ex_sfx_522",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_522.mp3",
+      "sha256": "e60d6bad39ed925e8d5864c479ecad4cef90f1419ad0501d11cc3468e688499d",
+      "usages": [
+        {
+          "owner_sprite": 534,
+          "owner_export": "이기홀딩",
+          "frame": 182,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "688": {
+      "sound_id": 688,
+      "alias": "ex_sfx_688",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_688.mp3",
+      "sha256": "e3cc92d27fa7695f128c54e71ba9a878f2f75a934e9e0bf841bf5f3964acc82c",
+      "usages": [
+        {
+          "owner_sprite": 691,
+          "owner_export": "아이스니들",
+          "frame": 1,
+          "in_point_samples_44100": 3300,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4648,
+          "owner_export": "",
+          "frame": 27,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4797,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "765": {
+      "sound_id": 765,
+      "alias": "ex_sfx_765",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_765.mp3",
+      "sha256": "bd2a092469adc8eecd321f27e0341644c29684ac090d11fc752b5a8eef4d95d9",
+      "usages": [
+        {
+          "owner_sprite": 766,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 8432,
+          "owner_export": "",
+          "frame": 11,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "859": {
+      "sound_id": 859,
+      "alias": "ex_sfx_859",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_859.mp3",
+      "sha256": "3903a9fe5fda8ecfe1f252065d28230f3f8ae0bb3ee790267a55a22caa293d1d",
+      "usages": [
+        {
+          "owner_sprite": 860,
+          "owner_export": "블러드붐",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "1141": {
+      "sound_id": 1141,
+      "alias": "ex_sfx_1141",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_1141.mp3",
+      "sha256": "052b1f968ef547b758d9b87eba6c18f5ec068d0df409f1850466f9ebe0ad3d69",
+      "usages": [
+        {
+          "owner_sprite": 1142,
+          "owner_export": "데인저클로즈",
+          "frame": 15,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "1286": {
+      "sound_id": 1286,
+      "alias": "ex_sfx_1286",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_1286.mp3",
+      "sha256": "a88ecedde1fd6c4da18ce24f0b52cade7941fa1c515e8051ec9646aeeec5d74d",
+      "usages": [
+        {
+          "owner_sprite": 1301,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "1297": {
+      "sound_id": 1297,
+      "alias": "ex_sfx_1297",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_1297.mp3",
+      "sha256": "e9783b15bea528adbe379af5af864f5854dc6a2614bb264b0e3d2fc23cdfb1b6",
+      "usages": [
+        {
+          "owner_sprite": 1301,
+          "owner_export": "",
+          "frame": 25,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "1300": {
+      "sound_id": 1300,
+      "alias": "ex_sfx_1300",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_1300.mp3",
+      "sha256": "505d43b6148afb88008c4488a63750f113ee4d6b5c1c68dd8e82714379dc4785",
+      "usages": [
+        {
+          "owner_sprite": 1301,
+          "owner_export": "",
+          "frame": 84,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "1309": {
+      "sound_id": 1309,
+      "alias": "ex_sfx_1309",
+      "group": "hit10",
+      "res_path": "res://assets/audio/ex_skills/sfx_1309.mp3",
+      "sha256": "19afdff989a952ea7997f6cd3318793086fb1774dc518b0c0753ad4a86d6c567",
+      "usages": [
+        {
+          "owner_sprite": 1310,
+          "owner_export": "스턱",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "3980": {
+      "sound_id": 3980,
+      "alias": "ex_sfx_3980",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_3980.mp3",
+      "sha256": "0c931944be01e7536da8e2592259d31c711340982786a3ffb0ed877d62a03171",
+      "usages": [
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 8,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 11,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 14,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 17,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 20,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 23,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3984,
+          "owner_export": "",
+          "frame": 26,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 8,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 11,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 14,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 17,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 20,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 23,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 3985,
+          "owner_export": "",
+          "frame": 26,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "3987": {
+      "sound_id": 3987,
+      "alias": "ex_sfx_3987",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_3987.mp3",
+      "sha256": "584568a8a88fef2d0946d19027006d00468abbce6f31852415ee3a4f8291ccf8",
+      "usages": [
+        {
+          "owner_sprite": 3988,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4116": {
+      "sound_id": 4116,
+      "alias": "ex_sfx_4116",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4116.mp3",
+      "sha256": "e223de1827cc9a3425f03489d0e42d2935082816d6ca28983e95decc6db67725",
+      "usages": [
+        {
+          "owner_sprite": 4118,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4132": {
+      "sound_id": 4132,
+      "alias": "ex_sfx_4132",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4132.mp3",
+      "sha256": "834ef3afe960093bd3832b19dd27672576f69484f2b82a794d124eda90d61b68",
+      "usages": [
+        {
+          "owner_sprite": 4133,
+          "owner_export": "",
+          "frame": 5,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4133,
+          "owner_export": "",
+          "frame": 5,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4135": {
+      "sound_id": 4135,
+      "alias": "ex_sfx_4135",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4135.mp3",
+      "sha256": "9878b706aaf8d6ea09dd8a57c632243e64b499b325d2ef011264135029974f3c",
+      "usages": [
+        {
+          "owner_sprite": 4136,
+          "owner_export": "",
+          "frame": 4,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4481": {
+      "sound_id": 4481,
+      "alias": "ex_sfx_4481",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4481.mp3",
+      "sha256": "6722d6af54ff12930271bac90a9da2fadf8bbcb8b81b15e02e1ff2497f735e77",
+      "usages": [
+        {
+          "owner_sprite": 4491,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4488": {
+      "sound_id": 4488,
+      "alias": "ex_sfx_4488",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4488.mp3",
+      "sha256": "1816b5f43c6232e6256c422b1b16ad7d03e1d57f1abb73f1a8f5d297aa4a2c31",
+      "usages": [
+        {
+          "owner_sprite": 4491,
+          "owner_export": "",
+          "frame": 3,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4548": {
+      "sound_id": 4548,
+      "alias": "ex_sfx_4548",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4548.mp3",
+      "sha256": "a1ed05aeeaf29252985d370b499275a07f31e9ba935184130bc77c3bf8e8a6b9",
+      "usages": [
+        {
+          "owner_sprite": 4549,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4559": {
+      "sound_id": 4559,
+      "alias": "ex_sfx_4559",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4559.mp3",
+      "sha256": "08918352d781439e6febf539dd5c1d2f6628c45d96e99e81b3058ca92a0947a8",
+      "usages": [
+        {
+          "owner_sprite": 4560,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4633": {
+      "sound_id": 4633,
+      "alias": "ex_sfx_4633",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4633.mp3",
+      "sha256": "c9b2181ad405c050ec5e930d8c14517fa3e24f892ec24b60823345bdcc633f60",
+      "usages": [
+        {
+          "owner_sprite": 4637,
+          "owner_export": "",
+          "frame": 27,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4668,
+          "owner_export": "",
+          "frame": 76,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 38,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 46,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 54,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 62,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9884,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4658": {
+      "sound_id": 4658,
+      "alias": "ex_sfx_4658",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4658.mp3",
+      "sha256": "10f6bb716da40c8f6902e6ad1f28914bbbd9d1851434cf63ade739a6865e0217",
+      "usages": [
+        {
+          "owner_sprite": 4668,
+          "owner_export": "",
+          "frame": 26,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4659": {
+      "sound_id": 4659,
+      "alias": "ex_sfx_4659",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4659.mp3",
+      "sha256": "19d5063ddc92e64302e73cacf1c94afe938d8f871b73c51148f75c5d49110cd4",
+      "usages": [
+        {
+          "owner_sprite": 4668,
+          "owner_export": "",
+          "frame": 26,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4667": {
+      "sound_id": 4667,
+      "alias": "ex_sfx_4667",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4667.mp3",
+      "sha256": "3b61cb4572145ad5bd29af24d8b3ff9bf8f28781718ee301cfaab49a9ac58e1b",
+      "usages": [
+        {
+          "owner_sprite": 4668,
+          "owner_export": "",
+          "frame": 41,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4762": {
+      "sound_id": 4762,
+      "alias": "ex_sfx_4762",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4762.mp3",
+      "sha256": "1d93b3451236cb443d865c1a95d6e8cff1fca91ae012e6025c0236f42cbd9141",
+      "usages": [
+        {
+          "owner_sprite": 4765,
+          "owner_export": "",
+          "frame": 2,
+          "in_point_samples_44100": 2350,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 54,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 69,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4763": {
+      "sound_id": 4763,
+      "alias": "ex_sfx_4763",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4763.mp3",
+      "sha256": "c0f6e85a78b6d503f65a931d9ac13a08da0c53dfde3ce80b6ee33ba97f209f56",
+      "usages": [
+        {
+          "owner_sprite": 4765,
+          "owner_export": "",
+          "frame": 3,
+          "in_point_samples_44100": 3100,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 30,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 49,
+          "in_point_samples_44100": 3000,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 59,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5114,
+          "owner_export": "",
+          "frame": 64,
+          "in_point_samples_44100": 3000,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4764": {
+      "sound_id": 4764,
+      "alias": "ex_sfx_4764",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4764.mp3",
+      "sha256": "6fdcb1996509601b5c7d9711c1460dd1c13c10949ad43809bfafb8690e840a17",
+      "usages": [
+        {
+          "owner_sprite": 4765,
+          "owner_export": "",
+          "frame": 4,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4877": {
+      "sound_id": 4877,
+      "alias": "ex_sfx_4877",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4877.mp3",
+      "sha256": "d0d1b1447d61ff90629bee17d25f50c0692a1f800b652b36033ba52b1305d920",
+      "usages": [
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 20,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4893": {
+      "sound_id": 4893,
+      "alias": "ex_sfx_4893",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4893.mp3",
+      "sha256": "09750869db569f5acdc73b6847e3b83a68e6b02a641f2923861dca3773499566",
+      "usages": [
+        {
+          "owner_sprite": 4900,
+          "owner_export": "",
+          "frame": 1,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4896": {
+      "sound_id": 4896,
+      "alias": "ex_sfx_4896",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4896.mp3",
+      "sha256": "88b79367dedaf831d15b6cee56309124fa1526aed0d23305a4e5fcd2ab5ed044",
+      "usages": [
+        {
+          "owner_sprite": 4900,
+          "owner_export": "",
+          "frame": 3,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4899": {
+      "sound_id": 4899,
+      "alias": "ex_sfx_4899",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_4899.mp3",
+      "sha256": "b5da29a297ef2a34c6a981ce8cafa4826c54e1397b37a2b7c326c8150956e507",
+      "usages": [
+        {
+          "owner_sprite": 4900,
+          "owner_export": "",
+          "frame": 5,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4916": {
+      "sound_id": 4916,
+      "alias": "ex_sfx_4916",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4916.mp3",
+      "sha256": "8ed3572c82d6122a0c8f718dc3dd91d0b56bcf5f89ebfdc3380ad3ed4871bca6",
+      "usages": [
+        {
+          "owner_sprite": 4917,
+          "owner_export": "",
+          "frame": 53,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4958": {
+      "sound_id": 4958,
+      "alias": "ex_sfx_4958",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4958.mp3",
+      "sha256": "af2ab870492d3c89af8ac3d2e5972f13f43f98976338b164627349942f202357",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 32,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 202,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "4990": {
+      "sound_id": 4990,
+      "alias": "ex_sfx_4990",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_4990.mp3",
+      "sha256": "23a778111e69c5ef74946bc5ac94f9920d1c0619ec7e6b55cc0db035ce922ac3",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 44,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 62,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 66,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 214,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 232,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 236,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5008": {
+      "sound_id": 5008,
+      "alias": "ex_sfx_5008",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5008.mp3",
+      "sha256": "81ff90cd3c12fec0704fa7423637e39645e95db81839c1addb7a1317672b42bb",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 48,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 68,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 218,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 238,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5014": {
+      "sound_id": 5014,
+      "alias": "ex_sfx_5014",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5014.mp3",
+      "sha256": "ff04d70885ba6f43d5e5c013445f63140f1d83b3983d85be773453b4d603aae4",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 53,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 71,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 223,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 241,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5015": {
+      "sound_id": 5015,
+      "alias": "ex_sfx_5015",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5015.mp3",
+      "sha256": "86dfac906fbd53617b127c51344569af5afa9f31bc3490b1853d9a71bb89ee91",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 54,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 55,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 74,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 224,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 225,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 244,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5023": {
+      "sound_id": 5023,
+      "alias": "ex_sfx_5023",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5023.mp3",
+      "sha256": "386b9a2f6d8e8901b58e5dd5156247596dd054bbeac6a9356a3885d059e36a1f",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 60,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 230,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5028": {
+      "sound_id": 5028,
+      "alias": "ex_sfx_5028",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5028.mp3",
+      "sha256": "d4cd2b6d65ef082a1f48f6c7f7a0228d630ad2423d3c2bece352b2d57f3ea06f",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 63,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 233,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5036": {
+      "sound_id": 5036,
+      "alias": "ex_sfx_5036",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5036.mp3",
+      "sha256": "dd072e5558307c36fa0bf750947e719d854f2662a7e7a871fb092bedff79ae07",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 77,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 247,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5037": {
+      "sound_id": 5037,
+      "alias": "ex_sfx_5037",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5037.mp3",
+      "sha256": "29557a6beea5d3c16c90f878e50003082a4a88fab2fcd0bb7874861a39c2ed63",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 85,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 255,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5038": {
+      "sound_id": 5038,
+      "alias": "ex_sfx_5038",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5038.mp3",
+      "sha256": "e56223ff1703dd08047ce0830ae0241dfd8340515cbe564691f74f9d9b687f1a",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 87,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 257,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5072": {
+      "sound_id": 5072,
+      "alias": "ex_sfx_5072",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5072.mp3",
+      "sha256": "598919bffce17c08b791f48d16917c79b373df66e3cfb85c4c7573af97eb19aa",
+      "usages": [
+        {
+          "owner_sprite": 5073,
+          "owner_export": "",
+          "frame": 93,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 9830,
+          "owner_export": "",
+          "frame": 263,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5304": {
+      "sound_id": 5304,
+      "alias": "ex_sfx_5304",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5304.mp3",
+      "sha256": "3b5d25ba4d65653d3439d92c8ae211bfeb5add4e9125895ad75dd6f4fc9277cd",
+      "usages": [
+        {
+          "owner_sprite": 5313,
+          "owner_export": "",
+          "frame": 58,
+          "in_point_samples_44100": 11200,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 8317,
+          "owner_export": "",
+          "frame": 186,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5344": {
+      "sound_id": 5344,
+      "alias": "ex_sfx_5344",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5344.mp3",
+      "sha256": "6199cde38f534086345aafabc96c794608bc5ef1015182113041962ca0447dc9",
+      "usages": [
+        {
+          "owner_sprite": 5361,
+          "owner_export": "",
+          "frame": 217,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5352": {
+      "sound_id": 5352,
+      "alias": "ex_sfx_5352",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5352.mp3",
+      "sha256": "8268b7bd6e8dc1b28decd7335830020eb252892edf4946940d791d1990ed2fbc",
+      "usages": [
+        {
+          "owner_sprite": 5361,
+          "owner_export": "",
+          "frame": 219,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5353": {
+      "sound_id": 5353,
+      "alias": "ex_sfx_5353",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5353.mp3",
+      "sha256": "43dd00f8661cc84577c51c92bd0713ccc037676907d17c8156c51783609288c8",
+      "usages": [
+        {
+          "owner_sprite": 5361,
+          "owner_export": "",
+          "frame": 241,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5354": {
+      "sound_id": 5354,
+      "alias": "ex_sfx_5354",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5354.mp3",
+      "sha256": "01a1f92f6527e0205fcc6175c7c3865e2ee3e13adbc51f939521b43922c7ceb7",
+      "usages": [
+        {
+          "owner_sprite": 5361,
+          "owner_export": "",
+          "frame": 243,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5399": {
+      "sound_id": 5399,
+      "alias": "ex_sfx_5399",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5399.mp3",
+      "sha256": "e0527830ba159fdaa5a02b36089301ffcc89870796c54d405dc572ee77193eb4",
+      "usages": [
+        {
+          "owner_sprite": 5418,
+          "owner_export": "",
+          "frame": 77,
+          "in_point_samples_44100": 2100,
+          "out_point_samples_44100": 18432
+        },
+        {
+          "owner_sprite": 8231,
+          "owner_export": "",
+          "frame": 36,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5767": {
+      "sound_id": 5767,
+      "alias": "ex_sfx_5767",
+      "group": "general13",
+      "res_path": "res://assets/audio/ex_skills/sfx_5767.mp3",
+      "sha256": "4446d7647dca245940a3fc87d61f9a71770b4c01a1960cdb0f86dbb358036203",
+      "usages": [
+        {
+          "owner_sprite": 5774,
+          "owner_export": "",
+          "frame": 3,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5788": {
+      "sound_id": 5788,
+      "alias": "ex_sfx_5788",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5788.mp3",
+      "sha256": "24d90bda4a132a3a18ca417acc923098c804635d0cefc05934bbe77095710763",
+      "usages": [
+        {
+          "owner_sprite": 5789,
+          "owner_export": "",
+          "frame": 42,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5944": {
+      "sound_id": 5944,
+      "alias": "ex_sfx_5944",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5944.mp3",
+      "sha256": "e91ab57e1d7e6ea5452e48355d842c2acddf92b98c86e3aa1aee501319c3e686",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 58,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5945": {
+      "sound_id": 5945,
+      "alias": "ex_sfx_5945",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5945.mp3",
+      "sha256": "9d6a8d7007c0c6a0d7db7ef060534a3c8240081f8ada97e07ce4a6aca032e4ff",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 58,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5961": {
+      "sound_id": 5961,
+      "alias": "ex_sfx_5961",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5961.mp3",
+      "sha256": "a15d356b560c5440c0791c35cfe015eb856ad3835886b6f8db25df8ea7b09a82",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 73,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5962": {
+      "sound_id": 5962,
+      "alias": "ex_sfx_5962",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5962.mp3",
+      "sha256": "6c62e4c9791ca0ba4bc3abea91bd2727b4ce45b1dc75674b0f768e4f2022c13c",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 84,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5963": {
+      "sound_id": 5963,
+      "alias": "ex_sfx_5963",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5963.mp3",
+      "sha256": "9b24f8335652d8fd15f42ed492c7891d2174e334ac6c685b08428067e4fa0e97",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 98,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5973": {
+      "sound_id": 5973,
+      "alias": "ex_sfx_5973",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5973.mp3",
+      "sha256": "387de31eaf2c0e9c70a838fdda2eef8143fe582e42aba460916d9a76e3744547",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 112,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 162,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 212,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "5985": {
+      "sound_id": 5985,
+      "alias": "ex_sfx_5985",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_5985.mp3",
+      "sha256": "769881985a4dc5e7b4bf95aa44e66731cca3dd588b4f0f7d34ff5df43086ea4e",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 129,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 179,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 229,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6004": {
+      "sound_id": 6004,
+      "alias": "ex_sfx_6004",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6004.mp3",
+      "sha256": "f965db0d84e7daee0a29861c2204207c43aef4c3ad9e4a7063bc0f2baffda70a",
+      "usages": [
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 141,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 191,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6007,
+          "owner_export": "",
+          "frame": 241,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6009": {
+      "sound_id": 6009,
+      "alias": "ex_sfx_6009",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6009.mp3",
+      "sha256": "6ac9a7524923c93d3f26dba478f4b765f64ef04613c170e7a55a23759685dde0",
+      "usages": [
+        {
+          "owner_sprite": 6010,
+          "owner_export": "",
+          "frame": 39,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6087": {
+      "sound_id": 6087,
+      "alias": "ex_sfx_6087",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6087.mp3",
+      "sha256": "048b7c49792cf5118aed87d1c0e13bb518eb411064d70dcdbf62af64221b7e8a",
+      "usages": [
+        {
+          "owner_sprite": 6088,
+          "owner_export": "",
+          "frame": 30,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6124,
+          "owner_export": "",
+          "frame": 149,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6124,
+          "owner_export": "",
+          "frame": 203,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6124,
+          "owner_export": "",
+          "frame": 230,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6122": {
+      "sound_id": 6122,
+      "alias": "ex_sfx_6122",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6122.mp3",
+      "sha256": "34c369bb2f876832370f46bc30c092ecdc7c1664ed879376ccde9a57f2f24f62",
+      "usages": [
+        {
+          "owner_sprite": 6124,
+          "owner_export": "",
+          "frame": 178,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        },
+        {
+          "owner_sprite": 6124,
+          "owner_export": "",
+          "frame": 204,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6150": {
+      "sound_id": 6150,
+      "alias": "ex_sfx_6150",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6150.mp3",
+      "sha256": "25aea45ae3ac7eed2f9aa75dd20f159f10edb11af4d3920e535644171b417e96",
+      "usages": [
+        {
+          "owner_sprite": 6155,
+          "owner_export": "",
+          "frame": 22,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6153": {
+      "sound_id": 6153,
+      "alias": "ex_sfx_6153",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6153.mp3",
+      "sha256": "0190430d3994fb2b980802d9fbf0f2344ccdae76b4fff8b346efdcefc65356a1",
+      "usages": [
+        {
+          "owner_sprite": 6155,
+          "owner_export": "",
+          "frame": 23,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    },
+    "6154": {
+      "sound_id": 6154,
+      "alias": "ex_sfx_6154",
+      "group": "core43",
+      "res_path": "res://assets/audio/ex_skills/sfx_6154.mp3",
+      "sha256": "3a12ddccc8bc2a9e7ee7f5721a9ab0344fb388270d6ec99160a63475bc4a6377",
+      "usages": [
+        {
+          "owner_sprite": 6155,
+          "owner_export": "",
+          "frame": 52,
+          "in_point_samples_44100": 0,
+          "out_point_samples_44100": 0
+        }
+      ]
+    }
+  },
+  "asset_catalog_patch": {
+    "hud_icons": {
+      "texture": "res://assets/atlases/ex_skills/ex_hud_icons.png",
+      "tres": "res://generated/animations/ex_skills/ex_hud_icons.tres",
+      "atlas_size": [
+        164,
+        144
+      ],
+      "png_sha256": "14e131b3e4e47c574136927afe33d80f27234f72ee8630c2ad30aa86af6590ee",
+      "icons": {
+        "crt0_m61_mine": {
+          "hud_sprite_id": 4088,
+          "ready_frame": 301,
+          "region": [
+            2,
+            2,
+            33,
+            30
+          ]
+        },
+        "crt0_flying_c4": {
+          "hud_sprite_id": 4092,
+          "ready_frame": 620,
+          "region": [
+            43,
+            2,
+            32,
+            31
+          ]
+        },
+        "crt0_danger_close": {
+          "hud_sprite_id": 4103,
+          "ready_frame": 800,
+          "region": [
+            84,
+            2,
+            31,
+            28
+          ]
+        },
+        "crt0_supernova": {
+          "hud_sprite_id": 4110,
+          "ready_frame": 402,
+          "region": [
+            125,
+            2,
+            31,
+            29
+          ]
+        },
+        "crt1_ultimate_multi_hs": {
+          "hud_sprite_id": 4151,
+          "ready_frame": 701,
+          "region": [
+            2,
+            38,
+            31,
+            27
+          ]
+        },
+        "crt1_ex_air_raid": {
+          "hud_sprite_id": 4155,
+          "ready_frame": 188,
+          "region": [
+            43,
+            38,
+            33,
+            32
+          ]
+        },
+        "crt1_fast_draw": {
+          "hud_sprite_id": 4165,
+          "ready_frame": 800,
+          "region": [
+            84,
+            38,
+            31,
+            28
+          ]
+        },
+        "crt1_seventh_flow": {
+          "hud_sprite_id": 4172,
+          "ready_frame": 402,
+          "region": [
+            125,
+            38,
+            31,
+            30
+          ]
+        },
+        "crt2_burst_fury": {
+          "hud_sprite_id": 4209,
+          "ready_frame": 550,
+          "region": [
+            2,
+            74,
+            31,
+            29
+          ]
+        },
+        "crt2_ex_soul_capture": {
+          "hud_sprite_id": 4213,
+          "ready_frame": 375,
+          "region": [
+            43,
+            74,
+            37,
+            31
+          ]
+        },
+        "crt2_blood_boom": {
+          "hud_sprite_id": 4221,
+          "ready_frame": 800,
+          "region": [
+            84,
+            74,
+            31,
+            28
+          ]
+        },
+        "crt2_blood_riven": {
+          "hud_sprite_id": 4227,
+          "ready_frame": 405,
+          "region": [
+            125,
+            74,
+            31,
+            29
+          ]
+        },
+        "crt3_charge_burst": {
+          "hud_sprite_id": 4272,
+          "ready_frame": 405,
+          "region": [
+            2,
+            110,
+            34,
+            31
+          ]
+        },
+        "crt3_extreme_draw": {
+          "hud_sprite_id": 4276,
+          "ready_frame": 559,
+          "region": [
+            43,
+            110,
+            31,
+            27
+          ]
+        },
+        "crt3_heart_slayer": {
+          "hud_sprite_id": 4283,
+          "ready_frame": 800,
+          "region": [
+            84,
+            110,
+            31,
+            27
+          ]
+        },
+        "crt3_igi": {
+          "hud_sprite_id": 4288,
+          "ready_frame": 402,
+          "region": [
+            125,
+            110,
+            31,
+            29
+          ]
+        }
+      }
+    },
+    "animations": {
+      "ex_crt0_flying_c4": {
+        "key": "ex_crt0_flying_c4",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_flying_c4.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_flying_c4.tres",
+        "atlas_size": [
+          2087,
+          151
+        ],
+        "frame_count": 11,
+        "unique_frames": 9,
+        "parent_offset_px": [
+          -3.35,
+          1.5
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -1172,
+          -3562,
+          7213,
+          1477
+        ],
+        "png_sha256": "05795f4972b8f9ad588737642529422f80117ae91755206737047a902605b179",
+        "png_bytes": 44143
+      },
+      "ex_crt0_supernova_cast": {
+        "key": "ex_crt0_supernova_cast",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_supernova_cast.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_supernova_cast.tres",
+        "atlas_size": [
+          3959,
+          364
+        ],
+        "frame_count": 37,
+        "unique_frames": 33,
+        "parent_offset_px": [
+          14.95,
+          0.75
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -3073,
+          -8846,
+          11517,
+          4263
+        ],
+        "png_sha256": "159aa28fd793a47a495d78194ba525c6c77709afa5904ba19f0a0ebbfdaa5245",
+        "png_bytes": 934206
+      },
+      "ex_crt0_m61_cast": {
+        "key": "ex_crt0_m61_cast",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_m61_cast.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_m61_cast.tres",
+        "atlas_size": [
+          103,
+          129
+        ],
+        "frame_count": 10,
+        "unique_frames": 1,
+        "parent_offset_px": [
+          4.65,
+          11.8
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -1983,
+          -3666,
+          3292,
+          2204
+        ],
+        "png_sha256": "f27b4da691161ec25c89f33ca3bb30250beee4f71afa19e0ed25e1e5260702a5",
+        "png_bytes": 8851
+      },
+      "ex_crt0_danger_cast": {
+        "key": "ex_crt0_danger_cast",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_danger_cast.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_danger_cast.tres",
+        "atlas_size": [
+          2460,
+          182
+        ],
+        "frame_count": 19,
+        "unique_frames": 19,
+        "parent_offset_px": [
+          4.65,
+          11.8
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -1983,
+          -3666,
+          3292,
+          2204
+        ],
+        "png_sha256": "722e17e2291a89ce50c286dbfdb65e709dbb345635f5b2282e3bb57f2eee5036",
+        "png_bytes": 276185
+      },
+      "ex_crt1_ultimate_hs": {
+        "key": "ex_crt1_ultimate_hs",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_ultimate_hs.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_ultimate_hs.tres",
+        "atlas_size": [
+          4091,
+          1196
+        ],
+        "frame_count": 82,
+        "unique_frames": 57,
+        "parent_offset_px": [
+          3.25,
+          -12.5
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -5753,
+          -10845,
+          13671,
+          6141
+        ],
+        "png_sha256": "a322a1fe806647597aed13eb3ab77e7af9d1a1618529fc438a1ba0247e2f2ad1",
+        "png_bytes": 3235363
+      },
+      "ex_crt1_seventh_flow_p1": {
+        "key": "ex_crt1_seventh_flow_p1",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_seventh_flow_p1.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_seventh_flow_p1.tres",
+        "atlas_size": [
+          3946,
+          1242
+        ],
+        "frame_count": 42,
+        "unique_frames": 39,
+        "parent_offset_px": [
+          6.05,
+          -11.35
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -10122,
+          -13943,
+          30699,
+          9213
+        ],
+        "png_sha256": "16492ed0de381e9d6ada506228d2bad5d3d90b8d5a65035d652eb0063788afff",
+        "png_bytes": 3835710
+      },
+      "ex_crt1_seventh_flow_p2": {
+        "key": "ex_crt1_seventh_flow_p2",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_seventh_flow_p2.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_seventh_flow_p2.tres",
+        "atlas_size": [
+          4078,
+          2126
+        ],
+        "frame_count": 40,
+        "unique_frames": 39,
+        "parent_offset_px": [
+          6.05,
+          -11.35
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -10122,
+          -13943,
+          30699,
+          9213
+        ],
+        "png_sha256": "fead94f216c928c0a440b701f678e87e3ab7693340e2eb0a5b5c696963840330",
+        "png_bytes": 6240890
+      },
+      "ex_crt1_ex_air_raid": {
+        "key": "ex_crt1_ex_air_raid",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_ex_air_raid.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_ex_air_raid.tres",
+        "atlas_size": [
+          4071,
+          1119
+        ],
+        "frame_count": 39,
+        "unique_frames": 29,
+        "parent_offset_px": [
+          3.6,
+          -8.7
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -7633,
+          -16079,
+          7727,
+          5959
+        ],
+        "png_sha256": "8f8f252ce36a4dd6a731e93c4e3211ccad27fe6d73e551e82dbdb9c2f80cabb4",
+        "png_bytes": 1707272
+      },
+      "ex_crt1_fast_draw": {
+        "key": "ex_crt1_fast_draw",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_fast_draw.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_fast_draw.tres",
+        "atlas_size": [
+          3995,
+          907
+        ],
+        "frame_count": 48,
+        "unique_frames": 45,
+        "parent_offset_px": [
+          13.85,
+          -0.7
+        ],
+        "parent_scale": [
+          1.000412,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -4862,
+          -5737,
+          8533,
+          2665
+        ],
+        "png_sha256": "bf3a1ff17dd2b1e96fdee4e339604a1fcf2b68901552de9662d106f1a645d491",
+        "png_bytes": 2050353
+      },
+      "ex_crt2_burst_fury_p1": {
+        "key": "ex_crt2_burst_fury_p1",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_burst_fury_p1.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_burst_fury_p1.tres",
+        "atlas_size": [
+          3783,
+          2728
+        ],
+        "frame_count": 64,
+        "unique_frames": 49,
+        "parent_offset_px": [
+          0.0,
+          26.4
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -7748,
+          -10260,
+          7257,
+          3574
+        ],
+        "png_sha256": "a4567222b059bcb16a0076465244afffae07d66737648ee1accc549f9b4f6682",
+        "png_bytes": 3446910
+      },
+      "ex_crt2_burst_fury_p2": {
+        "key": "ex_crt2_burst_fury_p2",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_burst_fury_p2.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_burst_fury_p2.tres",
+        "atlas_size": [
+          4087,
+          2663
+        ],
+        "frame_count": 68,
+        "unique_frames": 50,
+        "parent_offset_px": [
+          0.0,
+          26.4
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -7748,
+          -10260,
+          7257,
+          3574
+        ],
+        "png_sha256": "2e1985c55c19aef4102adc66588c61a50ac63c9166d6c1530d806b5fd1f89082",
+        "png_bytes": 2590850
+      },
+      "ex_crt2_blood_riven_charge": {
+        "key": "ex_crt2_blood_riven_charge",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_charge.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_charge.tres",
+        "atlas_size": [
+          4071,
+          1325
+        ],
+        "frame_count": 55,
+        "unique_frames": 31,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "a1fb4b441b7215f57d55d81e65d6edb7d2b025b5506cd6cb4a02c323a047a644",
+        "png_bytes": 1362589
+      },
+      "ex_crt2_blood_riven_lv1_a": {
+        "key": "ex_crt2_blood_riven_lv1_a",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv1_a.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv1_a.tres",
+        "atlas_size": [
+          4028,
+          2806
+        ],
+        "frame_count": 35,
+        "unique_frames": 29,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "adc0dba735ff8957eb7acc40179c75977871464646c0db6844b4484d366a3142",
+        "png_bytes": 6427068
+      },
+      "ex_crt2_blood_riven_lv1_b": {
+        "key": "ex_crt2_blood_riven_lv1_b",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv1_b.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv1_b.tres",
+        "atlas_size": [
+          4058,
+          2130
+        ],
+        "frame_count": 15,
+        "unique_frames": 15,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "b9969387c597183305a93f62c2d1420fae0952299317f015be4b423dba080596",
+        "png_bytes": 3108689
+      },
+      "ex_crt2_blood_riven_lv2_a": {
+        "key": "ex_crt2_blood_riven_lv2_a",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv2_a.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_a.tres",
+        "atlas_size": [
+          4061,
+          2231
+        ],
+        "frame_count": 30,
+        "unique_frames": 24,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "9d2680223cca91bc78817c09f33b649c0beffdc6784439ffb4aaa7389647a96d",
+        "png_bytes": 4207555
+      },
+      "ex_crt2_blood_riven_lv2_b": {
+        "key": "ex_crt2_blood_riven_lv2_b",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv2_b.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_b.tres",
+        "atlas_size": [
+          3365,
+          4786
+        ],
+        "frame_count": 12,
+        "unique_frames": 12,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "b6145929a6afeb873db1bdaa63787f81d69ae4c9f2ed943ba4104e6cdfa3ea1c",
+        "png_bytes": 6949986
+      },
+      "ex_crt2_blood_riven_lv2_c": {
+        "key": "ex_crt2_blood_riven_lv2_c",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv2_c.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv2_c.tres",
+        "atlas_size": [
+          4012,
+          1302
+        ],
+        "frame_count": 8,
+        "unique_frames": 8,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "1d1227ff6ac6eab73f87216ef7217a6821a80ac567138e1136f9536cc952091c",
+        "png_bytes": 1320190
+      },
+      "ex_crt2_blood_riven_lv3_a": {
+        "key": "ex_crt2_blood_riven_lv3_a",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_a.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_a.tres",
+        "atlas_size": [
+          3899,
+          4069
+        ],
+        "frame_count": 28,
+        "unique_frames": 23,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "edd57f8f513aacd0f4fbf57c93c32c4d6af34ae8d49df13b69135e88d1cb3c48",
+        "png_bytes": 6202282
+      },
+      "ex_crt2_blood_riven_lv3_b": {
+        "key": "ex_crt2_blood_riven_lv3_b",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_b.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_b.tres",
+        "atlas_size": [
+          2627,
+          2324
+        ],
+        "frame_count": 4,
+        "unique_frames": 3,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "b2a0bf3b878d1b3696e9588eabd9a14ca61a35482df871895e60df9af7804df3",
+        "png_bytes": 2306439
+      },
+      "ex_crt2_blood_riven_lv3_c": {
+        "key": "ex_crt2_blood_riven_lv3_c",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_c.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_c.tres",
+        "atlas_size": [
+          2204,
+          4525
+        ],
+        "frame_count": 4,
+        "unique_frames": 4,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "ed330dd6412cf52c9b539a005fb4bfcf991bfd43a067413b19db45e575dfb315",
+        "png_bytes": 3979264
+      },
+      "ex_crt2_blood_riven_lv3_d": {
+        "key": "ex_crt2_blood_riven_lv3_d",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_d.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_d.tres",
+        "atlas_size": [
+          3938,
+          3528
+        ],
+        "frame_count": 6,
+        "unique_frames": 6,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "041a2fa51a281304c108ad5dc49f24b18814a5e279bcc7717ee9dbe68569d244",
+        "png_bytes": 3196747
+      },
+      "ex_crt2_blood_riven_lv3_e": {
+        "key": "ex_crt2_blood_riven_lv3_e",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_e.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_riven_lv3_e.tres",
+        "atlas_size": [
+          3924,
+          2399
+        ],
+        "frame_count": 8,
+        "unique_frames": 8,
+        "parent_offset_px": [
+          10.6,
+          20.05
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -24416,
+          -19603,
+          26252,
+          16577
+        ],
+        "png_sha256": "1d3e88702a228725e3d174ae016fd082eeaeacef4feef54c1132f0bfc3a8dc4c",
+        "png_bytes": 1858352
+      },
+      "ex_crt2_ex_soul_capture": {
+        "key": "ex_crt2_ex_soul_capture",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_ex_soul_capture.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_ex_soul_capture.tres",
+        "atlas_size": [
+          3755,
+          429
+        ],
+        "frame_count": 52,
+        "unique_frames": 10,
+        "parent_offset_px": [
+          12.0,
+          20.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -3142,
+          -8776,
+          13871,
+          4590
+        ],
+        "png_sha256": "24243a6b9220b6fc76c224eb41d3cddad50363d7bc46ebf6c889af0402e8c131",
+        "png_bytes": 812987
+      },
+      "ex_crt2_blood_boom_cast": {
+        "key": "ex_crt2_blood_boom_cast",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_boom_cast.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_boom_cast.tres",
+        "atlas_size": [
+          1561,
+          242
+        ],
+        "frame_count": 43,
+        "unique_frames": 14,
+        "parent_offset_px": [
+          0.0,
+          26.4
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -7748,
+          -10260,
+          7257,
+          3574
+        ],
+        "png_sha256": "2d331fb6b7f7f90e6f2dfde91afc4b266d6f2eb0cf42cbac11dae204736a1949",
+        "png_bytes": 143012
+      },
+      "ex_crt3_extreme_draw": {
+        "key": "ex_crt3_extreme_draw",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_extreme_draw.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_extreme_draw.tres",
+        "atlas_size": [
+          4070,
+          580
+        ],
+        "frame_count": 79,
+        "unique_frames": 46,
+        "parent_offset_px": [
+          10.1,
+          -17.3
+        ],
+        "parent_scale": [
+          1.0165863,
+          1.0165863
+        ],
+        "source_bounds_twips": [
+          -5980,
+          -4826,
+          7003,
+          4020
+        ],
+        "png_sha256": "4d73e5666cd59661470c92e7c5f0908ea04cee309c5151a594bbcc3670ea077a",
+        "png_bytes": 971481
+      },
+      "ex_crt3_igi_cast": {
+        "key": "ex_crt3_igi_cast",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_cast.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_cast.tres",
+        "atlas_size": [
+          3984,
+          1068
+        ],
+        "frame_count": 48,
+        "unique_frames": 41,
+        "parent_offset_px": [
+          -0.2,
+          26.2
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -5520,
+          -5954,
+          4522,
+          2295
+        ],
+        "png_sha256": "758a9ed62b36dffcb26f1cc8f06cf8894f5c7c5a8095b023a96fe2ca71118e8a",
+        "png_bytes": 2078968
+      },
+      "ex_crt3_charge_burst": {
+        "key": "ex_crt3_charge_burst",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_charge_burst.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_charge_burst.tres",
+        "atlas_size": [
+          4043,
+          343
+        ],
+        "frame_count": 54,
+        "unique_frames": 37,
+        "parent_offset_px": [
+          3.25,
+          25.0
+        ],
+        "parent_scale": [
+          1.5620575,
+          1.5385132
+        ],
+        "source_bounds_twips": [
+          -4535,
+          -5315,
+          6090,
+          2904
+        ],
+        "png_sha256": "82c0b49a045c8071d0e24e859986493e181540cb306154e8c70379a7ff5af8e5",
+        "png_bytes": 687776
+      },
+      "ex_crt3_w3_draw_wave": {
+        "key": "ex_crt3_w3_draw_wave",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_w3_draw_wave.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_w3_draw_wave.tres",
+        "atlas_size": [
+          312,
+          152
+        ],
+        "frame_count": 31,
+        "unique_frames": 2,
+        "parent_offset_px": [
+          17.2,
+          -17.2
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -22281,
+          -4350,
+          22453,
+          3269
+        ],
+        "png_sha256": "ff3dc3a8e4e78c874f1510190cecf8c42cc8dc455bb1da4b1af663dbe2ba2db2",
+        "png_bytes": 26623
+      },
+      "ex_crt3_heart_slayer": {
+        "key": "ex_crt3_heart_slayer",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_heart_slayer.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_heart_slayer.tres",
+        "atlas_size": [
+          4055,
+          427
+        ],
+        "frame_count": 81,
+        "unique_frames": 22,
+        "parent_offset_px": [
+          17.2,
+          -17.2
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -22281,
+          -4350,
+          22453,
+          3269
+        ],
+        "png_sha256": "6e6c83d4078ec93ea8aaf9bdd76c1f8464962bbab4e6372e4bbd5f5bff4ec6fd",
+        "png_bytes": 412988
+      },
+      "ex_crt0_supernova_p1": {
+        "key": "ex_crt0_supernova_p1",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_supernova_p1.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_supernova_p1.tres",
+        "atlas_size": [
+          3846,
+          2754
+        ],
+        "frame_count": 88,
+        "unique_frames": 45,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -23164,
+          -9239,
+          22087,
+          4244
+        ],
+        "png_sha256": "2f659c3f044688803dc3b73840f81b757ed72f46b47043d0659b39be58679214",
+        "png_bytes": 3955943
+      },
+      "ex_crt0_supernova_p2": {
+        "key": "ex_crt0_supernova_p2",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_supernova_p2.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_supernova_p2.tres",
+        "atlas_size": [
+          2201,
+          4291
+        ],
+        "frame_count": 20,
+        "unique_frames": 7,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -23164,
+          -9239,
+          22087,
+          4244
+        ],
+        "png_sha256": "81d0871cc62b33964a476b49826dd55acc81d8eb68479ddb65bcfb6c5904ab85",
+        "png_bytes": 760967
+      },
+      "ex_crt0_supernova_p3": {
+        "key": "ex_crt0_supernova_p3",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_supernova_p3.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_supernova_p3.tres",
+        "atlas_size": [
+          3473,
+          4478
+        ],
+        "frame_count": 36,
+        "unique_frames": 13,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -23164,
+          -9239,
+          22087,
+          4244
+        ],
+        "png_sha256": "250af9c5d9a63d6bc99f82917aade5e57e50e925a4071d89459141099edb2410",
+        "png_bytes": 383674
+      },
+      "ex_crt0_m61_mine_r": {
+        "key": "ex_crt0_m61_mine_r",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_m61_mine_r.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_m61_mine_r.tres",
+        "atlas_size": [
+          4042,
+          382
+        ],
+        "frame_count": 63,
+        "unique_frames": 49,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -2627,
+          -3853,
+          4803,
+          3470
+        ],
+        "png_sha256": "e6295cf8cb11f6dff36a7ad2bd04f813a52a8fa15b23800fcceb648aa5e7f74b",
+        "png_bytes": 1036424
+      },
+      "ex_crt0_m61_mine_l": {
+        "key": "ex_crt0_m61_mine_l",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_m61_mine_l.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_m61_mine_l.tres",
+        "atlas_size": [
+          4038,
+          382
+        ],
+        "frame_count": 63,
+        "unique_frames": 49,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -4861,
+          -3853,
+          2569,
+          3470
+        ],
+        "png_sha256": "b9fad77a445a713e6afecbdef4929cb5560b2268c17b63dcfe120246c81afb6f",
+        "png_bytes": 1040445
+      },
+      "ex_crt0_danger_aura": {
+        "key": "ex_crt0_danger_aura",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_danger_aura.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_danger_aura.tres",
+        "atlas_size": [
+          90,
+          26
+        ],
+        "frame_count": 15,
+        "unique_frames": 3,
+        "parent_offset_px": [
+          -2.1,
+          -110.7
+        ],
+        "parent_scale": [
+          1.6522827,
+          1.8341064
+        ],
+        "source_bounds_twips": [
+          -862,
+          -692,
+          774,
+          709
+        ],
+        "png_sha256": "49a5ba3a145c821f5d16560416485b21c6cc2f578f961d798b3e66ccf539eeb0",
+        "png_bytes": 3062
+      },
+      "ex_crt0_danger_strike": {
+        "key": "ex_crt0_danger_strike",
+        "texture": "res://assets/atlases/ex_skills/ex_crt0_danger_strike.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt0_danger_strike.tres",
+        "atlas_size": [
+          4095,
+          880
+        ],
+        "frame_count": 57,
+        "unique_frames": 35,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -9123,
+          -8457,
+          5881,
+          3772
+        ],
+        "png_sha256": "616edd3f98603eadf1347a9a59eb57dc6977990fb5ed04b63c75b577a4794ada",
+        "png_bytes": 1067840
+      },
+      "ex_crt1_fast_bullet": {
+        "key": "ex_crt1_fast_bullet",
+        "texture": "res://assets/atlases/ex_skills/ex_crt1_fast_bullet.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt1_fast_bullet.tres",
+        "atlas_size": [
+          212,
+          15
+        ],
+        "frame_count": 11,
+        "unique_frames": 7,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          77,
+          -658,
+          9757,
+          363
+        ],
+        "png_sha256": "8f7c28120a5980a06f5ee8f3c95c837e5fdbc4e59bdbc452b366daaa61f768cd",
+        "png_bytes": 3101
+      },
+      "ex_crt2_blood_boom_fx": {
+        "key": "ex_crt2_blood_boom_fx",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_blood_boom_fx.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_blood_boom_fx.tres",
+        "atlas_size": [
+          4007,
+          1800
+        ],
+        "frame_count": 44,
+        "unique_frames": 30,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -6711,
+          -5724,
+          7088,
+          3792
+        ],
+        "png_sha256": "dc41656a87fa8035b18af7b3d4c44e5fd91c712ea2e0c349bf9c091a93344d3b",
+        "png_bytes": 2101770
+      },
+      "ex_crt3_extreme_wave_r": {
+        "key": "ex_crt3_extreme_wave_r",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_extreme_wave_r.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_extreme_wave_r.tres",
+        "atlas_size": [
+          3936,
+          998
+        ],
+        "frame_count": 61,
+        "unique_frames": 54,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -1627,
+          -2805,
+          10364,
+          2401
+        ],
+        "png_sha256": "61ad34d0c0b15a525e082d5b47ce55eeba335a6db127259b079207683269384f",
+        "png_bytes": 811277
+      },
+      "ex_crt3_extreme_wave_l": {
+        "key": "ex_crt3_extreme_wave_l",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_extreme_wave_l.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_extreme_wave_l.tres",
+        "atlas_size": [
+          3936,
+          997
+        ],
+        "frame_count": 61,
+        "unique_frames": 54,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -10079,
+          -2806,
+          1912,
+          2400
+        ],
+        "png_sha256": "2be9cf67470f627d79b6a67bfaf6afd24e90ac178650a2cfeb81873cfbeda630",
+        "png_bytes": 807100
+      },
+      "ex_crt3_igi_array": {
+        "key": "ex_crt3_igi_array",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_array.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_array.tres",
+        "atlas_size": [
+          3999,
+          604
+        ],
+        "frame_count": 57,
+        "unique_frames": 38,
+        "parent_offset_px": [
+          5.35,
+          -149.35
+        ],
+        "parent_scale": [
+          1.5977173,
+          1.5977173
+        ],
+        "source_bounds_twips": [
+          -6935,
+          -5033,
+          2648,
+          6204
+        ],
+        "png_sha256": "51ef56d31709d8b813800ea87e29d3539ba2e77166c2afeb273828dd68f9fa98",
+        "png_bytes": 939493
+      },
+      "ex_crt3_igi_sword": {
+        "key": "ex_crt3_igi_sword",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_sword.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_sword.tres",
+        "atlas_size": [
+          2534,
+          284
+        ],
+        "frame_count": 70,
+        "unique_frames": 24,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -8219,
+          -11166,
+          6432,
+          6732
+        ],
+        "png_sha256": "4c29bb73e9655f75ab01f3375d8997fccf3a53752652a92ab1de4b7cfa8fed61",
+        "png_bytes": 177677
+      },
+      "ex_crt3_igi_hit": {
+        "key": "ex_crt3_igi_hit",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hit.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hit.tres",
+        "atlas_size": [
+          200,
+          116
+        ],
+        "frame_count": 7,
+        "unique_frames": 4,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -2010,
+          -301,
+          902,
+          3737
+        ],
+        "png_sha256": "b698fa8b68a44197512d5b998d0159551057c346f789227ba7eecd631fca02ed",
+        "png_bytes": 24914
+      },
+      "ex_crt3_igi_hold_p1": {
+        "key": "ex_crt3_igi_hold_p1",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p1.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p1.tres",
+        "atlas_size": [
+          4049,
+          3691
+        ],
+        "frame_count": 70,
+        "unique_frames": 66,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "e0933a86130e6db64caea8f655855d228ba0f390677309f17543ad7e91d78e74",
+        "png_bytes": 4987951
+      },
+      "ex_crt3_igi_hold_p2": {
+        "key": "ex_crt3_igi_hold_p2",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p2.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p2.tres",
+        "atlas_size": [
+          3986,
+          3639
+        ],
+        "frame_count": 40,
+        "unique_frames": 40,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "1ad7c1755359afc0268f1f6e118cec18c986ecc25d21b630e8ff97a7768d5d1c",
+        "png_bytes": 6156782
+      },
+      "ex_crt3_igi_hold_p3": {
+        "key": "ex_crt3_igi_hold_p3",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p3.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p3.tres",
+        "atlas_size": [
+          4053,
+          2379
+        ],
+        "frame_count": 40,
+        "unique_frames": 40,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "024a9f53c4b747fa1a6fcccf0c383e580fa0694448e2dfdc0fb6a20720b86741",
+        "png_bytes": 2761290
+      },
+      "ex_crt3_igi_hold_p4": {
+        "key": "ex_crt3_igi_hold_p4",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p4.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p4.tres",
+        "atlas_size": [
+          3939,
+          3649
+        ],
+        "frame_count": 25,
+        "unique_frames": 25,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "ac4588f6fb31bc340233175c4748fbd9dd6a83ee6162d42b131ac22d0c0083af",
+        "png_bytes": 2393850
+      },
+      "ex_crt3_igi_hold_p5": {
+        "key": "ex_crt3_igi_hold_p5",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p5.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p5.tres",
+        "atlas_size": [
+          3872,
+          2715
+        ],
+        "frame_count": 21,
+        "unique_frames": 21,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "145ef14ba00fc4987e7ffb253d1231d68a9a4255bc8734e96c7a5bdd85b1b4a9",
+        "png_bytes": 2205799
+      },
+      "ex_crt3_igi_hold_p6": {
+        "key": "ex_crt3_igi_hold_p6",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_igi_hold_p6.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_igi_hold_p6.tres",
+        "atlas_size": [
+          3582,
+          2140
+        ],
+        "frame_count": 22,
+        "unique_frames": 15,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -17302,
+          -16455,
+          15312,
+          15260
+        ],
+        "png_sha256": "1175e356123eee5310af4b567f74f42b3376af52d38fb7be9f1c293944434ccb",
+        "png_bytes": 3131900
+      },
+      "ex_crt3_heart_charge_fx": {
+        "key": "ex_crt3_heart_charge_fx",
+        "texture": "res://assets/atlases/ex_skills/ex_crt3_heart_charge_fx.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt3_heart_charge_fx.tres",
+        "atlas_size": [
+          4057,
+          254
+        ],
+        "frame_count": 40,
+        "unique_frames": 38,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -3460,
+          -2797,
+          3300,
+          669
+        ],
+        "png_sha256": "0b254fb05d71a72b093e9a6c8d57b35f80ee71e71c77fa10975cc3b92c270928",
+        "png_bytes": 239205
+      },
+      "ex_crt2_burst_fury_end": {
+        "key": "ex_crt2_burst_fury_end",
+        "texture": "res://assets/atlases/ex_skills/ex_crt2_burst_fury_end.png",
+        "tres": "res://generated/animations/ex_skills/ex_crt2_burst_fury_end.tres",
+        "atlas_size": [
+          2274,
+          324
+        ],
+        "frame_count": 20,
+        "unique_frames": 11,
+        "parent_offset_px": [
+          0.0,
+          0.0
+        ],
+        "parent_scale": [
+          1.0,
+          1.0
+        ],
+        "source_bounds_twips": [
+          -3154,
+          -5131,
+          2981,
+          2299
+        ],
+        "png_sha256": "5fed2849ec9e247e371a7a215ece1b6053035e86b8f1a6aeb55181d2319b79f4",
+        "png_bytes": 252486
+      }
+    },
+    "audio": {
+      "sfx": {
+        "ex_sfx_438": "res://assets/audio/ex_skills/sfx_438.mp3",
+        "ex_sfx_489": "res://assets/audio/ex_skills/sfx_489.mp3",
+        "ex_sfx_500": "res://assets/audio/ex_skills/sfx_500.mp3",
+        "ex_sfx_522": "res://assets/audio/ex_skills/sfx_522.mp3",
+        "ex_sfx_688": "res://assets/audio/ex_skills/sfx_688.mp3",
+        "ex_sfx_765": "res://assets/audio/ex_skills/sfx_765.mp3",
+        "ex_sfx_859": "res://assets/audio/ex_skills/sfx_859.mp3",
+        "ex_sfx_1141": "res://assets/audio/ex_skills/sfx_1141.mp3",
+        "ex_sfx_1286": "res://assets/audio/ex_skills/sfx_1286.mp3",
+        "ex_sfx_1297": "res://assets/audio/ex_skills/sfx_1297.mp3",
+        "ex_sfx_1300": "res://assets/audio/ex_skills/sfx_1300.mp3",
+        "ex_sfx_1309": "res://assets/audio/ex_skills/sfx_1309.mp3",
+        "ex_sfx_3980": "res://assets/audio/ex_skills/sfx_3980.mp3",
+        "ex_sfx_3987": "res://assets/audio/ex_skills/sfx_3987.mp3",
+        "ex_sfx_4116": "res://assets/audio/ex_skills/sfx_4116.mp3",
+        "ex_sfx_4132": "res://assets/audio/ex_skills/sfx_4132.mp3",
+        "ex_sfx_4135": "res://assets/audio/ex_skills/sfx_4135.mp3",
+        "ex_sfx_4481": "res://assets/audio/ex_skills/sfx_4481.mp3",
+        "ex_sfx_4488": "res://assets/audio/ex_skills/sfx_4488.mp3",
+        "ex_sfx_4548": "res://assets/audio/ex_skills/sfx_4548.mp3",
+        "ex_sfx_4559": "res://assets/audio/ex_skills/sfx_4559.mp3",
+        "ex_sfx_4633": "res://assets/audio/ex_skills/sfx_4633.mp3",
+        "ex_sfx_4658": "res://assets/audio/ex_skills/sfx_4658.mp3",
+        "ex_sfx_4659": "res://assets/audio/ex_skills/sfx_4659.mp3",
+        "ex_sfx_4667": "res://assets/audio/ex_skills/sfx_4667.mp3",
+        "ex_sfx_4762": "res://assets/audio/ex_skills/sfx_4762.mp3",
+        "ex_sfx_4763": "res://assets/audio/ex_skills/sfx_4763.mp3",
+        "ex_sfx_4764": "res://assets/audio/ex_skills/sfx_4764.mp3",
+        "ex_sfx_4877": "res://assets/audio/ex_skills/sfx_4877.mp3",
+        "ex_sfx_4893": "res://assets/audio/ex_skills/sfx_4893.mp3",
+        "ex_sfx_4896": "res://assets/audio/ex_skills/sfx_4896.mp3",
+        "ex_sfx_4899": "res://assets/audio/ex_skills/sfx_4899.mp3",
+        "ex_sfx_4916": "res://assets/audio/ex_skills/sfx_4916.mp3",
+        "ex_sfx_4958": "res://assets/audio/ex_skills/sfx_4958.mp3",
+        "ex_sfx_4990": "res://assets/audio/ex_skills/sfx_4990.mp3",
+        "ex_sfx_5008": "res://assets/audio/ex_skills/sfx_5008.mp3",
+        "ex_sfx_5014": "res://assets/audio/ex_skills/sfx_5014.mp3",
+        "ex_sfx_5015": "res://assets/audio/ex_skills/sfx_5015.mp3",
+        "ex_sfx_5023": "res://assets/audio/ex_skills/sfx_5023.mp3",
+        "ex_sfx_5028": "res://assets/audio/ex_skills/sfx_5028.mp3",
+        "ex_sfx_5036": "res://assets/audio/ex_skills/sfx_5036.mp3",
+        "ex_sfx_5037": "res://assets/audio/ex_skills/sfx_5037.mp3",
+        "ex_sfx_5038": "res://assets/audio/ex_skills/sfx_5038.mp3",
+        "ex_sfx_5072": "res://assets/audio/ex_skills/sfx_5072.mp3",
+        "ex_sfx_5304": "res://assets/audio/ex_skills/sfx_5304.mp3",
+        "ex_sfx_5344": "res://assets/audio/ex_skills/sfx_5344.mp3",
+        "ex_sfx_5352": "res://assets/audio/ex_skills/sfx_5352.mp3",
+        "ex_sfx_5353": "res://assets/audio/ex_skills/sfx_5353.mp3",
+        "ex_sfx_5354": "res://assets/audio/ex_skills/sfx_5354.mp3",
+        "ex_sfx_5399": "res://assets/audio/ex_skills/sfx_5399.mp3",
+        "ex_sfx_5767": "res://assets/audio/ex_skills/sfx_5767.mp3",
+        "ex_sfx_5788": "res://assets/audio/ex_skills/sfx_5788.mp3",
+        "ex_sfx_5944": "res://assets/audio/ex_skills/sfx_5944.mp3",
+        "ex_sfx_5945": "res://assets/audio/ex_skills/sfx_5945.mp3",
+        "ex_sfx_5961": "res://assets/audio/ex_skills/sfx_5961.mp3",
+        "ex_sfx_5962": "res://assets/audio/ex_skills/sfx_5962.mp3",
+        "ex_sfx_5963": "res://assets/audio/ex_skills/sfx_5963.mp3",
+        "ex_sfx_5973": "res://assets/audio/ex_skills/sfx_5973.mp3",
+        "ex_sfx_5985": "res://assets/audio/ex_skills/sfx_5985.mp3",
+        "ex_sfx_6004": "res://assets/audio/ex_skills/sfx_6004.mp3",
+        "ex_sfx_6009": "res://assets/audio/ex_skills/sfx_6009.mp3",
+        "ex_sfx_6087": "res://assets/audio/ex_skills/sfx_6087.mp3",
+        "ex_sfx_6122": "res://assets/audio/ex_skills/sfx_6122.mp3",
+        "ex_sfx_6150": "res://assets/audio/ex_skills/sfx_6150.mp3",
+        "ex_sfx_6153": "res://assets/audio/ex_skills/sfx_6153.mp3",
+        "ex_sfx_6154": "res://assets/audio/ex_skills/sfx_6154.mp3"
+      }
+    },
+    "audio_records": {
+      "ex_sfx_438": {
+        "path": "res://assets/audio/ex_skills/sfx_438.mp3",
+        "source": {
+          "path": "res/sounds/438.mp3",
+          "character_id": 438
+        },
+        "sha256": "38d88fe92b578fb84751dd3dda29b448c43c238d40733902c829ccf1d9e372b5",
+        "bytes": 42630,
+        "group": "hit10"
+      },
+      "ex_sfx_489": {
+        "path": "res://assets/audio/ex_skills/sfx_489.mp3",
+        "source": {
+          "path": "res/sounds/489.mp3",
+          "character_id": 489
+        },
+        "sha256": "ca622f1a4719e658b63ea5ac99466137d088ee66cffd521784991a70063e59e3",
+        "bytes": 19225,
+        "group": "hit10"
+      },
+      "ex_sfx_500": {
+        "path": "res://assets/audio/ex_skills/sfx_500.mp3",
+        "source": {
+          "path": "res/sounds/500.mp3",
+          "character_id": 500
+        },
+        "sha256": "02bddd7b20cc992073f95582b591f184111f52c3bff7fbd1ac77d2ae8e7ad0ab",
+        "bytes": 27584,
+        "group": "hit10"
+      },
+      "ex_sfx_522": {
+        "path": "res://assets/audio/ex_skills/sfx_522.mp3",
+        "source": {
+          "path": "res/sounds/522.mp3",
+          "character_id": 522
+        },
+        "sha256": "e60d6bad39ed925e8d5864c479ecad4cef90f1419ad0501d11cc3468e688499d",
+        "bytes": 55587,
+        "group": "hit10"
+      },
+      "ex_sfx_688": {
+        "path": "res://assets/audio/ex_skills/sfx_688.mp3",
+        "source": {
+          "path": "res/sounds/688.mp3",
+          "character_id": 688
+        },
+        "sha256": "e3cc92d27fa7695f128c54e71ba9a878f2f75a934e9e0bf841bf5f3964acc82c",
+        "bytes": 27584,
+        "group": "core43"
+      },
+      "ex_sfx_765": {
+        "path": "res://assets/audio/ex_skills/sfx_765.mp3",
+        "source": {
+          "path": "res/sounds/765.mp3",
+          "character_id": 765
+        },
+        "sha256": "bd2a092469adc8eecd321f27e0341644c29684ac090d11fc752b5a8eef4d95d9",
+        "bytes": 21732,
+        "group": "general13"
+      },
+      "ex_sfx_859": {
+        "path": "res://assets/audio/ex_skills/sfx_859.mp3",
+        "source": {
+          "path": "res/sounds/859.mp3",
+          "character_id": 859
+        },
+        "sha256": "3903a9fe5fda8ecfe1f252065d28230f3f8ae0bb3ee790267a55a22caa293d1d",
+        "bytes": 18807,
+        "group": "hit10"
+      },
+      "ex_sfx_1141": {
+        "path": "res://assets/audio/ex_skills/sfx_1141.mp3",
+        "source": {
+          "path": "res/sounds/1141.mp3",
+          "character_id": 1141
+        },
+        "sha256": "052b1f968ef547b758d9b87eba6c18f5ec068d0df409f1850466f9ebe0ad3d69",
+        "bytes": 34689,
+        "group": "hit10"
+      },
+      "ex_sfx_1286": {
+        "path": "res://assets/audio/ex_skills/sfx_1286.mp3",
+        "source": {
+          "path": "res/sounds/1286.mp3",
+          "character_id": 1286
+        },
+        "sha256": "a88ecedde1fd6c4da18ce24f0b52cade7941fa1c515e8051ec9646aeeec5d74d",
+        "bytes": 20897,
+        "group": "hit10"
+      },
+      "ex_sfx_1297": {
+        "path": "res://assets/audio/ex_skills/sfx_1297.mp3",
+        "source": {
+          "path": "res/sounds/1297.mp3",
+          "character_id": 1297
+        },
+        "sha256": "e9783b15bea528adbe379af5af864f5854dc6a2614bb264b0e3d2fc23cdfb1b6",
+        "bytes": 64364,
+        "group": "hit10"
+      },
+      "ex_sfx_1300": {
+        "path": "res://assets/audio/ex_skills/sfx_1300.mp3",
+        "source": {
+          "path": "res/sounds/1300.mp3",
+          "character_id": 1300
+        },
+        "sha256": "505d43b6148afb88008c4488a63750f113ee4d6b5c1c68dd8e82714379dc4785",
+        "bytes": 58095,
+        "group": "hit10"
+      },
+      "ex_sfx_1309": {
+        "path": "res://assets/audio/ex_skills/sfx_1309.mp3",
+        "source": {
+          "path": "res/sounds/1309.mp3",
+          "character_id": 1309
+        },
+        "sha256": "19afdff989a952ea7997f6cd3318793086fb1774dc518b0c0753ad4a86d6c567",
+        "bytes": 25076,
+        "group": "hit10"
+      },
+      "ex_sfx_3980": {
+        "path": "res://assets/audio/ex_skills/sfx_3980.mp3",
+        "source": {
+          "path": "res/sounds/3980.mp3",
+          "character_id": 3980
+        },
+        "sha256": "0c931944be01e7536da8e2592259d31c711340982786a3ffb0ed877d62a03171",
+        "bytes": 19225,
+        "group": "general13"
+      },
+      "ex_sfx_3987": {
+        "path": "res://assets/audio/ex_skills/sfx_3987.mp3",
+        "source": {
+          "path": "res/sounds/3987.mp3",
+          "character_id": 3987
+        },
+        "sha256": "584568a8a88fef2d0946d19027006d00468abbce6f31852415ee3a4f8291ccf8",
+        "bytes": 9194,
+        "group": "general13"
+      },
+      "ex_sfx_4116": {
+        "path": "res://assets/audio/ex_skills/sfx_4116.mp3",
+        "source": {
+          "path": "res/sounds/4116.mp3",
+          "character_id": 4116
+        },
+        "sha256": "e223de1827cc9a3425f03489d0e42d2935082816d6ca28983e95decc6db67725",
+        "bytes": 26876,
+        "group": "general13"
+      },
+      "ex_sfx_4132": {
+        "path": "res://assets/audio/ex_skills/sfx_4132.mp3",
+        "source": {
+          "path": "res/sounds/4132.mp3",
+          "character_id": 4132
+        },
+        "sha256": "834ef3afe960093bd3832b19dd27672576f69484f2b82a794d124eda90d61b68",
+        "bytes": 22986,
+        "group": "general13"
+      },
+      "ex_sfx_4135": {
+        "path": "res://assets/audio/ex_skills/sfx_4135.mp3",
+        "source": {
+          "path": "res/sounds/4135.mp3",
+          "character_id": 4135
+        },
+        "sha256": "9878b706aaf8d6ea09dd8a57c632243e64b499b325d2ef011264135029974f3c",
+        "bytes": 23404,
+        "group": "general13"
+      },
+      "ex_sfx_4481": {
+        "path": "res://assets/audio/ex_skills/sfx_4481.mp3",
+        "source": {
+          "path": "res/sounds/4481.mp3",
+          "character_id": 4481
+        },
+        "sha256": "6722d6af54ff12930271bac90a9da2fadf8bbcb8b81b15e02e1ff2497f735e77",
+        "bytes": 22986,
+        "group": "general13"
+      },
+      "ex_sfx_4488": {
+        "path": "res://assets/audio/ex_skills/sfx_4488.mp3",
+        "source": {
+          "path": "res/sounds/4488.mp3",
+          "character_id": 4488
+        },
+        "sha256": "1816b5f43c6232e6256c422b1b16ad7d03e1d57f1abb73f1a8f5d297aa4a2c31",
+        "bytes": 41088,
+        "group": "general13"
+      },
+      "ex_sfx_4548": {
+        "path": "res://assets/audio/ex_skills/sfx_4548.mp3",
+        "source": {
+          "path": "res/sounds/4548.mp3",
+          "character_id": 4548
+        },
+        "sha256": "a1ed05aeeaf29252985d370b499275a07f31e9ba935184130bc77c3bf8e8a6b9",
+        "bytes": 26461,
+        "group": "core43"
+      },
+      "ex_sfx_4559": {
+        "path": "res://assets/audio/ex_skills/sfx_4559.mp3",
+        "source": {
+          "path": "res/sounds/4559.mp3",
+          "character_id": 4559
+        },
+        "sha256": "08918352d781439e6febf539dd5c1d2f6628c45d96e99e81b3058ca92a0947a8",
+        "bytes": 21732,
+        "group": "core43"
+      },
+      "ex_sfx_4633": {
+        "path": "res://assets/audio/ex_skills/sfx_4633.mp3",
+        "source": {
+          "path": "res/sounds/4633.mp3",
+          "character_id": 4633
+        },
+        "sha256": "c9b2181ad405c050ec5e930d8c14517fa3e24f892ec24b60823345bdcc633f60",
+        "bytes": 22986,
+        "group": "core43"
+      },
+      "ex_sfx_4658": {
+        "path": "res://assets/audio/ex_skills/sfx_4658.mp3",
+        "source": {
+          "path": "res/sounds/4658.mp3",
+          "character_id": 4658
+        },
+        "sha256": "10f6bb716da40c8f6902e6ad1f28914bbbd9d1851434cf63ade739a6865e0217",
+        "bytes": 23404,
+        "group": "core43"
+      },
+      "ex_sfx_4659": {
+        "path": "res://assets/audio/ex_skills/sfx_4659.mp3",
+        "source": {
+          "path": "res/sounds/4659.mp3",
+          "character_id": 4659
+        },
+        "sha256": "19d5063ddc92e64302e73cacf1c94afe938d8f871b73c51148f75c5d49110cd4",
+        "bytes": 22986,
+        "group": "core43"
+      },
+      "ex_sfx_4667": {
+        "path": "res://assets/audio/ex_skills/sfx_4667.mp3",
+        "source": {
+          "path": "res/sounds/4667.mp3",
+          "character_id": 4667
+        },
+        "sha256": "3b61cb4572145ad5bd29af24d8b3ff9bf8f28781718ee301cfaab49a9ac58e1b",
+        "bytes": 10448,
+        "group": "core43"
+      },
+      "ex_sfx_4762": {
+        "path": "res://assets/audio/ex_skills/sfx_4762.mp3",
+        "source": {
+          "path": "res/sounds/4762.mp3",
+          "character_id": 4762
+        },
+        "sha256": "1d93b3451236cb443d865c1a95d6e8cff1fca91ae012e6025c0236f42cbd9141",
+        "bytes": 23117,
+        "group": "core43"
+      },
+      "ex_sfx_4763": {
+        "path": "res://assets/audio/ex_skills/sfx_4763.mp3",
+        "source": {
+          "path": "res/sounds/4763.mp3",
+          "character_id": 4763
+        },
+        "sha256": "c0f6e85a78b6d503f65a931d9ac13a08da0c53dfde3ce80b6ee33ba97f209f56",
+        "bytes": 21027,
+        "group": "core43"
+      },
+      "ex_sfx_4764": {
+        "path": "res://assets/audio/ex_skills/sfx_4764.mp3",
+        "source": {
+          "path": "res/sounds/4764.mp3",
+          "character_id": 4764
+        },
+        "sha256": "6fdcb1996509601b5c7d9711c1460dd1c13c10949ad43809bfafb8690e840a17",
+        "bytes": 19643,
+        "group": "general13"
+      },
+      "ex_sfx_4877": {
+        "path": "res://assets/audio/ex_skills/sfx_4877.mp3",
+        "source": {
+          "path": "res/sounds/4877.mp3",
+          "character_id": 4877
+        },
+        "sha256": "d0d1b1447d61ff90629bee17d25f50c0692a1f800b652b36033ba52b1305d920",
+        "bytes": 20061,
+        "group": "core43"
+      },
+      "ex_sfx_4893": {
+        "path": "res://assets/audio/ex_skills/sfx_4893.mp3",
+        "source": {
+          "path": "res/sounds/4893.mp3",
+          "character_id": 4893
+        },
+        "sha256": "09750869db569f5acdc73b6847e3b83a68e6b02a641f2923861dca3773499566",
+        "bytes": 24240,
+        "group": "general13"
+      },
+      "ex_sfx_4896": {
+        "path": "res://assets/audio/ex_skills/sfx_4896.mp3",
+        "source": {
+          "path": "res/sounds/4896.mp3",
+          "character_id": 4896
+        },
+        "sha256": "88b79367dedaf831d15b6cee56309124fa1526aed0d23305a4e5fcd2ab5ed044",
+        "bytes": 22986,
+        "group": "general13"
+      },
+      "ex_sfx_4899": {
+        "path": "res://assets/audio/ex_skills/sfx_4899.mp3",
+        "source": {
+          "path": "res/sounds/4899.mp3",
+          "character_id": 4899
+        },
+        "sha256": "b5da29a297ef2a34c6a981ce8cafa4826c54e1397b37a2b7c326c8150956e507",
+        "bytes": 24240,
+        "group": "general13"
+      },
+      "ex_sfx_4916": {
+        "path": "res://assets/audio/ex_skills/sfx_4916.mp3",
+        "source": {
+          "path": "res/sounds/4916.mp3",
+          "character_id": 4916
+        },
+        "sha256": "8ed3572c82d6122a0c8f718dc3dd91d0b56bcf5f89ebfdc3380ad3ed4871bca6",
+        "bytes": 24658,
+        "group": "core43"
+      },
+      "ex_sfx_4958": {
+        "path": "res://assets/audio/ex_skills/sfx_4958.mp3",
+        "source": {
+          "path": "res/sounds/4958.mp3",
+          "character_id": 4958
+        },
+        "sha256": "af2ab870492d3c89af8ac3d2e5972f13f43f98976338b164627349942f202357",
+        "bytes": 12119,
+        "group": "core43"
+      },
+      "ex_sfx_4990": {
+        "path": "res://assets/audio/ex_skills/sfx_4990.mp3",
+        "source": {
+          "path": "res/sounds/4990.mp3",
+          "character_id": 4990
+        },
+        "sha256": "23a778111e69c5ef74946bc5ac94f9920d1c0619ec7e6b55cc0db035ce922ac3",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_5008": {
+        "path": "res://assets/audio/ex_skills/sfx_5008.mp3",
+        "source": {
+          "path": "res/sounds/5008.mp3",
+          "character_id": 5008
+        },
+        "sha256": "81ff90cd3c12fec0704fa7423637e39645e95db81839c1addb7a1317672b42bb",
+        "bytes": 12119,
+        "group": "core43"
+      },
+      "ex_sfx_5014": {
+        "path": "res://assets/audio/ex_skills/sfx_5014.mp3",
+        "source": {
+          "path": "res/sounds/5014.mp3",
+          "character_id": 5014
+        },
+        "sha256": "ff04d70885ba6f43d5e5c013445f63140f1d83b3983d85be773453b4d603aae4",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_5015": {
+        "path": "res://assets/audio/ex_skills/sfx_5015.mp3",
+        "source": {
+          "path": "res/sounds/5015.mp3",
+          "character_id": 5015
+        },
+        "sha256": "86dfac906fbd53617b127c51344569af5afa9f31bc3490b1853d9a71bb89ee91",
+        "bytes": 12537,
+        "group": "core43"
+      },
+      "ex_sfx_5023": {
+        "path": "res://assets/audio/ex_skills/sfx_5023.mp3",
+        "source": {
+          "path": "res/sounds/5023.mp3",
+          "character_id": 5023
+        },
+        "sha256": "386b9a2f6d8e8901b58e5dd5156247596dd054bbeac6a9356a3885d059e36a1f",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_5028": {
+        "path": "res://assets/audio/ex_skills/sfx_5028.mp3",
+        "source": {
+          "path": "res/sounds/5028.mp3",
+          "character_id": 5028
+        },
+        "sha256": "d4cd2b6d65ef082a1f48f6c7f7a0228d630ad2423d3c2bece352b2d57f3ea06f",
+        "bytes": 15463,
+        "group": "core43"
+      },
+      "ex_sfx_5036": {
+        "path": "res://assets/audio/ex_skills/sfx_5036.mp3",
+        "source": {
+          "path": "res/sounds/5036.mp3",
+          "character_id": 5036
+        },
+        "sha256": "dd072e5558307c36fa0bf750947e719d854f2662a7e7a871fb092bedff79ae07",
+        "bytes": 16717,
+        "group": "core43"
+      },
+      "ex_sfx_5037": {
+        "path": "res://assets/audio/ex_skills/sfx_5037.mp3",
+        "source": {
+          "path": "res/sounds/5037.mp3",
+          "character_id": 5037
+        },
+        "sha256": "29557a6beea5d3c16c90f878e50003082a4a88fab2fcd0bb7874861a39c2ed63",
+        "bytes": 22150,
+        "group": "core43"
+      },
+      "ex_sfx_5038": {
+        "path": "res://assets/audio/ex_skills/sfx_5038.mp3",
+        "source": {
+          "path": "res/sounds/5038.mp3",
+          "character_id": 5038
+        },
+        "sha256": "e56223ff1703dd08047ce0830ae0241dfd8340515cbe564691f74f9d9b687f1a",
+        "bytes": 11283,
+        "group": "core43"
+      },
+      "ex_sfx_5072": {
+        "path": "res://assets/audio/ex_skills/sfx_5072.mp3",
+        "source": {
+          "path": "res/sounds/5072.mp3",
+          "character_id": 5072
+        },
+        "sha256": "598919bffce17c08b791f48d16917c79b373df66e3cfb85c4c7573af97eb19aa",
+        "bytes": 22568,
+        "group": "core43"
+      },
+      "ex_sfx_5304": {
+        "path": "res://assets/audio/ex_skills/sfx_5304.mp3",
+        "source": {
+          "path": "res/sounds/5304.mp3",
+          "character_id": 5304
+        },
+        "sha256": "3b5d25ba4d65653d3439d92c8ae211bfeb5add4e9125895ad75dd6f4fc9277cd",
+        "bytes": 35943,
+        "group": "core43"
+      },
+      "ex_sfx_5344": {
+        "path": "res://assets/audio/ex_skills/sfx_5344.mp3",
+        "source": {
+          "path": "res/sounds/5344.mp3",
+          "character_id": 5344
+        },
+        "sha256": "6199cde38f534086345aafabc96c794608bc5ef1015182113041962ca0447dc9",
+        "bytes": 17553,
+        "group": "core43"
+      },
+      "ex_sfx_5352": {
+        "path": "res://assets/audio/ex_skills/sfx_5352.mp3",
+        "source": {
+          "path": "res/sounds/5352.mp3",
+          "character_id": 5352
+        },
+        "sha256": "8268b7bd6e8dc1b28decd7335830020eb252892edf4946940d791d1990ed2fbc",
+        "bytes": 20061,
+        "group": "core43"
+      },
+      "ex_sfx_5353": {
+        "path": "res://assets/audio/ex_skills/sfx_5353.mp3",
+        "source": {
+          "path": "res/sounds/5353.mp3",
+          "character_id": 5353
+        },
+        "sha256": "43dd00f8661cc84577c51c92bd0713ccc037676907d17c8156c51783609288c8",
+        "bytes": 22568,
+        "group": "core43"
+      },
+      "ex_sfx_5354": {
+        "path": "res://assets/audio/ex_skills/sfx_5354.mp3",
+        "source": {
+          "path": "res/sounds/5354.mp3",
+          "character_id": 5354
+        },
+        "sha256": "01a1f92f6527e0205fcc6175c7c3865e2ee3e13adbc51f939521b43922c7ceb7",
+        "bytes": 14627,
+        "group": "core43"
+      },
+      "ex_sfx_5399": {
+        "path": "res://assets/audio/ex_skills/sfx_5399.mp3",
+        "source": {
+          "path": "res/sounds/5399.mp3",
+          "character_id": 5399
+        },
+        "sha256": "e0527830ba159fdaa5a02b36089301ffcc89870796c54d405dc572ee77193eb4",
+        "bytes": 8347,
+        "group": "core43"
+      },
+      "ex_sfx_5767": {
+        "path": "res://assets/audio/ex_skills/sfx_5767.mp3",
+        "source": {
+          "path": "res/sounds/5767.mp3",
+          "character_id": 5767
+        },
+        "sha256": "4446d7647dca245940a3fc87d61f9a71770b4c01a1960cdb0f86dbb358036203",
+        "bytes": 16299,
+        "group": "general13"
+      },
+      "ex_sfx_5788": {
+        "path": "res://assets/audio/ex_skills/sfx_5788.mp3",
+        "source": {
+          "path": "res/sounds/5788.mp3",
+          "character_id": 5788
+        },
+        "sha256": "24d90bda4a132a3a18ca417acc923098c804635d0cefc05934bbe77095710763",
+        "bytes": 10448,
+        "group": "core43"
+      },
+      "ex_sfx_5944": {
+        "path": "res://assets/audio/ex_skills/sfx_5944.mp3",
+        "source": {
+          "path": "res/sounds/5944.mp3",
+          "character_id": 5944
+        },
+        "sha256": "e91ab57e1d7e6ea5452e48355d842c2acddf92b98c86e3aa1aee501319c3e686",
+        "bytes": 25076,
+        "group": "core43"
+      },
+      "ex_sfx_5945": {
+        "path": "res://assets/audio/ex_skills/sfx_5945.mp3",
+        "source": {
+          "path": "res/sounds/5945.mp3",
+          "character_id": 5945
+        },
+        "sha256": "9d6a8d7007c0c6a0d7db7ef060534a3c8240081f8ada97e07ce4a6aca032e4ff",
+        "bytes": 12119,
+        "group": "core43"
+      },
+      "ex_sfx_5961": {
+        "path": "res://assets/audio/ex_skills/sfx_5961.mp3",
+        "source": {
+          "path": "res/sounds/5961.mp3",
+          "character_id": 5961
+        },
+        "sha256": "a15d356b560c5440c0791c35cfe015eb856ad3835886b6f8db25df8ea7b09a82",
+        "bytes": 12537,
+        "group": "core43"
+      },
+      "ex_sfx_5962": {
+        "path": "res://assets/audio/ex_skills/sfx_5962.mp3",
+        "source": {
+          "path": "res/sounds/5962.mp3",
+          "character_id": 5962
+        },
+        "sha256": "6c62e4c9791ca0ba4bc3abea91bd2727b4ce45b1dc75674b0f768e4f2022c13c",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_5963": {
+        "path": "res://assets/audio/ex_skills/sfx_5963.mp3",
+        "source": {
+          "path": "res/sounds/5963.mp3",
+          "character_id": 5963
+        },
+        "sha256": "9b24f8335652d8fd15f42ed492c7891d2174e334ac6c685b08428067e4fa0e97",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_5973": {
+        "path": "res://assets/audio/ex_skills/sfx_5973.mp3",
+        "source": {
+          "path": "res/sounds/5973.mp3",
+          "character_id": 5973
+        },
+        "sha256": "387de31eaf2c0e9c70a838fdda2eef8143fe582e42aba460916d9a76e3744547",
+        "bytes": 15463,
+        "group": "core43"
+      },
+      "ex_sfx_5985": {
+        "path": "res://assets/audio/ex_skills/sfx_5985.mp3",
+        "source": {
+          "path": "res/sounds/5985.mp3",
+          "character_id": 5985
+        },
+        "sha256": "769881985a4dc5e7b4bf95aa44e66731cca3dd588b4f0f7d34ff5df43086ea4e",
+        "bytes": 20897,
+        "group": "core43"
+      },
+      "ex_sfx_6004": {
+        "path": "res://assets/audio/ex_skills/sfx_6004.mp3",
+        "source": {
+          "path": "res/sounds/6004.mp3",
+          "character_id": 6004
+        },
+        "sha256": "f965db0d84e7daee0a29861c2204207c43aef4c3ad9e4a7063bc0f2baffda70a",
+        "bytes": 18807,
+        "group": "core43"
+      },
+      "ex_sfx_6009": {
+        "path": "res://assets/audio/ex_skills/sfx_6009.mp3",
+        "source": {
+          "path": "res/sounds/6009.mp3",
+          "character_id": 6009
+        },
+        "sha256": "6ac9a7524923c93d3f26dba478f4b765f64ef04613c170e7a55a23759685dde0",
+        "bytes": 15881,
+        "group": "core43"
+      },
+      "ex_sfx_6087": {
+        "path": "res://assets/audio/ex_skills/sfx_6087.mp3",
+        "source": {
+          "path": "res/sounds/6087.mp3",
+          "character_id": 6087
+        },
+        "sha256": "048b7c49792cf5118aed87d1c0e13bb518eb411064d70dcdbf62af64221b7e8a",
+        "bytes": 27166,
+        "group": "core43"
+      },
+      "ex_sfx_6122": {
+        "path": "res://assets/audio/ex_skills/sfx_6122.mp3",
+        "source": {
+          "path": "res/sounds/6122.mp3",
+          "character_id": 6122
+        },
+        "sha256": "34c369bb2f876832370f46bc30c092ecdc7c1664ed879376ccde9a57f2f24f62",
+        "bytes": 12955,
+        "group": "core43"
+      },
+      "ex_sfx_6150": {
+        "path": "res://assets/audio/ex_skills/sfx_6150.mp3",
+        "source": {
+          "path": "res/sounds/6150.mp3",
+          "character_id": 6150
+        },
+        "sha256": "25aea45ae3ac7eed2f9aa75dd20f159f10edb11af4d3920e535644171b417e96",
+        "bytes": 17971,
+        "group": "core43"
+      },
+      "ex_sfx_6153": {
+        "path": "res://assets/audio/ex_skills/sfx_6153.mp3",
+        "source": {
+          "path": "res/sounds/6153.mp3",
+          "character_id": 6153
+        },
+        "sha256": "0190430d3994fb2b980802d9fbf0f2344ccdae76b4fff8b346efdcefc65356a1",
+        "bytes": 39287,
+        "group": "core43"
+      },
+      "ex_sfx_6154": {
+        "path": "res://assets/audio/ex_skills/sfx_6154.mp3",
+        "source": {
+          "path": "res/sounds/6154.mp3",
+          "character_id": 6154
+        },
+        "sha256": "3a12ddccc8bc2a9e7ee7f5721a9ab0344fb388270d6ec99160a63475bc4a6377",
+        "bytes": 36361,
+        "group": "core43"
+      }
+    }
+  }
+}

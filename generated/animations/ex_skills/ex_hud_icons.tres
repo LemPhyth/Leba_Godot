@@ -1,0 +1,107 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_hud_icons.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_hud_icons"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-16.5, -15.0, 33.0, 30.0],
+"pivot": [16.5, 15.0],
+"region": [2.0, 2.0, 33.0, 30.0],
+"source_crop": [0.0, 0.0, 33.0, 30.0],
+"source_frame": 4088.0
+}, {
+"alpha_bounds": [-16.0, -15.5, 32.0, 31.0],
+"pivot": [16.0, 15.5],
+"region": [43.0, 2.0, 32.0, 31.0],
+"source_crop": [0.0, 0.0, 32.0, 31.0],
+"source_frame": 4092.0
+}, {
+"alpha_bounds": [-15.5, -14.0, 31.0, 28.0],
+"pivot": [15.5, 14.0],
+"region": [84.0, 2.0, 31.0, 28.0],
+"source_crop": [0.0, 0.0, 31.0, 28.0],
+"source_frame": 4103.0
+}, {
+"alpha_bounds": [-15.5, -14.5, 31.0, 29.0],
+"pivot": [15.5, 14.5],
+"region": [125.0, 2.0, 31.0, 29.0],
+"source_crop": [0.0, 0.0, 31.0, 29.0],
+"source_frame": 4110.0
+}, {
+"alpha_bounds": [-15.5, -13.5, 31.0, 27.0],
+"pivot": [15.5, 13.5],
+"region": [2.0, 38.0, 31.0, 27.0],
+"source_crop": [0.0, 0.0, 31.0, 27.0],
+"source_frame": 4151.0
+}, {
+"alpha_bounds": [-16.5, -16.0, 33.0, 32.0],
+"pivot": [16.5, 16.0],
+"region": [43.0, 38.0, 33.0, 32.0],
+"source_crop": [0.0, 0.0, 33.0, 32.0],
+"source_frame": 4155.0
+}, {
+"alpha_bounds": [-15.5, -14.0, 31.0, 28.0],
+"pivot": [15.5, 14.0],
+"region": [84.0, 38.0, 31.0, 28.0],
+"source_crop": [0.0, 0.0, 31.0, 28.0],
+"source_frame": 4165.0
+}, {
+"alpha_bounds": [-15.5, -15.0, 31.0, 30.0],
+"pivot": [15.5, 15.0],
+"region": [125.0, 38.0, 31.0, 30.0],
+"source_crop": [0.0, 0.0, 31.0, 30.0],
+"source_frame": 4172.0
+}, {
+"alpha_bounds": [-15.5, -14.5, 31.0, 29.0],
+"pivot": [15.5, 14.5],
+"region": [2.0, 74.0, 31.0, 29.0],
+"source_crop": [0.0, 0.0, 31.0, 29.0],
+"source_frame": 4209.0
+}, {
+"alpha_bounds": [-18.5, -15.5, 37.0, 31.0],
+"pivot": [18.5, 15.5],
+"region": [43.0, 74.0, 37.0, 31.0],
+"source_crop": [0.0, 0.0, 37.0, 31.0],
+"source_frame": 4213.0
+}, {
+"alpha_bounds": [-15.5, -14.0, 31.0, 28.0],
+"pivot": [15.5, 14.0],
+"region": [84.0, 74.0, 31.0, 28.0],
+"source_crop": [0.0, 0.0, 31.0, 28.0],
+"source_frame": 4221.0
+}, {
+"alpha_bounds": [-15.5, -14.5, 31.0, 29.0],
+"pivot": [15.5, 14.5],
+"region": [125.0, 74.0, 31.0, 29.0],
+"source_crop": [0.0, 0.0, 31.0, 29.0],
+"source_frame": 4227.0
+}, {
+"alpha_bounds": [-17.0, -15.5, 34.0, 31.0],
+"pivot": [17.0, 15.5],
+"region": [2.0, 110.0, 34.0, 31.0],
+"source_crop": [0.0, 0.0, 34.0, 31.0],
+"source_frame": 4272.0
+}, {
+"alpha_bounds": [-15.5, -13.5, 31.0, 27.0],
+"pivot": [15.5, 13.5],
+"region": [43.0, 110.0, 31.0, 27.0],
+"source_crop": [0.0, 0.0, 31.0, 27.0],
+"source_frame": 4276.0
+}, {
+"alpha_bounds": [-15.5, -13.5, 31.0, 27.0],
+"pivot": [15.5, 13.5],
+"region": [84.0, 110.0, 31.0, 27.0],
+"source_crop": [0.0, 0.0, 31.0, 27.0],
+"source_frame": 4283.0
+}, {
+"alpha_bounds": [-15.5, -14.5, 31.0, 29.0],
+"pivot": [15.5, 14.5],
+"region": [125.0, 110.0, 31.0, 29.0],
+"source_crop": [0.0, 0.0, 31.0, 29.0],
+"source_frame": 4288.0
+}])
+source = "16 HUD EX/2nd-Awakening/Weapon-EX/Master-EX ready icons from DefineSprite_4391 slots"

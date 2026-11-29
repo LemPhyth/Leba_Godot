@@ -1,0 +1,47 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/ex_skills/ex_crt2_blood_riven_lv3_d.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "ex_crt2_blood_riven_lv3_d"
+texture = ExtResource("2_tex")
+frames = Array[Dictionary]([{
+"alpha_bounds": [-1023.2, -628.1, 2103.0, 871.0],
+"pivot": [1023.2, 628.1],
+"region": [2.0, 911.0, 2103.0, 871.0],
+"source_crop": [187.0, 332.0, 2290.0, 1203.0],
+"source_frame": 247.0
+}, {
+"alpha_bounds": [-1023.2, -626.1, 2102.0, 869.0],
+"pivot": [1023.2, 626.1],
+"region": [2.0, 1786.0, 2102.0, 869.0],
+"source_crop": [187.0, 334.0, 2289.0, 1203.0],
+"source_frame": 248.0
+}, {
+"alpha_bounds": [-1023.2, -624.1, 2102.0, 867.0],
+"pivot": [1023.2, 624.1],
+"region": [2.0, 2659.0, 2102.0, 867.0],
+"source_crop": [187.0, 336.0, 2289.0, 1203.0],
+"source_frame": 249.0
+}, {
+"alpha_bounds": [-738.2, -616.1, 1675.0, 859.0],
+"pivot": [738.2, 616.1],
+"region": [2108.0, 2659.0, 1675.0, 859.0],
+"source_crop": [472.0, 344.0, 2147.0, 1203.0],
+"source_frame": 250.0
+}, {
+"alpha_bounds": [-1024.2, -662.1, 2104.0, 905.0],
+"pivot": [1024.2, 662.1],
+"region": [2.0, 2.0, 2104.0, 905.0],
+"source_crop": [186.0, 298.0, 2290.0, 1203.0],
+"source_frame": 251.0
+}, {
+"alpha_bounds": [-782.2, -662.1, 1826.0, 905.0],
+"pivot": [782.2, 662.1],
+"region": [2110.0, 2.0, 1826.0, 905.0],
+"source_crop": [428.0, 298.0, 2254.0, 1203.0],
+"source_frame": 252.0
+}])
+source = "DefineSprite_6007 f247..252 (profile=crt2)"

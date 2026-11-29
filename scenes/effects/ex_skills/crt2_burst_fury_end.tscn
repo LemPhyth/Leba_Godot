@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/skills_ex/ex_burst_fury_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_sp"]
+[ext_resource type="Resource" path="res://generated/animations/ex_skills/ex_crt2_burst_fury_end.tres" id="3_an"]
+
+[node name="Crt2BurstFuryEnd" type="Node2D"]
+script = ExtResource("1_fx")
+effect_kind = "crt2_burst_fury"
+skill_id = "crt2_burst_fury"
+source_id = 1078
+start_frame = 1
+duration_frames = 20
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_sp")
+source_animation = ExtResource("3_an")
