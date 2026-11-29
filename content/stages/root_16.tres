@@ -1,0 +1,69 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7599.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_16"
+title = "STAGE3 - 赫顿玛尔 闹市 · Boss 阿基里斯"
+source_root_frame = 16
+enemy_type = "enemy_7657"
+enemy_hp = 600.0
+player_max_hp = 100.0
+player_max_mp = 100.0
+next_stage = "root_17"
+music = "stage3_5_town"
+reward = 300
+player_hurt_observers = PackedFloat32Array(4.0)
+extra = {
+"clear_counter_frame": 2,
+"clear_dialogue": "root_16_clear",
+"drops": [{
+"base_rate": 0.02,
+"flag": "w_crt2_3",
+"item_window_frame": 10,
+"nan_step": 0.01,
+"source_var": "멜티"
+}, {
+"base_rate": 0.04,
+"flag": "w_crt2_7",
+"item_window_frame": 32,
+"nan_step": 0.01,
+"source_var": "엘레"
+}, {
+"base_rate": 0.04,
+"flag": "r_3",
+"item_window_frame": 39,
+"nan_step": 0.01,
+"source_var": "킥앤"
+}],
+"enemy_hps": [600.0],
+"enemy_move_speeds": [5.0],
+"enemy_types": ["enemy_7657"],
+"is_boss_stage": true,
+"knockdown_hurt_observers": [5.0],
+"retry_source_root_frame": 11,
+"reward_by_difficulty": {
+"beast": 550,
+"expert": 300,
+"king": 400,
+"master": 350,
+"slayer": 450
+},
+"source_depths": {
+"enemies": [467],
+"ground": 799,
+"hp": 809,
+"hud": 2832,
+"mp": 807,
+"player": 1307,
+"skills": 595,
+"sniper": 2734,
+"y": 814
+},
+"source_map_id": 7478,
+"source_map_key": "map_7478",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_16; Boss 7657 Achilles; 장판1 7616; Dialogue 7663"

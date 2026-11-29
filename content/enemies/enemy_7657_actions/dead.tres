@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7657_dead.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 3
+kind = "death_settled"
+
+[resource]
+script = ExtResource("2_act")
+identifier = "dead"
+title = "dead"
+animation = ExtResource("1_anim")
+animation_key = "enemy7657_dead"
+source_parent = 158
+sequence = PackedInt32Array(1, 2, 3, 4, 5, 6)
+input_id = "dead"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold = true
+hold_at = PackedInt32Array(6)
+next_action = "idle"
+events = Array[Resource]([SubResource("SubEv_0")])
+source = "DefineSprite_7646 F158 -> 7644"

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_timer_special.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/8309.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 230
+kind = "sound"
+sound = "enemy8160_elite_strike"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 8309
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 230
+until_frame = 237
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-169.14, -97.98, 341.9, 99.86)])
+damage = 4.0
+knockback = 8.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "timer_special"
+title = "timer_special"
+animation = ExtResource("1_anim")
+animation_key = "enemy8243_timer_special"
+source_parent = 223
+sequence = PackedInt32Array(223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238)
+input_id = "timer_special"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_8231 F223..238; timer 8245 tick 300; wave slash 8227"
+extra = {
+"parent_from_source_frame": true
+}

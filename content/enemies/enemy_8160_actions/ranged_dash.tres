@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8132_ranged_dash.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 53
+until_frame = 59
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-118.74, -82.27, 109.5, 46.25)])
+damage = 3.0
+knockback = 10.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "ranged_dash"
+title = "ranged_dash"
+animation = ExtResource("1_anim")
+animation_key = "enemy8132_ranged_dash"
+source_parent = 41
+sequence = PackedInt32Array(41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65)
+input_id = "ranged_dash"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "follow_thrust"
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_8130 F41..65; super armor F42..52; dash speed 17 F53..60"
+extra = {
+"parent_from_source_frame": true
+}

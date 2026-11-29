@@ -1,0 +1,72 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7782_hit.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7782_hit"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-45.8, -85.35, 82.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [2.0, 2.0, 82.0, 91.0],
+"source_frame": 219.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [88.0, 2.0, 76.0, 91.0],
+"source_frame": 220.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [168.0, 2.0, 76.0, 91.0],
+"source_frame": 221.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [248.0, 2.0, 76.0, 91.0],
+"source_frame": 222.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [328.0, 2.0, 76.0, 91.0],
+"source_frame": 223.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [408.0, 2.0, 76.0, 91.0],
+"source_frame": 224.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [488.0, 2.0, 76.0, 91.0],
+"source_frame": 225.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [568.0, 2.0, 76.0, 91.0],
+"source_frame": 226.0
+}, {
+"alpha_bounds": [-90.8, -85.35, 121.0, 91.0],
+"pivot": [90.8, 85.35],
+"region": [648.0, 2.0, 121.0, 91.0],
+"source_frame": 227.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 82.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [773.0, 2.0, 82.0, 91.0],
+"source_frame": 228.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [859.0, 2.0, 76.0, 91.0],
+"source_frame": 229.0
+}, {
+"alpha_bounds": [-45.8, -85.35, 76.0, 91.0],
+"pivot": [45.8, 85.35],
+"region": [939.0, 2.0, 76.0, 91.0],
+"source_frame": 230.0
+}])
+source = "stages_mid FFDec sprite 7772; exact outer-space registration baked."

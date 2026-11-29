@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_hit.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+
+[resource]
+script = ExtResource("2_act")
+identifier = "hit"
+title = "hit"
+animation = ExtResource("1_anim")
+animation_key = "enemy8243_hit"
+source_parent = 239
+sequence = PackedInt32Array(239, 240, 241, 242, 243)
+input_id = "hit"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+source = "DefineSprite_8231 F239..243"
+extra = {
+"parent_from_source_frame": true
+}

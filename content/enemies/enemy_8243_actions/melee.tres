@@ -1,0 +1,53 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_melee.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 12
+until_frame = 12
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-138.38, -114.09, 106.18, 121.22)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 13
+until_frame = 15
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-136.56, -143.36, 173.52, 148.16)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 24
+until_frame = 26
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-136.56, -143.36, 173.52, 148.16)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "melee"
+title = "melee"
+animation = ExtResource("1_anim")
+animation_key = "enemy8243_melee"
+source_parent = 5
+sequence = PackedInt32Array(5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35)
+input_id = "melee"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2")])
+source = "DefineSprite_8231 F5..35"
+extra = {
+"parent_from_source_frame": true
+}

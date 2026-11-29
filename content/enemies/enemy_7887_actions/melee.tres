@@ -1,0 +1,68 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7887_melee.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7824.mp3" id="5_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/564.mp3" id="6_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 22
+kind = "sound"
+sound = "enemy_exorcist_swing"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7824
+}
+
+[sub_resource type="Resource" id="SubEv_1"]
+script = ExtResource("3_ev")
+frame = 25
+kind = "sound"
+sound = "enemy_heavy_slam"
+audio_stream = ExtResource("6_sfx")
+audio_offset = 0.072562
+parameters = {
+"source_sound_id": 564
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 21
+until_frame = 23
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-100.97, -101.64, 119.07, 110.2)])
+damage = 2.0
+knockback = 4.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 25
+until_frame = 27
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(26.12, -68.9, 96.98, 83.88)])
+damage = 1.0
+knockback = 2.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "melee"
+title = "melee"
+animation = ExtResource("1_anim")
+animation_key = "enemy7887_melee"
+source_parent = 5
+sequence = PackedInt32Array(5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50)
+input_id = "melee"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0"), SubResource("SubEv_1")])
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1")])
+source = "DefineSprite_7877 F5..50; super armor F8..19; StartSound 7824 F22, 564 F25"
+extra = {
+"parent_from_source_frame": true
+}

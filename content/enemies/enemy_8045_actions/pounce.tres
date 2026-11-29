@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8045_pounce.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7982.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 23
+kind = "sound"
+sound = "enemy8045_pounce"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7982
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 27
+until_frame = 33
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-55.6, -89.05, 120.81, 113.06)])
+damage = 3.0
+knockback = 12.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "pounce"
+title = "pounce"
+animation = ExtResource("1_anim")
+animation_key = "enemy8045_pounce"
+source_parent = 6
+sequence = PackedInt32Array(6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33)
+input_id = "pounce"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "idle"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_8045 F6..33; StartSound 7982 F23; leap speed 10 F22..33"
+extra = {
+"parent_from_source_frame": true
+}

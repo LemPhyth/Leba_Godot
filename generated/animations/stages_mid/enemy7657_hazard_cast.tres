@@ -1,0 +1,87 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7657_hazard_cast.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7657_hazard_cast"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [2.0, 2.0, 66.0, 127.0],
+"source_frame": 136.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [72.0, 2.0, 66.0, 127.0],
+"source_frame": 137.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [142.0, 2.0, 66.0, 127.0],
+"source_frame": 138.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [212.0, 2.0, 66.0, 127.0],
+"source_frame": 139.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [282.0, 2.0, 66.0, 127.0],
+"source_frame": 140.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [352.0, 2.0, 66.0, 127.0],
+"source_frame": 141.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [422.0, 2.0, 66.0, 127.0],
+"source_frame": 142.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [492.0, 2.0, 66.0, 127.0],
+"source_frame": 143.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [562.0, 2.0, 66.0, 127.0],
+"source_frame": 144.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [632.0, 2.0, 66.0, 127.0],
+"source_frame": 145.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [702.0, 2.0, 66.0, 127.0],
+"source_frame": 146.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [772.0, 2.0, 66.0, 127.0],
+"source_frame": 147.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [842.0, 2.0, 66.0, 127.0],
+"source_frame": 148.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [912.0, 2.0, 66.0, 127.0],
+"source_frame": 149.0
+}, {
+"alpha_bounds": [-40.95, -92.35, 66.0, 127.0],
+"pivot": [40.95, 92.35],
+"region": [982.0, 2.0, 66.0, 127.0],
+"source_frame": 150.0
+}])
+source = "stages_mid FFDec sprite 7646; exact outer-space registration baked."

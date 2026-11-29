@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant.gd" id="1_comb"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_vis"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7960_idle.tres" id="3_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_preview.gd" id="4_prev"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7960_actions/idle.tres" id="5_act"]
+[ext_resource type="Script" path="res://scripts/combat/enemies/mid/enemy_7960_controller.gd" id="6_ctrl"]
+
+[node name="Actor" type="Node2D"]
+script = ExtResource("1_comb")
+
+[node name="AuthorOffset" type="Node2D" parent="."]
+
+[node name="Visual" type="Node2D" parent="AuthorOffset"]
+script = ExtResource("2_vis")
+source_animation = ExtResource("3_anim")
+
+[node name="ActionPreview" type="Node2D" parent="AuthorOffset"]
+script = ExtResource("4_prev")
+action = ExtResource("5_act")
+
+[node name="Controller" type="Node" parent="."]
+script = ExtResource("6_ctrl")

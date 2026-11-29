@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7887_ranged.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 83
+until_frame = 87
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-130.87, -105.92, 136.93, 118.75)])
+damage = 1.0
+knockback = 2.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "ranged"
+title = "ranged"
+animation = ExtResource("1_anim")
+animation_key = "enemy7887_ranged"
+source_parent = 59
+sequence = PackedInt32Array(59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110)
+input_id = "ranged"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+windows = Array[Resource]([SubResource("SubWin_0")])
+source = "DefineSprite_7877 F59..110"
+extra = {
+"parent_from_source_frame": true
+}

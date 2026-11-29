@@ -1,0 +1,62 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/recover.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/melee.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/ranged.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/hit.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/frozen.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7887_actions/dead.tres" id="8_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_7887.tscn" id="9_scn"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="10_scr"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7887_air.tres" id="11_air"]
+
+[resource]
+script = ExtResource("10_scr")
+identifier = "enemy_7887"
+title = "女朋友有男（7887）"
+source_crt = -1
+max_hp = 550.0
+max_mp = 0.0
+move_per_tick = 3.0
+actor_scene = ExtResource("9_scn")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act")])
+extra = {
+"air_animation": "enemy7887_air",
+"air_hit_animation": "enemy7437_air_hit_marker",
+"air_hurt_rect": [-25.69, -81.05, 52.89, 81.2],
+"airborne_drift_per_tick": 0.8,
+"drops": [{
+"base_rate": 0.02,
+"flag": "w_crt2_6",
+"item_window_frame": 22,
+"nan_step": 0.01,
+"source_var": "노움"
+}, {
+"base_rate": 0.02,
+"flag": "w_crt3_7",
+"item_window_frame": 31,
+"nan_step": 0.01,
+"source_var": "웨데"
+}],
+"freeze_duration": 145,
+"frozen_animation": "enemy7887_frozen",
+"gravity_rect": [-30.92, -93.85, 62.19, 89.24],
+"hurt_rect": [-25.69, -81.05, 52.89, 81.2],
+"move_rect": [-421.41, -152.35, 446.88, 176.59],
+"proximity_rect": [-53.58, -82.66, 88.64, 81.2],
+"ranged_rect": [-88.21, -82.66, 106.91, 81.2],
+"reward_by_difficulty": {
+"beast": 300,
+"expert": 150,
+"king": 200,
+"master": 170,
+"slayer": 230
+},
+"source_facing": -1,
+"source_id": 7887,
+"super_armor_frames": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+"air_animation_resource": ExtResource("11_air")
+}
+source = "res/scripts/frame_22 PlaceObject3_7887; DefineSprite_7877"

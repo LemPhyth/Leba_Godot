@@ -1,0 +1,73 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7599.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_14"
+title = "STAGE3 - 赫顿玛尔 闹市 · 第二场"
+source_root_frame = 14
+enemy_type = "enemy_7497"
+enemy_hp = 450.0
+player_max_hp = 100.0
+player_max_mp = 100.0
+next_stage = "root_16"
+music = "stage3_5_town"
+reward = 150
+player_hurt_observers = PackedFloat32Array(5.0, 5.0)
+extra = {
+"clear_counter_frame": 3,
+"clear_dialogue": "root_14_clear",
+"crazy_swordsman_sfx": true,
+"drops": [{
+"base_rate": 0.04,
+"flag": "w_crt0_1",
+"item_window_frame": 2,
+"nan_step": 0.01,
+"source_var": "마이"
+}],
+"enemy_hps": [450.0, 450.0],
+"enemy_move_speeds": [9.0, 9.0],
+"enemy_timers": [{
+"cycle_ticks": 202,
+"events": [{
+"action": "evade",
+"tick": 50
+}],
+"source_id": 7572
+}, {
+"cycle_ticks": 160,
+"events": [{
+"action": "evade",
+"tick": 90
+}],
+"source_id": 7573
+}],
+"enemy_types": ["enemy_7497", "enemy_7497"],
+"knockdown_hurt_observers": [1.5, 1.5],
+"open_dialogue": "root_14_open",
+"retry_source_root_frame": 11,
+"reward_by_difficulty": {
+"beast": 350,
+"expert": 150,
+"king": 200,
+"master": 170,
+"slayer": 220
+},
+"source_depths": {
+"enemies": [232, 355],
+"ground": 711,
+"hp": 721,
+"hud": 2832,
+"mp": 719,
+"player": 1219,
+"skills": 595,
+"sniper": 2734,
+"y": 726
+},
+"source_map_id": 7478,
+"source_map_key": "map_7478",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_14; crazy speed 9; 적2 attachSound(10/40); ss 7600"

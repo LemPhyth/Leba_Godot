@@ -1,0 +1,82 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/recover.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/melee.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/guard.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/counter.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/ranged_dash.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/timer_special.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/hit.tres" id="9_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/frozen.tres" id="10_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_8243_actions/dead.tres" id="11_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_8243.tscn" id="12_scn"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="13_scr"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_air.tres" id="14_air"]
+
+[resource]
+script = ExtResource("13_scr")
+identifier = "enemy_8243"
+title = "天空守护者 利维登斯（Stage6 Boss · 8243）"
+source_crt = -1
+max_hp = 1100.0
+max_mp = 0.0
+move_per_tick = 5.0
+actor_scene = ExtResource("12_scn")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act"), ExtResource("10_act"), ExtResource("11_act")])
+extra = {
+"air_animation": "enemy8243_air",
+"air_hit_animation": "enemy7437_air_hit_marker",
+"air_hurt_rect": [-27.14, -87.66, 64.13, 86.29],
+"airborne_drift_per_tick": 0.8,
+"combo_shockwave_thresholds": [10, 15, 20, 25, 30],
+"drops": [{
+"base_rate": 0.03,
+"flag": "w_crt1_2",
+"item_window_frame": 6,
+"nan_step": 0.01,
+"source_var": "리벤"
+}, {
+"base_rate": 0.03,
+"flag": "w_crt3_2",
+"item_window_frame": 24,
+"nan_step": 0.01,
+"source_var": "아토"
+}, {
+"base_rate": 0.01,
+"flag": "w_crt2_8",
+"item_window_frame": 33,
+"nan_step": 0.005,
+"source_var": "슬레"
+}],
+"freeze_duration": 145,
+"frozen_animation": "enemy8243_frozen",
+"gravity_rect": [-27.07, -93.5, 62.19, 89.24],
+"hurt_rect": [-27.14, -87.66, 64.13, 86.29],
+"is_boss": true,
+"mid_rect": [-121.28, -72.82, 89.49, 61.04],
+"move_rect": [-670.58, -150.63, 681.34, 172.44],
+"proximity_rect": [-36.76, -72.82, 74.47, 61.04],
+"ranged_rect": [-245.32, -72.82, 74.47, 61.04],
+"reward_by_difficulty": {
+"beast": 850,
+"expert": 600,
+"king": 700,
+"master": 650,
+"slayer": 750
+},
+"source_facing": -1,
+"source_id": 8243,
+"super_armor_frames": [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99],
+"timer": {
+"cycle_ticks": 355,
+"events": [{
+"action": "timer_special",
+"tick": 300
+}],
+"source_id": 8245
+},
+"air_animation_resource": ExtResource("14_air")
+}
+source = "res/scripts/frame_31 PlaceObject3_8243_145; DefineSprite_8231"

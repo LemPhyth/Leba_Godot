@@ -1,0 +1,53 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_ranged_dash.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 197
+until_frame = 200
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-98.67, -107.5, 187.44, 112.88)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 206
+until_frame = 209
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-98.67, -107.5, 187.44, 112.88)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 214
+until_frame = 216
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-104.6, -136.37, 173.52, 148.16)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "ranged_dash"
+title = "ranged_dash"
+animation = ExtResource("1_anim")
+animation_key = "enemy8243_ranged_dash"
+source_parent = 197
+sequence = PackedInt32Array(197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222)
+input_id = "ranged_dash"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "counter"
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2")])
+source = "DefineSprite_8231 F197..222; dash speed 8 F197..210; chains into F113"
+extra = {
+"parent_from_source_frame": true
+}

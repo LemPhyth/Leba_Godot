@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8132_hit.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8132_hit"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-41.45, -115.7, 93.0, 125.0],
+"pivot": [41.45, 115.7],
+"region": [2.0, 2.0, 93.0, 125.0],
+"source_frame": 101.0
+}, {
+"alpha_bounds": [-38.45, -115.7, 83.0, 125.0],
+"pivot": [38.45, 115.7],
+"region": [99.0, 2.0, 83.0, 125.0],
+"source_frame": 102.0
+}, {
+"alpha_bounds": [-38.45, -115.7, 83.0, 125.0],
+"pivot": [38.45, 115.7],
+"region": [186.0, 2.0, 83.0, 125.0],
+"source_frame": 103.0
+}, {
+"alpha_bounds": [-38.45, -115.7, 83.0, 125.0],
+"pivot": [38.45, 115.7],
+"region": [273.0, 2.0, 83.0, 125.0],
+"source_frame": 104.0
+}, {
+"alpha_bounds": [-38.45, -115.7, 83.0, 125.0],
+"pivot": [38.45, 115.7],
+"region": [360.0, 2.0, 83.0, 125.0],
+"source_frame": 105.0
+}])
+source = "stages_mid FFDec sprite 8130; exact outer-space registration baked."

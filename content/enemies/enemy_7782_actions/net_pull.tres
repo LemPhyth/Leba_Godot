@@ -1,0 +1,67 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7782_net_pull.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7734.mp3" id="5_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/7745.mp3" id="6_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 90
+kind = "sound"
+sound = "enemy7782_net"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 7734
+}
+
+[sub_resource type="Resource" id="SubEv_1"]
+script = ExtResource("3_ev")
+frame = 122
+kind = "sound"
+sound = "enemy7782_pound"
+audio_stream = ExtResource("6_sfx")
+parameters = {
+"source_sound_id": 7745
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 124
+until_frame = 125
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-53.8, -64.75, 74.05, 61.05)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 128
+until_frame = 131
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-53.8, -64.75, 74.05, 61.05)])
+damage = 5.0
+knockback = 5.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "net_pull"
+title = "net_pull"
+animation = ExtResource("1_anim")
+animation_key = "enemy7782_net_pull"
+source_parent = 90
+sequence = PackedInt32Array(90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141)
+input_id = "net_pull"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0"), SubResource("SubEv_1")])
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1")])
+source = "DefineSprite_7772 F90..141; StartSound 7734 F90, 7745 F122; net F95..102; pull F103..109; mount F136..140"
+extra = {
+"parent_from_source_frame": true
+}

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy7782_dead.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy7782_dead"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-45.9, -85.35, 76.0, 91.0],
+"pivot": [45.9, 85.35],
+"region": [2.0, 2.0, 76.0, 91.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [-41.9, -103.35, 75.0, 92.0],
+"pivot": [41.9, 103.35],
+"region": [82.0, 2.0, 75.0, 92.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-43.9, -125.35, 76.0, 91.0],
+"pivot": [43.9, 125.35],
+"region": [161.0, 2.0, 76.0, 91.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-47.9, -133.35, 93.0, 75.0],
+"pivot": [47.9, 133.35],
+"region": [241.0, 2.0, 93.0, 75.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-47.9, -133.35, 93.0, 75.0],
+"pivot": [47.9, 133.35],
+"region": [338.0, 2.0, 93.0, 75.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-47.9, -133.35, 93.0, 75.0],
+"pivot": [47.9, 133.35],
+"region": [435.0, 2.0, 93.0, 75.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-42.9, -95.35, 84.0, 83.0],
+"pivot": [42.9, 95.35],
+"region": [532.0, 2.0, 84.0, 83.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-42.9, -95.35, 84.0, 83.0],
+"pivot": [42.9, 95.35],
+"region": [620.0, 2.0, 84.0, 83.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-43.9, -57.35, 94.0, 70.0],
+"pivot": [43.9, 57.35],
+"region": [708.0, 2.0, 94.0, 70.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-52.9, -34.35, 103.0, 55.0],
+"pivot": [52.9, 34.35],
+"region": [806.0, 2.0, 103.0, 55.0],
+"source_frame": 10.0
+}])
+source = "stages_mid FFDec sprite 7771; exact outer-space registration baked."

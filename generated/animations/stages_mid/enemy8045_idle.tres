@@ -1,0 +1,62 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8045_idle.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8045_idle"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-97.95, -74.85, 145.0, 94.0],
+"pivot": [97.95, 74.85],
+"region": [2.0, 2.0, 145.0, 94.0],
+"source_frame": 1.0
+}, {
+"alpha_bounds": [0.0, 0.0, 0.0, 0.0],
+"pivot": [103.95, 83.85],
+"region": [151.0, 2.0, 1.0, 1.0],
+"source_frame": 2.0
+}, {
+"alpha_bounds": [-97.95, -74.85, 145.0, 93.0],
+"pivot": [97.95, 74.85],
+"region": [156.0, 2.0, 145.0, 93.0],
+"source_frame": 3.0
+}, {
+"alpha_bounds": [-96.95, -76.85, 144.0, 96.0],
+"pivot": [96.95, 76.85],
+"region": [305.0, 2.0, 144.0, 96.0],
+"source_frame": 4.0
+}, {
+"alpha_bounds": [-96.95, -76.85, 144.0, 96.0],
+"pivot": [96.95, 76.85],
+"region": [453.0, 2.0, 144.0, 96.0],
+"source_frame": 5.0
+}, {
+"alpha_bounds": [-97.95, -74.85, 145.0, 94.0],
+"pivot": [97.95, 74.85],
+"region": [601.0, 2.0, 145.0, 94.0],
+"source_frame": 6.0
+}, {
+"alpha_bounds": [-97.95, -74.85, 145.0, 94.0],
+"pivot": [97.95, 74.85],
+"region": [750.0, 2.0, 145.0, 94.0],
+"source_frame": 7.0
+}, {
+"alpha_bounds": [-98.95, -72.85, 146.0, 92.0],
+"pivot": [98.95, 72.85],
+"region": [899.0, 2.0, 146.0, 92.0],
+"source_frame": 8.0
+}, {
+"alpha_bounds": [-98.95, -72.85, 146.0, 92.0],
+"pivot": [98.95, 72.85],
+"region": [1049.0, 2.0, 146.0, 92.0],
+"source_frame": 9.0
+}, {
+"alpha_bounds": [-97.95, -74.85, 145.0, 94.0],
+"pivot": [97.95, 74.85],
+"region": [1199.0, 2.0, 145.0, 94.0],
+"source_frame": 10.0
+}])
+source = "stages_mid FFDec sprite 7977; exact outer-space registration baked."

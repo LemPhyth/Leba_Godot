@@ -1,0 +1,57 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8132_follow_thrust.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/8108.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 66
+kind = "sound"
+sound = "enemy8132_lance"
+audio_stream = ExtResource("5_sfx")
+audio_offset = 0.077098
+parameters = {
+"source_sound_id": 8108
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 73
+until_frame = 76
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-96.79, -77.57, 109.5, 46.25)])
+damage = 3.0
+knockback = 10.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 85
+until_frame = 85
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-96.79, -77.57, 109.5, 46.25)])
+damage = 3.0
+knockback = 10.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "follow_thrust"
+title = "follow_thrust"
+animation = ExtResource("1_anim")
+animation_key = "enemy8132_follow_thrust"
+source_parent = 66
+sequence = PackedInt32Array(66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100)
+input_id = "follow_thrust"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1")])
+source = "DefineSprite_8130 F66..100; StartSound 8108 F66; dash speed 17 F73..85"
+extra = {
+"parent_from_source_frame": true
+}

@@ -1,0 +1,86 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7960_frenzy_slam.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/564.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 156
+kind = "sound"
+sound = "enemy_heavy_slam"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 564
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 119
+until_frame = 121
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-216.96, -119.27, 200.61, 144.54)])
+damage = 3.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 127
+until_frame = 129
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-216.96, -119.27, 200.61, 144.54)])
+damage = 3.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 135
+until_frame = 137
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-216.96, -119.27, 200.61, 144.54)])
+damage = 3.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_3"]
+script = ExtResource("4_win")
+from_frame = 143
+until_frame = 145
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-216.96, -119.27, 200.61, 144.54)])
+damage = 3.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_4"]
+script = ExtResource("4_win")
+from_frame = 156
+until_frame = 158
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-204.16, -158.37, 242.19, 196.3)])
+damage = 5.0
+knockback = 6.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "frenzy_slam"
+title = "frenzy_slam"
+animation = ExtResource("1_anim")
+animation_key = "enemy7960_frenzy_slam"
+source_parent = 116
+sequence = PackedInt32Array(116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174)
+input_id = "frenzy_slam"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2"), SubResource("SubWin_3"), SubResource("SubWin_4")])
+source = "DefineSprite_7948 F116..174; super armor; StartSound 564 F156"
+extra = {
+"parent_from_source_frame": true
+}

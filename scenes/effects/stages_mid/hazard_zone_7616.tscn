@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/mid/stage_gimmick_node.gd" id="1_gim"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_vis"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/fx_7616.tres" id="3_anim"]
+
+[node name="hazard_zone_7616" type="Node2D"]
+script = ExtResource("1_gim")
+gimmick_id = "hazard_7616"
+total_frames = 10
+start_active = false
+hold_last_frame = true
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_vis")
+source_animation = ExtResource("3_anim")

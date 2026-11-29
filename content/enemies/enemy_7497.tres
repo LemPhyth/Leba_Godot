@@ -1,0 +1,56 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/idle.tres" id="1_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/move.tres" id="2_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/recover.tres" id="3_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/attack.tres" id="4_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/ranged.tres" id="5_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/hit.tres" id="6_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/evade.tres" id="7_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/frozen.tres" id="8_act"]
+[ext_resource type="Resource" path="res://content/enemies/enemy_7497_actions/dead.tres" id="9_act"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemy_7497.tscn" id="10_scn"]
+[ext_resource type="Script" path="res://scripts/content/character_definition.gd" id="11_scr"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7497_air.tres" id="12_air"]
+
+[resource]
+script = ExtResource("11_scr")
+identifier = "enemy_7497"
+title = "阿拉德鬼剑士（7497）"
+source_crt = -1
+max_hp = 380.0
+max_mp = 0.0
+move_per_tick = 3.0
+actor_scene = ExtResource("10_scn")
+actions = Array[Resource]([ExtResource("1_act"), ExtResource("2_act"), ExtResource("3_act"), ExtResource("4_act"), ExtResource("5_act"), ExtResource("6_act"), ExtResource("7_act"), ExtResource("8_act"), ExtResource("9_act")])
+extra = {
+"air_animation": "enemy7497_air",
+"air_hit_animation": "enemy7437_air_hit_marker",
+"air_hurt_rect": [-21.82, -98.5, 56.66, 99.38],
+"airborne_drift_per_tick": 0.8,
+"drops": [{
+"base_rate": 0.04,
+"flag": "b_1",
+"item_window_frame": 17,
+"nan_step": 0.01,
+"source_var": "하암"
+}],
+"freeze_duration": 145,
+"frozen_animation": "enemy7497_frozen",
+"gravity_rect": [-23.52, -90.65, 62.19, 89.24],
+"hurt_rect": [-21.82, -98.5, 56.66, 99.38],
+"move_rect": [-502.74, -142.24, 498.08, 148.15],
+"proximity_rect": [-37.01, -60.66, 37.61, 47.2],
+"ranged_rect": [-86.67, -99.24, 8.52, 109.35],
+"reward_by_difficulty": {
+"beast": 300,
+"expert": 150,
+"king": 200,
+"master": 170,
+"slayer": 220
+},
+"source_facing": -1,
+"source_id": 7497,
+"air_animation_resource": ExtResource("12_air")
+}
+source = "res/scripts/frame_12 & frame_14 PlaceObject3_7497; DefineSprite_7494"

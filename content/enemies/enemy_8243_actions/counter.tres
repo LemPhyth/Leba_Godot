@@ -1,0 +1,126 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_counter.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/action_event.gd" id="3_ev"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/8217.mp3" id="5_sfx"]
+
+[sub_resource type="Resource" id="SubEv_0"]
+script = ExtResource("3_ev")
+frame = 171
+kind = "sound"
+sound = "enemy8243_slash"
+audio_stream = ExtResource("5_sfx")
+parameters = {
+"source_sound_id": 8217
+}
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 103
+until_frame = 108
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-165.56, -91.8, 146.81, 95.71)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 119
+until_frame = 122
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-136.56, -143.36, 173.52, 148.16)])
+damage = 4.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 131
+until_frame = 133
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-136.56, -143.36, 173.52, 148.16)])
+damage = 4.0
+knockback = 3.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_3"]
+script = ExtResource("4_win")
+from_frame = 145
+until_frame = 146
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-132.97, -102.26, 156.5, 100.46)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_4"]
+script = ExtResource("4_win")
+from_frame = 153
+until_frame = 155
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-141.8, -149.47, 162.75, 172.95)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_5"]
+script = ExtResource("4_win")
+from_frame = 156
+until_frame = 157
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-156.21, -125.55, 170.96, 137.7)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_6"]
+script = ExtResource("4_win")
+from_frame = 171
+until_frame = 172
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-140.41, -107.34, 160.67, 108.66)])
+damage = 4.0
+knockback = 4.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_7"]
+script = ExtResource("4_win")
+from_frame = 182
+until_frame = 186
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-182.72, -107.98, 187.44, 112.88)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_8"]
+script = ExtResource("4_win")
+from_frame = 187
+until_frame = 189
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-212.51, -101.77, 218.39, 100.46)])
+damage = 4.0
+knockback = 6.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "counter"
+title = "counter"
+animation = ExtResource("1_anim")
+animation_key = "enemy8243_counter"
+source_parent = 101
+sequence = PackedInt32Array(101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196)
+input_id = "counter"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+events = Array[Resource]([SubResource("SubEv_0")])
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2"), SubResource("SubWin_3"), SubResource("SubWin_4"), SubResource("SubWin_5"), SubResource("SubWin_6"), SubResource("SubWin_7"), SubResource("SubWin_8")])
+source = "DefineSprite_8231 F101..196; StartSound 8217 F171; pull-in 8200 F103..108"
+extra = {
+"parent_from_source_frame": true
+}

@@ -1,0 +1,137 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/source_animation.gd" id="1_sa"]
+[ext_resource type="Texture2D" path="res://assets/atlases/stages_mid/enemy8132_ranged_dash.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_sa")
+identifier = "enemy8132_ranged_dash"
+texture = ExtResource("2_tex")
+parent_scale = Vector2(1, 1)
+frames = Array[Dictionary]([{
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [2.0, 2.0, 105.0, 132.0],
+"source_frame": 41.0
+}, {
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [111.0, 2.0, 105.0, 132.0],
+"source_frame": 42.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [220.0, 2.0, 110.0, 132.0],
+"source_frame": 43.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [334.0, 2.0, 110.0, 132.0],
+"source_frame": 44.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [448.0, 2.0, 110.0, 132.0],
+"source_frame": 45.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [562.0, 2.0, 110.0, 132.0],
+"source_frame": 46.0
+}, {
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [676.0, 2.0, 105.0, 132.0],
+"source_frame": 47.0
+}, {
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [785.0, 2.0, 105.0, 132.0],
+"source_frame": 48.0
+}, {
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [894.0, 2.0, 105.0, 132.0],
+"source_frame": 49.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [1003.0, 2.0, 110.0, 132.0],
+"source_frame": 50.0
+}, {
+"alpha_bounds": [-51.45, -124.7, 110.0, 132.0],
+"pivot": [51.45, 124.7],
+"region": [1117.0, 2.0, 110.0, 132.0],
+"source_frame": 51.0
+}, {
+"alpha_bounds": [-46.45, -124.7, 105.0, 132.0],
+"pivot": [46.45, 124.7],
+"region": [1231.0, 2.0, 105.0, 132.0],
+"source_frame": 52.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [1340.0, 2.0, 153.0, 127.0],
+"source_frame": 53.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [1497.0, 2.0, 153.0, 127.0],
+"source_frame": 54.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [1654.0, 2.0, 153.0, 127.0],
+"source_frame": 55.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [1811.0, 2.0, 153.0, 127.0],
+"source_frame": 56.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [1968.0, 2.0, 153.0, 127.0],
+"source_frame": 57.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2125.0, 2.0, 153.0, 127.0],
+"source_frame": 58.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2282.0, 2.0, 153.0, 127.0],
+"source_frame": 59.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2439.0, 2.0, 153.0, 127.0],
+"source_frame": 60.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2596.0, 2.0, 153.0, 127.0],
+"source_frame": 61.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2753.0, 2.0, 153.0, 127.0],
+"source_frame": 62.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [2910.0, 2.0, 153.0, 127.0],
+"source_frame": 63.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [3067.0, 2.0, 153.0, 127.0],
+"source_frame": 64.0
+}, {
+"alpha_bounds": [-107.45, -123.7, 153.0, 127.0],
+"pivot": [107.45, 123.7],
+"region": [3224.0, 2.0, 153.0, 127.0],
+"source_frame": 65.0
+}])
+source = "stages_mid FFDec sprite 8130; exact outer-space registration baked."

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/stage_definition.gd" id="1_sd"]
+[ext_resource type="AudioStream" path="res://assets/audio/stages_mid/8156.mp3" id="2_bgm"]
+
+[resource]
+script = ExtResource("1_sd")
+identifier = "root_31"
+title = "STAGE6 - 天空之城 · Boss 利维登斯"
+source_root_frame = 31
+enemy_type = "enemy_8243"
+enemy_hp = 1100.0
+player_max_hp = 110.0
+player_max_mp = 110.0
+next_stage = "root_32"
+music = "stage6_sky"
+reward = 600
+player_hurt_observers = PackedFloat32Array(4.0)
+extra = {
+"clear_counter_frame": 2,
+"clear_dialogue": "root_31_clear",
+"drops": [{
+"base_rate": 0.03,
+"flag": "w_crt1_2",
+"item_window_frame": 6,
+"nan_step": 0.01,
+"source_var": "리벤"
+}, {
+"base_rate": 0.03,
+"flag": "w_crt3_2",
+"item_window_frame": 24,
+"nan_step": 0.01,
+"source_var": "아토"
+}, {
+"base_rate": 0.01,
+"flag": "w_crt2_8",
+"item_window_frame": 33,
+"nan_step": 0.005,
+"source_var": "슬레"
+}],
+"enemy_hps": [1100.0],
+"enemy_move_speeds": [5.0],
+"enemy_types": ["enemy_8243"],
+"is_boss_stage": true,
+"knockdown_hurt_observers": [4.0],
+"retry_source_root_frame": 26,
+"reward_by_difficulty": {
+"beast": 850,
+"expert": 600,
+"king": 700,
+"master": 650,
+"slayer": 750
+},
+"source_depths": {
+"enemies": [145],
+"ground": 908,
+"hp": 918,
+"hud": 2832,
+"mp": 916,
+"player": 1416,
+"skills": 595,
+"sniper": 2734,
+"y": 923
+},
+"source_map_id": 8086,
+"source_map_key": "map_8086",
+"music_stream": ExtResource("2_bgm")
+}
+source = "res/scripts/frame_31; Boss 8243 Lividens; timer 8245; aura 8241/8233; Dialogue 8260"

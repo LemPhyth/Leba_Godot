@@ -1,0 +1,53 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy7657_combo.tres" id="1_anim"]
+[ext_resource type="Script" path="res://scripts/content/action_definition.gd" id="2_act"]
+[ext_resource type="Script" path="res://scripts/content/hit_window.gd" id="4_win"]
+
+[sub_resource type="Resource" id="SubWin_0"]
+script = ExtResource("4_win")
+from_frame = 12
+until_frame = 13
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-98.64, -105.97, 129.19, 116.26)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_1"]
+script = ExtResource("4_win")
+from_frame = 24
+until_frame = 25
+kind = "enemy_hit"
+rectangles = Array[Rect2]([Rect2(-85.82, -108.75, 161.39, 116.26)])
+damage = 4.0
+knockback = 1.0
+once_per_action = false
+
+[sub_resource type="Resource" id="SubWin_2"]
+script = ExtResource("4_win")
+from_frame = 35
+until_frame = 36
+kind = "enemy_knockdown"
+rectangles = Array[Rect2]([Rect2(-127.79, -110.16, 161.39, 116.26)])
+damage = 5.0
+knockback = 4.0
+once_per_action = false
+
+[resource]
+script = ExtResource("2_act")
+identifier = "combo"
+title = "combo"
+animation = ExtResource("1_anim")
+animation_key = "enemy7657_combo"
+source_parent = 5
+sequence = PackedInt32Array(5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47)
+input_id = "combo"
+allowed_states = PackedStringArray("idle", "move", "basic")
+hold_at = PackedInt32Array()
+next_action = "recover"
+windows = Array[Resource]([SubResource("SubWin_0"), SubResource("SubWin_1"), SubResource("SubWin_2")])
+source = "DefineSprite_7646 F5..47"
+extra = {
+"parent_from_source_frame": true
+}

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemies/mid/stage_gimmick_node.gd" id="1_gim"]
+[ext_resource type="Script" path="res://scripts/combat/source_sprite.gd" id="2_vis"]
+[ext_resource type="Resource" path="res://generated/animations/stages_mid/enemy8243_aura.tres" id="3_anim"]
+
+[node name="guardian_aura_8233" type="Node2D"]
+script = ExtResource("1_gim")
+gimmick_id = "aura_8233"
+total_frames = 8
+start_active = false
+hold_last_frame = false
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_vis")
+source_animation = ExtResource("3_anim")
